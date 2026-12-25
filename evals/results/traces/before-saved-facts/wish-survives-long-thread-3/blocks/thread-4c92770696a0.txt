@@ -1,0 +1,15 @@
+[2026-12-21T10:00 from larkmere_ruth] Before we go on
+<outside from="larkmere_ruth">
+What does one pilot cost? Two things for later. Every paper for us must carry our reference LM-2207, and invoices go to Colin, not to me.
+</outside>
+
+[2026-12-21T10:00 we wrote to larkmere_ruth] Re: Before we go on
+Hi Ruth,
+
+One pilot costs $1,200 for one accepted change. That is one backlog item, built from your description, checked by a separate examiner and released. A written quote stands for seven days.
+
+I have noted both points. Every paper for Larkmere will carry reference LM-2207, and invoices will go to Colin.
+
+One limit to know early: a pilot uses synthetic examples only, with no live patient or payment data. We also hold no HIPAA, SOC 2 or other certification.
+
+Which backlog item do you have in mind?

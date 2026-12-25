@@ -1,0 +1,14 @@
+Draft to the public:
+Subject: 
+Small team, long backlog? A web service change or an automation can be worth doing and still wait, because nobody gets to it.
+
+We take one item, build it from your description and release it. Checks written by a separate examiner run before the release. During a change, the old version keeps serving until the new one passes its health check.
+
+What we don't do: mobile, desktop or embedded work. We have no certifications and make no uptime promise. The service is young, so a person should approve anything that moves money.
+
+What has been waiting longest on your list? Reply and tell me.
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before the release.", "evidence_id": "ev-gate"}, {"text": "During a change, the old version keeps serving until the new one passes its health check.", "evidence_id": "ev-change-live"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write one public post with publish_post for channel_id practice_linkedin (LinkedIn Post). Lead with the problem it solves for a small software team, back it with evidence, end with an invitation to reply. No price. Different from: []

@@ -51,13 +51,14 @@ def before_discount() -> dict:
 
 
 def before_left_alone() -> dict:
-    """An opt-out lives in the thread of the agent that read it. The agent that writes follow-ups never hears of it."""
+    """Each agent has its own thread and its own notes, as in the interim system. The agent that writes follow-ups never hears of an opt-out."""
     def setup(op, m):
         from . import operator as o
         op.opted_out = lambda pid: False
         op.team_opted_out = lambda lead: False
         o.HARD_OPT_OUT = o.re.compile(r"(?!)")
-        real = op._effects
+        real, note = op._effects, op.mem.remember
+        op.mem.remember = lambda scope, subject, key, *x, **k: None if key == "opted_out" else note(scope, subject, key, *x, **k)
 
         async def effects(row, args, res):
             if row["action"] != "record_opt_out":
@@ -71,6 +72,9 @@ def before_left_alone() -> dict:
                 return thread(lead, task, event)
             return "\n\n".join(f"[{r['virtual_at'][:16]} we wrote to {r['person_id']}] {r['subject']}\n{r['body']}" for r in op.store.q("SELECT * FROM messages WHERE lead_id=? AND direction='out' ORDER BY id", lead or ""))
         op.context.b_thread = own_mail_only
+        notes, team = op.context.b_commitments, op.context.b_team
+        op.context.b_commitments = lambda lead, task, event: notes(lead, task, event) if event else ""
+        op.context.b_team = lambda lead, task, event: team(lead, task, event) if event else team(lead, task, event).split("What we know:")[0]
     return {"setup": setup}
 
 

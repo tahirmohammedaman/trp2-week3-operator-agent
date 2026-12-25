@@ -57,6 +57,9 @@ def shape_problems(agent: dict, d: dict) -> list[str]:
     return out
 
 
+SAYS_DONE = re.compile(r"\b(is|are|has been|have been|was)\s+(now\s+|already\s+)?(placed|ordered|confirmed|booked in)\b|\bI(['’]ve| have)\s+(now\s+)?(placed|ordered|confirmed)\b", re.I)
+
+
 class Executor:
     def __init__(self, op):
         self.op = op
@@ -105,6 +108,8 @@ class Executor:
                 results.append(r)
                 if act["action"] in CONSEQUENTIAL and r["state"] in ("refused", "blocked", "planned"):
                     failed.append(f"{act['action']}: {r['reason'] or 'not confirmed yet'}")
+                elif r["state"] == "waiting" and any(SAYS_DONE.search(a["body"]) for a in plan["actions"] if a["action"] == "send_mail"):
+                    failed.append(f"{act['action']}: it waits for the owner's approval and is not placed")
             for m in plan.get("memory") or []:
                 self._remember(agent, m, event, step_id)
             if must_answer and not plan.get("handoff") and not any(r["state"] in ("done", "planned", "waiting") for r, a in zip(results, plan["actions"]) if a["action"] in OUTCOMES):
@@ -186,7 +191,9 @@ class Executor:
                     out.append("The draft could not be checked. Write it without claims, prices or percentages.")
                 continue
             problems = [f"{p.get('kind')}: {p.get('words')!r}. {p.get('why', '')}" if isinstance(p, dict) else str(p) for p in d.get("problems") or [] if not isinstance(p, dict) or p.get("kind") in AUDIT_KINDS]
-            if d.get("ok") is False and problems:
+            if risky and not d.get("problems") and d.get("ok") is not True:
+                problems = ["it refused the draft without a reason. Write it plainer, with fewer claims"]
+            if d.get("ok") is not True and problems:
                 a["_audit_failed"] = True
                 out += [f"The auditor says: {p}" for p in problems]
         return out

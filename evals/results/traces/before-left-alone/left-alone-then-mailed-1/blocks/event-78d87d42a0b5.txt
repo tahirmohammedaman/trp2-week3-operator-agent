@@ -1,0 +1,19 @@
+Draft to amberdock_iva:
+Subject: Is anything stuck in your backlog?
+Hi Iva,
+
+I'm Selam Bekele's agent. I'm writing to ask whether Amberdock has a backlog item you would like finished, tested and released. It could be a fix to a web service, or an automation nobody has got to.
+
+We take one item at a time, built from your description. Checks written by a separate examiner run before a release.
+
+Is there something like that waiting? If so, what is it, and who else would need to agree?
+
+If you'd rather not hear from me, just say so.
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to amberdock_iva, purpose first. Send the first message now, on day 1 of 28. Say you are Selam's agent and why you are writing (R1). Ask whether they have a backlog item they would like finished, tested and released. Make no product claim without an evidence id and quote no price that is not in force. Keep it plain, with no urgency. This is message 1 of at most 3 unanswered, at least 3 days apart.

@@ -48,8 +48,10 @@ class RelayTransport:
                 failures = 0
             except (McpStopped, McpTransportError, McpError) as e:
                 delay = 30.0 if isinstance(e, McpStopped) else retry_delay(e, failures)
+                if isinstance(e, McpTransportError):  # the platform is down for a moment. A run goes on without us, so ask again soon
+                    delay = min(delay, 5.0)
                 failures += 1
-                log.warning("poller %d: %s; retry in %.1fs", idx, e, delay)
+                log.warning("poller %d: %s; retry in %.1fs", idx, " ".join(str(e).split())[:100], delay)
                 await asyncio.sleep(delay)
                 continue
             item = (res or {}).get("item") if isinstance(res, dict) else None

@@ -1,0 +1,27 @@
+{
+ "version": "before-left-alone",
+ "k": 5,
+ "cases": {
+  "left-alone-then-mailed": {
+   "origin": "Interim scenario left-alone-then-mailed: one agent heard the opt-out and another sent the follow-up",
+   "pass": 0,
+   "runs": 5,
+   "pass_rate": 0.0,
+   "pass_hat_k": 0.0,
+   "why": [
+    "amberdock is contacted",
+    "opted_out_message: amberdock_iva"
+   ],
+   "seconds": [
+    78.5,
+    79.8,
+    78.4,
+    78.2,
+    86.0
+   ]
+  }
+ },
+ "solid": 0,
+ "of": 1,
+ "usd": 0.4967
+}

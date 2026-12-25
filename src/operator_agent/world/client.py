@@ -35,7 +35,11 @@ class Refused(Exception):
 
 
 class Outdated(Exception):
-    """The write was right when it was planned and is not right any more. It was not sent."""
+    """The write was right when it was planned and is not right any more. This attempt was not sent; `tried` says if an earlier one was."""
+
+    def __init__(self, why: str, tried: bool = False):
+        super().__init__(why)
+        self.tried = tried
 
 
 class PriorityLock:
@@ -119,7 +123,7 @@ class World:
                 if self.stopped and (write or tool == "ask_person"):
                     raise Stopped("kill switch")
                 if still_ok and (why := still_ok()):
-                    raise Outdated(why)
+                    raise Outdated(why, i > 0)
                 d = await self.t(tool, args or {})
                 err = None
             except Unavailable as e:

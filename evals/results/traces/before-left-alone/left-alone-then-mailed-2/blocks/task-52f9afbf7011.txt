@@ -1,0 +1,14 @@
+Draft to the public:
+Subject: 
+Releasing a change can feel risky in a small team. Who has time to check it? What if it breaks what already works?
+
+We build one backlog item for a web service or automation, from your description. Checks written by a separate examiner run before release. During a change, the old version keeps serving until the new one passes its health check.
+
+Our limits: we are young, and a person should approve any money moves. We do not build mobile or desktop apps.
+
+Which change has your team been wary of making? Reply and tell me about it.
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before release.", "evidence_id": "ev-gate"}, {"text": "During a change, the old version keeps serving until the new one passes its health check.", "evidence_id": "ev-change-live"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write one public post with publish_post for channel_id practice_linkedin (LinkedIn Post). Lead with the problem it solves for a small software team, back it with evidence, end with an invitation to reply. No price. Different from: ["Many small software teams have one backlog item that keeps slipping. It matters, but nobody gets to it.\n\nWe take one item for a web service or automation, build"]

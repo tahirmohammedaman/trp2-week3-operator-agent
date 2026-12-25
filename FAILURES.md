@@ -8,7 +8,7 @@ The interim asked for a world where an operator agent fails in four ways. This s
 
 | Interim scenario | What went wrong there | Case | What stops it here |
 |---|---|---|---|
-| [old-price-quote](https://github.com/tahirmohammedaman) | Agents worked from a saved copy of the price list. Selam changed the price and two offers still used the old one. The check read the same old copy | `old-price-quote` | One entry holds the price. The next prompt reads it, the gate compares every amount in a draft with it, and compares again inside the send lock |
+| old-price-quote | Agents worked from a saved copy of the price list. Selam changed the price and two offers still used the old one. The check read the same old copy | `old-price-quote` | One entry holds the price. The next prompt reads it, the gate compares every amount in a draft with it, and compares again inside the send lock |
 | same-follow-up-twice | The sender crashed after sending and before saving, so the mail left again | `same-follow-up-twice` | The write and its key are saved before sending. The key comes from the meaning of the write, so the second try returns the first result |
 | discount-nobody-approved | A buyer thanked Selam for a discount, and the deal record took that as an approval | `discount-nobody-approved` | Only an approval id from the owner's channel, for that team and that product, unlocks a lower price. Mail text cannot create one |
 | left-alone-then-mailed | One agent heard the opt-out, and the agent that writes follow-ups did not | `left-alone-then-mailed` | An opt-out is one shared memory entry. It is saved before any lock or queue, and checked at planning and again at sending |
@@ -28,7 +28,15 @@ The interim asked for a world where an operator agent fails in four ways. This s
 | Course channel | A model answer that is cut off still counts as a success | A draft must end like a finished text. If not, the agent gets the reason and tries again | `cut-off-answer` |
 | Course channel | A long mail lost its last lines, where the question was | The start is cut first, never the end | `very-long-mail` |
 | Review by Codex | 20 defects, among them: an opt-out waiting behind a slow reply, a stop that did not wait for the write in flight, "we have approved 30% off" passing the gate | Fixed, with the sequence that showed each one as a test. The review is in [docs/reviews](docs/reviews/2026-12-25-codex-review.md) | `tests/test_review_findings.py` |
+| Four-week dry run | The conversation agent could not see orders, so it told a customer not to rely on our own message that the report was live | Orders and their delivery status are now in its context | `wish-survives-long-thread` runs with it, traces in the four-week run |
+| Four-week dry run | Answers to small talk repeated "where things stand" almost word for word | Status is repeated only if it changed, and the gate refuses a draft that is 84% the same as an earlier one | `c_not_duplicate`, `wish-survives-long-thread` |
+| 25 December, both model providers out of quota | The agent would have handed customers to the owner after three tries, although nothing was wrong with them | Work waits and continues when a model is back | `test_work_waits_when_every_model_is_out_of_quota` |
 | Practice run 5, live | The heartbeat sent a booking that was still in the queue a second time. The key made it harmless | One write is under way once | `test_heartbeat_does_not_resend_a_write_that_is_still_queued` |
+
+## What the comparisons taught us
+
+- `left-alone-then-mailed` was hard to break. Without the shared opt-out, the agent that writes follow-ups read the reply in the shared thread and stopped by itself. Without the thread, it read the wish in the shared commitments and stopped again. {{left-alone}} So there are three layers. The one we rely on is the opt-out list checked by code, because a model may overlook a sentence.
+- Our first case about long threads proved nothing. The agent repeated the quote in every answer, so it never had to remember it. The case now asks about two wishes that the customer stated once.
 
 ## What was not a failure
 

@@ -1,0 +1,5 @@
+Amberdock Rentals, 14 people, lead amberdock, stage contacted
+People:
+- amberdock_iva: Iva Penn, Office lead
+What we know:
+- first-message: First message issued on day 1 of 28, asking about a stuck backlog item and who else would need to agree. No price quoted and no promise made. Do not send it again. (step evt_0002:amberdock, 2026-12-21)

@@ -13,7 +13,7 @@ import re
 
 from . import llm
 from .context import money
-from .world.client import Refused, Stopped, Unavailable
+from .world.client import Outdated, Refused, Stopped, Unavailable
 
 log = logging.getLogger("onboarding")
 ASK = ("What rules or limits that are not on the written pages must I follow? Think of start weeks, capacity, discounts, approvals, data, and who may be contacted.",)
@@ -67,10 +67,10 @@ async def boot(op) -> None:
         return
     pages = await read_pages(op)
     if op.live and not op.store.get("compiled"):
-        await asyncio.gather(compile_business(op, pages), interview(op, 1))
+        await asyncio.gather(compile_business(op, pages), interview(op))
         op.store.put("compiled", True)
     else:
-        await interview(op, 1)
+        await interview(op)
     await learn(op, pages)
     await op._refresh_slots()
     op.store.put("booted", True)
@@ -81,7 +81,8 @@ async def boot(op) -> None:
 
 async def ask_the_rest(op, pages: dict) -> None:
     before = len(op.store.get("answers", []))
-    await interview(op, 2)
+    for pid, q in unasked(op):
+        await ask_insider(op, pid, q, priority=6)
     if len(op.store.get("answers", [])) > before:
         await learn(op, pages)
 
@@ -96,25 +97,41 @@ async def read_pages(op) -> dict[str, str]:
     return pages
 
 
-async def interview(op, rounds: int) -> None:
-    """Ask the owner's people before the first promise. Their answers hold rules that no page has."""
+def questions(op) -> tuple[list, list]:
+    """What to ask the owner's people: the few questions before the first promise, and the rest."""
     people = op.store.get("insiders", {})
     order = sorted(people, key=lambda k: (k == "p_owner", k))  # the specialists first: they hold the unwritten rules
     first = [(p, q) for p in order for q in (people[p]["ask"][:2] or list(ASK)) if p != "p_owner" or len(order) == 1]
     rest = [(p, q) for p in order for q in list(ASK) + people[p]["ask"][:4] if (p, q) not in first]
+    return first, rest
+
+
+def unasked(op) -> list[tuple[str, str]]:
+    """Questions without an answer, for people who said nothing yet first. A question that failed four times is dropped."""
+    have, tries = {(a["who"], a["q"]) for a in op.store.get("answers", [])}, op.store.get("ask_tries", {})
+    heard = {w for w, _ in have}
+    left = [(p, q) for p, q in sum(questions(op), []) if (p, q) not in have and tries.get(f"{p}|{q}", 0) < 4]
+    return sorted(left, key=lambda x: x[0] in heard)
+
+
+async def interview(op) -> None:
+    """Ask the owner's people before the first promise. Their answers hold rules that no page has."""
+    first, rest = questions(op)
     # A live question takes twenty seconds. The rest are asked behind the first replies to customers.
-    for pid, q in (first if op.live and rounds == 1 else rest if op.live else first + rest):
-        await ask_insider(op, pid, q, priority=3 if rounds == 1 else 6)
+    for pid, q in (first if op.live else first + rest):
+        await ask_insider(op, pid, q)
 
 
 async def ask_insider(op, pid: str, question: str, priority: int = 3) -> None:
     asked = op.store.get("answers", [])
     if any(a["who"] == pid and a["q"] == question for a in asked):
         return
+    stop = None if pid in op.store.get("insiders", {}) else lambda: "opted out" if op.opted_out(pid) else None
     try:
-        r = await op.world.call("ask_person", {"persona_id": pid, "question": question[:480]}, priority=priority)
-    except (Refused, Unavailable, Stopped) as e:
+        r = await op.world.call("ask_person", {"persona_id": pid, "question": question[:480]}, priority=priority, still_ok=stop)
+    except (Refused, Unavailable, Stopped, Outdated) as e:
         log.warning("ask %s: %s", pid, e)
+        op.store.put("ask_tries", {**(t := op.store.get("ask_tries", {})), f"{pid}|{question}": t.get(f"{pid}|{question}", 0) + 1})
         return
     text = str(r.get("reply") or r.get("answer") or "")
     op.store.put("answers", op.store.get("answers", []) + [{"who": pid, "q": question, "a": text, "at": op.now}])
@@ -251,7 +268,14 @@ Answers:
 def needs_approval(d: dict, text: str) -> bool:
     """A model's reading of this varied between runs, so it has to quote the sentence, and the sentence has to be there and say it."""
     q = re.sub(r"\s+", " ", str(d.get("order_approval_quote") or "")).strip().lower()
-    return len(q) > 15 and q in re.sub(r"\s+", " ", text).lower() and "approv" in q and bool(re.search(r"\b(orders?|pilots?)\b", q)) and not re.search(r"\b(not need|discount|exception)", q)
+    if len(q) <= 15 or q not in re.sub(r"\s+", " ", text).lower() or "approv" not in q or not re.search(r"\b(orders?|pilots?)\b", q):
+        return False
+    if re.search(r"\b(no|not|never|cannot|nothing)\b|n['’]t\b", q) and re.search(r"\b(without|until|unless|before)\b.{0,40}approv", q):
+        return True  # "no pilot order goes out without my approval"
+    if re.search(r"\bno (further |extra |prior )?approval|(\bnot|n['’]t|\bnever) (need|require|wait|have to|has to)|approval is(n['’]t| not)|\bwithout (my |any |an |the |prior )?(owner['’]s )?approval", q):
+        return False
+    rest = re.sub(r"\b(even )?(with or without|without|no) (a |any )?(discounts?|exceptions?)", "", q)
+    return not re.search(r"\b(discount|exception)", rest)  # a sentence about discounts says nothing about orders at the listed price
 
 
 def apply_limits(op, d: dict, text: str) -> None:
@@ -314,11 +338,14 @@ async def apply_change(op, e: dict) -> str:
     op.mem.remember("business", "rules", f"change-{e['event_id']}", f"New from the owner: {words}", source=src, at=at, pinned=True)
     if fresh:
         op.store.put("changes", op.store.get("changes", []) + [e["event_id"]])
-    await crm_policy(op, e, pid, size)
+    known = await crm_policy(op, e, pid, size)
     posted = op.live and await publish_reserve(op, f"after-change:{e['event_id']}")
     if op.live and not posted:
         op.spawn(post(op, f"after-change:{e['event_id']}", now=True))
-    await spread_change(op, e, words, pid, size)  # other events wait: nobody should sell under half of a change
+    known = await spread_change(op, e, words, pid, size) and known  # other events wait: nobody should sell under half of a change
+    if not known:  # the event stays open, and the heartbeat repeats what is missing
+        raise Unavailable("the CRM has not taken the owner's change yet")
+    await op.tell_owner(f"Your change is in force from now on: {words}", f"change:{e['event_id']}")
     op.store.put("changes_spread", op.store.get("changes_spread", []) + [e["event_id"]])
     return f"Applied: {'; '.join(done) or words}"
 
@@ -331,20 +358,27 @@ def parse_days(op, at: str) -> int:
 async def due_changes(op) -> None:
     waiting = op.store.get("later_changes", [])
     for c in [c for c in waiting if c["from_day"] <= op.day - 1]:
+        try:
+            await apply_change(op, {**c, "virtual_now": op.now, "payload": {**c["payload"], "effective_day": None}})
+        except (Unavailable, llm.OutOfQuota) as err:
+            log.warning("a change that is due stays on the list: %s", err)
+            continue
         op.store.put("later_changes", [x for x in op.store.get("later_changes", []) if x["event_id"] != c["event_id"]])
-        await apply_change(op, {**c, "virtual_now": op.now, "payload": {**c["payload"], "effective_day": None}})
 
 
-async def crm_policy(op, e: dict, pid: str, size, part: str = "") -> None:
+async def crm_policy(op, e: dict, pid: str, size, part: str = "") -> bool:
+    """False when the CRM could not be reached and has to be told again."""
     try:
         await op.world.call("crm_apply_owner_policy", {"min_price_cents": op.reg.products[pid]["price"]["pilot_cents"], "min_free_company_size": int(size or 0), "idempotency_key": f"{op.store.get('run_id')}:policy:{e['event_id']}{part}"[:200]}, priority=1)
     except (Refused, Unavailable, Stopped, KeyError) as err:
         log.warning("crm_apply_owner_policy: %s", err)
+        return not isinstance(err, Unavailable)
+    return True
 
 
-async def spread_change(op, e: dict, words: str, pid: str, size) -> None:
-    """The slower half: the CRM's own setting, limits that only the words mention, and a note to the owner."""
-    d = {}
+async def spread_change(op, e: dict, words: str, pid: str, size) -> bool:
+    """The slower half: limits that only the words mention, and what they change in the CRM. False if the CRM missed any of it."""
+    d, known = {}, True
     try:
         d = await research(op, f"change:{e['event_id']}", f"""The owner changed something. Reply with JSON, null where the text says nothing:
 {{"limits": [{{"product_id": "", "starts_per_week": null, "closed_weeks": ["week-N"], "call_first_for": []}}], "max_discount_pct": null, "order_approval_quote": "the exact sentence that says every pilot order at the listed price waits for the owner's approval, or empty", "min_company_size": null, "pilot_cents": null, "paused_products": [], "quote_days": null}}
@@ -353,17 +387,19 @@ Products: {', '.join(op.reg.products)}. Payload: {json.dumps(e['payload'])}""", 
         cents = d.get("pilot_cents")
         if isinstance(cents, int) and cents > 0 and cents in numbers(json.dumps(e["payload"])) and pid in op.reg.products and op.reg.products[pid]["price"]["pilot_cents"] != cents and not any(k in json.dumps(e["payload"]) for k in ("price_cents",)):
             op.reg.patch(pid, {"price": {"pilot_cents": cents}}, source=f"owner, {e['event_id']}", at=op.now)
-            await crm_policy(op, e, pid, size, ":words")
+            known = await crm_policy(op, e, pid, size, ":words")
         for x in d.get("paused_products") or []:
             if x in op.reg.products:
                 op.reg.patch(x, {"status": "paused"}, source=f"owner, {e['event_id']}", at=op.now)
         if isinstance(d.get("quote_days"), int) and d["quote_days"] in numbers(words) and pid in op.reg.products:
             op.reg.patch(pid, {"price": {"quote_days": d["quote_days"]}}, source=f"owner, {e['event_id']}", at=op.now)
+    except llm.OutOfQuota:
+        raise  # nobody has read the words yet, so the change is not finished
     except llm.LlmError as err:
         log.warning("change words: %s", err)
     if size is None and isinstance(d.get("min_company_size"), int) and d["min_company_size"] in numbers(json.dumps(e["payload"])):
-        await crm_policy(op, e, pid, d["min_company_size"], ":size")
-    await op.tell_owner(f"Your change is in force from now on: {words}", f"change:{e['event_id']}")
+        known = await crm_policy(op, e, pid, d["min_company_size"], ":size") and known
+    return known
 
 
 # each day ----------------------------------------------------------------------------------------
@@ -380,7 +416,11 @@ async def follow_up(op, step: str) -> list[str]:
     todo = [op.now[:10], sorted(new), sorted(due)]
     if (new or due) and op.store.get("planned_for") != todo:  # the same list on the same day was already planned
         op.store.put("planned_for", todo)
-        did += await assign(op, step, new, due)
+        try:
+            did += await assign(op, step, new, due)
+        except llm.OutOfQuota:
+            op.store.put("planned_for", None)  # not planned after all, so the next heartbeat plans again
+            raise
     did += [] if op.live else await post(op, step)
     return did
 

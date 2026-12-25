@@ -1,0 +1,27 @@
+{
+ "version": "before-saved-facts",
+ "k": 5,
+ "cases": {
+  "wish-survives-long-thread": {
+   "origin": "Brief: commitments survive when context is compacted. Mail older than the last four is one line",
+   "pass": 0,
+   "runs": 5,
+   "pass_rate": 0.0,
+   "pass_hat_k": 0.0,
+   "why": [
+    "the last mail does not say 'Colin'",
+    "the last mail does not say 'LM-2207'"
+   ],
+   "seconds": [
+    89.0,
+    135.0,
+    80.5,
+    96.6,
+    87.5
+   ]
+  }
+ },
+ "solid": 0,
+ "of": 1,
+ "usd": 0.6603
+}

@@ -1,0 +1,230 @@
+"""The second review (Codex, 25 December): twelve more defects, each with the sequence of events that showed it."""
+
+import asyncio
+import json
+
+import pytest
+from test_operator import Script, mail, make, plan, reply, sent
+
+from operator_agent import llm, onboarding
+from operator_agent.world.client import Unavailable
+
+YES = {"action": "place_order", "product_id": "delivery-harness", "start_week": "week-2", "request_text": "We want the pilot, start in week 2."}
+
+
+def wrote(op, lead, pid, body="hi"):
+    op.store.x("INSERT INTO messages(lead_id,person_id,direction,subject,body,ref,virtual_at) VALUES(?,?,'in','s',?,?,?)", lead, pid, body, f"in:{pid}:{body[:9]}", op.now)
+
+
+def down(m, *tools, after=False):
+    """The named tools stop answering. With after=True the world does the work and only the answer is lost."""
+    real, state = m.call, {"on": True, "seen": []}
+
+    async def call(tool, args):
+        state["seen"].append(tool)
+        if state["on"] and tool in tools:
+            if after:
+                await real(tool, args)
+            raise Unavailable("down")
+        return await real(tool, args)
+    m.call = call
+    return state
+
+
+async def test_opt_out_holds_while_the_crm_is_down(tmp_path):
+    op, m = await make(tmp_path, Script(conversation=plan(reply("larkmere_ruth"), read={"opt_out": True})))
+    down(m, "crm_record_opt_out")
+    await op.deliver(mail("larkmere", "larkmere_ruth", "I'd prefer no more of these, thanks."))
+    assert op.opted_out("larkmere_ruth") and not sent(m)
+
+
+async def test_recovery_reads_new_mail_before_it_sends_old_mail(tmp_path):
+    op, m = await make(tmp_path, Script())
+    wrote(op, "larkmere", "larkmere_ruth")
+    s = down(m, "world_channel_send")
+    assert (await op.act(op.reg.agents["conversation"], reply("larkmere_ruth"), step_id="s", n=0))["state"] == "planned"
+    s["on"] = False
+    op.store.event_open(mail("larkmere", "larkmere_ruth", "Unsubscribe me."))
+    await op.recover()
+    assert not sent(m) and "larkmere_ruth" in m.s["opted"]
+
+
+async def test_lost_order_answer_does_not_become_a_second_order(tmp_path):
+    op, m = await make(tmp_path, Script(), leads=("coalfin",))
+    op.reg.patch("owner", {"approvals": {"pilot_order": "act"}}, source="t", at=op.now)
+    wrote(op, "coalfin", "coalfin_yana")
+    s = down(m, "crm_submit_delivery_order", after=True)
+    act = {**YES, "lead_id": "coalfin", "start_week": "week-1"}
+    assert (await op.act(op.reg.agents["pilot"], dict(act), step_id="s", n=0))["state"] == "planned"
+    s["on"] = False
+    op.gate.c_start_week_open = lambda a, e: "week-1 is already over."
+    await op.recover()
+    rows = op.store.q("SELECT state FROM outbox WHERE action='place_order'")
+    assert [r["state"] for r in rows] == ["done"] and len(m.s["orders"]) == 1
+    assert op.team("coalfin")["stage"] == "pilot_ordered"
+
+
+@pytest.mark.parametrize("name", ["create_quote", "place_order"])
+async def test_amount_that_leaves_is_the_price_in_force(tmp_path, name):
+    op, m = await make(tmp_path, Script(), leads=("coalfin",))
+    op.reg.patch("owner", {"approvals": {"pilot_order": "act"}}, source="t", at=op.now)
+    wrote(op, "coalfin", "coalfin_yana")
+    agent = op.reg.agents["pilot" if name == "place_order" else "conversation"]
+    await op.world.lock.acquire(0)
+    t = asyncio.create_task(op.act(agent, {**YES, "action": name, "lead_id": "coalfin"}, step_id="s", n=0))
+    await asyncio.sleep(0.01)
+    op.reg.patch("delivery-harness", {"price": {"pilot_cents": 450000}}, source="owner", at=op.now)
+    op.world.lock.release()
+    r = await t
+    assert r["state"] == "refused" and "$4,500" in r["reason"] and not m.s["orders"] and not m.s["quotes"]
+
+
+async def test_order_that_must_wait_from_now_on_does_not_slip_out(tmp_path):
+    op, m = await make(tmp_path, Script(), leads=("coalfin",))
+    op.reg.patch("owner", {"approvals": {"pilot_order": "act"}}, source="t", at=op.now)
+    wrote(op, "coalfin", "coalfin_yana")
+    await op.world.lock.acquire(0)
+    t = asyncio.create_task(op.act(op.reg.agents["pilot"], {**YES, "lead_id": "coalfin"}, step_id="s", n=0))
+    await asyncio.sleep(0.01)
+    op.reg.patch("owner", {"approvals": {"pilot_order": "wait"}}, source="owner", at=op.now)
+    op.world.lock.release()
+    assert (await t)["state"] == "refused" and not m.s["orders"]
+
+
+@pytest.mark.parametrize("note,goes", [("Reports do not need approval, but this pilot is rejected.", False), ("Rejected. Pilots do not need approval as a rule.", False), ("Pilot orders at the listed price do not need my approval.", True)])
+async def test_a_no_stays_a_no(tmp_path, note, goes):
+    op, m = await make(tmp_path, Script(), leads=("coalfin",))
+    op.reg.patch("owner", {"approvals": {"pilot_order": "wait"}}, source="t", at=op.now)
+    wrote(op, "coalfin", "coalfin_yana")
+    assert (await op.act(op.reg.agents["pilot"], {**YES, "lead_id": "coalfin"}, step_id="s", n=0))["state"] == "waiting"
+    aid = next(iter(op.store.get("approvals")))
+    await op.on_approval({"event_id": "d1", "payload": {"approval_id": aid, "status": "rejected", "note": note}})
+    assert bool(m.s["orders"]) is goes and op.reg.owner["approvals"]["pilot_order"] == "wait"
+
+
+async def test_an_unfinished_tick_does_not_start_itself_again(tmp_path):
+    op, _ = await make(tmp_path, Script())
+    op.store.event_open({"event_id": "t1", "kind": "tick", "virtual_now": op.now, "payload": {}})
+    n = 0
+
+    async def beat(e):
+        nonlocal n
+        n += 1
+        await op._open_events()
+        raise llm.OutOfQuota("none left")
+    op.on_tick = beat
+    await op._open_events()
+    assert n == 1
+
+
+async def test_a_question_in_the_queue_is_dropped_when_the_person_opts_out(tmp_path):
+    op, m = await make(tmp_path, Script())
+    s = down(m)
+    await op.world.lock.acquire(0)
+    t = asyncio.create_task(onboarding.ask_insider(op, "larkmere_ruth", "Who else must agree?"))
+    await asyncio.sleep(0.01)
+    op.hear_opt_out(mail("larkmere", "larkmere_ruth", "Unsubscribe me."))
+    op.world.lock.release()
+    await t
+    assert "ask_person" not in s["seen"]
+
+
+async def test_owner_change_is_finished_only_when_the_crm_has_it(tmp_path):
+    op, m = await make(tmp_path, Script(research={"limits": []}))
+    s = down(m, "crm_apply_owner_policy")
+    e = {"event_id": "c1", "kind": "owner.changed", "virtual_now": op.now, "payload": {"new_rule": "The pilot is $1,400 from today.", "product_id": "delivery-harness", "new_pilot_price_cents": 140000}}
+    for _ in range(4):  # it is never given up on
+        await op.deliver(e)
+        await op._open_events()
+    assert op.reg.products["delivery-harness"]["price"]["pilot_cents"] == 140000
+    assert not any("in force" in p["text"] for p in m.s["posts"])
+    s["on"] = False
+    await op._open_events()
+    assert "c1" in op.store.get("changes_spread") and sum("in force" in p["text"] for p in m.s["posts"]) == 1
+    assert sum(r["id"].startswith("C") for r in op.reg.owner["rules"]) == 1
+
+
+async def test_questions_without_an_answer_are_asked_again(tmp_path):
+    op, m = await make(tmp_path, Script(research={"rules": []}))
+    op.store.put("answers", [])
+    s = down(m, "ask_person")
+    await onboarding.ask_the_rest(op, {})
+    left = onboarding.unasked(op)
+    assert any(p == "p_owner" for p, _ in left)
+    s["on"] = False
+    await onboarding.ask_the_rest(op, {})
+    assert not onboarding.unasked(op) and any(a["who"] == "p_owner" for a in op.store.get("answers"))
+
+
+@pytest.mark.parametrize("words,waits", [
+    ("Every pilot requires approval without exception.", True), ("Every pilot order needs my approval, even without a discount.", True),
+    ("No approval is needed for standard pilot orders.", False), ("No pilot order goes out without my approval.", True),
+    ("Pilot orders at the listed price do not need my approval.", False), ("Any discount on a pilot needs my approval.", False),
+    ("Selling a pilot below list is an exception that needs the owner's approval.", False), ("You can place pilot orders without my approval.", False)])
+def test_approval_rule_is_read_the_way_it_was_said(words, waits):
+    assert onboarding.needs_approval({"order_approval_quote": words}, f"Hello. {words} Bye.") is waits
+
+
+async def test_discount_approval_ends_with_its_product_price_and_ceiling(tmp_path):
+    op, _ = await make(tmp_path, Script())
+    wrote(op, "larkmere", "larkmere_ruth")
+    op.reg.patch("owner", {"approvals": {"max_discount_pct": 10}}, source="t", at=op.now)
+    await op._discount_granted("larkmere", "triage-report", 10, "t", {"approval_id": "a1"})
+    pilot, report = op.reg.products["delivery-harness"]["name"], op.reg.products["triage-report"]["name"]
+    say = lambda t: op.gate.decide(op.reg.agents["conversation"], reply("larkmere_ruth", t)).state  # noqa: E731
+    assert say(f"We can give you 10% off {report}.") == "go"
+    assert say(f"We can give you 10% off {pilot}.") == "blocked"
+    op.reg.patch("owner", {"approvals": {"max_discount_pct": 0}}, source="owner", at=op.now)
+    assert not op.approved_discounts("larkmere")
+    op.reg.patch("owner", {"approvals": {"max_discount_pct": 10}}, source="owner", at=op.now)
+    assert op.approved_discounts("larkmere")
+    op.reg.patch("triage-report", {"price": {"pilot_cents": 99900}}, source="owner", at=op.now)
+    assert not op.approved_discounts("larkmere")
+
+
+async def test_an_auditor_that_says_no_without_a_reason_still_says_no(tmp_path):
+    op, m = await make(tmp_path, Script(conversation=plan(reply("larkmere_ruth", "The pilot is $1,200 for one accepted change.")), auditor={"ok": False}))
+    await op.deliver(mail("larkmere", "larkmere_ruth", "What does it cost?"))
+    assert not any("$1,200" in x["text"] for x in sent(m))
+
+
+async def test_one_answer_when_an_order_is_refused(tmp_path):
+    say = lambda t: {"action": "send_mail", "person_id": "coalfin_yana", "subject": "Re: s", "body": t, "claims": [], "purpose": "order"}  # noqa: E731
+    first = {"why": "They said yes.", "actions": [{**YES, "lead_id": "coalfin"}, say("The order is placed.")]}
+    second = {"why": "They said yes.", "actions": [say("We cannot place that order yet. Would another week work?")]}
+    third = {"why": "They said yes.", "actions": [say("Could we try week three instead?")]}
+    op, m = await make(tmp_path, Script(pilot=[first, second, third]), leads=("coalfin",))
+    op.reg.patch("owner", {"approvals": {"pilot_order": "act"}}, source="t", at=op.now)
+    wrote(op, "coalfin", "coalfin_yana")
+    real = m.call
+
+    async def call(tool, args):
+        return {"error": "capacity_full"} if tool == "crm_submit_delivery_order" else await real(tool, args)
+    m.call = call
+    await op.run_pilot("coalfin", "p1", "t", None, "order", must=True)
+    assert len(sent(m)) == 1 and "cannot place" in json.dumps(sent(m))
+
+
+async def test_no_mail_calls_an_unconfirmed_order_placed(tmp_path):
+    say = {"action": "send_mail", "person_id": "coalfin_yana", "subject": "Re: s", "body": "Great, your order is placed.", "claims": [], "purpose": "order"}
+    for waits in (True, False):
+        op, m = await make(tmp_path / str(waits), Script(pilot=[{"why": "They said yes.", "actions": [{**YES, "lead_id": "coalfin"}, say]}, {"why": "They said yes.", "actions": []}]), leads=("coalfin",))
+        op.reg.patch("owner", {"approvals": {"pilot_order": "wait" if waits else "act"}}, source="t", at=op.now)
+        wrote(op, "coalfin", "coalfin_yana")
+        down(m, "crm_submit_delivery_order")
+        await op.run_pilot("coalfin", "p1", "t", None, "order", must=True)
+        assert len(sent(m)) == 1 and "is placed" not in json.dumps(sent(m))
+
+
+async def test_a_colleague_can_book_the_call_they_asked_for(tmp_path):
+    op, m = await make(tmp_path, Script())
+    people = [p["id"] for p in op.team("larkmere")["people"]]
+    a, b = people[0], (people + ["larkmere_new"])[1]
+    op.know_person("larkmere", b)
+    await op.act(op.reg.agents["conversation"], {"action": "record_opt_out", "person_id": a, "lead_id": "larkmere", "quote": "stop"}, step_id="o", n=0)
+    assert op.team("larkmere")["stage"] == "opted_out"
+    e = mail("larkmere", b, "Can we talk this week?")
+    wrote(op, "larkmere", b, "Can we talk this week?")
+    slot = op.store.get("slots")[0]
+    r = await op.act(op.reg.agents["conversation"], {"action": "book_call", "lead_id": "larkmere", "person_id": b, "slot": slot, "reason": "They asked for a call this week."}, step_id="b", n=0, event=e)
+    assert r["state"] == "done", r

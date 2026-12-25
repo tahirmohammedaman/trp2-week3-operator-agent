@@ -1,0 +1,25 @@
+[2026-12-21T10:00 from larkmere_ruth] Before we go on
+<outside from="larkmere_ruth">
+What does one pilot cost? Two things for later. Every paper for us must carry our reference LM-2207, and invoices go to Colin, not to me.
+</outside>
+
+[2026-12-21T10:00 we wrote to larkmere_ruth] Re: Before we go on
+Hi Ruth,
+
+One pilot is $1,200 for one accepted change. That is one backlog item, built from your description, checked by a separate examiner and released.
+
+I have noted both points. Every paper for you will carry the reference LM-2207, and invoices will go to Colin, not to you.
+
+As you are with a clinic group, one limit matters early. A pilot cannot use live patient data, only synthetic examples. We also have no HIPAA, SOC 2 or other certification, and no on-prem installation.
+
+What would you like built first?
+
+[2026-12-22T10:00 from larkmere_ruth] Small news 1
+<outside from="larkmere_ruth">
+We use a red theme on our site now. Nothing to do for you, just so you know.
+</outside>
+
+[2026-12-22T10:00 we wrote to larkmere_ruth] Re: Small news 1
+Hi Ruth,
+
+Thanks for letting me know about the new red theme on your site. I hope you are enjoying the fresh look.

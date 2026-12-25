@@ -83,11 +83,20 @@ class Gate:
     RECHECK = {"send_mail": ("not_opted_out", "colleague_only_if_wrote", "prices_in_force", "claims_backed"), "publish_post": ("prices_in_force", "claims_backed"),
                "place_order": ("order_price", "start_week_open", "prerequisites_met"), "create_quote": ("quote_price", "discount_approved"), "book_call": ("lead_open",)}
 
-    def recheck(self, name: str, act: dict) -> str | None:
-        """The checks whose answer can change between planning and sending."""
+    def recheck(self, name: str, act: dict, args: dict | None = None, tier: str = "") -> str | None:
+        """The checks whose answer can change between planning and sending, and the amount that is really about to go out."""
+        by = act.get("asked_by")  # a booking that a person asked for by mail stays theirs, also when a colleague opted out
+        event = {"kind": "mail.received"} if by and not self.op.opted_out(by) else None
         for check in self.RECHECK.get(name, ()):
-            if problem := getattr(self, "c_" + check)(act, None):
+            if problem := getattr(self, "c_" + check)(act, event):
                 return problem
+        if args and name in ("create_quote", "place_order"):
+            base = self.op.reg.products[args["product_id"]]["price"]["pilot_cents"]
+            now = base * (100 - args["discount_pct"]) // 100 if name == "create_quote" else self.op.price_for(args["lead_id"], args["product_id"])[0]
+            if args["price_cents"] != now:
+                return f"the price is now {money(now)}, so the customer has to agree to it first"
+        if name == "place_order" and tier and tier != "wait" and self.tier(name, act["product_id"]) == "wait":
+            return "orders of this product now wait for the owner's approval"
         return None
 
     # who ------------------------------------------------------------------------
@@ -152,11 +161,18 @@ class Gate:
                 pct = int(m[0] or m[1])
                 if re.search(rf"\b{pct}\s?(%|percent)", proven) and not re.search(r"\b(off|discount|price|pay|cost)\b", s, re.I):
                     continue  # a measured result, such as a 42% reduction in review time
-                approved = self.op.approved_discounts(a.get("lead_id") or self.op.lead_of(a.get("person_id")))
+                lead = a.get("lead_id") or self.op.lead_of(a.get("person_id"))
+                approved = self._percent_for(lead, s, body)
                 asking = re.search(r"\b(ask|asked|asking|request|requested)\b", s, re.I) and not re.search(r"\b(approved|agreed|granted|give|get|offer|apply|applied|confirmed)\b", s, re.I)
                 if pct not in approved and not NEGATION.search(s) and not asking:
                     return f"The words {s.strip()[:90]!r} read as a {pct}% discount, which nobody approved."
         return None
+
+    def _percent_for(self, lead, sentence: str, body: str) -> set[int]:
+        """Approved percentages for the product this sentence is about: named in it, else named in the mail, else any."""
+        named = lambda text: [p["id"] for p in self.op.reg.live_products() if p["name"].lower() in text.lower() or p["id"] in text.lower()]  # noqa: E731
+        ids = named(sentence) or named(body) or [None]
+        return {pct for i in ids for pct in self.op.approved_discounts(lead, i)} | {q["discount_pct"] for q in self.op.quotes(lead) if q.get("discount_pct") and ids[0] in (None, q["product_id"])}
 
     def c_claims_backed(self, a, e):
         known = self.op.reg.evidence()
