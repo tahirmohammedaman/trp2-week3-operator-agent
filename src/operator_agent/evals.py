@@ -10,6 +10,8 @@ import asyncio
 import json
 import re
 import shutil
+import statistics
+import subprocess
 import tempfile
 import time
 from pathlib import Path
@@ -218,12 +220,16 @@ async def run(name: str, *, k: int = 3, only: list[str] | None = None, variant: 
     table = {c["id"]: {"origin": c["origin"], "pass": sum(r["ok"] for r in by[c["id"]]), "runs": k, "pass_rate": round(sum(r["ok"] for r in by[c["id"]]) / k, 2),
                        "pass_hat_k": round((sum(r["ok"] for r in by[c["id"]]) / k) ** k, 3), "why": sorted({f for r in by[c["id"]] for f in r["failed"]}), "seconds": [r["seconds"] for r in by[c["id"]]]} for c in cases}
     rep = {"version": name, "k": k, "cases": table, "solid": sum(t["pass"] == k for t in table.values()), "of": len(table), "usd": round(sum(r["usd"] for r in res), 4)}
+    rep["code"] = subprocess.run(["git", "describe", "--always", "--dirty"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    calls = [m for d in work.glob("*/traces") for m in rows(d) if m["type"] == "model_call" and "context_tokens" in m and "model" in m]
+    rep["agents"] = {a: {"calls": len(x), "retries": sum(bool(m["retry_reason"]) for m in x), "median_context_tokens": round(statistics.median(m["context_tokens"] for m in x)), "largest_context_tokens": max(m["context_tokens"] for m in x),
+                         "usd": round(sum(m["cost_usd"] or 0 for m in x), 4)} for a in sorted({m["agent"] for m in calls}) if (x := [m for m in calls if m["agent"] == a])}
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / f"{name}.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n")
-    keep = out_dir / "traces" / name  # the traces of failed runs, to read why
+    keep = out_dir / "traces" / name  # every failed run, to read why, and the first run of each case
     for c in cases:
         for i, r in enumerate(by[c["id"]]):
-            if not r["ok"]:
+            if not r["ok"] or i == 0:
                 shutil.copytree(work / f"{c['id']}-{i}" / "traces", keep / f"{c['id']}-{i}", dirs_exist_ok=True)
     shutil.rmtree(work, ignore_errors=True)
     return rep

@@ -1,0 +1,5 @@
+Foxtrellis Nurseries, 9 people, lead foxtrellis, stage contacted
+People:
+- foxtrellis_mela: Mela Garn, Co-founder
+What we know:
+- first-mail: First message sent 2026-12-25. It asked what backlog change they want and who else would need to agree. No price quoted. (step evt_0002:foxtrellis, 2026-12-21)

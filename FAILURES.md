@@ -35,7 +35,7 @@ The interim asked for a world where an operator agent fails in four ways. This s
 
 ## What the comparisons taught us
 
-- `left-alone-then-mailed` was hard to break. Without the shared opt-out, the agent that writes follow-ups read the reply in the shared thread and stopped by itself. Without the thread, it read the wish in the shared commitments and stopped again. {{left-alone}} So there are three layers. The one we rely on is the opt-out list checked by code, because a model may overlook a sentence.
+- `left-alone-then-mailed` was hard to break. Without the shared opt-out, the agent that writes follow-ups read the reply in the shared thread and stopped by itself. Without the thread, it read the wish in the shared commitments and stopped again. Only when each agent had its own thread and its own notes, as in the interim system, did the follow-up go out: 0 of 5 runs were clean. So there are three layers. The one we rely on is the opt-out list checked by code, because a model may overlook a sentence.
 - Our first case about long threads proved nothing. The agent repeated the quote in every answer, so it never had to remember it. The case now asks about two wishes that the customer stated once.
 
 ## What was not a failure
