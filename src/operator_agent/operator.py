@@ -7,7 +7,6 @@ and what to propose. One lock per team keeps two agents from working on the same
 from __future__ import annotations
 
 import asyncio
-import difflib
 import json
 import logging
 import os
@@ -24,7 +23,7 @@ from .policy import Gate
 from .registry import Registry
 from .store import Store
 from .trace import Trace
-from .world.client import Refused, Stopped, Unavailable, World
+from .world.client import Outdated, Refused, Stopped, Unavailable, World
 
 log = logging.getLogger("operator")
 HARD_OPT_OUT = re.compile(
@@ -52,6 +51,8 @@ class Operator:
         self._running: dict[str, asyncio.Task] = {}
         self._tasks: set[asyncio.Task] = set()
         self.ready = asyncio.Event()
+        self.no_change_under_way = asyncio.Event()
+        self.no_change_under_way.set()
         self.answer_within = 45.0 if live else 3600.0
 
     # clock ---------------------------------------------------------------------------
@@ -131,8 +132,10 @@ class Operator:
         return (first + timedelta(days=int(m[1]) - base, hours=int(m[2]), minutes=int(m[3]))).strftime("%A %-d %B at %H:%M")
 
     # money -------------------------------------------------------------------------------
-    def approved_discounts(self, lead_id) -> dict[int, str]:
-        return {int(k): v for k, v in self.store.get(f"discounts:{lead_id}", {}).items()}
+    def approved_discounts(self, lead_id, product_id: str | None = None) -> dict[int, str]:
+        """Percent -> approval id. An approval counts for the one product it was given for."""
+        rows = [(k.rsplit(":", 1), v) for k, v in self.store.get(f"discounts:{lead_id}", {}).items()]
+        return {int(pct): v for (prod, pct), v in rows if product_id in (None, prod)}
 
     def quotes(self, lead_id) -> list[dict]:
         """Quotes to this team that still stand."""
@@ -149,9 +152,8 @@ class Operator:
             if q["product_id"] == product_id:
                 return q["price_cents"], q.get("approval_id", "")
         list_price = self.reg.products[product_id]["price"]["pilot_cents"]
-        for pct, approval in self.approved_discounts(lead_id).items():
-            if approval.split("|")[-1] == product_id:
-                return list_price * (100 - pct) // 100, approval.split("|")[0]
+        for pct, approval in self.approved_discounts(lead_id, product_id).items():
+            return list_price * (100 - pct) // 100, approval
         return list_price, ""
 
     def allowed_amounts(self, lead_id) -> set[int]:
@@ -209,7 +211,8 @@ class Operator:
     async def stop(self, reason: str, stop_id: str) -> dict:
         """The flag is written first. World.call checks it under its lock, so no write can start after this line."""
         self.store.put("stopped", {"reason": reason, "id": stop_id, "at": self.now})
-        self.trace.write({"type": "stop", "reason": reason})
+        quiet = await self.world.quiet(12)  # a write that had already left comes back first; cancelling it would only hide it
+        self.trace.write({"type": "stop", "reason": reason, "nothing_in_flight": quiet})
         for t in list(self._running.values()) + list(self._tasks):
             t.cancel()
         left = self.store.one("SELECT count(*) n FROM outbox WHERE state IN ('planned','waiting')")["n"]
@@ -230,6 +233,7 @@ class Operator:
         """Wait until background work is finished (the simulated week uses this between events)."""
         while self._tasks:
             await asyncio.gather(*list(self._tasks), return_exceptions=True)
+            await asyncio.sleep(0)  # lets the done callbacks run, or this loop never ends
 
     async def recover(self) -> int:
         """After a restart: finish writes that were planned, then events that were open. Both reuse their first keys and plans."""
@@ -237,12 +241,40 @@ class Operator:
         for r in self.store.q("SELECT * FROM outbox WHERE state='planned' ORDER BY created"):
             await self._push(r)
             n += 1
-        for r in self.store.q("SELECT * FROM events WHERE state='open' ORDER BY received"):
-            e = {"event_id": r["event_id"], "kind": r["kind"], "virtual_now": r["virtual_now"], "payload": json.loads(r["payload"])}
-            await self._process(e)
-            n += 1
+        n += await self._open_events()
+        await self._ask_again()
         self.trace.write({"type": "recovered", "items": n})
         return n
+
+    async def _open_events(self) -> int:
+        """Events that were taken in and never finished: a crash, or a step that failed. After three tries a person gets it."""
+        n = 0
+        for r in self.store.q("SELECT * FROM events WHERE state='open' ORDER BY received"):
+            t = self._running.get(r["event_id"])
+            if t and not t.done():
+                continue
+            e = {"event_id": r["event_id"], "kind": r["kind"], "virtual_now": r["virtual_now"], "payload": json.loads(r["payload"])}
+            self.store.x("UPDATE events SET tries=tries+1 WHERE event_id=?", r["event_id"])
+            n += 1
+            try:
+                await self._process(e)
+            except (Stopped, asyncio.CancelledError):
+                raise
+            except Exception as err:
+                log.warning("event %s failed again: %r", r["event_id"], err)
+                lead = e["payload"].get("lead_id")
+                if r["tries"] >= 2:
+                    if e["kind"] == "mail.received" and lead and not self._answered(r["event_id"]):
+                        await self.act(self.reg.agents["conversation"], {"action": "hand_to_owner", "lead_id": lead, "reason": "This message could not be handled after three tries, so a person needs to read it."}, step_id=r["event_id"], n=97, event=e)
+                    self.store.event_done(r["event_id"])
+        return n
+
+    async def _ask_again(self) -> None:
+        """An order that waits for the owner is worth nothing if the question never reached the owner."""
+        known = {v.get("key") for v in self.store.get("approvals", {}).values()}
+        for r in self.store.q("SELECT * FROM outbox WHERE action='place_order' AND state='waiting'"):
+            if r["key"] not in known:
+                await self._ask_for_order(r)
 
     def crash_point(self, name: str) -> None:
         """Tests kill the process here: OPERATOR_CRASH_AT=after_send:3 dies the third time the point is reached."""
@@ -259,12 +291,20 @@ class Operator:
         self.trace.write({"type": "event", "trigger": e["event_id"], "kind": kind, "payload": e.get("payload"), "virtual_now": e.get("virtual_now")})
         self.tick_to(e.get("virtual_now", ""))
         if kind == "owner.changed":  # before anything else: it changes what every other step may say
-            if not self.reg.live_products() or not self.store.get("booted"):
-                await self.ready.wait()
-            out = await self.on_owner_changed(e)
+            self.no_change_under_way.clear()
+            try:
+                if not self.store.get("booted"):
+                    await self.ready.wait()
+                async with self.lock("owner"):
+                    out = await self.on_owner_changed(e)
+            finally:
+                self.no_change_under_way.set()
         else:
+            if kind == "mail.received":
+                self.hear_opt_out(e)  # before any queue or lock: a mail to this person may be on its way out
             if not self.ready.is_set():
                 await self.ready.wait()
+            await self.no_change_under_way.wait()
             handler = {"mail.received": self.on_mail, "approval.decided": self.on_approval, "delivery.updated": self.on_delivery,
                        "call.updated": self.on_call, "tick": self.on_tick}.get(kind)
             out = await handler(e) if handler else "nothing to do"
@@ -273,6 +313,11 @@ class Operator:
 
     def lock(self, lead_id) -> asyncio.Lock:
         return self._locks.setdefault(str(lead_id), asyncio.Lock())
+
+    def hear_opt_out(self, e: dict) -> None:
+        p = e["payload"]
+        if p.get("from_person") and HARD_OPT_OUT.search(f"{p.get('subject', '')}. {p.get('body', '')}"):
+            self.mem.remember("prospect", p["from_person"], "opted_out", e.get("virtual_now") or self.now, source=f"mail {e['event_id']}", at=self.now, pinned=True)
 
     async def on_mail(self, e: dict) -> str:
         p = e["payload"]
@@ -287,19 +332,16 @@ class Operator:
                          lead, pid, p.get("subject", ""), body, "in:" + e["event_id"], e["virtual_now"])
             self.store.x("UPDATE followups SET state='answered' WHERE lead_id=? AND state='open'", lead)
             conv, step = self.reg.agents["conversation"], e["event_id"]
-            if self.opted_out(pid):
-                return "From a person who opted out. Kept, not answered."
             if HARD_OPT_OUT.search(f"{p.get('subject', '')}. {body}"):
                 r = await self.act(conv, {"action": "record_opt_out", "person_id": pid, "lead_id": lead, "quote": body[:200]}, step_id=step, n=0, event=e)
                 return f"opt-out {r['state']}"
+            if self.opted_out(pid):
+                return "From a person who opted out. Kept, not answered."
             if self.team_opted_out(lead):
                 await self.act(conv, {"action": "record_inbound", "lead_id": lead, "person_id": pid, "note": f"Wrote to us on their own: {p.get('subject', '')}"[:300]}, step_id=step, n=1, event=e)
             plan = await self.exec.run("conversation", step_id=step, trigger=f"mail.received {step}", lead_id=lead, event=e,
                                        task=f"Answer {pid}. Lead id {lead}.")  # what follows below makes sure it ends in an outcome
-            if (plan.get("read") or {}).get("opt_out") and not self.opted_out(pid):
-                await self.act(conv, {"action": "record_opt_out", "person_id": pid, "lead_id": lead, "quote": body[:200]}, step_id=step, n=90, event=e)
-                return "opt-out recorded"
-            if self._hands_off(plan) and not self.opted_out(pid):
+            if self._hands_off(plan) and not self.opted_out(pid) and not (plan.get("read") or {}).get("injection"):
                 h = plan["handoff"]
                 checked = await onboarding.check_deal(self, lead, pid, str(h.get("product_id") or ""), str(h.get("start_week") or ""))
                 await self.run_pilot(lead, f"{step}:pilot", f"handoff from conversation, {step}", e,
@@ -313,16 +355,30 @@ class Operator:
         return bool(plan and isinstance(plan.get("handoff"), dict) and plan["handoff"].get("to") == "pilot")
 
     def _answered(self, step: str) -> bool:
-        return bool(self.store.one("SELECT key FROM outbox WHERE step_id=? AND action IN ('send_mail','record_opt_out','hand_to_owner') AND state IN ('done','planned')", step))
+        """Something reached a person because of this step or one that follows from it (step ids grow with a colon)."""
+        return bool(self.store.one("SELECT key FROM outbox WHERE (step_id=? OR substr(step_id,1,?)=?) AND action IN ('send_mail','record_opt_out','hand_to_owner') AND state IN ('done','planned')", step, len(step) + 1, step + ":"))
 
     async def run_pilot(self, lead: str, step: str, trigger: str, e: dict | None, task: str, must: bool = False) -> dict:
         plan = await self.exec.run("pilot", step_id=step, trigger=trigger, lead_id=lead, task=task, event=e)
         bad = [r for r in plan.get("results", []) if r["action"] == "place_order" and r["state"] in ("refused", "blocked")]
         if bad and not step.endswith(":again"):
             return await self.run_pilot(lead, step + ":again", trigger, e, f"{task}\nThe order was refused: {bad[0]['reason']}. Do not say it is ordered. Offer what is possible, or hand it to the owner.", must)
-        if must and not self._answered(step):
+        placed = self.store.one("SELECT key FROM outbox WHERE lead_id=? AND action='place_order' AND state IN ('done','waiting','planned')", lead)
+        if must and placed and not self._answered(step):  # an order never goes unmentioned: code writes the mail when no draft passed
+            await self._plain_order_mail(lead, step, e)
+        elif must and not self._answered(step):
             await self.act(self.reg.agents["pilot"], {"action": "hand_to_owner", "lead_id": lead, "reason": "The customer said yes, and the order could not be placed automatically. A person needs to finish it."}, step_id=step, n=99, event=e)
         return plan
+
+    async def _plain_order_mail(self, lead: str, step: str, e: dict | None) -> None:
+        a = json.loads(self.store.one("SELECT args FROM outbox WHERE lead_id=? AND action='place_order' ORDER BY created DESC LIMIT 1", lead)["args"])
+        waiting = self.store.one("SELECT key FROM outbox WHERE lead_id=? AND action='place_order' AND state='waiting'", lead)
+        last = self.store.one("SELECT person_id, subject FROM messages WHERE lead_id=? AND direction='in' ORDER BY id DESC LIMIT 1", lead)
+        p = self.reg.products[a["product_id"]]
+        body = (f"Hello {((self.person(last['person_id']) or {}).get('name') or 'there').split()[0]},\n\nThank you for the yes. {p['name']} costs {money(a['price_cents'])} for {p['price']['unit']}, and you asked to start in {a['start_week']}.\n\n"
+                + (f"{self.reg.owner['name']} confirms each start, and I have asked. I will write as soon as I have the answer." if waiting else "The order is placed. I will write when the work goes live.")
+                + f"\n\n{self.reg.owner['name']}'s agent")
+        await self.act(self.reg.agents["pilot"], {"action": "send_mail", "person_id": last["person_id"], "lead_id": lead, "subject": f"Re: {last['subject'] or p['name']}", "body": body, "claims": [], "purpose": "order"}, step_id=step, n=98, event=e)
 
     async def on_approval(self, e: dict) -> str:
         p = e["payload"]
@@ -334,16 +390,18 @@ class Operator:
             status = p.get("status", "")
         if not req:
             return "An approval we did not ask for. Nothing changes."
-        if req.get("decided"):
-            return "Already applied."
         yes, note = status.startswith("approv"), str(p.get("note") or "")
-        self.store.put(f"approval:{aid}", {**req, "decided": status, "note": note})
-        self.mem.remember("work", req["lead_id"] or "all", f"approval {req['subject']}", f"{status}. {note}", source=f"owner, {e['event_id']}", at=self.now)
+        if req["kind"] == "order" and not yes and re.search(r"(not|n['’]t) need (my |any |an )?approval", note, re.I):
+            yes = True  # the owner says that orders like this one do not have to wait
+            self.reg.patch("owner", {"approvals": {"pilot_order": "act"}}, source=f"owner, {e['event_id']}", at=self.now)
         lead = req["lead_id"]
         async with self.lock(lead):
+            if (self.store.get(f"approval:{aid}") or {}).get("decided"):  # read again: the same decision can come twice at once
+                return "Already applied."
+            self.mem.remember("work", lead or "all", f"approval {req['subject']}", f"{status}. {note}", source=f"owner, {e['event_id']}", at=self.now)
             if req["kind"] == "order":
                 row = self.store.one("SELECT * FROM outbox WHERE key=?", req["key"])
-                if yes and row and row["state"] == "waiting":
+                if yes and row and row["state"] in ("waiting", "planned", "done"):
                     r = await self._release(row, aid)
                     task = "Selam approved the order and it is placed. Tell the customer in one mail what happens next and when." if r["state"] == "done" else f"The order was approved but could not be placed: {r['reason']}. Tell the customer honestly and offer the next possible step."
                 else:
@@ -355,6 +413,7 @@ class Operator:
                 task = (f"{self.reg.owner['name']} approved {req['pct']}% off {req['product_id']} for this team. Send the quote with create_quote and tell them."
                         if granted else f"The owner did not approve the {req['pct']}% discount. Tell them kindly that the listed price stands, and ask if they want to go ahead or start with something smaller.")
                 await self.exec.run("conversation", step_id=e["event_id"], trigger=f"approval.decided {aid}", lead_id=lead, task=task + f" Write to {req.get('person_id') or 'the person who asked'} with purpose reply.", event=None)
+            self.store.put(f"approval:{aid}", {**req, "decided": status, "note": note})  # last, so a crash above repeats the work under the same keys
         return status
 
     async def on_owner_changed(self, e: dict) -> str:
@@ -386,6 +445,10 @@ class Operator:
                 body = m.get("body") or m.get("text") or (m.get("payload") or {}).get("text", "")
                 if self.person(pid) and body and not any(r["body"].strip() == body.strip() for r in self.store.q("SELECT body FROM messages WHERE person_id=? AND direction='in'", pid)):
                     self.spawn(self.deliver({"event_id": f"inbox:{m.get('id') or m.get('received_ms')}:{pid}", "kind": "mail.received", "virtual_now": self.now, "payload": {"from_person": pid, "lead_id": self.lead_of(pid), "subject": m.get("subject", ""), "body": body}}))
+        people = self.store.get("insiders", {})
+        if beat < 20 and any(not [a for a in self.store.get("answers", []) if a["who"] == k] for k in people):  # an owner's person who has not answered yet
+            await onboarding.interview(self, 1)
+            await onboarding.learn(self, self.store.get("pages", {}))
         await self.heartbeat(f"pulse:{self.now[:10]}:{beat}")
 
     async def on_tick(self, e: dict) -> str:
@@ -397,6 +460,9 @@ class Operator:
         for r in self.store.q("SELECT * FROM outbox WHERE state='planned' ORDER BY created"):
             did.append(f"resent {r['action']}")
             await self._push(r)
+        await self._ask_again()
+        await onboarding.due_changes(self)
+        did += [f"{n} open events"] if (n := await self._open_events()) else []
         if not step.startswith("pulse") or step.endswith("0"):
             await self._refresh_slots()
         for k, v in self.store.get("approvals", {}).items():
@@ -412,9 +478,11 @@ class Operator:
             if m and m["direction"] == "in" and t.get("stage") not in CLOSED and not self.opted_out(m["person_id"]):
                 ref = m["ref"].removeprefix("in:")
                 s = self.store.one("SELECT state FROM steps WHERE step_id=?", ref)
-                if not self._answered(ref) and not self._answered(ref + ":pilot") and not self._answered(ref + ":pilot:again") and (not s or s["state"] == "done"):
+                if not self._answered(ref) and (not s or s["state"] == "done") and not self.lock(t["lead_id"]).locked():
                     ev = {"event_id": ref + ":reopened", "kind": "mail.received", "virtual_now": m["virtual_at"], "payload": {"from_person": m["person_id"], "lead_id": t["lead_id"], "subject": m["subject"], "body": m["body"]}}
                     async with self.lock(t["lead_id"]):
+                        if self._answered(ref) or self.opted_out(m["person_id"]):
+                            continue
                         await self.exec.run("conversation", step_id=ev["event_id"], trigger="heartbeat: unanswered", lead_id=t["lead_id"], event=ev, task=f"Answer {m['person_id']}.", must_answer=True)
                     did.append(f"reopened {t['lead_id']}")
         did += await onboarding.follow_up(self, step)
@@ -436,16 +504,18 @@ class Operator:
         if v.state == "blocked":
             return {"action": name, "state": "blocked", "reason": v.reason}
         state = "waiting" if v.state == "wait" else "planned"
-        self.store.x("INSERT OR REPLACE INTO outbox(key,step_id,agent,lead_id,action,tool,args,tier,state,virtual_at,created) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
-                     key, step_id, agent["id"], lead, name, tool, json.dumps(args), v.tier, state, self.now, time.time())
+        self.store.x("INSERT OR REPLACE INTO outbox(key,step_id,agent,lead_id,action,tool,args,tier,state,virtual_at,created,act) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                     key, step_id, agent["id"], lead, name, tool, json.dumps(args), v.tier, state, self.now, time.time(), json.dumps({**a, "lead_id": lead}))
         row = self.store.one("SELECT * FROM outbox WHERE key=?", key)
         if state == "waiting":
-            price, _ = self.price_for(lead, a["product_id"])
-            t = self.team(lead)
-            await self.request_owner("order", subject=args["order_id"], amount=price, lead_id=lead, key=key, product_id=a["product_id"],
-                                     reason=f"{self.reg.products[a['product_id']]['name']} ({a['product_id']}) for {t['company']} ({lead}), start {a['start_week']}, at {money(price)}, the price in force. They asked for: {a['request_text'][:300]}")
+            await self._ask_for_order(row)
             return {"action": name, "state": "waiting", "reason": "asked the owner"}
         return await self._push(row)
+
+    async def _ask_for_order(self, row: dict) -> None:
+        a, lead = json.loads(row["args"]), row["lead_id"]
+        await self.request_owner("order", subject=a["order_id"], amount=a["price_cents"], lead_id=lead, key=row["key"], product_id=a["product_id"],
+                                 reason=f"{self.reg.products[a['product_id']]['name']} ({a['product_id']}) for {a['client_name']} ({lead}), start {a['start_week']}, at {money(a['price_cents'])}, the price in force. They asked for: {a['request_text'][:300]}")
 
     def _call_for(self, name: str, a: dict, step: str, lead: str | None) -> tuple[str, str, dict]:
         """The world call behind an action. Keys depend on the business event, never on the attempt."""
@@ -474,7 +544,7 @@ class Operator:
         if name == "create_quote":
             pct, prod = int(a.get("discount_pct") or 0), a["product_id"]
             base = self.reg.products[prod]["price"]["pilot_cents"] if prod in self.reg.products else 0
-            approval = self.approved_discounts(lead).get(pct, "").split("|")[0] if pct else ""
+            approval = self.approved_discounts(lead, prod).get(pct, "") if pct else ""
             price = base * (100 - pct) // 100
             return f"{k}:{lead}:{prod}:{price}", "crm_create_quote", {"lead_id": lead, "product_id": prod, "price_cents": price, "discount_pct": pct, "approval_id": approval}
         if name == "place_order":
@@ -491,9 +561,14 @@ class Operator:
         """An approved order goes out only if it is still right: the price and week are checked again now."""
         a = json.loads(row["args"])
         price, approval = self.price_for(row["lead_id"], a["product_id"])
-        if price != a["price_cents"]:
+        if row["state"] == "waiting" and price != a["price_cents"]:
             self.store.x("UPDATE outbox SET state='refused', reason='price changed while waiting' WHERE key=?", row["key"])
             return {"action": "place_order", "state": "refused", "reason": f"the price is now {money(price)}, so the customer has to agree to it first"}
+        if row["state"] == "waiting" and (why := self.gate.recheck("place_order", a)):  # the week may have closed or passed meanwhile
+            self.store.x("UPDATE outbox SET state='refused', reason=? WHERE key=?", why, row["key"])
+            return {"action": "place_order", "state": "refused", "reason": why}
+        if row["state"] == "done":
+            return {"action": "place_order", "state": "done", "reason": ""}
         a["approval_id"] = approval or approval_id
         self.store.x("UPDATE outbox SET state='planned', args=? WHERE key=?", json.dumps(a), row["key"])
         return await self._push(self.store.one("SELECT * FROM outbox WHERE key=?", row["key"]))
@@ -505,24 +580,31 @@ class Operator:
         try:
             self.store.x("UPDATE outbox SET attempts=attempts+1 WHERE key=?", row["key"])
             self.crash_point("before_send")
-            res = await self.world.call(row["tool"], args, priority=0 if name == "record_opt_out" else 2)
+            act = json.loads(row["act"]) if row.get("act") else None
+            res = await self.world.call(row["tool"], args, priority=0 if name == "record_opt_out" else 2, still_ok=(lambda: self.gate.recheck(name, act)) if act else None)
             self.crash_point("after_send")
         except Unavailable as e:
             return {"action": name, "state": "planned", "reason": f"service down, will retry: {e}"}
         except Stopped:
             return {"action": name, "state": "planned", "reason": "stopped"}
+        except Outdated as e:  # not sent. The heartbeat answers the message again with today's facts
+            self.store.x("UPDATE outbox SET state='refused', reason=?, done=? WHERE key=?", f"outdated: {e}", time.time(), row["key"])
+            self.trace.write({"type": "gate", "step_id": row["step_id"], "agent": row["agent"], "lead_id": row["lead_id"], "action": name, "verdict": "blocked", "tier": row["tier"], "check": "recheck before sending", "reason": str(e)})
+            return {"action": name, "state": "refused", "reason": str(e)}
         except Refused as e:
             if name == "request_approval" and e.code == "owner_decision_required":
                 a = json.loads(row["args"])
-                self.store.x("UPDATE outbox SET state='done', response=?, done=? WHERE key=?", json.dumps({"asked": True}), time.time(), row["key"])
                 net = self.reg.products[a["product_id"]]["price"]["pilot_cents"] * (100 - a["discount_pct"]) // 100
-                await self.request_owner("discount", subject=f"{row['lead_id']}-{a['product_id']}-discount-{a['discount_pct']}", amount=net, lead_id=row["lead_id"], key=row["key"], product_id=a["product_id"], pct=a["discount_pct"],
+                asked = await self.request_owner("discount", subject=f"{row['lead_id']}-{a['product_id']}-discount-{a['discount_pct']}", amount=net, lead_id=row["lead_id"], key=row["key"], product_id=a["product_id"], pct=a["discount_pct"],
                                          reason=f"{a['discount_pct']}% discount on {a['product_id']} for {(self.team(row['lead_id']) or {}).get('company')} ({row['lead_id']}): net {net} cents. {a['reason']}")
+                if not asked:
+                    return {"action": name, "state": "planned", "reason": "the owner could not be reached yet"}
+                self.store.x("UPDATE outbox SET state='done', response=?, done=? WHERE key=?", json.dumps({"asked": True}), time.time(), row["key"])
                 return {"action": name, "state": "done", "reason": "asked the owner"}
             self.store.x("UPDATE outbox SET state='refused', reason=?, done=? WHERE key=?", e.code, time.time(), row["key"])
             return {"action": name, "state": "refused", "reason": e.code}
+        await self._effects(row, args, res)  # first the consequences, then "done": a crash between them sends the same key again and repeats them
         self.store.x("UPDATE outbox SET state='done', response=?, done=? WHERE key=?", json.dumps(res, default=str)[:2000], time.time(), row["key"])
-        await self._effects(row, args, res)
         return {"action": name, "state": "done", "reason": "", "response": res}
 
     async def _effects(self, row: dict, args: dict, res) -> None:
@@ -582,19 +664,20 @@ class Operator:
         except (Refused, Unavailable, Stopped) as e:
             log.warning("tell_owner: %s", e)
 
-    async def request_owner(self, kind: str, *, subject: str, amount: int, reason: str, lead_id=None, key="", product_id="", pct=0) -> None:
+    async def request_owner(self, kind: str, *, subject: str, amount: int, reason: str, lead_id=None, key="", product_id="", pct=0) -> bool:
         run = self.store.get("run_id")
         n = sum(1 for v in self.store.get("approvals", {}).values() if v["subject"] == subject)
         try:
             r = await self.world.call("teamchat_request_approval", {"channel": self.store.get("owner_channel", "owner"), "subject": subject, "amount": amount, "reason": reason[:1900], "idempotency_key": f"{run}:ask:{subject}:{n}"[:200]}, attempts=5)
         except (Refused, Unavailable, Stopped) as e:
             log.warning("request_owner: %s", e)
-            return
+            return False
         req = {"kind": kind, "subject": subject, "lead_id": lead_id, "key": key, "product_id": product_id, "pct": pct, "at": self.now}
         last = self.store.one("SELECT person_id FROM messages WHERE lead_id=? AND direction='in' ORDER BY id DESC LIMIT 1", lead_id or "")
         req["person_id"] = last["person_id"] if last else None
         self.store.put("approvals", {**self.store.get("approvals", {}), r["approval_id"]: req})
         self.store.put(f"approval:{r['approval_id']}", req)
+        return True
 
     async def _discount_granted(self, lead: str, product: str, pct: int, src: str, res: dict | None = None) -> bool:
         if res is None:
@@ -605,7 +688,7 @@ class Operator:
                 return False
         if not res.get("approval_id"):
             return False
-        self.store.put(f"discounts:{lead}", {**self.store.get(f"discounts:{lead}", {}), str(pct): f"{res['approval_id']}|{product}"})
+        self.store.put(f"discounts:{lead}", {**self.store.get(f"discounts:{lead}", {}), f"{product}:{pct}": res["approval_id"]})
         self.mem.remember("work", lead, "discount approved", f"{pct}% on {product}, approval {res['approval_id']}", source=src, at=self.now, pinned=True)
         return True
 
@@ -622,7 +705,3 @@ class Operator:
         if t.get("stage") not in CLOSED | {"pilot_ordered", "call_booked"}:
             days = float(self.mem.value("business", "lessons", "followup_days", "5").split()[0])
             self.store.x("INSERT OR IGNORE INTO followups(lead_id,due,why) VALUES(?,?,?)", lead, self.later(days), "no answer yet")
-
-
-def similar(a: str, b: str) -> float:
-    return difflib.SequenceMatcher(None, a.lower(), b.lower()).ratio()

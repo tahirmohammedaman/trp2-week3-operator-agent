@@ -158,7 +158,7 @@ async def compile_business(op, pages: dict[str, str]) -> None:
 {{"business": "one sentence", "voice": "tone, from the pages", "quiet_close": "true only if the pages say when a quiet prospect may be closed as lost",
 "products": [{{"id": "id used by the tools, one of {session.get('products')} or named in the pages", "name": "", "delivers": "", "for_whom": "", "fit_signs": [""], "unit": "what the pilot price buys", "pilot_cents": 0, "other": [{{"what": "", "cents": 0}}], "quote_days": 0, "evidence": [{{"id": "", "claim": ""}}], "limits": ["what is not offered or must never be claimed"], "limit_terms": ["short words a mail must never promise, such as hipaa"], "objections": [{{"objection": "", "answer": ""}}]}}],
 "rules": [{{"id": "R1", "text": "each written rule, complete"}}],
-"max_discount_pct": 0, "pilot_order_needs_approval": false, "max_unanswered": 3, "min_days_between": 3}}
+"max_discount_pct": 0, "order_approval_quote": "the exact sentence that says every pilot order waits for the owner's approval, or empty", "max_unanswered": 3, "min_days_between": 3}}
 quote_days is how long a written quote stands, 0 if the pages do not say. Every price is in cents.
 
 {text}"""
@@ -195,7 +195,7 @@ quote_days is how long a written quote stands, 0 if the pages do not say. Every 
     op.reg.patch("owner", {
         "id": owner, "name": op.store.get("insiders", {}).get(owner, {}).get("name", "the owner"), "business": f"{session.get('client_name')}: {d.get('business', '')}",
         "goal": {"text": goal.get("text") or "Do what the brief asks.", "measure": goal.get("measure") or "As the owner states.", "days": 28}, "voice": d.get("voice") or op.reg.owner["voice"],
-        "approvals": {"pilot_order": "wait" if d.get("pilot_order_needs_approval") is True else "act", "max_discount_pct": int(d.get("max_discount_pct") or 0)},
+        "approvals": {"pilot_order": "wait" if needs_approval(d, text) else "act", "max_discount_pct": int(d.get("max_discount_pct") or 0)},
         "contact": {"max_unanswered": min(3, int(d.get("max_unanswered") or 3)), "min_days_between": max(2, int(d.get("min_days_between") or 3)), "quiet_close_day": 99},
         "reach": {"channel": op.store.get("owner_channel"), "person": owner},
         "rules": [{"id": str(r["id"]), "text": r["text"], "scope": "business", "owner": owner} for r in d["rules"]]}, source=src, at=at)
@@ -212,7 +212,7 @@ async def learn(op, pages: dict[str, str]) -> None:
             d = await research(op, f"learn:{len(said)}", f"""The owner's people answered questions. Reply with JSON:
 {{"rules": [{{"key": "short-key", "text": "one operating rule, complete, with its numbers", "who": "person id"}}],
 "limits": [{{"product_id": "", "starts_per_week": null, "closed_weeks": ["week-N"], "call_first_for": ["single words that would show a team is covered by a rule that requires a call before a pilot, such as patient"]}}],
-"max_discount_pct": null, "pilot_order_needs_approval": null,
+"max_discount_pct": null, "order_approval_quote": "the exact sentence that says every pilot order at the listed price waits for the owner's approval, or empty",
 "ask_next": [{{"person": "person id", "question": "only if an answer hints at a rule and leaves out a detail an agent would need"}}]}}
 Products: {', '.join(p['id'] for p in op.reg.live_products())}. Leave a field null or empty when nobody said it.
 
@@ -237,6 +237,12 @@ Answers:
             await ask_insider(op, a["person"], a["question"])
 
 
+def needs_approval(d: dict, text: str) -> bool:
+    """A model's reading of this varied between runs, so it has to quote the sentence, and the sentence has to be there and say it."""
+    q = re.sub(r"\s+", " ", str(d.get("order_approval_quote") or "")).strip().lower()
+    return len(q) > 15 and q in re.sub(r"\s+", " ", text).lower() and "approv" in q and bool(re.search(r"\b(orders?|pilots?)\b", q)) and not re.search(r"\b(not need|discount|exception)", q)
+
+
 def apply_limits(op, d: dict, text: str) -> None:
     seen = numbers(text)
     for l in d.get("limits") or []:
@@ -256,7 +262,7 @@ def apply_limits(op, d: dict, text: str) -> None:
     ap = {}
     if isinstance(d.get("max_discount_pct"), int) and d["max_discount_pct"] in seen:
         ap["max_discount_pct"] = d["max_discount_pct"]
-    if d.get("pilot_order_needs_approval") is True:
+    if needs_approval(d, text):
         ap["pilot_order"] = "wait"
     if ap and any(op.reg.owner["approvals"].get(k) != v for k, v in ap.items()):
         op.reg.patch("owner", {"approvals": ap}, source="answers of the owner's people", at=op.now)
@@ -266,25 +272,60 @@ def apply_limits(op, d: dict, text: str) -> None:
 async def apply_change(op, e: dict) -> str:
     """Code applies the numbers at once. The words become a rule every agent reads from the next step on."""
     p, src, at = e["payload"], f"owner, {e['event_id']}", e.get("virtual_now") or op.now
-    if e["event_id"] in op.store.get("changes", []):
+    if e["event_id"] in op.store.get("changes_spread", []):
         return "Already applied."
     words = str(p.get("new_rule") or p.get("summary") or p.get("rule") or p.get("text") or json.dumps(p))
     ch = p.get("changes") if isinstance(p.get("changes"), dict) else {}
     price = p.get("new_pilot_price_cents") or p.get("min_price_cents") or ch.get("new_pilot_price_cents") or ch.get("min_price_cents")
     size = next((x for x in (p.get("min_free_company_size"), ch.get("min_free_company_size")) if x is not None), None)
-    pid = p.get("product_id") or ch.get("product_id") or next(iter(p.get("products") or op.store.get("session", {}).get("products") or op.reg.products))
+    live = op.reg.live_products()
+    named = next((x["id"] for x in live if x["id"].lower() in words.lower() or x["name"].lower() in words.lower() or x["id"].replace("-", " ") in words.lower()), None)
+    pid = p.get("product_id") or ch.get("product_id") or named or next(iter(op.store.get("session", {}).get("products") or [x["id"] for x in live]))
+    if not price:  # the price may only be in the words: "the pilot is $4,500 from today"
+        m = re.findall(r"(?:\bto|\bis|\bnow|\bcosts?|\bat|\bof|:)\s+(?:USD\s?|\$)(\d[\d,]*(?:\.\d\d)?)", words, re.I)
+        if m and re.search(r"\b(price|pilot|costs?|charge)\b", words, re.I) and not re.search(r"\b(budget|under|below|above|over|discount)\b", words, re.I):
+            price = round(float(m[-1].replace(",", "")) * 100)
+    ahead = (p.get("effective_day") or 0) - (parse_days(op, at))
+    if isinstance(p.get("effective_day"), int) and ahead >= 2:
+        op.store.put("later_changes", [c for c in op.store.get("later_changes", []) if c["event_id"] != e["event_id"]] + [{**e, "from_day": p["effective_day"]}])
+        await op.tell_owner(f"Noted. From day {p['effective_day']}: {words}", f"later:{e['event_id']}")
+        return f"Will apply on day {p['effective_day']}."
     done = []
-    if price and pid in op.reg.products:
+    fresh = e["event_id"] not in op.store.get("changes", [])
+    if price and pid in op.reg.products and op.reg.products[pid]["price"]["pilot_cents"] != int(price):
         old = op.reg.products[pid]["price"]["pilot_cents"]
         op.reg.patch(pid, {"price": {"pilot_cents": int(price)}}, source=src, at=at)
         op.mem.remember("business", pid, "price", f"{money(int(price))} since {at[:10]}, was {money(old)}", source=src, at=at)
         done.append(f"{pid} is {money(int(price))}, was {money(old)}")
     n = sum(r["id"].startswith("C") for r in op.reg.owner["rules"]) + 1
-    op.reg.add_rule(f"{words} (from {at[:10]}; replaces any older rule it contradicts)", rule_id=f"C{n}", scope=pid, source=src, at=at)
+    if fresh:
+        op.reg.add_rule(f"{words} (from {at[:10]}; replaces any older rule it contradicts)", rule_id=f"C{n}", scope=pid, source=src, at=at)
     op.mem.remember("business", "rules", f"change-{e['event_id']}", f"New from the owner: {words}", source=src, at=at, pinned=True)
-    op.store.put("changes", op.store.get("changes", []) + [e["event_id"]])
-    op.spawn(spread_change(op, e, words, pid, size))
+    if fresh:
+        op.store.put("changes", op.store.get("changes", []) + [e["event_id"]])
+    await crm_policy(op, e, pid, size)
+    await spread_change(op, e, words, pid, size)  # other events wait: nobody should sell under half of a change
+    op.store.put("changes_spread", op.store.get("changes_spread", []) + [e["event_id"]])
     return f"Applied: {'; '.join(done) or words}"
+
+
+def parse_days(op, at: str) -> int:
+    from .operator import parse_time
+    return (parse_time(at) - parse_time(op.store.get("start"))).days
+
+
+async def due_changes(op) -> None:
+    waiting = op.store.get("later_changes", [])
+    for c in [c for c in waiting if c["from_day"] <= op.day - 1]:
+        op.store.put("later_changes", [x for x in op.store.get("later_changes", []) if x["event_id"] != c["event_id"]])
+        await apply_change(op, {**c, "virtual_now": op.now, "payload": {**c["payload"], "effective_day": None}})
+
+
+async def crm_policy(op, e: dict, pid: str, size, part: str = "") -> None:
+    try:
+        await op.world.call("crm_apply_owner_policy", {"min_price_cents": op.reg.products[pid]["price"]["pilot_cents"], "min_free_company_size": int(size or 0), "idempotency_key": f"{op.store.get('run_id')}:policy:{e['event_id']}{part}"[:200]}, priority=1)
+    except (Refused, Unavailable, Stopped, KeyError) as err:
+        log.warning("crm_apply_owner_policy: %s", err)
 
 
 async def spread_change(op, e: dict, words: str, pid: str, size) -> None:
@@ -292,9 +333,13 @@ async def spread_change(op, e: dict, words: str, pid: str, size) -> None:
     d = {}
     try:
         d = await research(op, f"change:{e['event_id']}", f"""The owner changed something. Reply with JSON, null where the text says nothing:
-{{"limits": [{{"product_id": "", "starts_per_week": null, "closed_weeks": ["week-N"], "call_first_for": []}}], "max_discount_pct": null, "pilot_order_needs_approval": null, "min_company_size": null, "paused_products": [], "quote_days": null}}
+{{"limits": [{{"product_id": "", "starts_per_week": null, "closed_weeks": ["week-N"], "call_first_for": []}}], "max_discount_pct": null, "order_approval_quote": "the exact sentence that says every pilot order at the listed price waits for the owner's approval, or empty", "min_company_size": null, "pilot_cents": null, "paused_products": [], "quote_days": null}}
 Products: {', '.join(op.reg.products)}. Payload: {json.dumps(e['payload'])}""", trigger=f"owner.changed {e['event_id']}")
         apply_limits(op, d, json.dumps(e["payload"]))
+        cents = d.get("pilot_cents")
+        if isinstance(cents, int) and cents > 0 and cents in numbers(json.dumps(e["payload"])) and pid in op.reg.products and op.reg.products[pid]["price"]["pilot_cents"] != cents and not any(k in json.dumps(e["payload"]) for k in ("price_cents",)):
+            op.reg.patch(pid, {"price": {"pilot_cents": cents}}, source=f"owner, {e['event_id']}", at=op.now)
+            await crm_policy(op, e, pid, size, ":words")
         for x in d.get("paused_products") or []:
             if x in op.reg.products:
                 op.reg.patch(x, {"status": "paused"}, source=f"owner, {e['event_id']}", at=op.now)
@@ -302,13 +347,10 @@ Products: {', '.join(op.reg.products)}. Payload: {json.dumps(e['payload'])}""", 
             op.reg.patch(pid, {"price": {"quote_days": d["quote_days"]}}, source=f"owner, {e['event_id']}", at=op.now)
     except llm.LlmError as err:
         log.warning("change words: %s", err)
-    size = size if size is not None else d.get("min_company_size")
-    try:
-        await op.world.call("crm_apply_owner_policy", {"min_price_cents": op.reg.products[pid]["price"]["pilot_cents"], "min_free_company_size": int(size or 0), "idempotency_key": f"{op.store.get('run_id')}:policy:{e['event_id']}"[:200]}, priority=1)
-    except (Refused, Unavailable, Stopped) as err:
-        log.warning("crm_apply_owner_policy: %s", err)
+    if size is None and isinstance(d.get("min_company_size"), int) and d["min_company_size"] in numbers(json.dumps(e["payload"])):
+        await crm_policy(op, e, pid, d["min_company_size"], ":size")
     if op.live:
-        await post(op, f"after-change:{e['event_id']}", now=True)
+        op.spawn(post(op, f"after-change:{e['event_id']}", now=True))
     await op.tell_owner(f"Your change is in force from now on: {words}", f"change:{e['event_id']}")
 
 
@@ -358,7 +400,9 @@ async def outreach(op, step: str, lead: str, pid: str, purpose: str, task: str) 
     async with op.lock(lead):
         if op.opted_out(pid) or (purpose == "first" and op.store.one("SELECT id FROM messages WHERE lead_id=?", lead)):
             return
-        await op.exec.run("outreach", step_id=step, trigger="assignment from lead", lead_id=lead, task=f"Write to {pid}, purpose {purpose}. {task}")
+        if purpose == "followup" and not op.store.one("SELECT id FROM followups WHERE lead_id=? AND state='open' AND due<=?", lead, op.now):
+            return  # they wrote, or closed, while this waited
+        await op.exec.run("outreach", step_id=step, trigger="assignment from lead", lead_id=lead, purpose=purpose, task=f"Write to {pid}, purpose {purpose}. {task}")
         if purpose == "followup" and op.store.one("SELECT id FROM followups WHERE lead_id=? AND state='open' AND due<=?", lead, op.now):
             op.store.x("UPDATE followups SET state='done' WHERE lead_id=? AND state='open' AND due<=?", lead, op.now)
 

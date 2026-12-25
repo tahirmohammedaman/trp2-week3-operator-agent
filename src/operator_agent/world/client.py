@@ -34,6 +34,10 @@ class Refused(Exception):
         self.code, self.response = code, response or {}
 
 
+class Outdated(Exception):
+    """The write was right when it was planned and is not right any more. It was not sent."""
+
+
 class PriorityLock:
     def __init__(self):
         self._busy, self._wait, self._n = False, [], itertools.count()
@@ -92,8 +96,21 @@ class World:
     def stopped(self) -> bool:
         return bool(self.s.get("stopped"))
 
-    async def call(self, tool: str, args: dict | None = None, *, priority: int = 5, attempts: int = 3) -> Any:
-        """The `response` part of an answer. Raises Refused, Unavailable or Stopped."""
+    async def quiet(self, timeout_s: float) -> bool:
+        """Wait until the call that is under way has come back. Used by stop: afterwards nothing is in flight."""
+        try:
+            await asyncio.wait_for(self.lock.acquire(-1), timeout_s)
+        except asyncio.TimeoutError:
+            return False
+        self.lock.release()
+        return True
+
+    async def call(self, tool: str, args: dict | None = None, *, priority: int = 5, attempts: int = 3, still_ok=None) -> Any:
+        """The `response` part of an answer. Raises Refused, Unavailable, Stopped or Outdated.
+
+        still_ok runs inside the lock, right before the call, and returns a reason when the write must not leave any more:
+        the wait for the lock can be long enough for an opt-out or a price change to arrive.
+        """
         write = tool not in READS
         for i in range(attempts):
             await self.lock.acquire(priority)
@@ -101,6 +118,8 @@ class World:
             try:
                 if self.stopped and (write or tool == "ask_person"):
                     raise Stopped("kill switch")
+                if still_ok and (why := still_ok()):
+                    raise Outdated(why)
                 d = await self.t(tool, args or {})
                 err = None
             except Unavailable as e:

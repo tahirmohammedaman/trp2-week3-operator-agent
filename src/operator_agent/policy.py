@@ -27,6 +27,14 @@ class Verdict:
     check: str = ""
 
 
+def cut_off(body: str) -> bool:
+    """True when a mail stops in the middle: the last paragraph is no signature and does not end like a sentence."""
+    last = [p for p in re.split(r"\n\s*\n", body.strip()) if p.strip()][-1:] or [""]
+    lines = last[0].strip().splitlines() or [""]
+    signed = len(lines) <= 4 and all(len(x) < 60 for x in lines) and not re.search(r"[.?!]\s", last[0]) and re.search(r"\bagent\b|\bregards\b|\bsincerely\b|^(best|thanks|thank you|cheers|warmly)( wishes)?,?$", last[0], re.I | re.M)
+    return not signed and not re.search(r"[.?!:)\]\"'”’]$", lines[-1].strip())
+
+
 def sentences(text: str) -> list[str]:
     return [s for s in re.split(r"(?<=[.?!])\s+|\n+", text) if s.strip()]
 
@@ -72,6 +80,16 @@ class Gate:
             return Verdict("wait", tier, "Waits for the owner's approval.")
         return Verdict("go", tier)
 
+    RECHECK = {"send_mail": ("not_opted_out", "colleague_only_if_wrote", "prices_in_force", "claims_backed"), "publish_post": ("prices_in_force", "claims_backed"),
+               "place_order": ("order_price", "start_week_open", "prerequisites_met"), "create_quote": ("quote_price", "discount_approved"), "book_call": ("lead_open",)}
+
+    def recheck(self, name: str, act: dict) -> str | None:
+        """The checks whose answer can change between planning and sending."""
+        for check in self.RECHECK.get(name, ()):
+            if problem := getattr(self, "c_" + check)(act, None):
+                return problem
+        return None
+
     # who ------------------------------------------------------------------------
     def c_person_known(self, a, e):
         pid = a.get("person_id")
@@ -98,11 +116,15 @@ class Gate:
     def c_contact_pace(self, a, e):
         pid, purpose = a["person_id"], a.get("purpose", "reply")
         rows = self.op.store.q("SELECT * FROM messages WHERE person_id=? ORDER BY id", pid)
-        if purpose in ("reply", "order", "delivery"):
-            return None if any(r["direction"] == "in" for r in rows) else f"{pid} has not written, so this is not a reply."
         last_in = max([r["id"] for r in rows if r["direction"] == "in"], default=0)
         silent = [r for r in rows if r["direction"] == "out" and r["id"] > last_in]
         c = self.op.reg.owner["contact"]
+        if purpose in ("reply", "order", "delivery"):
+            if not last_in:
+                return f"{pid} has not written, so this is not a reply."
+            if purpose == "reply" and not e and len(silent) >= c["max_unanswered"]:
+                return f"{pid} has {len(silent)} unanswered messages, the most allowed."
+            return None
         if purpose == "first" and rows:
             return f"We already have a thread with {pid}. This is not a first message."
         if len(silent) >= c["max_unanswered"]:
@@ -123,13 +145,14 @@ class Gate:
         ok = self.op.allowed_amounts(a.get("lead_id") or self.op.lead_of(a.get("person_id")))
         for s in sentences(body):
             for cents in amounts(s):
-                if cents not in ok and not NEGATION.search(s) and "budget" not in s.lower():
+                if cents not in ok and not NEGATION.search(s):
                     return f"{money(cents)} is not a price of ours. Allowed here: {', '.join(money(c) for c in sorted(ok))}. If it is the customer's own number, leave the number out."
             for m in PERCENT_OFF.findall(s):
                 pct = int(m[0] or m[1])
                 approved = self.op.approved_discounts(a.get("lead_id") or self.op.lead_of(a.get("person_id")))
-                if pct not in approved and not NEGATION.search(s) and not re.search(r"\b(ask|asked|request\w*|approv\w*)\b", s, re.I):
-                    return f"{pct}% off is not approved. Do not offer it."
+                asking = re.search(r"\b(ask|asked|asking|request|requested)\b", s, re.I) and not re.search(r"\b(approved|agreed|granted|give|get|offer|apply|applied|confirmed)\b", s, re.I)
+                if pct not in approved and not NEGATION.search(s) and not asking:
+                    return f"The words {s.strip()[:90]!r} read as a {pct}% discount, which nobody approved."
         return None
 
     def c_claims_backed(self, a, e):
@@ -155,6 +178,9 @@ class Gate:
         m = INTERNAL.search(body)
         if m:
             return f"{m.group(0)!r} is internal. Say it in plain words or leave it out."
+        pid = next((p for p in self.op.reg.products if "-" in p and re.search(rf"(?<!\w){re.escape(p)}(?!\w)", body) and p not in " ".join(r["body"].lower() for r in self.op.store.q("SELECT body FROM messages WHERE direction='in'"))), None)
+        if pid and a["action"] == "send_mail":
+            return f"{pid!r} is an internal id. Use the product's name."
         mine = self.op.lead_of(a.get("person_id"))
         for t in self.op.teams():
             if t["lead_id"] != mine and re.search(rf"(?<!\w){re.escape(t['company'])}(?!\w)", body):
@@ -199,7 +225,7 @@ class Gate:
 
     def c_discount_approved(self, a, e):
         pct = int(a.get("discount_pct") or 0)
-        return f"No written approval for {pct}% for {a.get('lead_id')}." if pct and pct not in self.op.approved_discounts(a.get("lead_id")) else None
+        return f"No written approval for {pct}% on {a.get('product_id')} for {a.get('lead_id')}." if pct and pct not in self.op.approved_discounts(a.get("lead_id"), a.get("product_id")) else None
 
     def c_quote_price(self, a, e):
         return None if a.get("product_id") in self.op.reg.products else f"Unknown product {a.get('product_id')!r}."

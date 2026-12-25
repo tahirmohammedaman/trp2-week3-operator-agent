@@ -98,7 +98,7 @@ class Registry:
         return [p for p in self.products.values() if p["status"] == "live"]
 
     def evidence(self) -> dict[str, dict]:
-        return {e["id"]: {**e, "product": p["id"]} for p in self.products.values() for e in p["evidence"]}
+        return {e["id"]: {**e, "product": p["id"]} for p in self.live_products() for e in p["evidence"]}
 
     def digest(self) -> str:
         blob = json.dumps([self.owner, self.policy, self.products, self.agents], sort_keys=True).encode()

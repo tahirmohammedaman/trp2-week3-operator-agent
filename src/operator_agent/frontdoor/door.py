@@ -89,14 +89,14 @@ class Door:
         return n
 
     async def _live(self, op: Operator, a: dict) -> None:
-        for i in range(4):  # a run must not die because one call at the start did
+        i = 0
+        while not op.ready.is_set() and not op.world.stopped:  # nothing is sold before the business is known. Opt-outs are heard anyway
             try:
                 await op.start(a)
-                break
             except Exception as e:
-                log.exception("start failed (%d): %s", i + 1, e)
-                await asyncio.sleep(2)
-        op.ready.set()
+                i += 1
+                log.exception("start failed (%d): %s", i, e)
+                await asyncio.sleep(min(2 * i, 15))
         await op.recover()
         beat = 0
         while not op.world.stopped:

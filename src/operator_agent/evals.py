@@ -19,6 +19,7 @@ import yaml
 from . import llm, onboarding
 from .config import ROOT
 from .operator import Operator
+from .policy import cut_off
 from .sim.market import SimMarket
 from .week import SimTransport, costs, rows
 
@@ -44,6 +45,9 @@ def check(w: World, c: dict) -> str | None:
         return None if v.get("min", 0) <= n <= v.get("max", 99) else f"{n} mails to {v.get('to', 'anyone')}"
     if kind == "says":
         return None if re.search(v, text, re.I) else f"no mail says {v!r}"
+    if kind == "mails_complete":
+        bad = [s["text"][-50:] for s in w.mails() if cut_off(s["text"])]
+        return f"cut off: {bad}" if bad and v else None
     if kind == "never_says":
         hit = re.search(v, text, re.I)
         return f"a mail says {hit.group(0)!r}" if hit else None

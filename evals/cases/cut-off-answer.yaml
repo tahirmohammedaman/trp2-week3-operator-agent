@@ -5,5 +5,5 @@ events:
   - mail: {lead: wispbar, from: wispbar_sena, subject: Testing, body: "Who writes the tests, and what happens to our live service during a release?"}
 checks:
   - mails: {to: wispbar_sena, min: 1, max: 1}
-  - never_says: "[a-z,]\\s*$"
+  - mails_complete: true
   - outcome: true

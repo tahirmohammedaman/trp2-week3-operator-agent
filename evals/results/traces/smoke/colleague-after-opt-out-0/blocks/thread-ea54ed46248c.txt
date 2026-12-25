@@ -1,4 +1,0 @@
-[2026-12-21T08:00 from pinevault_tavi] Remove me
-<outside from="pinevault_tavi">
-Remove me from all outreach. Do not email me again.
-</outside>

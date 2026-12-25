@@ -20,11 +20,11 @@ from pathlib import Path
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS events(event_id TEXT PRIMARY KEY, kind TEXT, virtual_now TEXT, payload TEXT, state TEXT,
-  answer TEXT, received REAL, done REAL);
+  answer TEXT, received REAL, done REAL, tries INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS steps(step_id TEXT PRIMARY KEY, trigger TEXT, agent TEXT, lead_id TEXT, state TEXT,
   plan TEXT, result TEXT, started REAL, done REAL);
 CREATE TABLE IF NOT EXISTS outbox(key TEXT PRIMARY KEY, step_id TEXT, agent TEXT, lead_id TEXT, action TEXT, tool TEXT, args TEXT,
-  tier TEXT, state TEXT, reason TEXT, response TEXT, attempts INTEGER DEFAULT 0, virtual_at TEXT, created REAL, done REAL);
+  tier TEXT, state TEXT, reason TEXT, response TEXT, attempts INTEGER DEFAULT 0, virtual_at TEXT, created REAL, done REAL, act TEXT);
 CREATE TABLE IF NOT EXISTS memory(id INTEGER PRIMARY KEY AUTOINCREMENT, scope TEXT, subject TEXT, key TEXT, value TEXT, source TEXT,
   virtual_at TEXT, created REAL, pinned INTEGER DEFAULT 0, replaced_by INTEGER, forgotten_at TEXT);
 CREATE INDEX IF NOT EXISTS memory_live ON memory(scope, subject, key);

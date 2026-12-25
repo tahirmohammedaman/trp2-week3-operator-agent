@@ -1,0 +1,11 @@
+Draft to coalfin_yana:
+Subject: Your discount request for the pilot
+Hi Yana,
+
+I have asked Selam about a discount for you. It needs Selam's written approval, so I can't promise it. Until there is an answer, the listed price stands: $1,200 for one accepted change. That is within your $1,300 budget.
+
+While we wait, which backlog item would you like built? A few lines describing it is enough to start.
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "request_approval", "product_id": "delivery-harness", "discount_pct": 10}]

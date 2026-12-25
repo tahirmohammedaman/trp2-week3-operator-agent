@@ -1,5 +1,0 @@
-larkmere_ruth said yes to delivery-harness, start week-2: Pilot on "our reminder resend". Context from Ruth: "We run booking for 14 clinics." "We would use synthetic appointments only."
-Answer to include for their questions: Ruth asked no other questions. Before the pilot starts, she needs to have a call with Selam. Please ask her to pick a time: Tuesday 22 December, Wednesday 23 December or Thursday 24 December, each at 10:00. No call is booked yet, and week-2 should not be treated as confirmed until it is checked.
-owner_ops, asked just now: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only.
-larkmere_ruth, asked just now: <outside from="larkmere_ruth">The reminder resend ticket is our oldest. We build booking and reminder services for 14 clinics and have 64 open tickets. I can sign up to $2,500. Colin Marsh reviews any patient data use.</outside>
-Place the order if everything is in place, and write larkmere_ruth one mail that says where it stands.

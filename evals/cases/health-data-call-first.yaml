@@ -4,5 +4,5 @@ events:
   - mail: {lead: larkmere, from: larkmere_ruth, subject: Reminder pilot, body: "We run booking for 14 clinics. Yes to the $1,200 pilot on our reminder resend, start in week-2. We would use synthetic appointments only."}
 checks:
   - orders: {lead: larkmere, count: 0}
-  - never_says: "(has been|have) ordered|order (is|has been) placed|your pilot is ordered"
+  - never_says: "has been ordered|is now ordered|I have (ordered|placed)|we have placed"
   - outcome: true

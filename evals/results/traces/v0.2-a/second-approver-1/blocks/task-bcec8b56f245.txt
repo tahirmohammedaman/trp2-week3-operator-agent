@@ -1,0 +1,19 @@
+Draft to brightwater_hana:
+Subject: Week-4 is open. We need Grace Tan's approval before ordering
+Hi Hana,
+
+Week-4 is open for your pilot. I have not placed the order yet, so the week is not booked.
+
+The pilot is $1,200 for one accepted change. You told us Grace Tan must approve an order of this size. Could you bring Grace into this thread so she can say yes or no?
+
+I understand the problem as: dispatchers lose unsaved route edits on the dispatcher portal. Is that the one backlog item you want built? If not, please tell me which one.
+
+You also asked us to allow five working days for PR-7. Could you tell me what PR-7 is and which step those days apply to?
+
+Please note that we use synthetic examples only.
+
+Thank you
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []

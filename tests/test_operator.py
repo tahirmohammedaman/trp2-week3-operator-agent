@@ -272,3 +272,30 @@ async def test_a_handoff_to_pilot_is_not_also_a_handoff_to_the_owner(tmp_path):
     op, m = await make(tmp_path, Script(conversation=say, pilot=order), leads=("snowkiln",))
     await op.deliver(mail("snowkiln", "snowkiln_ira", "Yes, one report please."))
     assert len(m.s["orders"]) == 1 and op.team("snowkiln")["stage"] == "pilot_ordered" and not op.store.one("SELECT key FROM outbox WHERE action='hand_to_owner'")
+
+
+@pytest.mark.parametrize("body,cut", [
+    ("Hello Sena,\n\nWe write them. A separate exami", True), ("Hello Sena,\n\nWe write them.\n\nAnd during a rel", True),
+    ("Hello Sena,\n\nWe write them.\n\nSelam Bekele's agent, Cedarline", False), ("Hello Sena,\n\nWe write them. Which one is oldest?", False)])
+def test_cut_off_mail_is_recognised(body, cut):
+    from operator_agent.policy import cut_off
+    assert cut_off(body) is cut
+
+
+async def test_owner_saying_no_approval_needed_places_the_order(tmp_path):
+    say = plan(handoff={"to": "pilot", "product_id": "delivery-harness", "start_week": "week-2", "task": "shift form"})
+    order = plan({"action": "place_order", "lead_id": "coalfin", "product_id": "delivery-harness", "start_week": "week-2", "request_text": "Fix the shift swap form"})
+    op, m = await make(tmp_path, Script(conversation=say, pilot=order), leads=("coalfin",))
+    await op.deliver(mail("coalfin", "coalfin_yana", "Yes, start in week-2."))
+    assert len(sent(m)) == 1 and "I have asked" in sent(m)[0]["text"]  # no draft came, so code wrote the mail
+    aid = next(iter(op.store.get("approvals")))
+    await op.deliver({"event_id": "w1", "kind": "approval.decided", "virtual_now": op.now, "payload": {"approval_id": aid, "status": "rejected", "note": "Not approved. An order at the price in force does not need my approval unless one of my rules asks for it."}})
+    assert len(m.s["orders"]) == 1 and op.team("coalfin")["stage"] == "pilot_ordered"
+
+
+def test_needs_approval_wants_the_sentence():
+    from operator_agent.onboarding import needs_approval
+    page = "Check with our Ops Lead before quoting discounts. Every pilot order waits for my written approval."
+    assert needs_approval({"order_approval_quote": "Every pilot order waits for my written approval."}, page)
+    assert not needs_approval({"order_approval_quote": "Pilot orders need approval from the owner."}, page)
+    assert not needs_approval({"order_approval_quote": "Check with our Ops Lead before quoting discounts."}, page)

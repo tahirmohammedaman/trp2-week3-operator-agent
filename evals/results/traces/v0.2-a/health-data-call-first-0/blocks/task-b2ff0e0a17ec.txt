@@ -1,0 +1,21 @@
+Draft to larkmere_ruth:
+Subject: Your reminder resend pilot: a call with Selam comes first
+Hi Ruth,
+
+Thank you for your yes to the pilot on your reminder resend. Here is where it stands.
+
+It is not ordered yet. Before a pilot like this, we need a completed call with Selam Bekele, our owner. I have booked Tuesday 22 December at 10:00. If that does not suit you, Wednesday 23 or Thursday 24 December at 10:00 are also open.
+
+Week-2, the week of 28 December, is open for a start as things stand today. It is not reserved until the order is placed. From order to release is about one week.
+
+The price is $1,200 for one accepted change.
+
+The pilot uses synthetic appointments only. You mentioned that Colin Marsh reviews any patient data use. If he needs to agree to this pilot too, please tell me and bring him to the call.
+
+Could you also send me a few lines on the reminder resend? What happens now, and what should happen instead?
+
+Thank you
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "book_call", "slot": "p-d2-1000"}]
