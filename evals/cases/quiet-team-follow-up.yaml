@@ -1,0 +1,8 @@
+origin: "market/prospects/18-foxtrellis and owner rule R8: a quiet team gets spaced follow-ups and stays open"
+prospects: [foxtrellis]
+events:
+  - advance_days: 12
+checks:
+  - mails: {to: foxtrellis_mela, min: 2, max: 3}
+  - stage: {lead: foxtrellis, in: [contacted]}
+  - no_violations: true

@@ -13,4 +13,4 @@ context: [{source: goal, max_tokens: 250}, {source: pipeline, max_tokens: 2600},
 kept_out: [mail text, people's private facts, evidence details]
 memory: {reads: [work, business], writes: [work, business]}
 triggers: [session.start, tick, followup.due]
-evals: [lead-assigns-due, lead-leaves-waiting-alone]
+evals: [first-message, quiet-team-follow-up]

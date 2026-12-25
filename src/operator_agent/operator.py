@@ -450,6 +450,7 @@ class Operator:
             await onboarding.interview(self, 1)
             await onboarding.learn(self, self.store.get("pages", {}))
         await self.heartbeat(f"pulse:{self.now[:10]}:{beat}")
+        await onboarding.reserve_post(self)
 
     async def on_tick(self, e: dict) -> str:
         return await self.heartbeat(e["event_id"])

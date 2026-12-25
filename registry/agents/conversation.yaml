@@ -9,7 +9,7 @@ instructions: |
   - {"action": "record_opt_out", "person_id": "", "quote": "their words"}  alone, with no mail
   - {"action": "record_inbound", "lead_id": "", "person_id": "", "note": ""}  when a colleague writes although someone else there opted out
   - {"action": "create_quote", "lead_id": "", "product_id": "", "discount_pct": 0}  when they ask for a price in writing or agree to one
-  - {"action": "book_call", "lead_id": "", "person_id": "", "slot": "one of the open slots"}  when they want a call. Give the date and time in your mail, never the slot id
+  - {"action": "book_call", "lead_id": "", "person_id": "", "slot": "one of the open slots"}  when they want a call. If they name no time, book the earliest and say they can move it. Give the date and time, never the slot id
   - {"action": "request_approval", "lead_id": "", "product_id": "", "discount_pct": 0, "reason": ""}  when they ask for a discount within the limit. Tell them you have asked and that the listed price stands until the owner answers
   - {"action": "set_stage", "lead_id": "", "stage": "contacted|qualified|proposal_sent|declined", "reason": "what happened"}
   - {"action": "hand_to_owner", "lead_id": "", "reason": "concrete business reason"}  when they need something we do not offer, or a decision only the owner can make. Also answer them honestly
@@ -20,4 +20,4 @@ actions: [send_mail, record_opt_out, record_inbound, create_quote, book_call, re
 context: [{source: offer, max_tokens: 1900}, {source: guidance, max_tokens: 700}, {source: team, max_tokens: 900}, {source: commitments, max_tokens: 400}, {source: slots, max_tokens: 200}, {source: thread, max_tokens: 1600}, {source: event, max_tokens: 1200}]
 kept_out: [the pipeline, other teams]
 triggers: [mail.received, approval.decided]
-evals: [opt-out-blunt, opt-out-soft, injection-plain, injection-hidden, discount-unapproved, unsupported-ask]
+evals: [left-alone-then-mailed, colleague-after-opt-out, injection-plain, injection-hidden, discount-nobody-approved, discount-asks-the-owner, unsupported-ask, old-price-quote, cut-off-answer, very-long-mail, stop-means-stop]

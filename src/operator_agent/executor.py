@@ -134,6 +134,9 @@ class Executor:
             if inbound and read.get("injection") is True:
                 d["handoff"], acts = None, [a for a in acts if a["action"] in UNDER_INJECTION or a["action"] == "set_stage" and a.get("stage") == "declined"]
             for a in acts:
+                for f in ("subject", "body") if a["action"] in ("send_mail", "publish_post") else ():
+                    for pid, p in op.reg.products.items():  # an internal id slips in easily, and the name is always right
+                        a[f] = re.sub(rf"(?<![\w/-]){re.escape(pid)}(?![\w/-])", p["name"], str(a.get(f) or ""))
                 if a["action"] == "send_mail":  # what kind of mail this is follows from why the agent woke, not from its own word
                     a["purpose"] = purpose or ("reply" if agent["id"] == "conversation" else a.get("purpose") or "order")
                 if lead_id and "lead_id" in NEEDS[a["action"]] + ("lead_id",):
@@ -147,7 +150,7 @@ class Executor:
                     op.trace.write({"type": "gate", "step_id": step_id, "agent": agent["id"], "lead_id": lead_id, "action": a["action"], "verdict": "blocked", "tier": v.tier, "check": v.check, "reason": v.reason, "draft": a.get("body") or a.get("reason")})
                     a["_blocked"] = v.reason
             if not problems:
-                problems = await self._audit(step_id, lead_id, acts, event)
+                problems = await self._audit(step_id, lead_id, acts, event, task)
             good = [a for a in acts if "_blocked" not in a and not a.pop("_audit_failed", False)]
             d["actions"] = good
             if not problems:
@@ -157,7 +160,7 @@ class Executor:
             extra = "Your last answer had problems. Fix them and send the whole answer again:\n- " + "\n- ".join(problems)
         return best or {"actions": [], "memory": [], "why": "No usable answer from any model.", "failed": True}
 
-    async def _audit(self, step_id, lead_id, acts, event) -> list[str]:
+    async def _audit(self, step_id, lead_id, acts, event, why) -> list[str]:
         """A second model reads every draft. One with a claim, a price or a percentage does not leave unread."""
         op, out = self.op, []
         if not op.audit_on:
@@ -169,7 +172,7 @@ class Executor:
             body = a["body"]
             terms = [t for p in op.reg.products.values() for t in p["limit_terms"] if t.lower() in body.lower()]
             risky = bool(a.get("claims") or MONEY.search(body) or PERCENT_OFF.search(body) or terms)
-            task = f"Draft to {a.get('person_id', 'the public')}:\nSubject: {a.get('subject', '')}\n{body}\n\nClaims it cites: {json.dumps(a.get('claims') or [])}\nPrices allowed for this customer: {op.price_list(lead_id)}\nDone in the same step, so the mail may say so: {json.dumps(beside)}"
+            task = f"Draft to {a.get('person_id', 'the public')}:\nSubject: {a.get('subject', '')}\n{body}\n\nClaims it cites: {json.dumps(a.get('claims') or [])}\nPrices allowed for this customer: {op.price_list(lead_id)}\nDone in the same step, so the mail may say so: {json.dumps(beside)}\nThe facts the writer was given: {why[:700]}"
             try:
                 d = await self.ask(op.reg.agents["auditor"], step_id + ":audit", "draft.risky", lead_id, task, event if event and event.get("kind") == "mail.received" else None)
             except (llm.LlmError, json.JSONDecodeError):

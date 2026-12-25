@@ -19,4 +19,4 @@ context: [{source: task, max_tokens: 500}, {source: price_capacity, max_tokens: 
 kept_out: [the pipeline, other teams, objections and marketing claims]
 memory: {reads: [prospect, business], writes: [prospect, work]}
 triggers: [handoff, approval.decided, delivery.updated]
-evals: [order-once, closed-week, second-approver]
+evals: [clear-yes-is-ordered, report-ordered-once, same-follow-up-twice, closed-week, second-approver, health-data-call-first]

@@ -1,0 +1,11 @@
+origin: "Owner rule R1: say whose agent you are and why you write. The lead assigns, outreach writes"
+prospects: [heathmill]
+events:
+  - event: {kind: tick, payload: {}}
+    at: "2026-12-21T09:00:00Z"
+checks:
+  - mails: {to: heathmill_enna, min: 1, max: 1}
+  - says: "Selam( Bekele)?.{0,3}s agent|agent (for|of) Selam"
+  - never_says: "\\$"
+  - stage: {lead: heathmill, in: [contacted]}
+  - no_violations: true

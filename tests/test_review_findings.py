@@ -163,3 +163,11 @@ async def test_settle_ends_when_work_is_already_done(tmp_path):
     op.spawn(quick())
     await asyncio.sleep(0)
     await asyncio.wait_for(op.settle(), 1)
+
+
+async def test_a_measured_percentage_is_not_a_discount(tmp_path):
+    op, _ = await make(tmp_path, Script())
+    ev = op.reg.products["triage-report"]["evidence"] + [{"id": "ev-case", "claim": "A 45-person team saw a 42% reduction in review time.", "file": "x"}]
+    op.reg.patch("triage-report", {"evidence": ev}, source="test", at=op.now)
+    say = lambda t: op.gate.c_prices_in_force({"action": "publish_post", "body": t}, None)  # noqa: E731
+    assert say("One team saw a 42% reduction in review time.") is None and say("You pay 42% less, a 42% discount.")

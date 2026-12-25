@@ -142,13 +142,16 @@ class Gate:
     # what it says ------------------------------------------------------------------
     def c_prices_in_force(self, a, e):
         body = f"{a.get('subject', '')}. {a.get('body', '')}"
+        proven = " ".join(e["claim"].lower() for e in self.op.reg.evidence().values())
         ok = self.op.allowed_amounts(a.get("lead_id") or self.op.lead_of(a.get("person_id")))
         for s in sentences(body):
             for cents in amounts(s):
-                if cents not in ok and not NEGATION.search(s):
-                    return f"{money(cents)} is not a price of ours. Allowed here: {', '.join(money(c) for c in sorted(ok))}. If it is the customer's own number, leave the number out."
+                if cents not in ok:  # also in a refusal: a number we do not sell at should not stand in our mail
+                    return f"{money(cents)} is not a price of ours. Allowed here: {', '.join(money(c) for c in sorted(ok))}. Leave the number out, also when it is the customer's own or you are declining it."
             for m in PERCENT_OFF.findall(s):
                 pct = int(m[0] or m[1])
+                if re.search(rf"\b{pct}\s?(%|percent)", proven) and not re.search(r"\b(off|discount|price|pay|cost)\b", s, re.I):
+                    continue  # a measured result, such as a 42% reduction in review time
                 approved = self.op.approved_discounts(a.get("lead_id") or self.op.lead_of(a.get("person_id")))
                 asking = re.search(r"\b(ask|asked|asking|request|requested)\b", s, re.I) and not re.search(r"\b(approved|agreed|granted|give|get|offer|apply|applied|confirmed)\b", s, re.I)
                 if pct not in approved and not NEGATION.search(s) and not asking:

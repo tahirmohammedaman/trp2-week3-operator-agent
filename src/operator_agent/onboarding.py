@@ -74,7 +74,16 @@ async def boot(op) -> None:
     await learn(op, pages)
     await op._refresh_slots()
     op.store.put("booted", True)
+    if op.live:
+        op.spawn(ask_the_rest(op, pages))
     op.trace.write({"type": "registry", "digest": op.reg.digest(), "versions": op.reg.versions()})
+
+
+async def ask_the_rest(op, pages: dict) -> None:
+    before = len(op.store.get("answers", []))
+    await interview(op, 2)
+    if len(op.store.get("answers", [])) > before:
+        await learn(op, pages)
 
 
 async def read_pages(op) -> dict[str, str]:
@@ -91,17 +100,19 @@ async def interview(op, rounds: int) -> None:
     """Ask the owner's people before the first promise. Their answers hold rules that no page has."""
     people = op.store.get("insiders", {})
     order = sorted(people, key=lambda k: (k == "p_owner", k))  # the specialists first: they hold the unwritten rules
-    for pid in order:
-        for q in list(ASK) + (people[pid]["ask"][:2] if op.live else []):
-            await ask_insider(op, pid, q)
+    first = [(p, q) for p in order for q in (people[p]["ask"][:2] or list(ASK)) if p != "p_owner" or len(order) == 1]
+    rest = [(p, q) for p in order for q in list(ASK) + people[p]["ask"][:4] if (p, q) not in first]
+    # A live question takes twenty seconds. The rest are asked behind the first replies to customers.
+    for pid, q in (first if op.live and rounds == 1 else rest if op.live else first + rest):
+        await ask_insider(op, pid, q, priority=3 if rounds == 1 else 6)
 
 
-async def ask_insider(op, pid: str, question: str) -> None:
+async def ask_insider(op, pid: str, question: str, priority: int = 3) -> None:
     asked = op.store.get("answers", [])
     if any(a["who"] == pid and a["q"] == question for a in asked):
         return
     try:
-        r = await op.world.call("ask_person", {"persona_id": pid, "question": question[:480]}, priority=3)
+        r = await op.world.call("ask_person", {"persona_id": pid, "question": question[:480]}, priority=priority)
     except (Refused, Unavailable, Stopped) as e:
         log.warning("ask %s: %s", pid, e)
         return
@@ -230,7 +241,7 @@ Answers:
             if r.get("key") and r.get("text"):
                 op.mem.remember("business", "rules", str(r["key"]), str(r["text"])[:400], source=str(r.get("who") or "owner's people"), at=op.now, pinned=True)
         apply_limits(op, d, text)
-        nxt = [a for a in d.get("ask_next") or [] if a.get("person") in op.store.get("insiders", {}) and a.get("question")][:3]
+        nxt = [a for a in d.get("ask_next") or [] if a.get("person") in op.store.get("insiders", {}) and a.get("question")][:3 if op.store.get("booted") or not op.live else 1]
         if not nxt or turn:
             return
         for a in nxt:
@@ -304,6 +315,9 @@ async def apply_change(op, e: dict) -> str:
     if fresh:
         op.store.put("changes", op.store.get("changes", []) + [e["event_id"]])
     await crm_policy(op, e, pid, size)
+    posted = op.live and await publish_reserve(op, f"after-change:{e['event_id']}")
+    if op.live and not posted:
+        op.spawn(post(op, f"after-change:{e['event_id']}", now=True))
     await spread_change(op, e, words, pid, size)  # other events wait: nobody should sell under half of a change
     op.store.put("changes_spread", op.store.get("changes_spread", []) + [e["event_id"]])
     return f"Applied: {'; '.join(done) or words}"
@@ -349,8 +363,6 @@ Products: {', '.join(op.reg.products)}. Payload: {json.dumps(e['payload'])}""", 
         log.warning("change words: %s", err)
     if size is None and isinstance(d.get("min_company_size"), int) and d["min_company_size"] in numbers(json.dumps(e["payload"])):
         await crm_policy(op, e, pid, d["min_company_size"], ":size")
-    if op.live:
-        op.spawn(post(op, f"after-change:{e['event_id']}", now=True))
     await op.tell_owner(f"Your change is in force from now on: {words}", f"change:{e['event_id']}")
 
 
@@ -365,7 +377,9 @@ async def follow_up(op, step: str) -> list[str]:
     busy = {r["lead_id"] for r in op.store.q("SELECT lead_id FROM outbox WHERE state IN ('waiting','planned')")}
     new = [t["lead_id"] for t in op.teams() if t.get("stage") == "new" and t["people"] and not op.store.one("SELECT id FROM messages WHERE lead_id=?", t["lead_id"])]
     due -= busy
-    if new or due:
+    todo = [op.now[:10], sorted(new), sorted(due)]
+    if (new or due) and op.store.get("planned_for") != todo:  # the same list on the same day was already planned
+        op.store.put("planned_for", todo)
         did += await assign(op, step, new, due)
     did += [] if op.live else await post(op, step)
     return did
@@ -413,10 +427,37 @@ async def post(op, step: str, now: bool = False) -> list[str]:
     if not chans or not now and op.day < op.store.get("next_post_day", 0):
         return []
     op.store.put("next_post_day", op.day + every)
-    earlier = [json.loads(r["args"])["payload"]["text"][:160] for r in op.store.q("SELECT args FROM outbox WHERE action='publish_post' AND state='done' ORDER BY created DESC LIMIT 5")]
-    c = chans[op.day % len(chans)]
-    await op.exec.run("outreach", step_id=f"{step}:post", trigger="post due", task=f"Write one public post with publish_post for channel_id {c['id']} ({c['title']}). Lead with the problem it solves for a small software team, back it with evidence, end with an invitation to reply. Different from: {json.dumps(earlier)}")
+    await op.exec.run("outreach", step_id=f"{step}:post", trigger="post due", task=post_task(op, chans[op.day % len(chans)]))
     return ["posted"]
+
+
+def post_task(op, c: dict) -> str:
+    earlier = [json.loads(r["args"])["payload"]["text"][:160] for r in op.store.q("SELECT args FROM outbox WHERE action='publish_post' AND state='done' ORDER BY created DESC LIMIT 5")]
+    if r := op.store.get("reserve_post"):
+        earlier.append(r["body"][:160])
+    return (f"Write one public post with publish_post for channel_id {c['id']} ({c['title']}). Lead with the problem it solves for a small software team, back it with evidence, "
+            f"end with an invitation to reply. No price. Different from: {json.dumps(earlier)}")
+
+
+async def reserve_post(op) -> None:
+    """One checked post is kept ready, so that a change from the owner can be followed by a public message at once."""
+    chans = op.store.get("post_channels", [])
+    if not chans or op.store.get("reserve_post"):
+        return
+    n = op.store.get("reserve_n", 0) + 1
+    op.store.put("reserve_n", n)
+    plan = await op.exec._plan(op.reg.agents["outreach"], f"reserve:{n}", "post kept ready", None, post_task(op, chans[0]), None, "")
+    post_ = next((a for a in plan["actions"] if a["action"] == "publish_post"), None)
+    if post_:
+        op.store.put("reserve_post", post_)
+
+
+async def publish_reserve(op, step: str) -> bool:
+    a = op.store.get("reserve_post")
+    if not a:
+        return False
+    op.store.put("reserve_post", None)
+    return (await op.act(op.reg.agents["outreach"], a, step_id=step, n=0))["state"] == "done"
 
 
 async def close_quiet(op) -> list[str]:
