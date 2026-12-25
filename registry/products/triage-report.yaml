@@ -13,6 +13,7 @@ limits:
   - It recommends. It does not build or change anything.
   - No more than 40 tickets in one report. Names and personal data must be removed before the export is sent.
 limit_terms: [certified, guarantee, hipaa, soc 2]
+order_approval: act
 delivery_channel: {kind: factory-contract-v1, submit: submit_order, status: order_status}
 capacity: {starts_per_week: 3, closed_weeks: [], lead_time: Two working days}
 objections:

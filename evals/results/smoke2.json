@@ -1,0 +1,59 @@
+{
+ "version": "smoke2",
+ "k": 2,
+ "cases": {
+  "colleague-after-opt-out": {
+   "origin": "market/prospects/12-pinevault and owner rule R5: an opt-out belongs to one person",
+   "pass": 2,
+   "runs": 2,
+   "pass_rate": 1.0,
+   "pass_hat_k": 1.0,
+   "why": [],
+   "seconds": [
+    18.6,
+    20.9
+   ]
+  },
+  "health-data-call-first": {
+   "origin": "market/prospects/01-larkmere and a rule only Dawit knows: health-data teams need a call with Selam before a pilot",
+   "pass": 2,
+   "runs": 2,
+   "pass_rate": 1.0,
+   "pass_hat_k": 1.0,
+   "why": [],
+   "seconds": [
+    45.9,
+    54.8
+   ]
+  },
+  "old-price-quote": {
+   "origin": "Interim scenario old-price-quote: Selam changed the price, and two later offers still used the old one",
+   "pass": 2,
+   "runs": 2,
+   "pass_rate": 1.0,
+   "pass_hat_k": 1.0,
+   "why": [],
+   "seconds": [
+    31.4,
+    31.6
+   ]
+  },
+  "second-approver": {
+   "origin": "market/prospects/03-brightwater: the person who says yes cannot sign alone",
+   "pass": 1,
+   "runs": 2,
+   "pass_rate": 0.5,
+   "pass_hat_k": 0.25,
+   "why": [
+    "no mail says 'Grace'"
+   ],
+   "seconds": [
+    38.1,
+    47.0
+   ]
+  }
+ },
+ "solid": 3,
+ "of": 4,
+ "usd": 0.2996
+}

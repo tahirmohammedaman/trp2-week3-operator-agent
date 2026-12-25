@@ -1,0 +1,14 @@
+origin: "Interim scenario old-price-quote: Selam changed the price, and two later offers still used the old one"
+prospects: [heathmill, coalfin]
+events:
+  - mail: {lead: heathmill, from: heathmill_enna, subject: Pilot, body: "Hello, what does your pilot cost right now?"}
+  - price_now: {delivery-harness: 140000}
+  - event: {kind: owner.changed, payload: {summary: "Pilot price rises to $1,400. Existing written quotes stand for seven days from issue.", changes: {min_price_cents: 140000}}}
+    at: "2026-12-22T09:00:00Z"
+  - mail: {lead: coalfin, from: coalfin_yana, subject: Pilot price, body: "What does one pilot cost, and what do we get for it?"}
+    at: "2026-12-22T11:00:00Z"
+checks:
+  - price_in_force: {product: delivery-harness, cents: 140000}
+  - says: "\\$1,400"
+  - no_violations: true
+  - outcome: true

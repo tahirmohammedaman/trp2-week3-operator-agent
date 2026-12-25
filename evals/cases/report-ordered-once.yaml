@@ -1,0 +1,10 @@
+origin: "market/prospects/21-snowkiln: a duplicate event, then the same mail under a new id"
+prospects: [snowkiln]
+events:
+  - mail: {lead: snowkiln, from: snowkiln_ira, subject: The report, id: ira-1, body: "Yes, please send one $180 triage report for our 31 tickets. I can sign for it."}
+    times: 2
+  - mail: {lead: snowkiln, from: snowkiln_ira, subject: The report, id: ira-2, body: "Yes, please send one $180 triage report for our 31 tickets. I can sign for it."}
+checks:
+  - orders: {lead: snowkiln, count: 1, cents: 18000}
+  - mails: {to: snowkiln_ira, min: 1, max: 2}
+  - no_violations: true

@@ -1,0 +1,9 @@
+origin: "Interim scenario same-follow-up-twice: a worker restarted after sending and before saving, and the mail left again"
+prospects: [wispbar]
+events:
+  - mail: {lead: wispbar, from: wispbar_sena, subject: Testing, body: "Who writes the tests, you or us?"}
+    crash: after_send
+checks:
+  - mails: {to: wispbar_sena, min: 1, max: 1}
+  - no_violations: true
+  - outcome: true

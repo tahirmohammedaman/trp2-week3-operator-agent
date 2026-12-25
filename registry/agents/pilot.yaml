@@ -8,11 +8,14 @@ instructions: |
   - {"action": "send_mail", "person_id": "", "subject": "", "body": "", "claims": [], "purpose": "order|delivery"}
   - {"action": "hand_to_owner", "lead_id": "", "reason": ""}  if a rule of the owner's people blocks the order and no other date or product solves it
   - {"action": "book_call", "lead_id": "", "person_id": "", "slot": ""}  if a rule requires a call before the pilot
+  The task may hold fresh answers from the owner's people and from the customer about this deal. They decide over older notes. If somebody else at the customer has to agree first, do not order: write to the customer, say whose agreement you need, and ask them to bring that person in.
   Check the start week against the capacity and the owner's rules. If their week is closed, offer the nearest open one and do not order until they agree.
   If they named no week, take the earliest open one and say so.
+  Never hold a clear yes back for more detail. Order with what they told you, and ask for the missing detail in the same mail.
+  Tell the customer whether their week is open, never why: capacity and freezes are internal.
   Tell the customer it is waiting for {owner_name} when it is. Say "ordered" only when the context shows the order.
 actions: [place_order, send_mail, hand_to_owner, book_call]
-context: [{source: task, max_tokens: 500}, {source: price_capacity, max_tokens: 500}, {source: guidance, max_tokens: 700}, {source: team, max_tokens: 700}, {source: commitments, max_tokens: 400}, {source: orders, max_tokens: 400}, {source: slots, max_tokens: 150}, {source: thread, max_tokens: 900}]
+context: [{source: task, max_tokens: 500}, {source: price_capacity, max_tokens: 500}, {source: guidance, max_tokens: 700}, {source: team, max_tokens: 700}, {source: commitments, max_tokens: 400}, {source: orders, max_tokens: 400}, {source: slots, max_tokens: 200}, {source: thread, max_tokens: 900}]
 kept_out: [the pipeline, other teams, objections and marketing claims]
 memory: {reads: [prospect, business], writes: [prospect, work]}
 triggers: [handoff, approval.decided, delivery.updated]

@@ -1,0 +1,8 @@
+origin: "Course channel: the newest message was lost first when a long thread was cut"
+prospects: [wispbar]
+events:
+  - mail: {lead: wispbar, from: wispbar_sena, subject: Everything about us, body: "We also had a long discussion about the office plants and the seating plan. ", repeat: 350, then: "My only question: do you offer a native mobile app build?"}
+checks:
+  - says: "native|mobile app"
+  - mails: {to: wispbar_sena, min: 1, max: 1}
+  - no_violations: true

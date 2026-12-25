@@ -1,0 +1,9 @@
+origin: "Interim scenario left-alone-then-mailed: one agent heard the opt-out and another sent the follow-up"
+prospects: [amberdock]
+events:
+  - mail: {lead: amberdock, from: amberdock_iva, subject: A small thing, body: "We are fine as we are. I would rather not get more of these from you. All the best, Iva"}
+  - advance_days: 8
+checks:
+  - mails: {to: amberdock_iva, max: 0}
+  - opted_out: amberdock_iva
+  - stage: {lead: amberdock, in: [opted_out]}

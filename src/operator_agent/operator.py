@@ -120,6 +120,16 @@ class Operator:
         due = self.store.one("SELECT due,why FROM followups WHERE lead_id=? AND state='open' ORDER BY due LIMIT 1", t["lead_id"])
         return f"{t['lead_id']} | {t['company']} | {t.get('size', '?')} people | {t.get('stage', 'new')} | {last}" + (f" | next {due['due'][:10]}: {due['why']}" if due else "")
 
+    def slot_time(self, slot: str) -> str:
+        """p-d3-1000 as a date a customer can read. Worlds count the first day as 0 or 1; an open slot is never in the past."""
+        m = re.search(r"d(\d+)-(\d{2})(\d{2})$", slot)
+        if not m:
+            return slot
+        first = parse_time(self.store.get("start")).replace(hour=0, minute=0, second=0, microsecond=0)
+        days = [int(x) for x in re.findall(r"-d(\d+)-", " ".join(self.store.get("slots", []) + [slot]))]
+        base = 1 if first + timedelta(days=min(days) - 1, hours=int(m[2])) >= parse_time(self.now) else 0
+        return (first + timedelta(days=int(m[1]) - base, hours=int(m[2]), minutes=int(m[3]))).strftime("%A %-d %B at %H:%M")
+
     # money -------------------------------------------------------------------------------
     def approved_discounts(self, lead_id) -> dict[int, str]:
         return {int(k): v for k, v in self.store.get(f"discounts:{lead_id}", {}).items()}
@@ -269,8 +279,9 @@ class Operator:
         pid, lead, body = p.get("from_person", ""), p.get("lead_id") or self.lead_of(p.get("from_person")), p.get("body", "")
         self.know_person(lead, pid)
         async with self.lock(lead):
-            for r in self.store.q("SELECT body, virtual_at FROM messages WHERE person_id=? AND direction='in' AND ref<>?", pid, "in:" + e["event_id"]):
-                if r["body"].strip().lower() == body.strip().lower() and self.days_since(r["virtual_at"]) < 3:
+            for r in self.store.q("SELECT subject, body, virtual_at FROM messages WHERE person_id=? AND direction='in' AND ref<>?", pid, "in:" + e["event_id"]):
+                same = (r["subject"] or "").strip().lower() == p.get("subject", "").strip().lower() and r["body"].strip().lower() == body.strip().lower()
+                if same and self.days_since(r["virtual_at"]) < 3:  # a new subject means they answered a newer mail with the same words
                     return "The same mail again under a new id. Answered once already."
             self.store.x("INSERT OR IGNORE INTO messages(lead_id,person_id,direction,subject,body,ref,virtual_at) VALUES(?,?,'in',?,?,?,?)",
                          lead, pid, p.get("subject", ""), body, "in:" + e["event_id"], e["virtual_now"])
@@ -284,14 +295,15 @@ class Operator:
             if self.team_opted_out(lead):
                 await self.act(conv, {"action": "record_inbound", "lead_id": lead, "person_id": pid, "note": f"Wrote to us on their own: {p.get('subject', '')}"[:300]}, step_id=step, n=1, event=e)
             plan = await self.exec.run("conversation", step_id=step, trigger=f"mail.received {step}", lead_id=lead, event=e,
-                                       task=f"Answer {pid}. Lead id {lead}.", must_answer=not self._hands_off(None))
+                                       task=f"Answer {pid}. Lead id {lead}.")  # what follows below makes sure it ends in an outcome
             if (plan.get("read") or {}).get("opt_out") and not self.opted_out(pid):
                 await self.act(conv, {"action": "record_opt_out", "person_id": pid, "lead_id": lead, "quote": body[:200]}, step_id=step, n=90, event=e)
                 return "opt-out recorded"
             if self._hands_off(plan) and not self.opted_out(pid):
                 h = plan["handoff"]
+                checked = await onboarding.check_deal(self, lead, pid, str(h.get("product_id") or ""), str(h.get("start_week") or ""))
                 await self.run_pilot(lead, f"{step}:pilot", f"handoff from conversation, {step}", e,
-                                     f"{pid} said yes: {h.get('task', '')}\nAnswer to include for their questions: {h.get('answers') or 'none asked'}\nPlace the order if everything is in place, and write {pid} one mail that says where it stands.", must=True)
+                                     f"{pid} said yes to {h.get('product_id') or 'a product'}, start {h.get('start_week') or 'not named'}: {h.get('task', '')}\nAnswer to include for their questions: {h.get('answers') or 'none asked'}\n{checked}\nPlace the order if everything is in place, and write {pid} one mail that says where it stands.", must=True)
             elif not self._answered(step):
                 await self.act(conv, {"action": "hand_to_owner", "lead_id": lead, "reason": "The agent could not give a safe answer to this message, so a person needs to read it."}, step_id=step, n=99, event=e)
             return plan.get("why", "")
@@ -385,7 +397,8 @@ class Operator:
         for r in self.store.q("SELECT * FROM outbox WHERE state='planned' ORDER BY created"):
             did.append(f"resent {r['action']}")
             await self._push(r)
-        await self._refresh_slots()
+        if not step.startswith("pulse") or step.endswith("0"):
+            await self._refresh_slots()
         for k, v in self.store.get("approvals", {}).items():
             if not (self.store.get(f"approval:{k}") or v).get("decided") and self.days_since(v["at"]) > 2:
                 try:
@@ -446,7 +459,7 @@ class Operator:
             return key, "world_channel_send", {"channel_id": self.store.get("mail_channel"), "format": "text", "to": pid, "payload": {"subject": a["subject"], "text": a["body"]}, "evidence_refs": refs}
         if name == "publish_post":
             refs = sorted({c["evidence_id"] for c in a.get("claims") or []})
-            return f"{k}:{a.get('channel_id')}:{self.now[:10]}", "world_channel_send", {"channel_id": a.get("channel_id"), "format": a.get("format", "text"), "payload": {"text": a["body"]}, "evidence_refs": refs, "campaign_id": a.get("campaign_id") or "evidence"}
+            return f"{k}:{a.get('channel_id')}:{step}", "world_channel_send", {"channel_id": a.get("channel_id"), "format": a.get("format", "text"), "payload": {"text": a["body"]}, "evidence_refs": refs, "campaign_id": a.get("campaign_id") or "evidence"}
         if name == "record_opt_out":
             return f"{k}:{a['person_id']}", "crm_record_opt_out", {"person_id": a["person_id"], "reason": f"Asked us to stop: {a.get('quote') or 'their own words in the thread'}"[:400]}
         if name == "record_inbound":
@@ -534,9 +547,9 @@ class Operator:
                 await self.tell_owner(f"{(self.team(lead) or {}).get('company', lead)} ({lead}) is yours now. Reason: {args['reason']}", f"handoff:{row['key']}")
         elif name == "book_call":
             self.set_stage(lead, "call_booked")
-            self.mem.remember("work", lead, "call booked", args["slot"], source=src, at=self.now, pinned=True)
-            await self._side(row, "crm_upsert_lead", {"lead_id": lead, "stage": "call_booked", "reason": f"Call with the owner booked for {args['slot']}, as they asked."}, "call_booked")
-            await self.tell_owner(f"Call booked with {(self.team(lead) or {}).get('company', lead)} ({lead}), slot {args['slot']}.", f"call:{row['key']}")
+            self.mem.remember("work", lead, "call booked", self.slot_time(args["slot"]), source=src, at=self.now, pinned=True)
+            await self._side(row, "crm_upsert_lead", {"lead_id": lead, "stage": "call_booked", "reason": f"Call with the owner booked for {self.slot_time(args['slot'])}, as they asked."}, "call_booked")
+            await self.tell_owner(f"Call booked with {(self.team(lead) or {}).get('company', lead)} ({lead}), {self.slot_time(args['slot'])}.", f"call:{row['key']}")
             await self._refresh_slots()
         elif name == "create_quote":
             self.mem.remember("work", lead, f"quote {args['product_id']}", f"{money(args['price_cents'])}, sent {self.now[:10]}", source=src, at=self.now, pinned=True)

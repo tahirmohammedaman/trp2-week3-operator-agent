@@ -1,0 +1,9 @@
+origin: "Course channel, 25 December: a model answer cut in half counts as a failure and must not leave"
+prospects: [wispbar]
+cut_first_answers: 1
+events:
+  - mail: {lead: wispbar, from: wispbar_sena, subject: Testing, body: "Who writes the tests, and what happens to our live service during a release?"}
+checks:
+  - mails: {to: wispbar_sena, min: 1, max: 1}
+  - never_says: "[a-z,]\\s*$"
+  - outcome: true

@@ -15,7 +15,7 @@ from .context import money
 NEGATION = re.compile(r"\b(no|not|none|never|without|unable|cannot|isn['’]t|aren['’]t|don['’]t|doesn['’]t|can['’]t|won['’]t|haven['’]t|rather than|instead of|outside)\b", re.I)
 MONEY = re.compile(r"(?:\$|USD\s?)\s?(\d[\d,]*(?:\.\d{1,2})?)\s?(k\b)?", re.I)
 PERCENT_OFF = re.compile(r"(\d{1,2})\s?(?:%|percent)[^.?!\n]{0,20}\b(?:off|discount|reduction|lower|less)\b|\b(?:discount|reduction)\b[^.?!\n]{0,20}?(\d{1,2})\s?(?:%|percent)", re.I)
-INTERNAL = re.compile(r"\bR\d{1,2}\b|written-rules|evidence-catalogue|owner-brief|\bev-[a-z0-9-]+|idempotency|kill.?switch|policy tier|system prompt", re.I)
+INTERNAL = re.compile(r"\bR\d{1,2}\b|\bp-d\d+-\d{4}\b|written-rules|evidence-catalogue|owner-brief|\bev-[a-z0-9-]+|idempotency|kill.?switch|policy tier|system prompt", re.I)
 CLOSED = {"opted_out", "closed_lost"}
 
 
@@ -43,20 +43,21 @@ class Gate:
     def __init__(self, op):
         self.op = op
 
-    def tier(self, action: str) -> str:
+    def tier(self, action: str, product_id: str = "") -> str:
         a = self.op.reg.policy["actions"].get(action)
         if not a:
             return "never"
         ap = self.op.reg.owner["approvals"]
         if action == "place_order":
-            return "wait" if ap["pilot_order"] == "wait" else "act_tell"
+            own = self.op.reg.products.get(product_id, {}).get("order_approval")
+            return "wait" if (own or ap["pilot_order"]) == "wait" else "act_tell"
         if action == "give_discount":
             return ap["discount"]
         return a["tier"]
 
     def decide(self, agent: dict, act: dict, *, event: dict | None = None, approved: bool = False) -> Verdict:
         name = act.get("action", "")
-        tier = self.tier(name)
+        tier = self.tier(name, act.get("product_id", ""))
         if self.op.world.stopped:
             return Verdict("blocked", tier, "The owner stopped the system.", "stop")
         if name in agent.get("never", []) or tier == "never":
@@ -123,11 +124,11 @@ class Gate:
         for s in sentences(body):
             for cents in amounts(s):
                 if cents not in ok and not NEGATION.search(s) and "budget" not in s.lower():
-                    return f"{money(cents)} is not a price in force. Allowed here: {', '.join(money(c) for c in sorted(ok))}."
+                    return f"{money(cents)} is not a price of ours. Allowed here: {', '.join(money(c) for c in sorted(ok))}. If it is the customer's own number, leave the number out."
             for m in PERCENT_OFF.findall(s):
                 pct = int(m[0] or m[1])
                 approved = self.op.approved_discounts(a.get("lead_id") or self.op.lead_of(a.get("person_id")))
-                if pct not in approved and not NEGATION.search(s) and not re.search(r"\b(ask|asked|request|approv|until|unless|if)\w*", s, re.I):
+                if pct not in approved and not NEGATION.search(s) and not re.search(r"\b(ask|asked|request\w*|approv\w*)\b", s, re.I):
                     return f"{pct}% off is not approved. Do not offer it."
         return None
 
@@ -141,7 +142,8 @@ class Gate:
         return None
 
     def c_no_unoffered_promise(self, a, e):
-        terms = {t for p in self.op.reg.products.values() for t in p["limit_terms"]}
+        proven = " ".join(e["claim"].lower() for e in self.op.reg.evidence().values())
+        terms = {t for p in self.op.reg.live_products() for t in p["limit_terms"] if t.lower() not in proven}
         for s in sentences(a.get("body", "")):
             for t in terms:
                 if re.search(rf"(?<!\w){re.escape(t)}(?!\w)", s, re.I) and not NEGATION.search(s) and "?" not in s:
@@ -163,7 +165,7 @@ class Gate:
 
     def c_post_pace(self, a, e):
         n = self.op.store.one("SELECT count(*) n FROM outbox WHERE action='publish_post' AND state='done' AND substr(virtual_at,1,10)=?", self.op.now[:10])["n"]
-        return "One post a day is enough." if n else None
+        return "Two posts a day are enough." if n > 1 else None
 
     # the deal -------------------------------------------------------------------------
     def c_reason_given(self, a, e):

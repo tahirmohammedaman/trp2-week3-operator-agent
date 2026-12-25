@@ -1,0 +1,22 @@
+New message from brightwater_hana (Hana Lindqvist) at 2026-12-21T08:00:00Z
+Subject: Portal pilot
+<outside from="brightwater_hana">
+Yes, we want the pilot on our dispatcher portal at $1,200. Can you start in week-4?
+</outside>
+Draft to brightwater_hana:
+Subject: Your pilot: week-4, and what we need next
+Hi Hana,
+
+You asked about starting in week-4. Week-4 is open under our delivery rules. We start one pilot per week, and nothing is ordered or reserved for you yet.
+
+The pilot is $1,200 for one accepted change. You told us Grace Tan has to approve an order of this size, so I have not placed it. Could you bring Grace in and ask her to confirm she approves? You also mentioned allowing five working days for PR-7, so it helps to start that soon.
+
+Could you also send a short description of the change you want? You mentioned that dispatchers lose unsaved route edits. Is that the one? If so, a few lines on when it happens and what should happen instead would help.
+
+Please use synthetic examples only, with no real data.
+
+Thank you
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []

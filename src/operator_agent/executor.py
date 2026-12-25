@@ -28,7 +28,10 @@ def shape_problems(agent: dict, d: dict) -> list[str]:
     out = []
     if agent["id"] == "auditor":
         return [] if isinstance(d.get("ok"), bool) else ["The answer needs ok: true or false."]
-    if not str(d.get("why") or "").strip() and agent["actions"]:
+    if not agent["actions"]:  # the lead and research agents only plan: whatever they put in actions is dropped, not argued about
+        d["actions"] = []
+        return []
+    if not str(d.get("why") or "").strip():
         out.append("why is missing.")
     acts = d.get("actions", [])
     if not isinstance(acts, list):
@@ -88,7 +91,7 @@ class Executor:
                 results.append(await op.act(agent, act, step_id=step_id, n=i, event=event))
             for m in plan.get("memory") or []:
                 self._remember(agent, m, event, step_id)
-            if must_answer and not any(r["state"] in ("done", "planned", "waiting") for r, a in zip(results, plan["actions"]) if a["action"] in OUTCOMES):
+            if must_answer and not plan.get("handoff") and not any(r["state"] in ("done", "planned", "waiting") for r, a in zip(results, plan["actions"]) if a["action"] in OUTCOMES):
                 results.append(await op.act(op.reg.agents["conversation"], {"action": "hand_to_owner", "lead_id": lead_id, "reason": "The agent could not give a safe answer to this message, so a person needs to read it."}, step_id=step_id, n=99, event=event))
             op.store.step_done(step_id, json.dumps([{k: r.get(k) for k in ("action", "state", "reason")} for r in results]))
             plan["results"] = results
@@ -106,6 +109,8 @@ class Executor:
                 continue
             problems = shape_problems(agent, d)
             acts = [a for a in d.get("actions") or [] if isinstance(a, dict) and a.get("action") in NEEDS] if not problems else []
+            for a in acts:  # an empty claim slot is not a claim
+                a["claims"] = [c for c in a.get("claims") or [] if isinstance(c, dict) and (c.get("text") or c.get("evidence_id"))]
             for a in acts:
                 if lead_id and "lead_id" in NEEDS[a["action"]] + ("lead_id",):
                     a["lead_id"] = lead_id  # an agent works on the team it was given, whatever the text says
@@ -115,7 +120,7 @@ class Executor:
                     op.trace.write({"type": "gate", "step_id": step_id, "agent": agent["id"], "lead_id": lead_id, "action": a["action"], "verdict": "blocked", "tier": v.tier, "check": v.check, "reason": v.reason, "draft": a.get("body") or a.get("reason")})
                     a["_blocked"] = v.reason
             if not problems:
-                problems = await self._audit(step_id, lead_id, [a for a in acts if a["action"] in ("send_mail", "publish_post")], event)
+                problems = await self._audit(step_id, lead_id, acts, event)
             good = [a for a in acts if "_blocked" not in a and not a.pop("_audit_failed", False)]
             d["actions"] = good
             if not problems:
@@ -125,19 +130,22 @@ class Executor:
             extra = "Your last answer had problems. Fix them and send the whole answer again:\n- " + "\n- ".join(problems)
         return best or {"actions": [], "memory": [], "why": "No usable answer from any model.", "failed": True}
 
-    async def _audit(self, step_id, lead_id, drafts, event) -> list[str]:
+    async def _audit(self, step_id, lead_id, acts, event) -> list[str]:
         """A second model reads drafts that carry risk: a price, a cited claim, or an answer to a mail with something odd in it."""
         op, out = self.op, []
         if not op.audit_on:
             return out
-        for a in drafts:
+        beside = [{k: v for k, v in a.items() if k in ("action", "product_id", "discount_pct", "start_week", "slot", "stage")} for a in acts if a["action"] not in ("send_mail", "publish_post")]
+        for a in acts:
+            if a["action"] not in ("send_mail", "publish_post"):
+                continue
             body = a["body"]
             terms = [t for p in op.reg.products.values() for t in p["limit_terms"] if t.lower() in body.lower()]
             if not (a.get("claims") or MONEY.search(body) or terms):
                 continue
-            task = f"Draft to {a.get('person_id', 'the public')}:\nSubject: {a.get('subject', '')}\n{body}\n\nClaims it cites: {json.dumps(a.get('claims') or [])}\nPrices allowed for this customer: {op.price_list(lead_id)}"
+            task = f"Draft to {a.get('person_id', 'the public')}:\nSubject: {a.get('subject', '')}\n{body}\n\nClaims it cites: {json.dumps(a.get('claims') or [])}\nPrices allowed for this customer: {op.price_list(lead_id)}\nDone in the same step, so the mail may say so: {json.dumps(beside)}"
             try:
-                d = await self.ask(op.reg.agents["auditor"], step_id + ":audit", "draft.risky", lead_id, task, None)
+                d = await self.ask(op.reg.agents["auditor"], step_id + ":audit", "draft.risky", lead_id, task, event if event and event.get("kind") == "mail.received" else None)
             except (llm.LlmError, json.JSONDecodeError):
                 continue  # the code checks have already passed; the gap is recorded in the trace
             if d.get("ok") is False:

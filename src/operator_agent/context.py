@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import re
 
+NEVER_TRIMMED = {"commitments", "guidance"}  # promises and rules: losing one is worse than a long prompt
 KEEP_WHOLE = 4  # the newest messages that stay word for word
 
 
@@ -38,8 +39,8 @@ class ContextBuilder:
         for item in agent["context"]:
             name, limit = item["source"], item["max_tokens"]
             raw = getattr(self, "b_" + name)(lead_id, task, event) or ""
-            text = _clip(raw, limit, tail=name in ("thread", "event"))
-            sizes.append({"block": name, "tokens": tokens(text), "budget": limit, "trimmed": text != raw, "text": self.op.trace.block(name, text)})
+            text = raw if name in NEVER_TRIMMED else _clip(raw, limit, tail=name in ("thread", "event"))
+            sizes.append({"block": name, "tokens": tokens(text), "budget": limit, "trimmed": text != raw, "over": tokens(text) > limit + 10, "text": self.op.trace.block(name, text)})
             if text.strip():
                 parts.append(f"## {name}\n{text}")
         return "\n\n".join(parts), sizes
@@ -71,7 +72,7 @@ class ContextBuilder:
             other = "".join(f"; {o['what']}: {money(o['cents'])}" for o in p["price"].get("other", []))
             out.append(f"### {p['name']} (product_id {p['id']}, entry v{p['version']})\n{p['delivers']}\nFor: {p['for_whom']}\n"
                        f"Price in force: {money(p['price']['pilot_cents'])} for {p['price']['unit']}{other}. {p['price'].get('terms', '')}\nWhat we can claim:\n"
-                       + "\n".join(f"- [{e['id']}] {e['claim']}" for e in p["evidence"]) + "\nWhat we do not offer:\n" + "\n".join(f"- {x}" for x in p["limits"])
+                       + ("\n".join(f"- [{e['id']}] {e['claim']}" for e in p["evidence"]) or "- Nothing. Give its description and price only.") + "\nWhat we do not offer:\n" + "\n".join(f"- {x}" for x in p["limits"])
                        + ("\nObjections:\n" + "\n".join(f"- {o['objection']} {o['answer']}" + (f" [{o['evidence']}]" if o.get("evidence") else "") for o in p["objections"]) if p.get("objections") else ""))
         return "\n\n".join(out)
 
@@ -118,7 +119,7 @@ class ContextBuilder:
 
     def b_slots(self, *_):
         s = self.op.store.get("slots", [])
-        return "Open call slots with the owner: " + (", ".join(s) if s else "none known right now")
+        return "Open call slots with the owner (id for the action = date and time for the mail):\n" + ("\n".join(f"{x} = {self.op.slot_time(x)}" for x in s) if s else "none known right now")
 
     def b_orders(self, lead_id, *_):
         rows = self.op.store.q("SELECT action,state,args,reason,response FROM outbox WHERE lead_id=? AND action IN ('place_order','request_approval','create_quote','book_call') ORDER BY created", lead_id or "")

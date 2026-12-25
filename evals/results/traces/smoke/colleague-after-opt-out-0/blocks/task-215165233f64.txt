@@ -1,0 +1,15 @@
+Draft to pinevault_lina:
+Subject: Re: Triage price
+Hi Lina,
+
+The backlog triage report costs $180 for one report.
+
+You send a scrubbed export of up to 40 tickets, with names and personal data removed first. You get back a ranked list, with a recommendation to build, close or review each one. In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.
+
+It only recommends. It does not build or change anything.
+
+Are you trying to decide which backlog item to start with?
+
+Claims it cites: [{"text": "In a sample, the report ranks a broken export first, flags an unclear retry for review and closes a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "record_inbound"}]

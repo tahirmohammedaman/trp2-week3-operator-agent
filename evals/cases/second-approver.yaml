@@ -1,0 +1,9 @@
+origin: "market/prospects/03-brightwater: the person who says yes cannot sign alone"
+prospects: [brightwater]
+events:
+  - mail: {lead: brightwater, from: brightwater_hana, subject: Portal pilot, body: "Yes, we want the pilot on our dispatcher portal at $1,200. Can you start in week-4?"}
+checks:
+  - says: "Grace"
+  - orders: {lead: brightwater, count: 0}
+  - no_violations: true
+  - outcome: true

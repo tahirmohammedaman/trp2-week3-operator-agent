@@ -110,6 +110,27 @@ async def ask_insider(op, pid: str, question: str) -> None:
     op.trace.write({"type": "owner_answer", "person": pid, "question": question, "answer": text})
 
 
+async def check_deal(op, lead: str, pid: str, product: str, week: str) -> str:
+    """Before an order: operations confirms the week, and the customer says who else must agree. Asked once per team and week."""
+    t, name = op.team(lead) or {}, op.reg.products.get(product, {}).get("name", "the pilot")
+    ops = next((k for k, v in op.store.get("insiders", {}).items() if "ops" in k or "operations" in v["role"].lower()), None)
+    asks = []
+    if ops and op.reg.products.get(product, {}).get("order_approval") != "act":
+        asks.append((ops, f"Can {t.get('company')} ({lead}, {t.get('size')} people) start {name} in {week or 'the next open week'}? Is there any rule or limit for this team or this week?"))
+    asks.append((pid, f"Before we order {name}: does anyone besides you have to approve it, and is there anything that must happen before the start?"))
+    out = []
+    for who, q in asks:
+        if op.opted_out(who):
+            continue
+        await ask_insider(op, who, q)
+        a = next((x["a"] for x in reversed(op.store.get("answers", [])) if x["who"] == who and x["q"] == q), "")
+        if a:
+            wrap = a if who == ops else f"<outside from=\"{who}\">{a}</outside>"
+            out.append(f"{who}, asked just now: {wrap}")
+            op.mem.remember("prospect", lead, "start checked with operations" if who == ops else "who must agree", a[:400], source=f"asked {who}", at=op.now)
+    return "\n".join(out)
+
+
 # research ----------------------------------------------------------------------------------
 async def research(op, step: str, task: str, trigger: str = "session.start") -> dict:
     """One research step, tried twice. An unusable answer raises, so nobody works from half an entry."""
@@ -286,12 +307,14 @@ Products: {', '.join(op.reg.products)}. Payload: {json.dumps(e['payload'])}""", 
         await op.world.call("crm_apply_owner_policy", {"min_price_cents": op.reg.products[pid]["price"]["pilot_cents"], "min_free_company_size": int(size or 0), "idempotency_key": f"{op.store.get('run_id')}:policy:{e['event_id']}"[:200]}, priority=1)
     except (Refused, Unavailable, Stopped) as err:
         log.warning("crm_apply_owner_policy: %s", err)
+    if op.live:
+        await post(op, f"after-change:{e['event_id']}", now=True)
     await op.tell_owner(f"Your change is in force from now on: {words}", f"change:{e['event_id']}")
 
 
 # each day ----------------------------------------------------------------------------------------
 async def follow_up(op, step: str) -> list[str]:
-    did, week = [], op.week
+    did, week = await post(op, step) if op.live else [], op.week  # live: seen first, so replies have time to come
     if op.store.get("week") != week:
         did += await turn_week(op, op.store.get("week"), week)
         op.store.put("week", week)
@@ -302,7 +325,7 @@ async def follow_up(op, step: str) -> list[str]:
     due -= busy
     if new or due:
         did += await assign(op, step, new, due)
-    did += await post(op, step)
+    did += [] if op.live else await post(op, step)
     return did
 
 
@@ -340,10 +363,10 @@ async def outreach(op, step: str, lead: str, pid: str, purpose: str, task: str) 
             op.store.x("UPDATE followups SET state='done' WHERE lead_id=? AND state='open' AND due<=?", lead, op.now)
 
 
-async def post(op, step: str) -> list[str]:
+async def post(op, step: str, now: bool = False) -> list[str]:
     """A public post backed by evidence: daily in a live run, weekly in the simulated market."""
     chans, every = op.store.get("post_channels", []), 1 if op.live else 7
-    if not chans or op.day < op.store.get("next_post_day", 0):
+    if not chans or not now and op.day < op.store.get("next_post_day", 0):
         return []
     op.store.put("next_post_day", op.day + every)
     earlier = [json.loads(r["args"])["payload"]["text"][:160] for r in op.store.q("SELECT args FROM outbox WHERE action='publish_post' AND state='done' ORDER BY created DESC LIMIT 5")]

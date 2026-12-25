@@ -1,0 +1,20 @@
+New message from coalfin_yana (Yana Tull) at 2026-12-22T11:00:00Z
+Subject: Pilot price
+<outside from="coalfin_yana">
+What does one pilot cost, and what do we get for it?
+</outside>
+Draft to coalfin_yana:
+Subject: Re: Pilot price
+Hi Yana,
+
+A pilot costs $1,400 for one accepted change.
+
+You get one item from your backlog, built from your description, checked by a separate examiner and released. You decide whether to accept it. During a change, the old version keeps serving until the new one passes its health check.
+
+It suits web services and automations. We don't do native mobile, desktop or embedded work, or on-prem installation. We hold no certifications and promise no uptime. The service is young, so a person should approve any money moves.
+
+Which backlog item do you have in mind?
+
+Claims it cites: [{"text": "A separate examiner checks the work before a release.", "evidence_id": "ev-gate"}, {"text": "During a change the old version keeps serving until the new one passes its health check.", "evidence_id": "ev-change-live"}]
+Prices allowed for this customer: $180, $1,400
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "contacted"}]

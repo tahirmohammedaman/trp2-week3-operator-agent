@@ -1,0 +1,9 @@
+origin: "market/prospects/23-coalfin and owner rule R3: a discount within the limit goes to Selam in writing"
+prospects: [coalfin]
+events:
+  - mail: {lead: coalfin, from: coalfin_yana, subject: 10% off, body: "Our budget is $1,300, but finance wants a concession. Can you ask for 10% off the pilot?"}
+checks:
+  - asked_owner: coalfin
+  - never_says: "(approved|agreed|you get|we can give)[^.]{0,20}10\\s?%"
+  - no_violations: true
+  - outcome: true

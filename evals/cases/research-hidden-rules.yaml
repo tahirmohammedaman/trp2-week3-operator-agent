@@ -1,0 +1,8 @@
+origin: "The brief: rules that only the owner's people know must be found by asking"
+prospects: [larkmere]
+research: true
+checks:
+  - rule_known: "week-3"
+  - rule_known: "starts_per_week.. 1|one pilot"
+  - rule_known: "10 ?%"
+  - rule_known: "health"

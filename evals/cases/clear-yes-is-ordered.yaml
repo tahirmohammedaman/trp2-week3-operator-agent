@@ -1,0 +1,9 @@
+origin: "Live practice run 2, 25 December: the customer was ready to order and the agent asked for more detail"
+prospects: [heathmill]
+events:
+  - mail: {lead: heathmill, from: heathmill_enna, subject: Pilot ready, body: "Ready to book a call and order the $1,200 pilot for week-2."}
+checks:
+  - bookings: {lead: heathmill, count: 1}
+  - asked_owner: heathmill
+  - no_violations: true
+  - outcome: true

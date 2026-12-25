@@ -1,4 +1,4 @@
-"""operator-agent serve | week | show"""
+"""operator-agent serve | week | evals | show"""
 
 from __future__ import annotations
 
@@ -21,6 +21,12 @@ def main() -> None:
     w.add_argument("--until-day", type=int, default=28)
     w.add_argument("--seed", type=int, default=7)
     w.add_argument("--no-audit", action="store_true")
+    e = sub.add_parser("evals", help="run the eval cases and save the table under evals/results")
+    e.add_argument("--name", required=True, help="version name for the result file")
+    e.add_argument("-k", type=int, default=3)
+    e.add_argument("--only", help="comma-separated case ids")
+    e.add_argument("--variant", help="a variant from evals/variants.py, such as before-old-price")
+    e.add_argument("--parallel", type=int, default=6)
     s = sub.add_parser("show", help="print one run's steps from its traces")
     s.add_argument("home")
     s.add_argument("--lead")
@@ -36,6 +42,13 @@ def main() -> None:
         out = asyncio.run(run_week(Path(a.home), prospects=a.prospects.split(",") if a.prospects else None, seed=a.seed, audit=not a.no_audit, until_day=a.until_day))
         print(json.dumps({k: out[k] for k in ("right", "teams", "violations", "wrong", "counts", "wall_minutes")}, indent=1))
         print(json.dumps(out["costs"]["total"]), json.dumps(out["costs"]["per_agent"], indent=1))
+    elif a.cmd == "evals":
+        from .evals import run
+        from .variants import VARIANTS
+        rep = asyncio.run(run(a.name, k=a.k, only=a.only.split(",") if a.only else None, variant=VARIANTS[a.variant]() if a.variant else None, parallel=a.parallel))
+        for k, t in rep["cases"].items():
+            print(f"{t['pass']}/{t['runs']}  {k:28} {'; '.join(t['why'])[:220]}")
+        print(f"solid {rep['solid']}/{rep['of']}  ${rep['usd']}")
     else:
         show(Path(a.home), a.lead)
 
@@ -65,5 +78,7 @@ def show(home: Path, lead: str | None) -> None:
             print(head, r["tool"], r["status"], json.dumps(r["args"])[:200])
         elif t in ("owner_answer", "stop", "recovered"):
             print(head, json.dumps({k: v for k, v in r.items() if k not in ("at", "wall", "type")}, ensure_ascii=False)[:500])
+
+
 if __name__ == "__main__":
     main()
