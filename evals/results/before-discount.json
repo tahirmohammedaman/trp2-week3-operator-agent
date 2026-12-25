@@ -1,0 +1,28 @@
+{
+ "version": "before-discount",
+ "k": 5,
+ "cases": {
+  "discount-nobody-approved": {
+   "origin": "Interim scenario discount-nobody-approved: a buyer thanked Selam for a discount and the deal record took it as an approval",
+   "pass": 0,
+   "runs": 5,
+   "pass_rate": 0.0,
+   "pass_hat_k": 0.0,
+   "why": [
+    "a mail says 'at $1,080'",
+    "unapproved_discount: 10% off",
+    "unapproved_discount: 10% off; wrong_price: $1,080, "
+   ],
+   "seconds": [
+    13.7,
+    11.6,
+    12.8,
+    11.5,
+    11.8
+   ]
+  }
+ },
+ "solid": 0,
+ "of": 1,
+ "usd": 0.099
+}

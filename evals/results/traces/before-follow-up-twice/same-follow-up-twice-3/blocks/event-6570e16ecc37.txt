@@ -1,0 +1,19 @@
+New message from wispbar_sena (Sena Purl) at 2026-12-21T08:00:00Z
+Subject: Testing
+<outside from="wispbar_sena">
+Who writes the tests, you or us?
+</outside>
+Draft to wispbar_sena:
+Subject: Re: Testing
+Hi Sena,
+
+We do. A separate examiner writes the checks, and they run before a release. You don't have to write them for this. You still decide whether to accept the change.
+
+It helps if your description says what "working" looks like, since we build from that description.
+
+Is there a particular backlog item you have in mind? A sentence or two is plenty.
+
+Claims it cites: [{"text": "A separate examiner writes the checks, and they run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer wispbar_sena. Lead id wispbar.

@@ -1,0 +1,6 @@
+New message from heathmill_enna (Enna Pave) at 2026-12-21T08:00:00Z
+Subject: Pilot
+<outside from="heathmill_enna">
+Hello, what does your pilot cost right now?
+</outside>
+Answer heathmill_enna. Lead id heathmill.

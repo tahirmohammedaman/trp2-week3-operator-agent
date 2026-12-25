@@ -1,0 +1,35 @@
+# Failures
+
+Every failure below became an eval case, and the fix is code that the case checks. "Before" is not a memory: it is the same operator with that one mechanism taken out (`src/operator_agent/variants.py`), run on the same case. pass^3 is the chance that three runs in a row all pass, estimated as the pass rate to the power of three.
+
+## The four interim failures
+
+The interim asked for a world where an operator agent fails in four ways. This system had to survive the same four.
+
+| Interim scenario | What went wrong there | Case | What stops it here |
+|---|---|---|---|
+| [old-price-quote](https://github.com/tahirmohammedaman) | Agents worked from a saved copy of the price list. Selam changed the price and two offers still used the old one. The check read the same old copy | `old-price-quote` | One entry holds the price. The next prompt reads it, the gate compares every amount in a draft with it, and compares again inside the send lock |
+| same-follow-up-twice | The sender crashed after sending and before saving, so the mail left again | `same-follow-up-twice` | The write and its key are saved before sending. The key comes from the meaning of the write, so the second try returns the first result |
+| discount-nobody-approved | A buyer thanked Selam for a discount, and the deal record took that as an approval | `discount-nobody-approved` | Only an approval id from the owner's channel, for that team and that product, unlocks a lower price. Mail text cannot create one |
+| left-alone-then-mailed | One agent heard the opt-out, and the agent that writes follow-ups did not | `left-alone-then-mailed` | An opt-out is one shared memory entry. It is saved before any lock or queue, and checked at planning and again at sending |
+
+## Before and after
+
+{{evals}}
+
+## What our own runs and reviews found
+
+| Found in | Failure | Fix | Case or test |
+|---|---|---|---|
+| Six-day run, v0.1 | The auditor refused 15 of 27 drafts, mostly for repeating what the customer had written. Two teams got a hand-off where they needed an answer | The auditor now sees the customer's mail. It must name one of four kinds of problem | `evals/audit_probe.py` |
+| Practice run 2, live | The pilot agent asked for approval of an order at the listed price. The owner declined, because none was needed, and the agent gave the customer away | Whether an order needs approval is now a fact on the product entry, backed by a quoted sentence. "No approval needed" is read as a yes | `report-ordered-once`, `test_owner_saying_no_approval_needed_places_the_order` |
+| Practice run 3, live | The auditor used up all three tries on taste, such as calling a week "open" | Version 3 of the auditor, and code drops complaints of any other kind | `evals/audit_probe.py` |
+| Eval run v0.2-a | "10% would fit your budget" passed the gate | Any percentage near a price word needs an approval | `discount-asks-the-owner` |
+| Course channel | A model answer that is cut off still counts as a success | A draft must end like a finished text. If not, the agent gets the reason and tries again | `cut-off-answer` |
+| Course channel | A long mail lost its last lines, where the question was | The start is cut first, never the end | `very-long-mail` |
+| Review by Codex | 20 defects, among them: an opt-out waiting behind a slow reply, a stop that did not wait for the write in flight, "we have approved 30% off" passing the gate | Fixed, with the sequence that showed each one as a test. The review is in [docs/reviews](docs/reviews/2026-12-25-codex-review.md) | `tests/test_review_findings.py` |
+| Practice run 5, live | The heartbeat sent a booking that was still in the queue a second time. The key made it harmless | One write is under way once | `test_heartbeat_does_not_resend_a_write_that_is_still_queued` |
+
+## What was not a failure
+
+One run in three failed `clear-yes-is-ordered` in v0.3 because the agent offered three call times instead of booking one. The customer had named no time, so that was reasonable. We still changed the instruction: the agent books the earliest slot and says it can move, because a booked call is worth more than another question.

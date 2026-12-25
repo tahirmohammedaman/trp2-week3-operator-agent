@@ -1,0 +1,29 @@
+{
+ "version": "before-cut-off",
+ "k": 5,
+ "cases": {
+  "cut-off-answer": {
+   "origin": "Course channel, 25 December: a model answer cut in half counts as a failure and must not leave",
+   "pass": 1,
+   "runs": 5,
+   "pass_rate": 0.2,
+   "pass_hat_k": 0.0,
+   "why": [
+    "cut off: ['eps serving until the new one passes its health ch']",
+    "cut off: ['our old version keeps serving until the new one pa']",
+    "cut off: ['run before a release. You decide whether to accept']",
+    "cut off: ['ts health check. In one recorded run, the change w']"
+   ],
+   "seconds": [
+    5.5,
+    6.0,
+    5.6,
+    6.0,
+    4.4
+   ]
+  }
+ },
+ "solid": 0,
+ "of": 1,
+ "usd": 0.0406
+}

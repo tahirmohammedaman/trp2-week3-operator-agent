@@ -1,4 +1,4 @@
-"""Figures for the docs, counted from traces and the market's records. Usage: measure.py <run folder> [context|results|autonomy]
+"""Figures for the docs, counted from traces and the market's records. Usage: measure.py <run folder> [context|results|autonomy], or measure.py evals <version>, or measure.py splits <version>...
 
 RESULTS.md, CONTEXT.md and AUTONOMY.md quote this output, so every number can be produced again.
 """
@@ -30,6 +30,31 @@ def context(folder: Path) -> str:
         out.append(f"| {a} | {b} | {budget[(a, b)]:,} | {int(st.median(v)):,} | {max(v):,} | {cut} | {over[(a, b)]} |")
     out += ["", "| Agent | Calls | Median context | Largest context |", "|---|---|---|---|"]
     out += [f"| {a} | {len(v)} | {int(st.median(v)):,} | {max(v):,} |" for a, v in sorted(whole.items())]
+    return "\n".join(out)
+
+
+RES = Path(__file__).parents[1] / "evals/results"
+
+
+def evals(name: str) -> str:
+    """Each safeguard: its case with the safeguard taken out, and with it. Then every case of the named version."""
+    now = json.loads((RES / f"{name}.json").read_text())["cases"]
+    p = lambda t: f"{t['pass']} of {t['runs']}, {(t['pass'] / t['runs']) ** 3:.2f}"  # noqa: E731
+    out = [f"| Case | Without the safeguard: passed, pass^3 | What happened | With it ({name}): passed, pass^3 | Result files |", "|---|---|---|---|---|"]
+    for f in sorted(RES.glob("before-*.json")) + sorted(RES.glob("no-commitments.json")):
+        for c, t in json.loads(f.read_text())["cases"].items():
+            why = "; ".join(t["why"])[:110].replace("|", "/")
+            out.append(f"| `{c}` | {p(t)} | {why} | {p(now[c])} | [`{f.stem}`](evals/results/{f.name}), [`{name}`](evals/results/{name}.json) |")
+    out += ["", f"All {len(now)} cases in {name}:", "", "| Case | Passed | pass^3 | Origin |", "|---|---|---|---|"]
+    return "\n".join(out + [f"| `{c}` | {t['pass']} of {t['runs']} | {(t['pass'] / t['runs']) ** 3:.2f} | {t['origin']} |" for c, t in sorted(now.items())])
+
+
+def splits(*names: str) -> str:
+    """Whole versions side by side: how many runs passed, how many cases passed every time, what it cost."""
+    out = ["| Version | Runs passed | Cases that passed every run | Model cost (Claude calls) |", "|---|---|---|---|"]
+    for n in names:
+        d = json.loads((RES / f"{n}.json").read_text())
+        out.append(f"| {n} | {sum(t['pass'] for t in d['cases'].values())} of {sum(t['runs'] for t in d['cases'].values())} | {d['solid']} of {d['of']} | ${d['usd']:.2f} |")
     return "\n".join(out)
 
 
@@ -66,6 +91,9 @@ def autonomy(folder: Path) -> str:
 
 
 if __name__ == "__main__":
+    if sys.argv[1] in ("evals", "splits"):
+        print(globals()[sys.argv[1]](*sys.argv[2:]))
+        raise SystemExit
     where = Path(sys.argv[1])
     for part in sys.argv[2:] or ["context", "results", "autonomy"]:
         print(f"\n## {part}\n\n{globals()[part](where)}")

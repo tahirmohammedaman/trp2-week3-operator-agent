@@ -428,9 +428,26 @@ class Operator:
         if state != "live" or not row:
             return f"{p.get('order_id')} is {state}"
         async with self.lock(lead):
+            if self.store.get(f"told_live:{p['order_id']}"):  # the event and the status check can both bring the news
+                return "The customer already knows."
             await self.run_pilot(lead, e["event_id"], f"delivery.updated {p.get('order_id')}", None,
                                  f"The delivery of {p.get('order_id')} is now {state}. Write the customer one short mail with purpose delivery: what changed and what they should check.")
+            self.store.put(f"told_live:{p['order_id']}", True)
         return f"told {lead}"
+
+    async def track_orders(self) -> None:
+        """Ask for the status of every order that is not live yet, once its week has begun. An update event can get lost."""
+        for r in self.store.q("SELECT args FROM outbox WHERE action='place_order' AND state='done'"):
+            a = json.loads(r["args"])
+            if self.store.get(f"told_live:{a['order_id']}") or a["start_week"] > self.week:
+                continue
+            try:
+                got = (await self.world.call("crm_get_delivery_order", {"order_id": a["order_id"]}, priority=7)).get("order") or {}
+            except (Refused, Unavailable):
+                continue
+            state = got.get("status") or got.get("stage")
+            if state == "live":
+                await self.on_delivery({"event_id": f"status:{a['order_id']}", "payload": {"order_id": a["order_id"], "lead_id": a["lead_id"], "status": state}})
 
     async def on_call(self, e: dict) -> str:
         p = e["payload"]
@@ -467,6 +484,7 @@ class Operator:
         did += [f"{n} open events"] if (n := await self._open_events()) else []
         if not step.startswith("pulse") or step.endswith("0"):
             await self._refresh_slots()
+            await self.track_orders()
         for k, v in self.store.get("approvals", {}).items():
             if not (self.store.get(f"approval:{k}") or v).get("decided") and self.days_since(v["at"]) > 2:
                 try:

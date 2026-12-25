@@ -137,6 +137,7 @@ class Executor:
                 for f in ("subject", "body") if a["action"] in ("send_mail", "publish_post") else ():
                     for pid, p in op.reg.products.items():  # an internal id slips in easily, and the name is always right
                         a[f] = re.sub(rf"(?<![\w/-]){re.escape(pid)}(?![\w/-])", p["name"], str(a.get(f) or ""))
+                    a[f] = re.sub(r"\s*[\[(](?:evidence:? )?ev-[\w-]+(?:, ?ev-[\w-]+)*[\])]", "", a[f])  # a citation belongs in claims, not in the text
                 if a["action"] == "send_mail":  # what kind of mail this is follows from why the agent woke, not from its own word
                     a["purpose"] = purpose or ("reply" if agent["id"] == "conversation" else a.get("purpose") or "order")
                 if lead_id and "lead_id" in NEEDS[a["action"]] + ("lead_id",):

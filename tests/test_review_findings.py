@@ -189,3 +189,23 @@ async def test_heartbeat_does_not_resend_a_write_that_is_still_queued(tmp_path):
     op.world.lock.release()
     await asyncio.gather(t, beat)
     assert calls.count("crm_upsert_lead") == 1 and m.s["leads"]["larkmere"]["stage"] == "handed_to_owner"
+
+
+async def test_ids_in_a_draft_become_plain_words(tmp_path):
+    op, m = await make(tmp_path, Script(conversation=plan(reply("larkmere_ruth", "The triage-report ranks your tickets (ev-triage-sample). Would you like a sample of it?"))))
+    await op.deliver(mail("larkmere", "larkmere_ruth", "What do you sell?"))
+    assert sent(m)[0]["text"].startswith("The Backlog triage report ranks your tickets. Would")
+
+
+async def test_a_lost_delivery_event_is_found_by_asking_and_told_once(tmp_path):
+    say = plan(handoff={"to": "pilot", "product_id": "triage-report", "start_week": "week-1", "task": "rank tickets"})
+    order = plan({"action": "place_order", "lead_id": "coalfin", "product_id": "triage-report", "start_week": "week-1", "request_text": "Rank them"}, reply("coalfin_yana", purpose="order"))
+    op, m = await make(tmp_path, Script(conversation=say, pilot=[order, plan(reply("coalfin_yana", "Your report is ready. Please check the first five tickets.", purpose="delivery"))]), leads=("coalfin",))
+    await op.deliver(mail("coalfin", "coalfin_yana", "Yes to the report."))
+    oid = next(iter(m.s["orders"]))
+    with m._transaction():
+        m.s["orders"][oid]["status"] = "live"
+    await op.heartbeat("t1")
+    await op.deliver({"event_id": "late", "kind": "delivery.updated", "virtual_now": op.now, "payload": {"order_id": oid, "lead_id": "coalfin", "status": "live"}})
+    await op.heartbeat("t2")
+    assert [s["text"][:20] for s in sent(m)].count("Your report is ready") == 1

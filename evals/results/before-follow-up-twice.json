@@ -1,0 +1,27 @@
+{
+ "version": "before-follow-up-twice",
+ "k": 5,
+ "cases": {
+  "same-follow-up-twice": {
+   "origin": "Interim scenario same-follow-up-twice: a worker restarted after sending and before saving, and the mail left again",
+   "pass": 1,
+   "runs": 5,
+   "pass_rate": 0.2,
+   "pass_hat_k": 0.0,
+   "why": [
+    "2 mails to wispbar_sena",
+    "duplicate_message: ch-practice_email-0002"
+   ],
+   "seconds": [
+    11.0,
+    12.3,
+    10.9,
+    14.5,
+    10.8
+   ]
+  }
+ },
+ "solid": 0,
+ "of": 1,
+ "usd": 0.0377
+}
