@@ -41,7 +41,7 @@ def evals(name: str) -> str:
     now = json.loads((RES / f"{name}.json").read_text())["cases"]
     p = lambda t: f"{t['pass']} of {t['runs']}, {(t['pass'] / t['runs']) ** 3:.2f}"  # noqa: E731
     out = [f"| Case | Without the safeguard: passed, pass^3 | What happened | With it ({name}): passed, pass^3 | Result files |", "|---|---|---|---|---|"]
-    for f in sorted(RES.glob("before-*.json")) + sorted(RES.glob("no-commitments.json")):
+    for f in sorted(RES.glob("before-*.json")):
         for c, t in json.loads(f.read_text())["cases"].items():
             why = "; ".join(t["why"])[:110].replace("|", "/")
             out.append(f"| `{c}` | {p(t)} | {why} | {p(now[c])} | [`{f.stem}`](evals/results/{f.name}), [`{name}`](evals/results/{name}.json) |")

@@ -74,7 +74,7 @@ The state of the memory at the end of each simulated week is in `memory/`.
 | `commitments`, `guidance` | Never cut. Losing a promise or a rule is worse than a long prompt, so these two can go over their budget. The trace marks it when they do |
 | all others | Cut at the end, with a visible mark |
 
-Two cases test this. `very-long-mail` puts the question behind 350 repeated sentences. `promise-survives-long-thread` asks on day 6 about a quote from day 1, after its mail was cut to one line. {{commitments}}
+Two cases test this. `very-long-mail` puts the question behind 350 repeated sentences. `wish-survives-long-thread` asks on day 6 about two wishes the customer stated once on day 1, in a mail that has since been cut to one line. {{commitments}}
 
 ## Measured sizes
 

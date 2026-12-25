@@ -102,11 +102,17 @@ async def _codex(model: str, effort: str | None, system: str, user: str, timeout
             continue
         if e.get("type") == "item.completed" and (e.get("item") or {}).get("type") == "agent_message":
             text = e["item"].get("text", "")
+        if e.get("type") == "turn.failed":
+            err = str((e.get("error") or {}).get("message") or e)
         if e.get("type") == "turn.completed":
             usage = e.get("usage") or {}
     if code or not text:
-        raise LlmError(f"codex exit {code}: {(err or out)[-200:]}")
+        raise LlmError(f"codex exit {code}: {(err or out)[:200]}")
     return Answer(parse_json(text), "codex-cli", model, int(usage.get("input_tokens") or 0), int(usage.get("output_tokens") or 0), None)
+
+
+OUT_OF_QUOTA = re.compile(r"usage limit|limit reached|rate limit|quota", re.I)
+_out_until: dict[str, float] = {}
 
 
 async def ask(route: list[dict], system: str, user: str, *, timeout_s: float = 45) -> Answer:
@@ -114,6 +120,9 @@ async def ask(route: list[dict], system: str, user: str, *, timeout_s: float = 4
     tried, deadline = [], time.time() + timeout_s * max(1, len(route))
     for r in route:
         provider, model, effort = r["provider"], r["name"], r.get("effort")
+        if _out_until.get(provider, 0) > time.time() and r is not route[-1]:
+            tried.append(f"{provider}/{model}: skipped, out of quota")
+            continue
         sem = _gate.setdefault(provider, asyncio.Semaphore(_LIMITS[provider]))
         async with sem:
             t0 = time.time()
@@ -131,4 +140,6 @@ async def ask(route: list[dict], system: str, user: str, *, timeout_s: float = 4
                 tried.append(f"{provider}/{model}: timeout after {left:.0f}s")
             except (LlmError, OSError, json.JSONDecodeError) as e:
                 tried.append(f"{provider}/{model}: {str(e)[:180]}")
+                if OUT_OF_QUOTA.search(str(e)):
+                    _out_until[provider] = time.time() + 600  # ask again in ten minutes, not on every call
     raise LlmError("; ".join(tried) or "no time left")

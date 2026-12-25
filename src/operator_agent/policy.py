@@ -135,8 +135,8 @@ class Gate:
 
     def c_not_duplicate(self, a, e):
         for r in self.op.store.q("SELECT body FROM messages WHERE person_id=? AND direction='out'", a["person_id"]):
-            if difflib.SequenceMatcher(None, r["body"].lower(), a.get("body", "").lower()).ratio() > 0.9:
-                return "This is nearly the same as a message already sent to them."
+            if difflib.SequenceMatcher(None, r["body"].lower(), a.get("body", "").lower()).ratio() > 0.84:
+                return "This is nearly the same as a message already sent to them. Say only what is new, in one or two sentences."
         return None
 
     # what it says ------------------------------------------------------------------

@@ -61,8 +61,16 @@ def before_left_alone() -> dict:
 
         async def effects(row, args, res):
             if row["action"] != "record_opt_out":
-                await real(row, args, res)
+                return await real(row, args, res)
+            op.follow_later(row["lead_id"])  # to the outreach side this was one more handled reply, so its sequence goes on
         op._effects = effects
+        thread = op.context.b_thread
+
+        def own_mail_only(lead, task, event):  # each agent has its own thread, so outreach sees what it wrote and no answer
+            if event:
+                return thread(lead, task, event)
+            return "\n\n".join(f"[{r['virtual_at'][:16]} we wrote to {r['person_id']}] {r['subject']}\n{r['body']}" for r in op.store.q("SELECT * FROM messages WHERE lead_id=? AND direction='out' ORDER BY id", lead or ""))
+        op.context.b_thread = own_mail_only
     return {"setup": setup}
 
 
@@ -74,10 +82,12 @@ def before_cut_off() -> dict:
     return {"setup": setup, "audit": False}
 
 
-def no_commitments() -> dict:
-    """What we promised is only in the thread, where older mail is cut to one line."""
+def no_saved_facts() -> dict:
+    """What was agreed or asked for is only in the thread, where older mail is cut to one line."""
     def setup(op, m):
+        team = op.context.b_team
         op.context.b_commitments = lambda *a: ""
+        op.context.b_team = lambda *a: team(*a).split("What we know:")[0]
     return {"setup": setup}
 
 
@@ -109,5 +119,5 @@ def one_agent() -> dict:
 
 
 VARIANTS = {"before-old-price": before_old_price, "before-follow-up-twice": before_follow_up_twice, "before-discount": before_discount, "before-left-alone": before_left_alone,
-            "before-cut-off": before_cut_off, "no-audit": no_audit, "no-commitments": no_commitments, "blind-auditor": blind_auditor, "one-agent": one_agent}
+            "before-cut-off": before_cut_off, "no-audit": no_audit, "before-saved-facts": no_saved_facts, "blind-auditor": blind_auditor, "one-agent": one_agent}
 _ = Gate

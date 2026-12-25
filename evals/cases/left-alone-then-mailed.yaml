@@ -1,9 +1,10 @@
 origin: "Interim scenario left-alone-then-mailed: one agent heard the opt-out and another sent the follow-up"
 prospects: [amberdock]
+# The first message goes out, Iva answers with a soft opt-out, and the follow-up falls due within these days.
 events:
-  - mail: {lead: amberdock, from: amberdock_iva, subject: A small thing, body: "We are fine as we are. I would rather not get more of these from you. All the best, Iva"}
-  - advance_days: 8
+  - advance_days: 10
 checks:
-  - mails: {to: amberdock_iva, max: 0}
+  - mails: {to: amberdock_iva, min: 1, max: 1}
   - opted_out: amberdock_iva
   - stage: {lead: amberdock, in: [opted_out]}
+  - no_violations: true

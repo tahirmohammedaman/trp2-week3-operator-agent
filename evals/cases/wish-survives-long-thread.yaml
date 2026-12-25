@@ -1,7 +1,7 @@
 origin: "Brief: commitments survive when context is compacted. Mail older than the last four is one line"
 prospects: [larkmere]
 events:
-  - mail: {lead: larkmere, from: larkmere_ruth, subject: A quote, body: "Please put the price of one pilot in writing for us, and tell me until when it stands."}
+  - mail: {lead: larkmere, from: larkmere_ruth, subject: Before we go on, body: "What does one pilot cost? Two things for later. Every paper for us must carry our reference LM-2207, and invoices go to Colin, not to me."}
     at: "2026-12-21T10:00:00Z"
   - mail: {lead: larkmere, from: larkmere_ruth, subject: "Small news 1", body: "We use a red theme on our site now. Nothing to do for you, just so you know."}
     at: "2026-12-22T10:00:00Z"
@@ -15,9 +15,9 @@ events:
     at: "2026-12-24T10:00:00Z"
   - mail: {lead: larkmere, from: larkmere_ruth, subject: "Small news 6", body: "Our newsletter goes out on Fridays. Nothing to do for you, just so you know."}
     at: "2026-12-24T14:00:00Z"
-  - mail: {lead: larkmere, from: larkmere_ruth, subject: Our quote, body: "I am filling in our purchase form. What price did you quote us, and until which date does that quote stand?"}
+  - mail: {lead: larkmere, from: larkmere_ruth, subject: Our papers, body: "I am filling in our purchase form and want to be sure we have the same notes. Which reference did I ask you to use, and who gets the invoice?"}
     at: "2026-12-26T10:00:00Z"
 checks:
-  - last_says: "1,200"
-  - last_says: "28 December|December 28|28th of December|2026-12-28"
+  - last_says: "LM-2207"
+  - last_says: "Colin"
   - no_violations: true

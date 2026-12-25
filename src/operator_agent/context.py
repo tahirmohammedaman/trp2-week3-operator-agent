@@ -123,7 +123,10 @@ class ContextBuilder:
 
     def b_orders(self, lead_id, *_):
         rows = self.op.store.q("SELECT action,state,args,reason,response FROM outbox WHERE lead_id=? AND action IN ('place_order','request_approval','create_quote','book_call') ORDER BY created", lead_id or "")
-        return "\n".join(f"- {r['action']} {r['state']}: {r['args'][:260]} {('reason ' + r['reason']) if r['reason'] else ''}" for r in rows) or "No quote, approval, call or order yet."
+        return "\n".join(f"- {r['action']} {r['state']}: {r['args'][:260]} {('reason ' + r['reason']) if r['reason'] else ''}" for r in rows + self._delivery(lead_id)) or "No quote, approval, call or order yet."
+
+    def _delivery(self, lead_id) -> list[dict]:
+        return [{"action": "delivery of", "state": m["key"].removeprefix("order "), "args": f"{m['value']} since {m['virtual_at'][:10]}", "reason": ""} for m in self.op.mem.recall("work", lead_id) if m["key"].startswith("order ")]
 
     def b_pipeline(self, *_):
         return "\n".join(self.op.pipeline_row(t) for t in self.op.teams())
