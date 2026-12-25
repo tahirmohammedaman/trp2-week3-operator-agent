@@ -15,7 +15,7 @@ import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from . import onboarding
+from . import llm, onboarding
 from .context import ContextBuilder, money
 from .executor import Executor
 from .memory import Memory
@@ -261,6 +261,9 @@ class Operator:
                 await self._process(e)
             except (Stopped, asyncio.CancelledError):
                 raise
+            except llm.OutOfQuota:  # waiting for a model is not a failed try
+                self.store.x("UPDATE events SET tries=? WHERE event_id=?", r["tries"], r["event_id"])
+                break
             except Exception as err:
                 log.warning("event %s failed again: %r", r["event_id"], err)
                 lead = e["payload"].get("lead_id")

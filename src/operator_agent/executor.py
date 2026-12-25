@@ -121,6 +121,8 @@ class Executor:
         for turn in range(agent["budget"]["max_turns"]):
             try:
                 d = await self.ask(agent, step_id, trigger, lead_id, task, event, extra)
+            except llm.OutOfQuota:
+                raise  # the step stays open and runs again when a model is back
             except (llm.LlmError, json.JSONDecodeError) as e:
                 extra = f"The last answer could not be used: {str(e)[:300]}. Answer again with one complete JSON object."
                 continue
@@ -176,6 +178,8 @@ class Executor:
             task = f"Draft to {a.get('person_id', 'the public')}:\nSubject: {a.get('subject', '')}\n{body}\n\nClaims it cites: {json.dumps(a.get('claims') or [])}\nPrices allowed for this customer: {op.price_list(lead_id)}\nDone in the same step, so the mail may say so: {json.dumps(beside)}\nThe facts the writer was given: {why[:700]}"
             try:
                 d = await self.ask(op.reg.agents["auditor"], step_id + ":audit", "draft.risky", lead_id, task, event if event and event.get("kind") == "mail.received" else None)
+            except llm.OutOfQuota:
+                raise
             except (llm.LlmError, json.JSONDecodeError):
                 if risky:  # nobody could check it, so it does not go
                     a["_audit_failed"] = True

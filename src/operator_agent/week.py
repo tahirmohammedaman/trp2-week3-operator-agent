@@ -12,6 +12,7 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
+from . import llm
 from .config import ROOT
 from .operator import Operator, parse_time
 from .sim.market import ServiceUnavailable, SimMarket
@@ -63,9 +64,12 @@ async def run_week(home: Path, *, prospects: list[str] | None = None, seed: int 
         if int((parse_time(batch[0]["virtual_now"]) - parse_time(op.store.get("start"))).days) + 1 > until_day:
             break
         pending.write_text(json.dumps(batch))
+        began = time.time()
         out = await asyncio.gather(*(op.deliver(e) for e in batch))
         await op.settle()
         pending.unlink()
+        if llm.last_out > began:  # what could not be done is still open in the database, and recover() takes it up
+            raise SystemExit("All models are out of quota. The work is kept. Run the same command again later.")
         if not quiet:
             for e, r in zip(batch, out):
                 who = e["payload"].get("lead_id") or ""

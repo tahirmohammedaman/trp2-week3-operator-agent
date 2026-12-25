@@ -33,6 +33,10 @@ class LlmError(Exception):
     pass
 
 
+class OutOfQuota(LlmError):
+    """Every model is out of quota. Not a bad answer: the work waits, and nobody is handed over because of it."""
+
+
 _gate: dict[str, asyncio.Semaphore] = {}
 _LIMITS = {"claude-cli": int(os.getenv("OPERATOR_CLAUDE_PARALLEL", "5")), "codex-cli": int(os.getenv("OPERATOR_CODEX_PARALLEL", "3")), "stub": 50}
 STUB = None  # tests set this to a function(system, user) -> dict
@@ -113,6 +117,7 @@ async def _codex(model: str, effort: str | None, system: str, user: str, timeout
 
 OUT_OF_QUOTA = re.compile(r"usage limit|limit reached|rate limit|quota", re.I)
 _out_until: dict[str, float] = {}
+last_out = 0.0  # when all models were last out of quota together
 
 
 async def ask(route: list[dict], system: str, user: str, *, timeout_s: float = 45) -> Answer:
@@ -142,4 +147,8 @@ async def ask(route: list[dict], system: str, user: str, *, timeout_s: float = 4
                 tried.append(f"{provider}/{model}: {str(e)[:180]}")
                 if OUT_OF_QUOTA.search(str(e)):
                     _out_until[provider] = time.time() + 600  # ask again in ten minutes, not on every call
+    if tried and all(OUT_OF_QUOTA.search(t) or "out of quota" in t for t in tried) and len(tried) == len(route):
+        global last_out
+        last_out = time.time()
+        raise OutOfQuota("; ".join(tried))
     raise LlmError("; ".join(tried) or "no time left")

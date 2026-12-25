@@ -5,6 +5,7 @@ import json
 
 from test_operator import Script, mail, make, plan, reply, sent
 
+from operator_agent import llm
 from operator_agent.operator import Operator
 
 
@@ -209,3 +210,19 @@ async def test_a_lost_delivery_event_is_found_by_asking_and_told_once(tmp_path):
     await op.deliver({"event_id": "late", "kind": "delivery.updated", "virtual_now": op.now, "payload": {"order_id": oid, "lead_id": "coalfin", "status": "live"}})
     await op.heartbeat("t2")
     assert [s["text"][:20] for s in sent(m)].count("Your report is ready") == 1
+
+
+async def test_work_waits_when_every_model_is_out_of_quota(tmp_path, monkeypatch):
+    op, m = await make(tmp_path, Script(conversation=plan(reply("larkmere_ruth"))))
+    real = llm.ask
+
+    async def out(*a, **k):
+        raise llm.OutOfQuota("usage limit")
+    monkeypatch.setattr(llm, "ask", out)
+    await op.deliver(mail("larkmere", "larkmere_ruth", "Who checks the code?"))
+    for _ in range(5):
+        await op._open_events()
+    assert not sent(m) and m.s["leads"]["larkmere"]["stage"] != "handed_to_owner"
+    monkeypatch.setattr(llm, "ask", real)
+    await op._open_events()
+    assert len(sent(m)) == 1 and m.s["leads"]["larkmere"]["stage"] != "handed_to_owner"
