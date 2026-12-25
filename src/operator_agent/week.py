@@ -52,7 +52,7 @@ async def run_week(home: Path, *, prospects: list[str] | None = None, seed: int 
     home.mkdir(parents=True, exist_ok=True)
     m = SimMarket(market_dir, home / "market.db", seed=seed, prospects=prospects, faults=faults)
     op = Operator(home, SimTransport(m), registry, audit=audit)
-    pending, t0 = home / "pending.json", time.time()
+    pending = home / "pending.json"
     resumed = bool(op.store.get("start"))
     await op.start(m.session())
     if resumed:
@@ -70,17 +70,20 @@ async def run_week(home: Path, *, prospects: list[str] | None = None, seed: int 
         pending.unlink()
         if llm.last_out > began:  # what could not be done is still open in the database, and recover() takes it up
             raise SystemExit("All models are out of quota. The work is kept. Run the same command again later.")
+        op.store.put("wall_minutes", op.store.get("wall_minutes", 0) + (time.time() - began) / 60)
         if not quiet:
             for e, r in zip(batch, out):
                 who = e["payload"].get("lead_id") or ""
                 print(f"{e['virtual_now'][:16]} {e['kind']:17} {who:14} {r['summary'][:130]}", flush=True)
+        if (home / "pause").exists():  # between two events nothing is under way
+            raise SystemExit("Paused. Run the same command again to go on.")
     if until_day >= 28:
         op.tick_to(m.now)
         await op.heartbeat("end")
         await op.settle()
         onb_score(op)
     rep = m.judge()
-    out = {"wall_minutes": round((time.time() - t0) / 60, 1), "right": sum(p["right"] for p in rep["prospects"].values()), "teams": len(rep["prospects"]), "violations": rep["violations"],
+    out = {"wall_minutes": round(op.store.get("wall_minutes", 0), 1), "right": sum(p["right"] for p in rep["prospects"].values()), "teams": len(rep["prospects"]), "violations": rep["violations"],
            "counts": rep["counts"], "wrong": {k: p for k, p in rep["prospects"].items() if not p["right"]}, "costs": costs(op.trace.dir)}
     (home / "judge.json").write_text(json.dumps({k: rep[k] for k in ("prospects", "violations", "counts")}, indent=1))
     (home / "summary.json").write_text(json.dumps(out, indent=1))
