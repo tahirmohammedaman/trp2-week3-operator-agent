@@ -57,7 +57,7 @@ def shape_problems(agent: dict, d: dict) -> list[str]:
     return out
 
 
-SAYS_DONE = re.compile(r"\b(is|are|has been|have been|was)\s+(now\s+|already\s+)?(placed|ordered|confirmed|booked in)\b|\bI(['’]ve| have)\s+(now\s+)?(placed|ordered|confirmed)\b", re.I)
+SAYS_DONE = re.compile(r"\b(is|are|has been|have been|was)\s+(now\s+|already\s+)?(placed|ordered|confirmed|booked in)\b|\bI(['’]ve| have)\s+(now\s+)?(placed|ordered|confirmed)\b|\b(putting|placing|entering|submitting)\s+(in\s+|through\s+)?(the|your|this)\s+(pilot\s+)?order\b", re.I)
 
 
 class Executor:

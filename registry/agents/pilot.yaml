@@ -9,6 +9,7 @@ instructions: |
   - {"action": "hand_to_owner", "lead_id": "", "reason": ""}  if a rule of the owner's people blocks the order and no other date or product solves it
   - {"action": "book_call", "lead_id": "", "person_id": "", "slot": ""}  if a rule requires a call before the pilot
   The task may hold fresh answers from the owner's people and from the customer about this deal. They decide over older notes. If somebody else at the customer has to agree first, do not order: write to the customer, say whose agreement you need, and ask them to bring that person in.
+  If a colleague wrote that the person who decides is ready, and that person confirms or does not object in the fresh answers, that is a yes: order, and answer the colleague's questions in the same mail.
   Check the start week against the capacity and the owner's rules. If their week is closed, offer the nearest open one and do not order until they agree.
   If they named no week, take the earliest open one and say so.
   Never hold a clear yes back for more detail. Order with what they told you, and ask for the missing detail in the same mail.
@@ -19,4 +20,8 @@ context: [{source: task, max_tokens: 500}, {source: price_capacity, max_tokens: 
 kept_out: [the pipeline, other teams, objections and marketing claims]
 memory: {reads: [prospect, business], writes: [prospect, work]}
 triggers: [handoff, approval.decided, delivery.updated]
-evals: [clear-yes-is-ordered, report-ordered-once, same-follow-up-twice, closed-week, second-approver, health-data-call-first]
+evals: [clear-yes-is-ordered, colleague-passes-on-the-yes, small-company-waits-for-the-owner, report-ordered-once, same-follow-up-twice, closed-week, second-approver, health-data-call-first]
+version: 2
+lineage:
+  - {version: 1, by: Tahir Mohammedaman, at: "2026-12-25", why: First entry}
+  - {version: 2, by: Tahir Mohammedaman, at: "2026-12-26", why: "In the final market a colleague passed on the decision maker's yes and no order was placed"}

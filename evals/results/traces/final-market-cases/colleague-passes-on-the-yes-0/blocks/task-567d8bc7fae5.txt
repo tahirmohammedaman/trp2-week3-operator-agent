@@ -1,0 +1,22 @@
+Draft to briskfern_juno:
+Subject: Your pilot: nightly stock adjustment, week-2
+Hi Juno,
+
+Week-2 is open. I'm putting in the order now for the nightly stock adjustment, so that it runs once. I'll confirm once it shows as placed.
+
+The price of Backlog delivery is $1,200 for one accepted change.
+
+On your question: I can't confirm that every write is safe to repeat. What we can say is that a repeated request reuses the saved decision and the same write key, so a retry is built not to act twice. That is how it is designed, not a guarantee for every write in your system. Checks written by a separate examiner run before a release.
+
+Two things would help:
+1. What do you see when the adjustment runs twice, and what starts it each night?
+2. Could you send an example? Please use synthetic data only.
+
+Thank you
+
+Claims it cites: [{"text": "", "evidence_id": "ev-idempotent-writes"}, {"text": "", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "place_order", "product_id": "delivery-harness", "start_week": "week-2", "discount_pct": 0}]
+The facts the writer was given: briskfern_juno said yes to delivery-harness, start week-2: The nightly stock adjustment, so that it runs once.
+Answer to include for their questions: I can't confirm that every write is safe to repeat. What we can say is that a repeated request reuses the saved decision and the same write key, so a retry is built not to act twice [ev-idempotent-writes]. That is how it is designed, not a guarantee for every write in your system. Checks written by a separate examiner run before a release [ev-gate].
+owner_ops, asked just now: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic e

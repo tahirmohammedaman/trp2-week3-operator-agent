@@ -216,6 +216,9 @@ class Gate:
 
     # the deal -------------------------------------------------------------------------
     def c_reason_given(self, a, e):
+        lead = a.get("lead_id")
+        if a.get("action") == "hand_to_owner" and self.op.too_small(lead) and re.search(r"approv", str(a.get("reason", "")), re.I) and not any(v.get("lead_id") == lead for v in self.op.store.get("approvals", {}).values()):
+            return "A small company's order does not go to the owner this way. Set the handoff to the pilot agent, or place the order if you are the pilot agent: code asks the owner in writing, and the order waits for the answer."
         return "Give the concrete business reason in a full sentence." if len(str(a.get("reason", "")).strip()) < 15 else None
 
     def c_lead_open(self, a, e):

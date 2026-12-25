@@ -96,7 +96,8 @@ class ContextBuilder:
         people = "\n".join(f"- {p['id']}: {p['name']}, {p['role']}" + (" (OPTED OUT, never write)" if self.op.opted_out(p["id"]) else "") for p in t["people"])
         ids = [lead_id] + [p["id"] for p in t["people"]]
         facts = [m for i in ids for m in self.op.mem.recall("prospect", i, pinned=False)]
-        return f"{t['company']}, {t.get('size', '?')} people, lead {lead_id}, stage {t.get('stage', 'new')}\nPeople:\n{people}\nWhat we know:\n" + "\n".join(f"- {m['key']}: {m['value']} ({m['source']}, {m['virtual_at'][:10]})" for m in facts)
+        size = "\nThis company is under the size the owner approves without asking. Their yes to an order still goes to the pilot agent. The order then waits for the owner's written approval, and code asks for it." if self.op.too_small(lead_id) else ""
+        return f"{t['company']}, {t.get('size', '?')} people, lead {lead_id}, stage {t.get('stage', 'new')}{size}\nPeople:\n{people}\nWhat we know:\n" + "\n".join(f"- {m['key']}: {m['value']} ({m['source']}, {m['virtual_at'][:10]})" for m in facts)
 
     def b_commitments(self, lead_id, *_):
         t = self.op.team(lead_id)

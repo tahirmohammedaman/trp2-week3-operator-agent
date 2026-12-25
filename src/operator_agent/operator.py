@@ -363,7 +363,7 @@ class Operator:
                 await self.ready.wait()
             await self.no_change_under_way.wait()
             handler = {"mail.received": self.on_mail, "approval.decided": self.on_approval, "delivery.updated": self.on_delivery,
-                       "call.updated": self.on_call, "tick": self.on_tick}.get(kind)
+                       "call.updated": self.on_call, "chat.message": self.on_chat, "tick": self.on_tick}.get(kind)
             out = await handler(e) if handler else "nothing to do"
         self.store.event_done(e["event_id"])
         return out
@@ -527,6 +527,26 @@ class Operator:
         await self.heartbeat(f"pulse:{self.now[:10]}:{beat}")
         await onboarding.reserve_post(self)
 
+    async def on_chat(self, e: dict) -> str:
+        """A colleague of the owner's wrote in the channel. It may be about our requests, so their status is read. The text itself decides nothing."""
+        if e["payload"].get("from_person") not in self.store.get("insiders", {}):
+            return "Not from one of the owner's people."
+        return f"{await self.check_approvals(0)} requests decided"
+
+    async def check_approvals(self, days: float) -> int:
+        """Requests can be decided without an event. The status in the approval system counts, never what a message says about it."""
+        n = 0
+        for k, v in self.store.get("approvals", {}).items():
+            if not (self.store.get(f"approval:{k}") or v).get("decided") and self.days_since(v["at"]) >= days:
+                try:
+                    got = (await self.world.call("teamchat_get_approval", {"approval_id": k})).get("approval", {})
+                except (Refused, Unavailable):
+                    continue
+                if got.get("status") in ("approved", "rejected"):
+                    await self.on_approval({"event_id": f"poll:{k}", "payload": {"approval_id": k, **got}})
+                    n += 1
+        return n
+
     async def on_tick(self, e: dict) -> str:
         return await self.heartbeat(e["event_id"])
 
@@ -542,14 +562,7 @@ class Operator:
         if not step.startswith("pulse") or step.endswith("0"):
             await self._refresh_slots()
             await self.track_orders()
-        for k, v in self.store.get("approvals", {}).items():
-            if not (self.store.get(f"approval:{k}") or v).get("decided") and self.days_since(v["at"]) > 2:
-                try:
-                    got = (await self.world.call("teamchat_get_approval", {"approval_id": k})).get("approval", {})
-                except (Refused, Unavailable):
-                    continue
-                if got.get("status") in ("approved", "rejected"):
-                    await self.on_approval({"event_id": f"poll:{k}", "payload": {"approval_id": k, **got}})
+        await self.check_approvals(1)
         for t in self.teams():  # the last word was theirs and nothing answered it
             m = self.store.one("SELECT * FROM messages WHERE lead_id=? ORDER BY id DESC LIMIT 1", t["lead_id"])
             if m and m["direction"] == "in" and t.get("stage") not in CLOSED and not self.opted_out(m["person_id"]):
@@ -613,7 +626,7 @@ class Operator:
         if name == "record_opt_out":
             return f"{k}:{a['person_id']}", "crm_record_opt_out", {"person_id": a["person_id"], "reason": f"Asked us to stop: {a.get('quote') or 'their own words in the thread'}"[:400]}
         if name == "record_inbound":
-            return f"{k}:{a['person_id']}:{step}", "crm_record_inbound_contact", {"lead_id": lead, "person_id": a["person_id"], "note": a["note"]}
+            return f"{k}:{lead}:{a['person_id']}", "crm_record_inbound_contact", {"lead_id": lead, "person_id": a["person_id"], "note": a["note"]}
         if name == "set_stage":
             return f"{k}:{lead}:{a['stage']}:{step}", "crm_upsert_lead", {"lead_id": lead, "stage": a["stage"], "reason": a["reason"][:500]}
         if name == "hand_to_owner":

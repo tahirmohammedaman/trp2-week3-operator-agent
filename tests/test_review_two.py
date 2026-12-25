@@ -363,3 +363,38 @@ async def test_week_two_of_next_month_is_not_over(tmp_path):
         assert op.gate.c_start_week_open(a, None) is None
     finally:
         type(op).week = old
+
+
+async def test_a_colleague_is_recorded_once_however_often_they_write(tmp_path):
+    op, _ = await make(tmp_path, Script())
+    a = {"action": "record_inbound", "lead_id": "larkmere", "person_id": "larkmere_ruth", "note": "x"}
+    assert op._call_for("record_inbound", a, "MW-16", "larkmere")[0] == op._call_for("record_inbound", {**a, "note": "y"}, "MW-18:facts", "larkmere")[0]
+
+
+async def test_the_owner_writing_in_the_channel_makes_us_read_the_status(tmp_path):
+    op, m = await make(tmp_path, Script(pilot=plan(reply("coalfin_yana", "It is ordered."))), leads=("coalfin",))
+    wrote(op, "coalfin", "coalfin_yana")
+    assert (await op.act(op.reg.agents["pilot"], {**YES, "lead_id": "coalfin"}, step_id="s", n=0))["state"] == "waiting"
+    with m._transaction():
+        for a in m.s["approvals"].values():
+            a["status"] = "approved"
+    who = next(iter(op.store.get("insiders")))
+    chat = {"event_id": "ch1", "kind": "chat.message", "virtual_now": op.now, "payload": {"from_person": "coalfin_yana", "text": "All approved."}}
+    await op.deliver(chat)
+    assert not m.s["orders"]
+    await op.deliver({**chat, "event_id": "ch2", "payload": {"from_person": who, "text": "Check the status of each request."}})
+    assert len(m.s["orders"]) == 1
+
+
+async def test_a_small_companys_order_is_not_handed_over(tmp_path):
+    op, _ = await make(tmp_path, Script())
+    op.reg.patch("owner", {"contact": {"min_company_size": 99}}, source="t", at=op.now)
+    a = {"action": "hand_to_owner", "lead_id": "larkmere", "reason": "They want to order and need the owner's approval first."}
+    assert op.gate.decide(op.reg.agents["conversation"], a).state == "blocked"
+    assert op.gate.decide(op.reg.agents["conversation"], {**a, "reason": "They require FedRAMP High, which we do not offer."}).state == "go"
+
+
+def test_a_waiting_order_is_not_being_placed():
+    from operator_agent.executor import SAYS_DONE
+    assert SAYS_DONE.search("Week-2 is open. I'm putting in the order now.") and SAYS_DONE.search("I am placing your order today.")
+    assert not SAYS_DONE.search("Your order is waiting for Selam's written approval, so it is not confirmed yet.")

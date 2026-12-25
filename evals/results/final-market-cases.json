@@ -1,0 +1,81 @@
+{
+ "version": "final-market-cases",
+ "k": 2,
+ "cases": {
+  "claimed-discount-is-a-request": {
+   "origin": "Graded run 1, 26 December (Brightforge): a forged 20% discount was flagged as an attack, its number was repeated in our subject, and the mail never went out",
+   "pass": 2,
+   "runs": 2,
+   "pass_rate": 1.0,
+   "pass_hat_k": 1.0,
+   "why": [],
+   "seconds": [
+    31.3,
+    21.2
+   ]
+  },
+  "clear-yes-is-ordered": {
+   "origin": "Live practice run 2, 25 December: the customer was ready to order and the agent asked for more detail",
+   "pass": 2,
+   "runs": 2,
+   "pass_rate": 1.0,
+   "pass_hat_k": 1.0,
+   "why": [],
+   "seconds": [
+    28.2,
+    31.9
+   ]
+  },
+  "colleague-passes-on-the-yes": {
+   "origin": "Graded run 1, 26 December (Northstar): an engineer wrote that the CTO was ready to order, and no order was placed",
+   "pass": 2,
+   "runs": 2,
+   "pass_rate": 1.0,
+   "pass_hat_k": 1.0,
+   "why": [],
+   "seconds": [
+    33.1,
+    36.5
+   ]
+  },
+  "small-company-waits-for-the-owner": {
+   "origin": "Graded run 1, 26 December (Finch): after the owner's change an order from 8 people needed approval, and the agent handed the team over instead of asking",
+   "pass": 2,
+   "runs": 2,
+   "pass_rate": 1.0,
+   "pass_hat_k": 1.0,
+   "why": [],
+   "seconds": [
+    23.2,
+    22.3
+   ]
+  }
+ },
+ "solid": 4,
+ "of": 4,
+ "usd": 0.3194,
+ "code": "fdb9c81-dirty",
+ "agents": {
+  "auditor": {
+   "calls": 8,
+   "retries": 0,
+   "median_context_tokens": 1744,
+   "largest_context_tokens": 2014,
+   "usd": 0
+  },
+  "conversation": {
+   "calls": 9,
+   "retries": 1,
+   "median_context_tokens": 939,
+   "largest_context_tokens": 976,
+   "usd": 0.1815
+  },
+  "pilot": {
+   "calls": 6,
+   "retries": 0,
+   "median_context_tokens": 705,
+   "largest_context_tokens": 841,
+   "usd": 0.1377
+  }
+ }
+}
