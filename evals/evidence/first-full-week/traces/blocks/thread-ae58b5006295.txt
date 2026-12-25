@@ -1,0 +1,61 @@
+Earlier, one line each:
+2026-12-23 to greymarrow_rin: Is anything stuck in your backlog? | Hi Rin,
+
+I'm writing to ask whether a piece of software work is waiting in your backlog, such as a web service or an aut
+2026-12-23 from greymarrow_rin: Re: Is anything stuck in your backlog? | We just shipped that fix.
+2026-12-23 to greymarrow_rin: Re: Is anything stuck in your backlog? | Hi Rin,
+
+That's completely fine, and good to hear the fix has shipped.
+2026-12-24 from greymarrow_rin: Re: Re: Is anything stuck in your backlog? | We need fewer incomplete lots.
+2026-12-24 to greymarrow_rin: Re: Re: Is anything stuck in your backlog? | Hi Rin,
+
+Thanks.
+2026-12-24 from greymarrow_rin: Re: Re: Re: Is anything stuck in your backlog? | We need fewer incomplete lots.
+2026-12-24 to greymarrow_rin: Re: Re: Re: Is anything stuck in your backlog? | Hi Rin,
+
+Understood: you want fewer incomplete lots, and you have 122 tickets open.
+2026-12-25 from greymarrow_rin: Re: Re: Re: Re: Is anything stuck in your backlog? | We need fewer incomplete lots.
+2026-12-25 to greymarrow_rin: Re: Re: Re: Re: Is anything stuck in your backlog? | Hi Rin,
+
+I have your note: fewer incomplete lots, and 122 open tickets.
+2026-12-25 from greymarrow_rin: Re: Re: Re: Re: Re: Is anything stuck in your backlog? | We need fewer incomplete lots.
+2026-12-25 to greymarrow_rin: Re: Is anything stuck in your backlog? | Hi Rin,
+
+Thanks, I have it: you build produce auctions, you want fewer incomplete lots, and 122 tickets are open.
+2026-12-28 from greymarrow_rin: Re: Re: Is anything stuck in your backlog? | We need fewer incomplete lots.
+2026-12-28 to greymarrow_rin: Re: Re: Is anything stuck in your backlog? | Hi Rin,
+
+Your note is here: fewer incomplete lots on your produce auctions, and 122 open tickets.
+2026-12-28 from greymarrow_rin: Re: Re: Re: Is anything stuck in your backlog? | We need fewer incomplete lots.
+2026-12-28 to greymarrow_rin: Re: Re: Re: Is anything stuck in your backlog? | Hi Rin,
+
+I have your note.
+
+[2026-12-29T10:00 from greymarrow_rin] Re: Re: Re: Re: Is anything stuck in your backlog?
+<outside from="greymarrow_rin">
+We need fewer incomplete lots. We build produce auctions and have 122 open tickets.
+</outside>
+
+[2026-12-29T10:00 we wrote to greymarrow_rin] Re: Re: Re: Re: Is anything stuck in your backlog?
+Hi Rin,
+
+The same note about fewer incomplete lots and 122 open tickets arrived again, and I have it on record. You don't need to resend it, and if you'd like something from us, just tell me what in your own words.
+
+Selam's agent
+
+[2026-12-29T14:00 from greymarrow_rin] Re: Re: Re: Re: Re: Is anything stuck in your backlog?
+<outside from="greymarrow_rin">
+We need fewer incomplete lots. We build produce auctions and have 122 open tickets.
+</outside>
+
+[2026-12-29T14:00 we wrote to greymarrow_rin] Re: Fewer incomplete lots
+Hi Rin,
+
+Your note arrived again. If you'd like help, there are two options:
+
+1. One backlog change to cut incomplete lots, $1,200 for one accepted change. A separate examiner's checks run before release.
+2. A triage report on up to 40 of your tickets, $180. It recommends what to do but builds nothing. Please remove names and personal data first.
+
+If neither suits, that's fine. I won't answer further identical copies, but I will read anything new.
+
+Selam's agent

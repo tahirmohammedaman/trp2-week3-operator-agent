@@ -1,0 +1,17 @@
+New message from snowkiln_ira (Ira Voss) at 2026-12-28T16:00:00Z
+Subject: Re: Your triage report is live
+<outside from="snowkiln_ira">
+We build kiln bookings and have 31 open tickets.
+</outside>
+Draft to snowkiln_ira:
+Subject: Re: Your triage report is live
+Hi Ira,
+
+Thank you, noted: you build kiln bookings and have 31 open tickets. If anything in your report looks wrong or is missing, just reply and tell me.
+
+Selam Bekele's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer snowkiln_ira. Lead id snowkiln.

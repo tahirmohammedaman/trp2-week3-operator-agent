@@ -1,0 +1,17 @@
+Draft to inkshoal_bela:
+Subject: Re: Re: Anything stuck in your backlog?
+Hello Bela,
+
+Thank you. The tag cleanup could suit our backlog delivery, if it is a change to a web service or an automation. That is one item built from your description, for $1,200 per accepted change. Checks written by a separate examiner run before a release.
+
+The $180 triage report would help you choose among your 29 tickets, but it would not clean any tags.
+
+Could you show me one made-up tag as it looks now, and how it should look afterwards? Then I can tell you whether this is something we can take on.
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer inkshoal_bela. Lead id inkshoal.

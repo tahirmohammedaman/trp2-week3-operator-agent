@@ -1,0 +1,4 @@
+Elmrail Maps, 22 people, lead elmrail, stage call_booked
+People:
+- elmrail_kofi: Kofi Sellen, Technical lead
+What we know:

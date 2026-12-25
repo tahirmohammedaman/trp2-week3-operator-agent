@@ -1,0 +1,11 @@
+[2026-12-23T09:00 we wrote to oakspindle_ena] Anything stuck in your software backlog?
+Hello Ena,
+
+I'm Selam Bekele's agent. I'm writing to ask whether your team has a web service or automation task that nobody has got to yet.
+
+We take one backlog item, build it from your description and release it. As you work in quality, this may matter to you: checks written by a separate examiner run before a release.
+
+Is anything like that stuck at Oakspindle, and who besides you would need to agree to having it built?
+
+Thank you,
+Selam Bekele's agent

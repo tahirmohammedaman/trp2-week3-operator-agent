@@ -228,3 +228,51 @@ async def test_a_colleague_can_book_the_call_they_asked_for(tmp_path):
     slot = op.store.get("slots")[0]
     r = await op.act(op.reg.agents["conversation"], {"action": "book_call", "lead_id": "larkmere", "person_id": b, "slot": slot, "reason": "They asked for a call this week."}, step_id="b", n=0, event=e)
     assert r["state"] == "done", r
+
+
+# found in the first full four weeks, 26 December ------------------------------------------------
+async def test_a_mail_never_confirms_an_order_the_gate_blocked(tmp_path):
+    say = lambda t: {"action": "send_mail", "person_id": "coalfin_yana", "subject": "Re: s", "body": t, "claims": [], "purpose": "order"}  # noqa: E731
+    act = {**YES, "lead_id": "coalfin"}
+
+    def pilot(user):
+        if "This did not happen" in user:
+            return {"why": "Week 2 is full.", "actions": [say("Week two is full. Would week three work for you?")]}
+        return {"why": "They said yes.", "actions": [act, say("I'm putting in your order now.")]}
+    op, m = await make(tmp_path, Script(pilot=pilot), leads=("coalfin",))
+    wrote(op, "coalfin", "coalfin_yana")
+    op.gate.c_start_week_open = lambda a, e: "week-2 is full."
+    await op.run_pilot("coalfin", "p1", "t", None, "order", must=True)
+    assert [x["text"] for x in sent(m)] == ["Week two is full. Would week three work for you?"] and not m.s["orders"]
+
+
+async def test_the_same_words_after_our_answer_get_an_answer(tmp_path):
+    n = iter(range(9))
+    texts = ["Would a call on Tuesday suit you?", "Nothing is open on our side. Tell me if Tuesday works."]
+    op, m = await make(tmp_path, Script(conversation=lambda u: plan(reply("larkmere_ruth", texts[next(n)]))))
+    a, b, c = (mail("larkmere", "larkmere_ruth", "We need reminders.") for _ in range(3))
+    b["event_id"], c["event_id"] = "again-1", "again-2"
+    await op.deliver(a)
+    await op.deliver(b)  # at once, under a new id: a copy
+    assert len(sent(m)) == 1
+    c["virtual_now"] = op.later(0.25)
+    await op.deliver(c)
+    assert len(sent(m)) == 2
+
+
+async def test_silent_models_do_not_use_up_the_tries(tmp_path, monkeypatch):
+    op, m = await make(tmp_path, Script(conversation=plan(reply("larkmere_ruth"))))
+    real, n = llm.ask, 0
+
+    async def ask(*a, **k):
+        nonlocal n
+        n += 1
+        if n <= 6:
+            raise llm.Unreachable("both: timeout after 40s")
+        return await real(*a, **k)
+    monkeypatch.setattr(llm, "ask", ask)
+    await op.deliver(mail("larkmere", "larkmere_ruth", "Hello?"))
+    assert op.team("larkmere")["stage"] != "handed_to_owner"
+    for _ in range(3):
+        await op._open_events()
+    assert len(sent(m)) == 1 and op.team("larkmere")["stage"] != "handed_to_owner"

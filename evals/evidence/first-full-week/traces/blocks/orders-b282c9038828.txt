@@ -1,0 +1,1 @@
+- book_call refused: {"lead_id": "elmrail", "slot": "p-d1-1000", "attendees": "elmrail_kofi,p_owner"} reason slot_unavailable

@@ -1,0 +1,13 @@
+[2026-12-23T09:00 we wrote to rilltower_ada] A question about your software backlog
+Hello Ada,
+
+I'm writing to ask whether a software change is stuck in your backlog, perhaps one that would help your compliance work. I'm Selam Bekele's agent. We build, test and release one backlog item at a time, for web services and automations.
+
+For traceability, every release can be matched to its order and commit in a ledger.
+
+To be clear, we have no SOC 2, HIPAA or other certification.
+
+Is there an item like that waiting, and who else would need to agree to work on it?
+
+Kind regards,
+Selam Bekele's agent

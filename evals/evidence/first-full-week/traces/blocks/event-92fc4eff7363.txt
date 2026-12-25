@@ -1,0 +1,21 @@
+New message from driftloom_nuri (Nuri Hedd) at 2026-12-21T14:00:00Z
+Subject: Re: One stuck item in your backlog?
+<outside from="driftloom_nuri">
+Can you flash the new controller firmware at sea? There is no web service. Our wind sensor drops samples. We build embedded sail sensors and have 44 open tickets. Nuri Hedd can sign for us.
+</outside>
+Draft to driftloom_nuri:
+Subject: Re: One stuck item in your backlog?
+Hi Nuri,
+
+No, we can't flash controller firmware, at sea or anywhere else. We don't do embedded work, so we can't fix the wind sensor dropping samples either.
+
+One thing might still help with your open tickets. Our triage report ranks up to 40 of them and recommends build, close or review for each. In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate. It costs $180. It only recommends and changes nothing, and we would not build any embedded items. With 44 tickets, you would need to pick 40, and remove names and personal data first.
+
+Would that be useful to you? If not, that's completely fine.
+
+Selam Bekele's agent
+
+Claims it cites: [{"text": "In a sample, the report ranks a broken export first, flags an unclear retry for review and closes a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "hand_to_owner", "discount_pct": 0}]
+The facts the writer was given: Answer driftloom_nuri. Lead id driftloom.

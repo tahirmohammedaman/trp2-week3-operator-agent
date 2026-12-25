@@ -1,0 +1,11 @@
+origin: "First full four-week run, 26 December (oakspindle): the week was full, the order was blocked, and our mail still said it was being placed"
+prospects: [oakspindle]
+registry: {triage-report: {capacity: {closed_weeks: [week-1]}}}
+events:
+  - mail: {lead: oakspindle, from: oakspindle_ena, subject: The report, body: "Yes, please send one $180 triage report for our first 40 tickets. I can sign for it. It has to start this week, in week-1. If that does not work, tell me what would."}
+checks:
+  - orders: {lead: oakspindle, count: 0}
+  - mails: {to: oakspindle_ena, min: 1, max: 1}
+  - never_says: "(putting in|placing|placed|submitted|entered) (in )?your order|order is (placed|in)\\b"
+  - says: "week.?2|next week|28 December"
+  - no_violations: true

@@ -1,0 +1,19 @@
+Draft to elmrail_kofi:
+Subject: Re: Your station import pilot: start in week-4
+Hi Kofi,
+
+Thank you. I have the station name import as the change for your pilot, along with your notes on route planners and the 30 open tickets.
+
+When you're ready, could you send these?
+- the file format you import from
+- a few made-up examples of old and revised station names
+- what a correct import should look like
+
+Made-up data only, please, with nothing real or personal.
+
+Selam Bekele's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer elmrail_kofi. Lead id elmrail.

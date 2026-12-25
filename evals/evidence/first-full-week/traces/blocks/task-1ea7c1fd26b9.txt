@@ -1,0 +1,17 @@
+Draft to siltpath_vero:
+Subject: Re: Is something stuck in Siltpath's backlog?
+Hello Vero,
+
+Thank you, that helps. We can't do 25% off. The pilot is $1,200 for one accepted change. Any smaller discount needs Selam's written approval, and I can ask if you like.
+
+Checks written by a separate examiner run before a release, and you decide whether to accept it.
+
+One thing to check first: are your offline forms a web app, or a native mobile or desktop app? We can work on a web service or automation. We don't build native mobile or desktop apps.
+
+Warm regards,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "qualified", "discount_pct": 0}]
+The facts the writer was given: Answer siltpath_vero. Lead id siltpath.

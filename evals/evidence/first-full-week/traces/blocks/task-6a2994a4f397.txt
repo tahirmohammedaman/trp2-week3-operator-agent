@@ -1,0 +1,24 @@
+Draft to heathmill_enna:
+Subject: Ordered: your glaze export fix, starting week 2
+Hi Enna,
+
+Your glaze export fix is ordered. It is one accepted change at $1,200, starting in week 2.
+
+What happens next:
+
+1. In week 2 we start work on the failing export.
+2. We release the tested change. Our usual lead time is about one week from order to release. I don't have an exact release day to give you yet.
+3. You decide whether to accept the change.
+
+Two things from you:
+
+- What happens when the export fails, and what should it produce instead?
+- Please send made-up example data only, with no real records.
+
+Warm regards,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Selam approved the order and it is placed. Tell the customer in one mail what happens next and when.

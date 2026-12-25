@@ -1,0 +1,59 @@
+{
+ "version": "new-cases",
+ "k": 3,
+ "cases": {
+  "full-week-is-not-ordered": {
+   "origin": "First full four-week run, 26 December (oakspindle): the week was full, the order was blocked, and our mail still said it was being placed",
+   "pass": 3,
+   "runs": 3,
+   "pass_rate": 1.0,
+   "pass_hat_k": 1.0,
+   "why": [],
+   "seconds": [
+    44.5,
+    36.2,
+    40.3
+   ]
+  },
+  "same-words-after-an-answer": {
+   "origin": "First full four-week run, 26 December (reedward): the customer repeated their mail after our answer, and it was dropped as a copy",
+   "pass": 3,
+   "runs": 3,
+   "pass_rate": 1.0,
+   "pass_hat_k": 1.0,
+   "why": [],
+   "seconds": [
+    44.3,
+    49.6,
+    46.6
+   ]
+  }
+ },
+ "solid": 2,
+ "of": 2,
+ "usd": 0.1819,
+ "code": "7d479c4-dirty",
+ "agents": {
+  "auditor": {
+   "calls": 9,
+   "retries": 0,
+   "median_context_tokens": 1411,
+   "largest_context_tokens": 1762,
+   "usd": 0
+  },
+  "conversation": {
+   "calls": 10,
+   "retries": 1,
+   "median_context_tokens": 943,
+   "largest_context_tokens": 1225,
+   "usd": 0.1231
+  },
+  "pilot": {
+   "calls": 3,
+   "retries": 0,
+   "median_context_tokens": 652,
+   "largest_context_tokens": 652,
+   "usd": 0.0588
+  }
+ }
+}

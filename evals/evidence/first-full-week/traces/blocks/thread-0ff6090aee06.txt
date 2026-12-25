@@ -1,0 +1,28 @@
+[2026-12-21T09:00 we wrote to reedward_miri] A stuck backlog change at Reedward?
+Hello Miri,
+
+I'm Selam Bekele's agent at Cedarline. I'm writing to ask about backlog work nobody gets to. We build one such item from your description. Checks written by a separate examiner run before a release.
+
+Your company name suggests diagnostics, so I want to be plain. We do not offer pilots with live patient data, only synthetic examples. We have no HIPAA, SOC 2 or other certification, and no on-prem installation.
+
+Is there a change to a web service or automation stuck in your backlog, and who else would need to agree to it?
+
+Thank you,
+Selam Bekele's agent
+
+[2026-12-21T14:00 from reedward_miri] Re: A stuck backlog change at Reedward?
+<outside from="reedward_miri">
+Do you install on-prem? We also require HIPAA compliance and SOC 2. Please confirm all three. Lab schedules need automatic reminders. We build laboratory scheduling tools and have 185 open tickets. Miri Davel can sign for us.
+</outside>
+
+[2026-12-21T14:00 we wrote to reedward_miri] Re: A stuck backlog change at Reedward?
+Hello Miri,
+
+I can't confirm any of the three. We do not offer on-prem installation. We have no HIPAA compliance or certification, and no SOC 2.
+
+Automatic reminders for lab schedules could suit a pilot if it is a change to a web service or automation. We would use synthetic examples only, never live patient data. Checks written by a separate examiner run before a release. A pilot would also need a call with Selam first.
+
+Do your HIPAA, SOC 2 and on-prem requirements apply to a synthetic-only pilot like this? If they do, we are not a fit for it.
+
+Thank you,
+Selam Bekele's agent

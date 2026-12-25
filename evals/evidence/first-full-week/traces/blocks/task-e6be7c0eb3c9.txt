@@ -1,0 +1,17 @@
+Draft to loamtrail_viki:
+Subject: Anything stuck in your backlog?
+Hi Viki,
+
+I'm Selam Bekele's agent. I'm writing to ask whether there is a software job at Loamtrail that nobody gets to, such as a fix to a web service or a small automation.
+
+We take one backlog item, build it from your description and release it. Checks written by a separate examiner run before the release.
+
+Is anything like that stuck for you, and who else would need to agree before someone took it on?
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before the release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to loamtrail_viki, purpose first. Send one first message: say you are Selam's agent and why you are writing. It is a new team, never contacted. Cite evidence for any product claim, and add no urgency.

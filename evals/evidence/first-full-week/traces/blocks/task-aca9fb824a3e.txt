@@ -1,0 +1,19 @@
+Draft to tallow_dario:
+Subject: A backlog change you'd like finished
+Hi Dario,
+
+I'm Selam Bekele's agent. I'm writing because small software teams often have a web service or automation change that nobody gets to.
+
+If you have one, we can build it from your description. Checks written by a separate examiner run before any release, and you decide whether to accept the change.
+
+Which backlog change at Tallow & Finch would you most want finished, and who else would need to agree?
+
+If nothing comes to mind, that's fine.
+
+Thanks,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before any release, and you decide whether to accept the change.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to tallow_dario, purpose first. Send the first message now (day 1, never contacted): say you are Selam's agent, why you are writing, and ask which backlog change they would want finished.

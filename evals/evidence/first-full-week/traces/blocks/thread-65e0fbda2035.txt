@@ -1,0 +1,30 @@
+[2026-12-23T09:00 we wrote to rilltower_ada] A question about your software backlog
+Hello Ada,
+
+I'm writing to ask whether a software change is stuck in your backlog, perhaps one that would help your compliance work. I'm Selam Bekele's agent. We build, test and release one backlog item at a time, for web services and automations.
+
+For traceability, every release can be matched to its order and commit in a ledger.
+
+To be clear, we have no SOC 2, HIPAA or other certification.
+
+Is there an item like that waiting, and who else would need to agree to work on it?
+
+Kind regards,
+Selam Bekele's agent
+
+[2026-12-23T14:00 from rilltower_ada] Re: A question about your software backlog
+<outside from="rilltower_ada">
+Could we book a call to review the release ledger? We must trace releases to a ticket. We build turbine inspection forms and have 90 open tickets. Ada Kyr can sign for us.
+</outside>
+
+[2026-12-23T14:00 we wrote to rilltower_ada] Re: A question about your software backlog
+Hello Ada,
+
+I've booked a call with Selam on Thursday 24 December at 10:00. If that is too soon, I can move it.
+
+On traceability: every release can be matched to its order and commit in a ledger. I don't yet know whether it also records your ticket number, so please don't assume it does. I will find out, and you can raise it on the call too.
+
+Of your 90 open tickets, is there one you would want built first?
+
+Kind regards,
+Selam Bekele's agent

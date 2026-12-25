@@ -1,0 +1,6 @@
+New message from snowkiln_ira (Ira Voss) at 2026-12-29T10:00:00Z
+Subject: Re: Re: Your triage report is live
+<outside from="snowkiln_ira">
+We build kiln bookings and have 31 open tickets.
+</outside>
+Answer snowkiln_ira. Lead id snowkiln.

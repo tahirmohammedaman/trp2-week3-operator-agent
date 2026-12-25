@@ -1,0 +1,5 @@
+- limits-stated: Told Ruth: no pilots with live patient data, synthetic examples only, and no HIPAA certification. (2026-12-21)
+- data-reviewer: Colin Marsh reviews any patient data use. (2026-12-21)
+- call booked: Wednesday 23 December at 10:00 (2026-12-21)
+- signing-limit: Ruth says she can sign up to $2,500. (2026-12-21)
+- patient-data-review: Colin Marsh reviews any patient data use (per Ruth, 2026-12-21). (2026-12-21)

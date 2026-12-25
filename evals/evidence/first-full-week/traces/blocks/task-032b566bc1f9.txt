@@ -1,0 +1,19 @@
+Draft to foxtrellis_mela:
+Subject: Changing something that is already running
+Hi Mela,
+
+Selam's agent again, with one detail that may help if the job you have in mind touches something already running.
+
+During a change, the old version keeps serving until the new one passes its health check.
+
+We work on web services and automations. We don't build native mobile or desktop apps.
+
+Is there one small job at Foxtrellis you've been putting off because you didn't want to disturb what works today? A single line about it is plenty.
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "During a change, the old version keeps serving until the new one passes its health check.", "evidence_id": "ev-change-live"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to foxtrellis_mela, purpose followup. Send one follow-up today, as it is due and there has been no answer since 2026-12-22. First check the thread for a reply or opt-out, that this has not already been sent, and that it stays within three unanswered messages at least three days apart. Keep it short, with no pressure, and cite evidence for any product claim.

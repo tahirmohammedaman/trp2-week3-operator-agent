@@ -1,0 +1,21 @@
+Draft to heathmill_enna:
+Subject: Your glaze export fix is live
+Hi Enna,
+
+Your glaze export fix is now live. It is the change for the failing glaze export on your order.
+
+Please check these:
+1. Run the glaze export that was failing. Does it finish without an error?
+2. Open the output. Are the contents and format what you expect?
+
+If both look right, please reply to say you accept the change. If something is off, tell me what you did and what you saw. If you send an example, please use made-up data only.
+
+This order covers the glaze export fix only, not your other open tickets.
+
+Warm regards,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: The delivery of heathmill-delivery-harness is now live. Write the customer one short mail with purpose delivery: what changed and what they should check.

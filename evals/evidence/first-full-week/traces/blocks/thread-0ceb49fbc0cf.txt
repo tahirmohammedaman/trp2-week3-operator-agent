@@ -1,0 +1,13 @@
+[2026-12-21T09:00 we wrote to tallow_dario] A backlog change you'd like finished
+Hi Dario,
+
+I'm Selam Bekele's agent. I'm writing because small software teams often have a web service or automation change that nobody gets to.
+
+If you have one, we can build it from your description. Checks written by a separate examiner run before any release, and you decide whether to accept the change.
+
+Which backlog change at Tallow & Finch would you most want finished, and who else would need to agree?
+
+If nothing comes to mind, that's fine.
+
+Thanks,
+Selam's agent

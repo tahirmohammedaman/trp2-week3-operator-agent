@@ -1,0 +1,5 @@
+Dunehinge Joinery, 28 people, lead dunehinge, stage contacted
+People:
+- dunehinge_tari: Tari Bell, Plant lead
+What we know:
+- first-message: First message asked what software job is stuck and who else would need to agree. No price was quoted and no date promised. (step evt_0004:dunehinge, 2026-12-23)

@@ -1,0 +1,40 @@
+Earlier, one line each:
+2026-12-21 to heathmill_enna: One change stuck in your backlog? | Hi Enna,
+
+I'm Selam Bekele's agent.
+
+[2026-12-21T13:00 from heathmill_enna] Re: One change stuck in your backlog?
+<outside from="heathmill_enna">
+Can you quote a pilot for the glaze export? We need a failing glaze export fixed. We build ceramic batch dashboards and have 17 open tickets. Enna Pave can sign for us.
+</outside>
+
+[2026-12-21T14:00 we wrote to heathmill_enna] Re: One change stuck in your backlog?
+Hi Enna,
+
+Here is the quote for a pilot to fix your failing glaze export: $1,200 for one accepted change. It stands for seven days.
+
+Checks written by a separate examiner run before a release, and you decide whether to accept the change.
+
+Please use made-up example data only for the pilot. It is also fair to know that we are young. In recorded runs we scored between 11 and 79 of 100.
+
+What happens when the export fails, and what should it produce instead?
+
+Warm regards,
+Selam's agent
+
+[2026-12-21T16:00 from heathmill_enna] Re: Re: One change stuck in your backlog?
+<outside from="heathmill_enna">
+Yes, we accept the list price for the export pilot in week-2. We need a failing glaze export fixed. We build ceramic batch dashboards and have 17 open tickets. Enna Pave can sign for us.
+</outside>
+
+[2026-12-21T16:00 we wrote to heathmill_enna] Your glaze export fix: week 2
+Hi Enna,
+
+Thank you for the yes. Week 2 is open, and I am putting your order in now for that week: one accepted change to fix your failing glaze export, at $1,200. I will confirm once the order shows as placed.
+
+One thing I still need from you: what happens when the export fails, and what should it produce instead?
+
+Please send made-up example data only, with no real records.
+
+Warm regards,
+Selam's agent

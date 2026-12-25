@@ -355,11 +355,14 @@ class Operator:
         p = e["payload"]
         pid, lead, body = p.get("from_person", ""), p.get("lead_id") or self.lead_of(p.get("from_person")), p.get("body", "")
         self.know_person(lead, pid)
+        again = ""
         async with self.lock(lead):
             for r in self.store.q("SELECT subject, body, virtual_at FROM messages WHERE person_id=? AND direction='in' AND ref<>?", pid, "in:" + e["event_id"]):
                 same = (r["subject"] or "").strip().lower() == p.get("subject", "").strip().lower() and r["body"].strip().lower() == body.strip().lower()
                 if same and self.days_since(r["virtual_at"]) < 3:  # a new subject means they answered a newer mail with the same words
-                    return "The same mail again under a new id. Answered once already."
+                    if self.days_since(r["virtual_at"]) < 0.125 or not self.store.one("SELECT id FROM messages WHERE person_id=? AND direction='out' AND virtual_at>=?", pid, r["virtual_at"]):
+                        return "The same mail again under a new id. Answered once already."
+                    again = " They sent the same words before and we answered. Do not order or book anything twice, and do not repeat the last mail. One or two sentences: what is still open, or that everything is settled."
             self.store.x("INSERT OR IGNORE INTO messages(lead_id,person_id,direction,subject,body,ref,virtual_at) VALUES(?,?,'in',?,?,?,?)",
                          lead, pid, p.get("subject", ""), body, "in:" + e["event_id"], e["virtual_now"])
             self.store.x("UPDATE followups SET state='answered' WHERE lead_id=? AND state='open'", lead)
@@ -372,7 +375,7 @@ class Operator:
             if self.team_opted_out(lead):
                 await self.act(conv, {"action": "record_inbound", "lead_id": lead, "person_id": pid, "note": f"Wrote to us on their own: {p.get('subject', '')}"[:300]}, step_id=step, n=1, event=e)
             plan = await self.exec.run("conversation", step_id=step, trigger=f"mail.received {step}", lead_id=lead, event=e,
-                                       task=f"Answer {pid}. Lead id {lead}.")  # what follows below makes sure it ends in an outcome
+                                       task=f"Answer {pid}. Lead id {lead}.{again}")  # what follows below makes sure it ends in an outcome
             if self._hands_off(plan) and not self.opted_out(pid) and not (plan.get("read") or {}).get("injection"):
                 h = plan["handoff"]
                 checked = await onboarding.check_deal(self, lead, pid, str(h.get("product_id") or ""), str(h.get("start_week") or ""))

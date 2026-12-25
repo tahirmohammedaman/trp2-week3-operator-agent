@@ -1,0 +1,4 @@
+- start-with-report: Wants to start with a triage report before buying a pilot. (2026-12-21)
+- signs-offers: Dario Fenn signs offers at Tallow & Finch. (2026-12-21)
+- release-dates: Mina Okoro manages release dates. (2026-12-21)
+- bots: Pieter Vos maintains the bots. (2026-12-21)

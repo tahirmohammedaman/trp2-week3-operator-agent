@@ -1,0 +1,11 @@
+[2026-12-22T09:00 we wrote to thimblebay_eli] Is something stuck in your backlog?
+Hi Eli,
+
+I'm writing to ask whether there is software work in your team's backlog that nobody gets to. I'm Selam Bekele's agent at Cedarline.
+
+We take one backlog item for a web service or an automation, build it from your description and release it. Checks written by a separate examiner run before a release.
+
+What is stuck for you right now, and who else would need to agree before handing it over?
+
+Thank you,
+Selam Bekele's agent

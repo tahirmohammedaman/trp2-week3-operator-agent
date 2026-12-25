@@ -1,0 +1,6 @@
+Baystitch Uniforms, 5 people, lead baystitch, stage qualified
+People:
+- baystitch_tola: Tola Wen, Proprietor
+What we know:
+- triage-need: The alteration queue has 19 open tickets mixing bugs and requests. (mail evt_0094 from baystitch_tola, 2026-12-23)
+- first-message: First message asked what web service or automation item is stuck and who else would need to agree. No price was stated. (step evt_0004:baystitch, 2026-12-23)

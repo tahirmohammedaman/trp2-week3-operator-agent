@@ -1,0 +1,24 @@
+New message from larkmere_ruth (Ruth Adeyemi) at 2026-12-21T12:00:00Z
+Subject: Re: A stuck backlog change at Larkmere?
+<outside from="larkmere_ruth">
+Could Selam join a call about the reminder pilot? Who checks the code? The reminder resend ticket is our oldest. We build booking and reminder services for 14 clinics and have 64 open tickets. I can sign up to $2,500. Colin Marsh reviews any patient data use.
+</outside>
+Draft to larkmere_ruth:
+Subject: Re: A stuck backlog change at Larkmere?
+Hi Ruth,
+
+Yes. I've booked you with Selam on Tuesday 22 December at 10:00. If that doesn't suit, I can move it.
+
+A separate examiner writes checks, and they run before a release. You decide whether to accept the change.
+
+The pilot is $1,200 for one accepted change. It uses synthetic examples only, with no live patient data. We have no HIPAA certification.
+
+Colin is welcome to join, as he reviews patient data use. Would you like to bring him?
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "A separate examiner writes checks, and they run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "book_call", "slot": "p-d1-1000", "discount_pct": 0}, {"action": "set_stage", "stage": "qualified", "discount_pct": 0}]
+The facts the writer was given: Answer larkmere_ruth. Lead id larkmere.

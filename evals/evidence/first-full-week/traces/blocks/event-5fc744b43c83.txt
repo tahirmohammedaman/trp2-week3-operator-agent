@@ -1,0 +1,20 @@
+New message from brinehall_tessa (Tessa Vale) at 2026-12-22T12:00:00Z
+Subject: Re: Re: Re: One stuck item in your backlog?
+<outside from="brinehall_tessa">
+We want to replace our catalogue endpoint. We build collection indexes and have 75 open tickets.
+</outside>
+Draft to brinehall_tessa:
+Subject: Re: Re: Re: One stuck item in your backlog?
+Hello Tessa,
+
+Thank you. I have your note: you want to replace the catalogue endpoint.
+
+To describe the work, I need to know one thing. What goes wrong with the current endpoint, or what is it missing? A few lines or an example request is plenty. Please use made-up data only, with no names or personal details.
+
+Thank you,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer brinehall_tessa. Lead id brinehall.

@@ -1,0 +1,5 @@
+Driftloom Sails, 18 people, lead driftloom, stage contacted
+People:
+- driftloom_nuri: Nuri Hedd, Firmware lead
+What we know:
+- first-contact: First mail on 2026-12-25 asked about one web service or automation backlog change and who else must agree. It said we do no firmware or embedded work. No price quoted. (step evt_0002:driftloom, 2026-12-21)

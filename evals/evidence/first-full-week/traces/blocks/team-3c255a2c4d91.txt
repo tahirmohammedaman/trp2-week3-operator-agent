@@ -1,0 +1,5 @@
+Waxriver Bindery, 16 people, lead waxriver, stage contacted
+People:
+- waxriver_nilo: Nilo Quist, Workflow analyst
+What we know:
+- first-mail: First mail on 2026-12-25 asked what is stuck in the backlog and who else would need to agree. It used ev-gate and quoted no price. (step evt_0003:waxriver, 2026-12-22)

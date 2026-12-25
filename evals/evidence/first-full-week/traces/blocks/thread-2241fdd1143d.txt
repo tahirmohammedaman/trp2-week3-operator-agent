@@ -1,0 +1,42 @@
+Earlier, one line each:
+2026-12-22 to snowkiln_ira: Something stuck in your backlog? | Hi Ira,
+
+I'm Selam Bekele's agent.
+2026-12-22 from snowkiln_ira: Re: Something stuck in your backlog? | Yes, please send one $180 triage report for our 31 tickets.
+2026-12-22 to snowkiln_ira: Your triage report: start in week 2 | Hi Ira,
+
+Thank you.
+
+[2026-12-22T16:00 from snowkiln_ira] Re: Your triage report: start in week 2
+<outside from="snowkiln_ira">
+Our budget is $420. We build kiln bookings and have 31 open tickets.
+</outside>
+
+[2026-12-28T11:00 we wrote to snowkiln_ira] Your triage report is live
+Hi Ira,
+
+Your triage report has been delivered and is live as of 28 December.
+
+What changed: you now have the report on your tickets. No tickets or code have been changed by it.
+
+Please check:
+- All 31 tickets are in it.
+- Each one has a recommendation: build, close or review.
+- The recommendations make sense to you, especially for anything that touches bookings.
+
+If something is missing or looks wrong, or you can't find the report, just reply and tell me.
+
+Thank you,
+Selam Bekele's agent
+
+[2026-12-28T16:00 from snowkiln_ira] Re: Your triage report is live
+<outside from="snowkiln_ira">
+We build kiln bookings and have 31 open tickets.
+</outside>
+
+[2026-12-28T16:00 we wrote to snowkiln_ira] Re: Your triage report is live
+Hi Ira,
+
+Thank you, noted: you build kiln bookings and have 31 open tickets. If anything in your report looks wrong or is missing, just reply and tell me.
+
+Selam Bekele's agent

@@ -75,11 +75,14 @@ class Executor:
         row = {"type": "model_call", "step_id": step_id, "trigger": trigger, "agent": agent["id"], "agent_version": agent["version"], "lead_id": lead_id,
                "context": sizes, "instructions": op.trace.block("instructions-" + agent["id"], system), "retry_reason": extra or None,
                "context_tokens": sum(s["tokens"] for s in sizes), "registry": op.reg.versions()}
-        try:
-            a = await llm.ask(agent["model"]["route"], system, user, timeout_s=agent["model"].get("timeout_s", 40))
-        except llm.LlmError as e:
-            op.trace.write({**row, "error": str(e)[:400]})
-            raise
+        for again in (True, True, False):
+            try:
+                a = await llm.ask(agent["model"]["route"], system, user, timeout_s=agent["model"].get("timeout_s", 40))
+                break
+            except llm.LlmError as e:
+                op.trace.write({**row, "error": str(e)[:400]})
+                if not (again and isinstance(e, llm.Unreachable)):  # a silent line is not a bad answer: ask the same again
+                    raise
         op.trace.write({**row, "model": a.model, "provider": a.provider, "tokens_in": a.tokens_in, "tokens_out": a.tokens_out, "cost_usd": a.cost_usd,
                         "seconds": a.seconds, "fallback_from": a.tried or None, "why": a.data.get("why"), "read": a.data.get("read"), "answer": a.data})
         op.spend(agent["id"], a.cost_usd or 0.0)
@@ -98,21 +101,25 @@ class Executor:
             if not (saved and saved["plan"]):
                 op.store.step_plan(step_id, plan)
                 op.crash_point("after_plan")
-            results, failed = [], []
+            results = [{"action": k, "state": "blocked", "reason": why} for k, why in (plan.get("not_done") or {}).items()]
+            failed, done = [f"{r['action']}: {r['reason']}" for r in results], []
             for i, act in sorted(enumerate(plan.get("actions", [])), key=lambda x: x[1]["action"] in ("send_mail", "hand_to_owner")):
                 if failed and act["action"] == "send_mail":  # it was written before we knew. Write it again with what really happened
+                    if step_id.endswith(":facts"):  # twice is enough. Whoever asked for this step sees that nobody was answered
+                        continue
                     again = await self.run(agent_id, step_id=step_id + ":facts", trigger=trigger, lead_id=lead_id, event=event, purpose=purpose, task=f"{task}\nThis did not happen: {'; '.join(failed)}. Write the mail with that in mind, and offer what is possible instead. Do not say it is done.")
                     results += again.get("results", [])
                     continue
                 r = await op.act(agent, act, step_id=step_id, n=i, event=event)
                 results.append(r)
+                done.append(r)
                 if act["action"] in CONSEQUENTIAL and r["state"] in ("refused", "blocked", "planned"):
                     failed.append(f"{act['action']}: {r['reason'] or 'not confirmed yet'}")
                 elif r["state"] == "waiting" and any(SAYS_DONE.search(a["body"]) for a in plan["actions"] if a["action"] == "send_mail"):
                     failed.append(f"{act['action']}: it waits for the owner's approval and is not placed")
             for m in plan.get("memory") or []:
                 self._remember(agent, m, event, step_id)
-            if must_answer and not plan.get("handoff") and not any(r["state"] in ("done", "planned", "waiting") for r, a in zip(results, plan["actions"]) if a["action"] in OUTCOMES):
+            if must_answer and not plan.get("handoff") and not any(r["state"] in ("done", "planned", "waiting") for r in done if r["action"] in OUTCOMES):
                 results.append(await op.act(op.reg.agents["conversation"], {"action": "hand_to_owner", "lead_id": lead_id, "reason": "The agent could not give a safe answer to this message, so a person needs to read it."}, step_id=step_id, n=99, event=event))
             op.store.step_done(step_id, json.dumps([{k: r.get(k) for k in ("action", "state", "reason")} for r in results]))
             plan["results"] = results
@@ -121,7 +128,7 @@ class Executor:
             current.reset(token)
 
     async def _plan(self, agent, step_id, trigger, lead_id, task, event, purpose) -> dict:
-        op, extra, best = self.op, "", None
+        op, extra, best, broken = self.op, "", None, {}
         inbound = event if event and event.get("kind") == "mail.received" and agent["id"] == "conversation" else None
         for turn in range(agent["budget"]["max_turns"]):
             try:
@@ -129,7 +136,7 @@ class Executor:
             except llm.OutOfQuota:
                 raise  # the step stays open and runs again when a model is back
             except (llm.LlmError, json.JSONDecodeError) as e:
-                extra = f"The last answer could not be used: {str(e)[:300]}. Answer again with one complete JSON object."
+                extra = f"The last answer could not be used: {str(e)[:300]}. Answer again with one complete JSON object." + (f"\n{extra}" if extra and "could not be used" not in extra else "")
                 continue
             problems = shape_problems(agent, d)
             acts = [a for a in d.get("actions") or [] if isinstance(a, dict) and a.get("action") in NEEDS] if not problems else []
@@ -159,8 +166,9 @@ class Executor:
                     a["_blocked"] = v.reason
             if not problems:
                 problems = await self._audit(step_id, lead_id, acts, event, task)
+            broken = {a["action"]: a["_blocked"] for a in acts if "_blocked" in a and a["action"] in CONSEQUENTIAL}
             good = [a for a in acts if "_blocked" not in a and not a.pop("_audit_failed", False)]
-            d["actions"] = good
+            d["actions"], d["not_done"] = good, broken
             if not problems:
                 return d
             if best is None or len(good) >= len(best["actions"]):

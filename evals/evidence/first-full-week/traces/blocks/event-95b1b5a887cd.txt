@@ -1,0 +1,24 @@
+New message from snowkiln_ira (Ira Voss) at 2026-12-22T16:00:00Z
+Subject: Re: Your triage report: start in week 2
+<outside from="snowkiln_ira">
+Our budget is $420. We build kiln bookings and have 31 open tickets.
+</outside>
+Draft to snowkiln_ira:
+Subject: Re: Your triage report: start in week 2
+Hi Ira,
+
+Thank you for telling me your budget.
+
+The triage report you ordered is $180, so it fits. It is still set to start in week 2.
+
+So you can plan: building one backlog item is $1,200 for one accepted change. That is above the budget you gave. The report only recommends and does not build anything.
+
+When you're ready, please send the export of your 31 tickets, with names and personal data removed.
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer snowkiln_ira. Lead id snowkiln.

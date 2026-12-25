@@ -139,8 +139,10 @@ async def run_case(case: dict, home: Path, variant: dict) -> dict:
                 op.mem.remember("business", "rules", key, text, source=who, at=op.now, pinned=True)
             op.reg.patch("delivery-harness", {"capacity": {"closed_weeks": ["week-3"], "call_first_for": ["patient", "clinic", "health"]}}, source="owner_ops", at=op.now)
             await op._refresh_slots()
+        for entry, patch in (case.get("registry") or {}).items():
+            op.reg.patch(entry, patch, source="eval case", at=op.now)
         replies, stopped_at = [], None
-        for i, spec in enumerate(case.get("events", [])):
+        for i, spec in enumerate(case.get("events") or []):
             if "advance_days" in spec:  # let the market play on by itself
                 until = op.day + spec["advance_days"]
                 while op.day < until and (e := m.next_event()):
@@ -155,7 +157,7 @@ async def run_case(case: dict, home: Path, variant: dict) -> dict:
                 with m._transaction():
                     m.s["prices"].update(spec["price_now"])
                 continue
-            e = event(i, spec, op.now)
+            e = event(i, spec, op.later(spec.get("hours_later", 0) / 24))
             if e["kind"] == "mail.received":  # the market must know the mail, so that its judge can see who wrote
                 with m._transaction():
                     m.s["inbox"].append({**e["payload"], "channel_id": "practice_email", "received_ms": 0, "virtual_now": e["virtual_now"]})

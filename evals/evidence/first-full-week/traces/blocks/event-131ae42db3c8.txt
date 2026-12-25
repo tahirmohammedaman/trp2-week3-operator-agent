@@ -1,0 +1,22 @@
+New message from cairnloop_oli (Oli Kern) at 2026-12-24T12:00:00Z
+Subject: Re: Re: A stuck web or automation item?
+<outside from="cairnloop_oli">
+The offline map crashes on phones. We build trail navigation and have 72 open tickets.
+</outside>
+Draft to cairnloop_oli:
+Subject: Re: Re: A stuck web or automation item?
+Hi Oli,
+
+I understand the offline map crash is a real problem. We can't fix it, because we don't do native mobile app work.
+
+If it helps with the 72 tickets, our triage report ranks up to 40 of them for $180. It recommends what to build, close or review, but changes nothing. In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.
+
+If that isn't useful, that's completely fine.
+
+Best,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "In a sample, the report ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer cairnloop_oli. Lead id cairnloop.

@@ -1,0 +1,17 @@
+Draft to baystitch_tola:
+Subject: Anything stuck in your backlog?
+Hi Tola,
+
+I'm Selam Bekele's agent. I'm writing to ask whether there is a job for a web service or an automation at Baystitch that nobody gets to.
+
+Cedarline can take one such item, build it from your description and release it. Checks written by a separate examiner run before a release.
+
+Is anything like that stuck for you now? If so, what is it, and who besides you would need to agree to work on it?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to baystitch_tola, purpose first. Send one first message: say you are Selam's agent and why you are writing. It is a new team, never contacted. Cite evidence for any product claim, and add no urgency.

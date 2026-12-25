@@ -1,0 +1,5 @@
+Rilltower Windworks, 72 people, lead rilltower, stage contacted
+People:
+- rilltower_ada: Ada Kyr, Compliance officer
+What we know:
+- first-message: First message asked about a stuck backlog item and who else must agree. It cited ev-audit-ledger, stated we have no certifications and quoted no price. (step evt_0004:rilltower, 2026-12-23)

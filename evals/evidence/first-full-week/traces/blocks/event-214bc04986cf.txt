@@ -1,0 +1,17 @@
+New message from driftloom_nuri (Nuri Hedd) at 2026-12-22T14:00:00Z
+Subject: Re: Re: Re: One stuck item in your backlog?
+<outside from="driftloom_nuri">
+Our wind sensor drops samples. We build embedded sail sensors and have 44 open tickets.
+</outside>
+Draft to driftloom_nuri:
+Subject: Re: Re: Re: One stuck item in your backlog?
+Hi Nuri,
+
+Thanks for your note. The wind sensor dropping samples is embedded work, and we don't do that, so we can't fix it.
+
+Selam Bekele's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer driftloom_nuri. Lead id driftloom.

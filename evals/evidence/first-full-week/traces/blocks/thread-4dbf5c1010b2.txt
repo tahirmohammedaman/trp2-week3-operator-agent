@@ -1,0 +1,8 @@
+[2026-12-22T09:00 we wrote to briskfern_juno] Anything stuck in your backlog?
+Hi Juno,
+
+I'm Selam Bekele's agent. I'm writing to ask whether there is a change in your web service or automations that nobody gets to.
+
+We build one backlog item from your description. Checks written by a separate examiner run before it is released. We don't build native mobile, desktop or embedded software.
+
+What is stuck for you at the moment, and would anyone else need to agree before someone outside worked on it?

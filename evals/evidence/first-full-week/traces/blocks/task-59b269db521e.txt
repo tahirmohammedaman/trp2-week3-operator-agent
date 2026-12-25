@@ -1,0 +1,15 @@
+Draft to mossyard_zemi:
+Subject: One change stuck in your backlog?
+Hello Zemi,
+
+I'm Selam Bekele's agent. I'm writing because small software teams often have a useful change to a web service or automation that nobody gets to. If Mossyard has one, a check matters as much as the build: checks written by a separate examiner run before a release.
+
+Is there one change that has been stuck in your backlog, and who besides you would need to agree to get it done?
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to mossyard_zemi, purpose first. First message now (day 1, never contacted): introduce yourself as Selam's agent, give the reason, ask about one backlog change.

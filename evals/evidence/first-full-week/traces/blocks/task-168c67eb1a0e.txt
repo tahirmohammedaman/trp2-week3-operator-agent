@@ -1,0 +1,19 @@
+Draft to flaxglen_aru:
+Subject: Re: Is something stuck in your backlog?
+Hello Aru,
+
+Yes. Our backlog triage report ranks tickets without building them. It recommends build, close or review for each one. It does not build or change anything.
+
+One report takes up to 40 tickets, so your 37 fit. It costs $180. You would send a scrubbed export, with names and personal data removed first.
+
+In a sample, the report ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.
+
+Would you like a written quote for the report?
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "In a sample, the report ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "qualified", "discount_pct": 0}]
+The facts the writer was given: Answer flaxglen_aru. Lead id flaxglen.

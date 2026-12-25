@@ -1,0 +1,15 @@
+Draft to dunehinge_tari:
+Subject: Re: Your cut list export: proposal for week 4
+Hello Tari,
+
+Thank you. The work in our proposal is the mixed-units fault in your cut list export, not the rest of the 53 open tickets.
+
+The one thing I still need from you is a made-up example of an order with mixed units, and what the export should show for it. Please keep live customer data out of it.
+
+Best wishes,
+Selam Bekele's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer dunehinge_tari. Lead id dunehinge.

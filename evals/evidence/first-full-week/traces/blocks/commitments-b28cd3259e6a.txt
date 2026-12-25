@@ -1,0 +1,2 @@
+- call-booked: Call with Selam booked for Friday 25 December 2026 at 10:00, movable. Topics: the export and available weeks. No start week promised. (2026-12-23)
+- call booked: Friday 25 December at 10:00 (2026-12-23)

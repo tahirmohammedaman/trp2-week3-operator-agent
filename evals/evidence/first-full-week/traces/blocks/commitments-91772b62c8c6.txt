@@ -1,0 +1,7 @@
+- start-with-report: Wants to start with a triage report before buying a pilot. (2026-12-21)
+- price-quoted: Quoted $180 for one triage report, up to 40 tickets from a scrubbed export (2026-12-21). (2026-12-21)
+- ordered triage-report: tallow-triage-report at $180, start week-1 (2026-12-21)
+- start-week: Told Dario we are placing the triage report order for week-1, lead time two working days; confirmation still to be sent. (2026-12-21)
+- signs-offers: Dario Fenn signs offers at Tallow & Finch. (2026-12-21)
+- release-dates: Mina Okoro manages release dates. (2026-12-21)
+- bots: Pieter Vos maintains the bots. (2026-12-21)

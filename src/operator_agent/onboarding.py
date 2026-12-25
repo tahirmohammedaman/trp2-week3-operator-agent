@@ -242,7 +242,8 @@ async def learn(op, pages: dict[str, str]) -> None:
 "limits": [{{"product_id": "", "starts_per_week": null, "closed_weeks": ["week-N"], "call_first_for": ["single words that would show a team is covered by a rule that requires a call before a pilot, such as patient"]}}],
 "max_discount_pct": null, "order_approval_quote": "the exact sentence that says every pilot order at the listed price waits for the owner's approval, or empty",
 "ask_next": [{{"person": "person id", "question": "only if an answer hints at a rule and leaves out a detail an agent would need"}}]}}
-Products: {', '.join(p['id'] for p in op.reg.live_products())}. Leave a field null or empty when nobody said it.
+Products: {'; '.join(f"{p['id']} ({p['name']}, sold per {p['price']['unit']})" for p in op.reg.live_products())}. Leave a field null or empty when nobody said it.
+Put a limit only on the products it was said about. A limit on pilots is about work that is built and delivered, not about a report or an analysis, unless they said it covers everything.
 
 Written rules, for comparison:
 {json.dumps([r['text'] for r in op.reg.owner['rules']])[:4000]}

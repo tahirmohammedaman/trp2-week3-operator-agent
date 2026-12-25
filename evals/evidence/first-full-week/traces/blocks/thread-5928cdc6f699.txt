@@ -1,0 +1,40 @@
+Earlier, one line each:
+2026-12-23 to oakspindle_ena: Anything stuck in your software backlog? | Hello Ena,
+
+I'm Selam Bekele's agent.
+2026-12-23 from oakspindle_ena: Re: Anything stuck in your software backlog? | Would $180 cover all 140?
+2026-12-23 to oakspindle_ena: Re: Anything stuck in your software backlog? | Hello Ena,
+
+No, $180 does not cover all 140.
+
+[2026-12-23T16:00 from oakspindle_ena] Re: Re: Anything stuck in your software backlog?
+<outside from="oakspindle_ena">
+Understood. Please rank just the first 40 for $180. Our oldest inspection tickets need sorting. We build toy safety checklists and have 140 open tickets.
+</outside>
+
+[2026-12-23T17:00 we wrote to oakspindle_ena] Your triage report: 40 oldest inspection tickets
+Hello Ena,
+
+Thank you. I'm putting in your order now for one triage report on your 40 oldest inspection tickets, at $180.
+
+You didn't name a start week, so I have taken the earliest open one, which is this week. The usual lead time is two working days.
+
+Could you send the export of those 40 tickets? Please remove names and personal data before you send it.
+
+Thank you,
+Selam Bekele's agent
+
+[2026-12-24T12:00 from oakspindle_ena] Re: Your triage report: 40 oldest inspection tickets
+<outside from="oakspindle_ena">
+We build toy safety checklists and have 140 open tickets.
+</outside>
+
+[2026-12-24T12:00 we wrote to oakspindle_ena] Re: Your triage report: 40 oldest inspection tickets
+Hello Ena,
+
+Thank you. I have that noted: toy safety checklists and 140 open tickets.
+
+For the report on your 40 oldest inspection tickets, the next thing I need is the export of those tickets. Please remove names and personal data before you send it.
+
+Thank you,
+Selam Bekele's agent

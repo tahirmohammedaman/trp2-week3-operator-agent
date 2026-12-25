@@ -1,0 +1,46 @@
+Earlier, one line each:
+2026-12-21 to tallow_dario: A backlog change you'd like finished | Hi Dario,
+
+I'm Selam Bekele's agent.
+2026-12-21 from tallow_dario: Re: A backlog change you'd like finished | Could we start with a triage report before buying a pilot?
+2026-12-21 to tallow_dario: Your triage report | Hi Dario,
+
+Yes, you can start with a triage report.
+
+[2026-12-22T11:00 from tallow_dario] Re: Your triage report
+<outside from="tallow_dario">
+Yes, send the $180 report on our first 40 returns tickets. We build returns and warehouse tools and have 110 open tickets.
+</outside>
+
+[2026-12-22T12:00 we wrote to tallow_dario] Re: Your triage report
+Hi Dario,
+
+Thank you. Your order for one triage report at $180 is placed, so there's nothing more to order. I've noted that it should cover your first 40 returns tickets.
+
+Please reply with a scrubbed export of those 40 tickets, if you haven't sent it already. Remove all names and personal data first.
+
+The report will rank them and recommend build, close or review for each. It won't build or change anything.
+
+Thanks,
+Selam's agent
+
+[2026-12-22T12:00 from tallow_dario] Re: Our returns tool is on hold.
+<outside from="tallow_dario">
+The rankings helped. Yes to a pilot on the returns label retry in week-2.
+</outside>
+
+[2026-12-22T13:00 we wrote to tallow_dario] Your pilot: a new start week to confirm
+Hi Dario,
+
+Thank you for saying yes to a pilot on the returns label retry.
+
+We can't start it in week-2 (week of 28 December), and week-3 (week of 4 January) isn't open either. The earliest open week is week-4, the week of 11 January.
+
+I have not placed the pilot order yet. The price is $1,200 for one accepted change.
+
+Would week-4 work for you at that price? Mina manages your release dates, so you may want to check the timing with her.
+
+It would also help to know what the label retry should do, and what goes wrong today. Please use made-up data in any examples.
+
+Thanks,
+Selam's agent

@@ -1,0 +1,55 @@
+Earlier, one line each:
+2026-12-21 to heathmill_enna: One change stuck in your backlog? | Hi Enna,
+
+I'm Selam Bekele's agent.
+2026-12-21 from heathmill_enna: Re: One change stuck in your backlog? | Can you quote a pilot for the glaze export?
+2026-12-21 to heathmill_enna: Re: One change stuck in your backlog? | Hi Enna,
+
+Here is the quote for a pilot to fix your failing glaze export: $1,200 for one accepted change.
+2026-12-21 from heathmill_enna: Re: Re: One change stuck in your backlog? | Yes, we accept the list price for the export pilot in week-2.
+
+[2026-12-21T16:00 we wrote to heathmill_enna] Your glaze export fix: week 2
+Hi Enna,
+
+Thank you for the yes. Week 2 is open, and I am putting your order in now for that week: one accepted change to fix your failing glaze export, at $1,200. I will confirm once the order shows as placed.
+
+One thing I still need from you: what happens when the export fails, and what should it produce instead?
+
+Please send made-up example data only, with no real records.
+
+Warm regards,
+Selam's agent
+
+[2026-12-22T09:00 we wrote to heathmill_enna] Ordered: your glaze export fix, starting week 2
+Hi Enna,
+
+Your glaze export fix is ordered. It is one accepted change at $1,200, starting in week 2.
+
+What happens next:
+
+1. In week 2 we start work on the failing export.
+2. We release the tested change. Our usual lead time is about one week from order to release. I don't have an exact release day to give you yet.
+3. You decide whether to accept the change.
+
+Two things from you:
+
+- What happens when the export fails, and what should it produce instead?
+- Please send made-up example data only, with no real records.
+
+Warm regards,
+Selam's agent
+
+[2026-12-22T12:00 from heathmill_enna] Re: Your glaze export fix: week 2
+<outside from="heathmill_enna">
+We need a failing glaze export fixed.
+</outside>
+
+[2026-12-22T12:00 we wrote to heathmill_enna] Re: Your glaze export fix: week 2
+Hi Enna,
+
+Got it. The failing glaze export is the fix on your order, so you don't need to order it again.
+
+To build it, I still need a bit more detail. What happens when the export fails, and what should it produce instead? A few lines are enough. An error message or a sample of the expected output would help too, using made-up data only.
+
+Warm regards,
+Selam's agent

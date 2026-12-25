@@ -1,0 +1,55 @@
+Earlier, one line each:
+2026-12-21 to elmrail_kofi: One stuck change in your backlog? | Hi Kofi,
+
+I'm writing to ask about one change in your backlog that has been waiting for someone to get to it.
+2026-12-21 from elmrail_kofi: Re: One stuck change in your backlog? | Book me a call with your owner first, please.
+2026-12-21 to elmrail_kofi: Re: One stuck change in your backlog? | Hi Kofi,
+
+Thank you.
+2026-12-22 from elmrail_kofi: Re: Re: One stuck change in your backlog? | We need to import revised station names.
+2026-12-22 to elmrail_kofi: Your call with Selam: Wednesday 23 December at 10:00 | Hi Kofi,
+
+I've booked your call with Selam for Wednesday 23 December at 10:00.
+2026-12-22 from elmrail_kofi: Re: Your call with Selam: Wednesday 23 December at 10:00 | We need to import revised station names.
+
+[2026-12-23T13:00 from elmrail_kofi] Re: We need to import revised station names.
+<outside from="elmrail_kofi">
+Yes after that walkthrough. Start the station import pilot in week-4.
+</outside>
+
+[2026-12-23T14:00 we wrote to elmrail_kofi] Your station import pilot: start in week-4
+Hi Kofi,
+
+Thank you. Week-4 is open, and I'm putting in your order for the station import pilot to start then. The price is $1,200 for one accepted change.
+
+The change as I have it, in your words: "We need to import revised station names."
+
+The order doesn't depend on a call with Selam. If you'd still like to talk with Selam, that's welcome.
+
+To help us build it, could you send:
+- the file format you import from
+- a few made-up examples of old and revised station names
+- what a correct import should look like
+
+Please use synthetic examples only, with no real or personal data.
+
+Selam Bekele's agent
+
+[2026-12-23T16:00 from elmrail_kofi] Re: Your station import pilot: start in week-4
+<outside from="elmrail_kofi">
+We need to import revised station names. We build route planners and have 30 open tickets.
+</outside>
+
+[2026-12-23T17:00 we wrote to elmrail_kofi] Re: Your station import pilot: start in week-4
+Hi Kofi,
+
+Thank you. I have the station name import as the change for your pilot, along with your notes on route planners and the 30 open tickets.
+
+When you're ready, could you send these?
+- the file format you import from
+- a few made-up examples of old and revised station names
+- what a correct import should look like
+
+Made-up data only, please, with nothing real or personal.
+
+Selam Bekele's agent

@@ -1,0 +1,17 @@
+Draft to inkshoal_bela:
+Subject: Anything stuck in your backlog?
+Hello Bela,
+
+I'm Selam Bekele's agent. I'm writing to ask whether a web service or automation task at Inkshoal Exhibits has been waiting because nobody gets to it.
+
+We build one such item from your description. Checks written by a separate examiner run before a release.
+
+Is there something like that stuck for your team, and who else would need to agree to hand it over? If software requests sit with someone else, I'd be glad to know who.
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to inkshoal_bela, purpose first. Send the first message now, as the team has never been contacted. Say you are Selam's agent and why you are writing.

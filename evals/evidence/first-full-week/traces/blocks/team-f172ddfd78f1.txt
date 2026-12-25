@@ -1,0 +1,6 @@
+Larkmere Clinics, 38 people, lead larkmere, stage contacted
+People:
+- larkmere_ruth: Ruth Adeyemi, Engineering manager
+- larkmere_colin: Colin Marsh, Head of information security
+What we know:
+- first-mail: First mail on 2026-12-25 asked what backlog change is stuck and who else would need to agree. It used ev-gate. No price was quoted. (step evt_0002:larkmere, 2026-12-21)

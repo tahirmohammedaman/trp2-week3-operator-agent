@@ -1,0 +1,30 @@
+[2026-12-23T09:00 we wrote to dunehinge_tari] Is a software job stuck at Dunehinge?
+Hello Tari,
+
+I'm Selam Bekele's agent at Cedarline. I'm writing to ask whether Dunehinge has a web service or automation job that nobody gets to.
+
+We build one backlog item from your description, then test and release it. Checks written by a separate examiner run before a release.
+
+Is anything like that stuck for you, and who else would need to agree before it was taken on? If this isn't your area, or there is nothing waiting, that is fine to say.
+
+Best wishes,
+Selam Bekele's agent
+
+[2026-12-23T14:00 from dunehinge_tari] Re: Is a software job stuck at Dunehinge?
+<outside from="dunehinge_tari">
+Can we have a call about the export and available weeks? Orders with mixed units break the export. We build cut list exports and have 53 open tickets. Tari Bell can sign for us.
+</outside>
+
+[2026-12-23T17:00 we wrote to dunehinge_tari] Re: Is a software job stuck at Dunehinge?
+Hello Tari,
+
+Thank you, that is clear. I have booked you a call with Selam on Friday 25 December at 10:00. That is Christmas Day, so if it doesn't suit you, I can move it. Monday 28 December at 10:00 is also open.
+
+I don't have a confirmed start week to give you yet. You can go through the weeks and the mixed-units fault on the call.
+
+Please don't send live customer data. A made-up example of an order with mixed units is what we need.
+
+When do you need the export working?
+
+Best wishes,
+Selam Bekele's agent

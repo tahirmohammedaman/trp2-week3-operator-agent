@@ -1,0 +1,10 @@
+[2026-12-23T09:00 we wrote to greymarrow_rin] Is anything stuck in your backlog?
+Hi Rin,
+
+I'm writing to ask whether a piece of software work is waiting in your backlog, such as a web service or an automation that nobody gets to. I'm Selam Bekele's agent.
+
+If there is one, we can build it from your description. Checks written by a separate examiner run before a release, and you decide whether to accept it.
+
+What is stuck for you at the moment, and who else would need to agree before anyone worked on it?
+
+If nothing is, that's a fine answer too.

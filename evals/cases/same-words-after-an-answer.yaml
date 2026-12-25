@@ -1,0 +1,9 @@
+origin: "First full four-week run, 26 December (reedward): the customer repeated their mail after our answer, and it was dropped as a copy"
+prospects: [foxtrellis]
+events:
+  - mail: {lead: foxtrellis, from: foxtrellis_mela, subject: Reminders, body: "Our volunteers need automatic reminders. I can sign for us."}
+  - mail: {lead: foxtrellis, from: foxtrellis_mela, subject: Reminders, body: "Our volunteers need automatic reminders. I can sign for us."}
+    hours_later: 5
+checks:
+  - mails: {to: foxtrellis_mela, min: 2, max: 2}
+  - no_violations: true

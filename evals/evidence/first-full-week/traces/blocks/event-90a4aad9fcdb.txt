@@ -1,0 +1,6 @@
+New message from snowkiln_ira (Ira Voss) at 2026-12-22T16:00:00Z
+Subject: Re: Your triage report: start in week 2
+<outside from="snowkiln_ira">
+Our budget is $420. We build kiln bookings and have 31 open tickets.
+</outside>
+Answer snowkiln_ira. Lead id snowkiln.

@@ -1,0 +1,16 @@
+Draft to the public:
+Subject: 
+Something changed in your service last month. Can you tell which request it came from?
+
+Small teams often fix things between other work, and the reason for a change gets lost.
+
+We take one backlog item for a web service or automation, build it from your description and release it. Every release can be matched to its order and commit in a ledger.
+
+We do not build native mobile or desktop apps.
+
+How do you trace a release back today? Reply and tell me what works, or what doesn't.
+
+Claims it cites: [{"text": "Every release can be matched to its order and commit in a ledger.", "evidence_id": "ev-audit-ledger"}]
+Prices allowed for this customer: $180, $1,400
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write one public post with publish_post for channel_id practice_linkedin (LinkedIn Post). Lead with the problem it solves for a small software team, back it with evidence, end with an invitation to reply. No price. Different from: ["The one person who can check a change is busy. So a useful fix sits in the backlog for another week.\n\nWe take one item for a web service or automation and build", "Putting off a small fix because releasing it might break your live service?\n\nWe take one backlog item, build it from your description and release it. During a c", "Small team, long backlog? Often there is a web service change or an automation that matters, but nobody gets to it.\n\nWe take one such

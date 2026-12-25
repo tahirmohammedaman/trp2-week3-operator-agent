@@ -1,0 +1,17 @@
+Draft to greymarrow_rin:
+Subject: Re: Fewer incomplete lots
+Hi Rin,
+
+Your note arrived again. If you'd like help, there are two options:
+
+1. One backlog change to cut incomplete lots, $1,200 for one accepted change. A separate examiner's checks run before release.
+2. A triage report on up to 40 of your tickets, $180. It recommends what to do but builds nothing. Please remove names and personal data first.
+
+If neither suits, that's fine. I won't answer further identical copies, but I will read anything new.
+
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}, {"text": "The triage report ranks tickets and recommends to build, close or review each one.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "hand_to_owner", "discount_pct": 0}]
+The facts the writer was given: Answer greymarrow_rin. Lead id greymarrow.

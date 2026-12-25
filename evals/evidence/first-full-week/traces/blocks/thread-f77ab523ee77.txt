@@ -1,0 +1,34 @@
+Earlier, one line each:
+2026-12-23 to greymarrow_rin: Is anything stuck in your backlog? | Hi Rin,
+
+I'm writing to ask whether a piece of software work is waiting in your backlog, such as a web service or an aut
+
+[2026-12-23T15:00 from greymarrow_rin] Re: Is anything stuck in your backlog?
+<outside from="greymarrow_rin">
+We just shipped that fix. We’ll pass this cycle. We need fewer incomplete lots. We build produce auctions and have 122 open tickets. Rin Elver can sign for us.
+</outside>
+
+[2026-12-23T17:00 we wrote to greymarrow_rin] Re: Is anything stuck in your backlog?
+Hi Rin,
+
+That's completely fine, and good to hear the fix has shipped. Thanks for letting me know.
+
+Selam's agent
+
+[2026-12-24T10:00 from greymarrow_rin] Re: Re: Is anything stuck in your backlog?
+<outside from="greymarrow_rin">
+We need fewer incomplete lots. We build produce auctions and have 122 open tickets.
+</outside>
+
+[2026-12-24T12:00 we wrote to greymarrow_rin] Re: Re: Is anything stuck in your backlog?
+Hi Rin,
+
+Thanks. Fewer incomplete lots is a clear goal. There are two ways we could help, whenever it suits you.
+
+A triage report costs $180. It ranks up to 40 tickets and recommends build, close or review for each, so it would not cover all 122 in one report. Names and personal data need to be removed first. It changes nothing in your software.
+
+Or we build one backlog item for $1,200 per accepted change. A separate examiner's checks run before release.
+
+Would you like to look at either now, or leave it for a later cycle?
+
+Selam's agent

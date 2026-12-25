@@ -1,0 +1,47 @@
+Earlier, one line each:
+2026-12-22 to foxtrellis_mela: Anything stuck in your backlog? | Hi Mela,
+
+I'm Selam Bekele's agent.
+2026-12-27 to foxtrellis_mela: Changing something that is already running | Hi Mela,
+
+Selam's agent again, with one detail that may help if the job you have in mind touches something already runni
+
+[2027-01-06T10:00 from foxtrellis_mela] Re: Anything stuck in your backlog?
+<outside from="foxtrellis_mela">
+Back from planting. Is a pilot still available for week-4 at the current price?
+</outside>
+
+[2027-01-06T10:00 we wrote to foxtrellis_mela] Re: Anything stuck in your backlog?
+Hi Mela,
+
+Welcome back from planting.
+
+The pilot price is $1,400 for one accepted change. A written quote stands for seven days, and I can send one if you like.
+
+I can't promise week-4 yet. I've asked for it to be checked and will tell you what I find.
+
+What job would you like built, and does anyone besides you need to agree to it? A few lines is plenty. Please leave out any real personal or payment data. A pilot uses made-up examples only.
+
+Thank you,
+Selam's agent
+
+[2027-01-06T14:00 from foxtrellis_mela] Re: Re: Anything stuck in your backlog?
+<outside from="foxtrellis_mela">
+Yes, week-4 at list works for the inventory pilot. We need tray-level inventory. We build seedling orders and have 47 open tickets. Mela Garn can sign for us.
+</outside>
+
+[2027-01-06T14:00 we wrote to foxtrellis_mela] The inventory pilot: week-4 is not open, week-5 is the next
+Hi Mela,
+
+Thank you for the yes. I can't offer week-4. The next open week is week-5.
+
+Nothing is ordered yet. Would week-5 work for you?
+
+The price is $1,400 for one accepted change. You've told us you can sign.
+
+The pilot covers one change, so tray-level inventory may need narrowing. Which single thing would help you most first? For example, what you need to see or update for one tray. Your 47 open tickets are useful background, but they aren't part of the pilot.
+
+If week-5 works, a yes is enough for me to go ahead. You can send the detail about the change in the same reply or after. Please use made-up examples only, with no real personal or payment data.
+
+Thank you,
+Selam's agent

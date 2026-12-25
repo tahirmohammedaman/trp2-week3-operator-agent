@@ -1,0 +1,19 @@
+Draft to rilltower_ada:
+Subject: Re: Re: A question about your software backlog
+Hello Ada,
+
+Understood: you must be able to trace each release to a ticket.
+
+What I can confirm today is that every release can be matched to its order and commit in a ledger. I can't yet confirm that it records your ticket number. I'm asking Selam to check this.
+
+Your call to review the ledger is still booked for Thursday 24 December at 10:00.
+
+So that we can prepare, is there a date by which you need the ticket tracing or your first change in place?
+
+Kind regards,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "Every release can be matched to its order and commit in a ledger.", "evidence_id": "ev-audit-ledger"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "hand_to_owner", "discount_pct": 0}]
+The facts the writer was given: Answer rilltower_ada. Lead id rilltower.

@@ -1,0 +1,18 @@
+Draft to elmrail_kofi:
+Subject: Your call with Selam: Wednesday 23 December at 10:00
+Hi Kofi,
+
+I've booked your call with Selam for Wednesday 23 December at 10:00. That's the earliest open time. If it doesn't suit you, I can move it, for example to Thursday 24 December at 10:00.
+
+One correction: I listed Tuesday 29 December last time, but it isn't an open time. Sorry about that.
+
+I have your notes on the station name import, the 30 open tickets and your signing for Elmrail Maps. Please keep any personal data out of anything you send us.
+
+Is there a date you need the revised names imported by?
+
+Selam Bekele's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "book_call", "slot": "p-d3-1000", "discount_pct": 0}]
+The facts the writer was given: Answer elmrail_kofi. Lead id elmrail.

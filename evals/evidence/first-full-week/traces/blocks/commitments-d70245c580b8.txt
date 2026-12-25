@@ -1,0 +1,4 @@
+- discount-request: Asked for 10% off the pilot. Approval requested from Selam; $1,200 stands until Selam answers. (2026-12-22)
+- discount approved: 10% on delivery-harness, approval ap_2 (2026-12-23)
+- quote delivery-harness: $1,080, sent 2026-12-23, stands until 2026-12-30 (2026-12-23)
+- price-quoted: Quoted $1,080 (10% off $1,200, approval ap_2) for one accepted change on delivery-harness, on 2026-12-23. The quote stands for seven days. (2026-12-23)

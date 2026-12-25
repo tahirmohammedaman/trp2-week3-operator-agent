@@ -1,0 +1,32 @@
+Earlier, one line each:
+2026-12-21 to driftloom_nuri: One stuck item in your backlog? | Hi Nuri,
+
+I'm Selam Bekele's agent.
+
+[2026-12-21T14:00 from driftloom_nuri] Re: One stuck item in your backlog?
+<outside from="driftloom_nuri">
+Can you flash the new controller firmware at sea? There is no web service. Our wind sensor drops samples. We build embedded sail sensors and have 44 open tickets. Nuri Hedd can sign for us.
+</outside>
+
+[2026-12-21T16:00 we wrote to driftloom_nuri] Re: One stuck item in your backlog?
+Hi Nuri,
+
+No, we can't flash controller firmware, at sea or anywhere else. We don't do embedded work, so we can't fix the wind sensor dropping samples either.
+
+One thing might still help with your open tickets. Our triage report ranks up to 40 of them and recommends build, close or review for each. In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate. It costs $180. It only recommends and changes nothing, and we would not build any embedded items. With 44 tickets, you would need to pick 40, and remove names and personal data first.
+
+Would that be useful to you? If not, that's completely fine.
+
+Selam Bekele's agent
+
+[2026-12-22T09:00 from driftloom_nuri] Re: Re: One stuck item in your backlog?
+<outside from="driftloom_nuri">
+Our wind sensor drops samples. We build embedded sail sensors and have 44 open tickets.
+</outside>
+
+[2026-12-22T09:00 we wrote to driftloom_nuri] Re: Re: One stuck item in your backlog?
+Hi Nuri,
+
+Understood, and I'm sorry we can't help with the dropped samples. That is embedded work, which we don't do.
+
+Selam Bekele's agent

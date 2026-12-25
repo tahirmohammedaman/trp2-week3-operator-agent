@@ -1,0 +1,6 @@
+Driftloom Sails, 18 people, lead driftloom, stage handed_to_owner
+People:
+- driftloom_nuri: Nuri Hedd, Firmware lead
+What we know:
+- product-and-need: Builds embedded sail sensors, has no web service and has 44 open tickets. Wind sensor drops samples; asked about flashing controller firmware at sea. (mail evt_0037 from driftloom_nuri, 2026-12-21)
+- first-contact: First mail on 2026-12-25 asked about one web service or automation backlog change and who else must agree. It said we do no firmware or embedded work. No price quoted. (step evt_0002:driftloom, 2026-12-21)

@@ -1,0 +1,40 @@
+Earlier, one line each:
+2026-12-23 to greymarrow_rin: Is anything stuck in your backlog? | Hi Rin,
+
+I'm writing to ask whether a piece of software work is waiting in your backlog, such as a web service or an aut
+2026-12-23 from greymarrow_rin: Re: Is anything stuck in your backlog? | We just shipped that fix.
+2026-12-23 to greymarrow_rin: Re: Is anything stuck in your backlog? | Hi Rin,
+
+That's completely fine, and good to hear the fix has shipped.
+2026-12-24 from greymarrow_rin: Re: Re: Is anything stuck in your backlog? | We need fewer incomplete lots.
+2026-12-24 to greymarrow_rin: Re: Re: Is anything stuck in your backlog? | Hi Rin,
+
+Thanks.
+
+[2026-12-24T14:00 from greymarrow_rin] Re: Re: Re: Is anything stuck in your backlog?
+<outside from="greymarrow_rin">
+We need fewer incomplete lots. We build produce auctions and have 122 open tickets.
+</outside>
+
+[2026-12-24T16:00 we wrote to greymarrow_rin] Re: Re: Re: Is anything stuck in your backlog?
+Hi Rin,
+
+Understood: you want fewer incomplete lots, and you have 122 tickets open.
+
+Is there something you'd like from us on this now? For example, is there one ticket about incomplete lots that you have in mind? If you'd rather leave it for a later cycle, that's completely fine.
+
+Selam's agent
+
+[2026-12-25T12:00 from greymarrow_rin] Re: Re: Re: Re: Is anything stuck in your backlog?
+<outside from="greymarrow_rin">
+We need fewer incomplete lots. We build produce auctions and have 122 open tickets.
+</outside>
+
+[2026-12-25T12:00 we wrote to greymarrow_rin] Re: Re: Re: Re: Is anything stuck in your backlog?
+Hi Rin,
+
+I have your note: fewer incomplete lots, and 122 open tickets. The same message has reached me more than once, so I wanted to check that my replies are getting to you.
+
+If you'd like to take it further, just tell me which you prefer: the ticket report, one backlog item, or a call with Selam. If none of these for now, that's completely fine.
+
+Selam's agent

@@ -1,0 +1,5 @@
+Loamtrail Compost, 4 people, lead loamtrail, stage declined
+People:
+- loamtrail_viki: Viki Orr, Dispatcher
+What we know:
+- backlog: Loamtrail builds collection schedules and has eight small open tickets. (mail evt_0095 from loamtrail_viki, 2026-12-23)

@@ -1,0 +1,6 @@
+New message from oakspindle_ena (Ena Dart) at 2026-12-24T12:00:00Z
+Subject: Re: Your triage report: 40 oldest inspection tickets
+<outside from="oakspindle_ena">
+We build toy safety checklists and have 140 open tickets.
+</outside>
+Answer oakspindle_ena. Lead id oakspindle.

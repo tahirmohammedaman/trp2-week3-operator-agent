@@ -1,0 +1,12 @@
+Draft to bellfen_orla:
+Subject: Re: One stuck change at Bellfen?
+Hello Orla,
+
+That's completely fine, thank you for letting me know, and good luck finishing the seating map.
+
+Selam Bekele's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "declined", "discount_pct": 0}]
+The facts the writer was given: Answer bellfen_orla. Lead id bellfen.

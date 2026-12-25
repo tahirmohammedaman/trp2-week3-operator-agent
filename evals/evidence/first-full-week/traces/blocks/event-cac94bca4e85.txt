@@ -1,0 +1,26 @@
+Draft to elmrail_kofi:
+Subject: Ordered: your station import pilot, starting week-4
+Hi Kofi,
+
+Selam has approved your order, and your station import pilot is now ordered. It's set to start in week-4. The price is $1,200 for one accepted change.
+
+Here is what happens next:
+
+1. Before week-4, please send us the details below.
+2. In week-4, work starts on the change: "We need to import revised station names."
+3. We test and release it. This usually takes about one week, so treat that as an estimate rather than a fixed date.
+4. You check the released change and decide whether to accept it.
+
+The details we still need:
+- the file format you import from
+- a few made-up examples of old and revised station names
+- what a correct import should look like
+
+Please use synthetic examples only, with no real or personal data.
+
+Selam Bekele's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Selam approved the order and it is placed. Tell the customer in one mail what happens next and when.

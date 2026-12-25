@@ -1,0 +1,9 @@
+Foxtrellis Nurseries, 9 people, lead foxtrellis, stage handed_to_owner
+People:
+- foxtrellis_mela: Mela Garn, Co-founder
+What we know:
+- next-followup: Mela replied on 2027-01-06, so the third unanswered follow-up is cancelled. (mail evt_0063 from foxtrellis_mela, 2027-01-06)
+- start checked with operations: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only. (asked owner_ops, 2027-01-06)
+- who must agree: We need tray-level inventory. We build seedling orders and have 47 open tickets. Mela Garn can sign for us. (asked foxtrellis_mela, 2027-01-06)
+- followup-1: First follow-up issued 2026-12-26 (second unanswered message, after 2026-12-22). At most one more, no earlier than 2026-12-29. (step evt_0008:foxtrellis, 2026-12-27)
+- signer: Mela Garn can sign for Foxtrellis. (mail evt_0143 from foxtrellis_mela, 2027-01-06)

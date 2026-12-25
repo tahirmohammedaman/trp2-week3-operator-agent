@@ -1,0 +1,5 @@
+Wispbar Instruments, 15 people, lead wispbar, stage contacted
+People:
+- wispbar_sena: Sena Purl, Technical director
+What we know:
+- first-mail: First message asked what is stuck in the backlog and who else would need to agree. No price was quoted. (step evt_0004:wispbar, 2026-12-23)

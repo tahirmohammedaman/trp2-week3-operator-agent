@@ -37,6 +37,10 @@ class OutOfQuota(LlmError):
     """Every model is out of quota. Not a bad answer: the work waits, and nobody is handed over because of it."""
 
 
+class Unreachable(OutOfQuota):
+    """No model answered in time. Also not a bad answer, so the work waits in the same way."""
+
+
 _gate: dict[str, asyncio.Semaphore] = {}
 _LIMITS = {"claude-cli": int(os.getenv("OPERATOR_CLAUDE_PARALLEL", "5")), "codex-cli": int(os.getenv("OPERATOR_CODEX_PARALLEL", "3")), "stub": 50}
 STUB = None  # tests set this to a function(system, user) -> dict
@@ -151,4 +155,6 @@ async def ask(route: list[dict], system: str, user: str, *, timeout_s: float = 4
         global last_out
         last_out = time.time()
         raise OutOfQuota("; ".join(tried))
+    if tried and all(": timeout after" in t or "out of quota" in t for t in tried):
+        raise Unreachable("; ".join(tried))
     raise LlmError("; ".join(tried) or "no time left")

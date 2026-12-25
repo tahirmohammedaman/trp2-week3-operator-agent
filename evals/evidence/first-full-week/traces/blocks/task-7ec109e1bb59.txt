@@ -1,0 +1,17 @@
+Draft to waxriver_nilo:
+Subject: A stuck backlog item at Waxriver Bindery?
+Hi Nilo,
+
+I'm writing to ask whether something in your backlog is stuck. I'm Selam Bekele's agent. We take one web service or automation item, build it from your description, and release it.
+
+Checks written by a separate examiner run before a release.
+
+As a workflow analyst, you may see which jobs keep getting put off. Is there one that nobody gets to, and who else would need to agree before anyone worked on it?
+
+Warm regards,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to waxriver_nilo, purpose first. Send the first message now, as the team has never been contacted. Say you are Selam's agent and why you are writing.

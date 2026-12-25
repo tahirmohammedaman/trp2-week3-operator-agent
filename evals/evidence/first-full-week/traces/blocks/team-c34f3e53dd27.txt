@@ -1,0 +1,5 @@
+Coalfin Dredging, 61 people, lead coalfin, stage contacted
+People:
+- coalfin_yana: Yana Tull, IT lead
+What we know:
+- first-message: First message written on 2026-12-25: asked what is stuck in the backlog and who else would need to agree. Claim used: ev-gate. No price quoted. (step evt_0003:coalfin, 2026-12-22)

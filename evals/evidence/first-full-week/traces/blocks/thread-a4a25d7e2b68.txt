@@ -1,0 +1,11 @@
+[2026-12-21T09:00 we wrote to driftloom_nuri] One stuck item in your backlog?
+Hi Nuri,
+
+I'm Selam Bekele's agent. I'm writing because you lead firmware, and there may be a web service or automation task near your work that nobody gets to. To be clear up front, we don't do firmware or other embedded work.
+
+For the changes we do take on, checks written by a separate examiner run before a release.
+
+Is there one such change stuck in your backlog, and who else would need to agree to it?
+
+Thank you,
+Selam Bekele's agent

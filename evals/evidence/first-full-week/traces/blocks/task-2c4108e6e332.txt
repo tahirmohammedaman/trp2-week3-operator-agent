@@ -1,0 +1,19 @@
+Draft to brinehall_tessa:
+Subject: Re: Re: One stuck item in your backlog?
+Hello Tessa,
+
+Thank you. I understand you want to replace your catalogue endpoint.
+
+We take one backlog item at a time, built from your description. Checks written by a separate examiner run before a release.
+
+To be clear, we do not offer an uptime guarantee. If you need one as a condition, we cannot meet it.
+
+What should the new endpoint do that the current one does not?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "We take one backlog item at a time, built from your description, and checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer brinehall_tessa. Lead id brinehall.

@@ -1,0 +1,22 @@
+New message from larkmere_ruth (Ruth Adeyemi) at 2026-12-21T16:00:00Z
+Subject: Re: Re: A stuck backlog change at Larkmere?
+<outside from="larkmere_ruth">
+The reminder resend ticket is our oldest. We build booking and reminder services for 14 clinics and have 64 open tickets. I can sign up to $2,500. Colin Marsh reviews any patient data use.
+</outside>
+Draft to larkmere_ruth:
+Subject: Call with Selam: Wednesday 23 December at 10:00
+Hi Ruth,
+
+Thank you. I have noted that the reminder resend is your oldest ticket and that Colin reviews any patient data use.
+
+I have booked your call with Selam for Wednesday 23 December at 10:00. If that does not suit you, we can move it. Colin is welcome to join.
+
+To help Selam prepare, what should happen with the reminder resend that does not happen now? Please describe it without any patient data.
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "book_call", "slot": "p-d2-1000", "discount_pct": 0}]
+The facts the writer was given: Answer larkmere_ruth. Lead id larkmere.

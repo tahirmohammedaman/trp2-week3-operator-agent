@@ -1,0 +1,26 @@
+New message from dunehinge_tari (Tari Bell) at 2027-01-04T17:00:00Z
+Subject: Re: Re: Which unit should your cut list show?
+<outside from="dunehinge_tari">
+Orders with mixed units break the export. Tari Bell can sign for us.
+</outside>
+Draft to dunehinge_tari:
+Subject: Re: Re: Which unit should your cut list show?
+Hello Tari,
+
+I have both points: mixed units break the export, and you can sign for Dunehinge. There is no need to send them again. If your system is resending that message, it may be worth a look.
+
+The open point is which unit a mixed order should show. You can reply with one letter:
+
+A: millimetres
+B: inches
+C: the unit in the order header
+
+If it is easier to talk it through, Selam has Tuesday 5 January at 10:00 open. Say if you would like it, and I will book it.
+
+Best wishes,
+Selam Bekele's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,400
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer dunehinge_tari. Lead id dunehinge.

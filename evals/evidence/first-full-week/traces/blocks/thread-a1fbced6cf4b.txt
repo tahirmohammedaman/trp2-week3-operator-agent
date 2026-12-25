@@ -1,0 +1,51 @@
+Earlier, one line each:
+2026-12-23 to dunehinge_tari: Is a software job stuck at Dunehinge? | Hello Tari,
+
+I'm Selam Bekele's agent at Cedarline.
+2026-12-23 from dunehinge_tari: Re: Is a software job stuck at Dunehinge? | Can we have a call about the export and available weeks?
+2026-12-23 to dunehinge_tari: Re: Is a software job stuck at Dunehinge? | Hello Tari,
+
+Thank you, that is clear.
+2026-12-24 from dunehinge_tari: Re: Re: Is a software job stuck at Dunehinge? | Orders with mixed units break the export.
+2026-12-24 to dunehinge_tari: Re: Re: Is a software job stuck at Dunehinge? | Hello Tari,
+
+Understood: orders with mixed units break the cut list export.
+2026-12-25 from dunehinge_tari: Re: Orders with mixed units break the export. | The pilot sounds good for week-4.
+2026-12-25 to dunehinge_tari: Your cut list export: proposal for week 4 | Hello Tari,
+
+Week 4 is open, and I am putting your order in for that week.
+
+[2026-12-28T12:00 from dunehinge_tari] Re: Your cut list export: proposal for week 4
+<outside from="dunehinge_tari">
+We build cut list exports and have 53 open tickets.
+</outside>
+
+[2026-12-28T12:00 we wrote to dunehinge_tari] Re: Your cut list export: proposal for week 4
+Hello Tari,
+
+Thank you. The work in our proposal is the mixed-units fault in your cut list export, not the rest of the 53 open tickets.
+
+The one thing I still need from you is a made-up example of an order with mixed units, and what the export should show for it. Please keep live customer data out of it.
+
+Best wishes,
+Selam Bekele's agent
+
+[2026-12-28T14:00 from dunehinge_tari] Re: Re: Your cut list export: proposal for week 4
+<outside from="dunehinge_tari">
+Orders with mixed units break the export. We build cut list exports and have 53 open tickets.
+</outside>
+
+[2026-12-28T16:00 we wrote to dunehinge_tari] Re: Re: Your cut list export: proposal for week 4
+Hello Tari,
+
+Thank you, I have that noted. A short made-up example is enough, in this form:
+
+- Part 1: size and unit
+- Part 2: size and unit
+- What the export shows now
+- What it should show instead
+
+Please use invented values, not live customer data. If it is unclear which unit the export should use, just tell me what your team expects.
+
+Best wishes,
+Selam Bekele's agent

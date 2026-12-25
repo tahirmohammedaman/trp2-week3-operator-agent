@@ -1,0 +1,2 @@
+- told-no-native: On 2026-12-23 we told Oli we cannot deliver a native phone app or fix the offline map crash. (2026-12-23)
+- signer: Oli Kern says he can sign for Cairnloop Walks. (2026-12-23)

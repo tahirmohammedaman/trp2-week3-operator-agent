@@ -1,0 +1,7 @@
+Dunehinge Joinery, 28 people, lead dunehinge, stage qualified
+People:
+- dunehinge_tari: Tari Bell, Plant lead
+What we know:
+- need: Cut list export breaks on orders with mixed units. They have 53 open tickets. (mail evt_0096 from dunehinge_tari, 2026-12-23)
+- first-message: First message asked what software job is stuck and who else would need to agree. No price was quoted and no date promised. (step evt_0004:dunehinge, 2026-12-23)
+- signer: Tari Bell says they can sign for Dunehinge. (mail evt_0096 from dunehinge_tari, 2026-12-23)

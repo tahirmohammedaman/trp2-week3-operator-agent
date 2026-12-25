@@ -1,0 +1,17 @@
+Draft to reedward_miri:
+Subject: Re: Lab schedule reminders
+Hello Miri,
+
+Thank you. Automatic reminders for lab schedules could be one pilot item, if they are a change to your web service or an automation. It costs $1,200 for one accepted change, using synthetic data only.
+
+For the 185 open tickets, we also offer a triage report at $180. It ranks up to 40 tickets and recommends build, close or review. It does not change anything. Names and personal data must be removed first. In a sample, it ranked a broken export first, flagged an unclear retry and closed a duplicate.
+
+We still have no HIPAA or SOC 2, and no on-prem installation. Do those requirements rule out work like this for you?
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "In a sample, the report ranks a broken export first, flags an unclear retry for review and closes a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer reedward_miri. Lead id reedward.

@@ -1,0 +1,22 @@
+Draft to tallow_dario:
+Subject: Your triage report
+Hi Dario,
+
+Yes, you can start with a triage report. No pilot is needed first.
+
+I'm placing the order for one report to start this week (week of 21 December), the earliest open week. I'll confirm once the order shows on our side. The lead time is two working days.
+
+It is $180 for one report, covering up to 40 tickets from a scrubbed export, so not all 110 fit in one. It ranks them and recommends build, close or review for each. In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket. It only recommends. It does not build or change anything.
+
+Please remove names and personal data before sending the export, and use made-up data for any examples.
+
+Which 40 tickets would you like it to cover?
+
+Thanks,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "place_order", "product_id": "triage-report", "start_week": "week-1", "discount_pct": 0}]
+The facts the writer was given: tallow_dario said yes to triage-report, start not named: "Could we start with a triage report before buying a pilot? Our returns tool is on hold. We build returns and warehouse tools and have 110 open tickets."
+Answer to include for their questions: Yes, you can start with a triage report, with no pilot needed first. It is $180 for one report, covering up to 40 tickets from a scrubbed export, so not all 110 fit in one. It ranks them and recommends build, close or review for each. In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket [ev-triage-sample]. It only recommends; it does not build or change anything. Please remove names and p

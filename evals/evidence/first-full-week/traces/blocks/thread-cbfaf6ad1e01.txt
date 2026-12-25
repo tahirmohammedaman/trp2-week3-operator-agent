@@ -1,0 +1,40 @@
+Earlier, one line each:
+2026-12-23 to rilltower_ada: A question about your software backlog | Hello Ada,
+
+I'm writing to ask whether a software change is stuck in your backlog, perhaps one that would help your comp
+
+[2026-12-23T14:00 from rilltower_ada] Re: A question about your software backlog
+<outside from="rilltower_ada">
+Could we book a call to review the release ledger? We must trace releases to a ticket. We build turbine inspection forms and have 90 open tickets. Ada Kyr can sign for us.
+</outside>
+
+[2026-12-23T14:00 we wrote to rilltower_ada] Re: A question about your software backlog
+Hello Ada,
+
+I've booked a call with Selam on Thursday 24 December at 10:00. If that is too soon, I can move it.
+
+On traceability: every release can be matched to its order and commit in a ledger. I don't yet know whether it also records your ticket number, so please don't assume it does. I will find out, and you can raise it on the call too.
+
+Of your 90 open tickets, is there one you would want built first?
+
+Kind regards,
+Selam Bekele's agent
+
+[2026-12-23T16:00 from rilltower_ada] Re: Re: A question about your software backlog
+<outside from="rilltower_ada">
+We must trace releases to a ticket. We build turbine inspection forms and have 90 open tickets.
+</outside>
+
+[2026-12-23T17:00 we wrote to rilltower_ada] Re: Re: A question about your software backlog
+Hello Ada,
+
+Understood: you must be able to trace each release to a ticket.
+
+What I can confirm today is that every release can be matched to its order and commit in a ledger. I can't yet confirm that it records your ticket number. I'm asking Selam to check this.
+
+Your call to review the ledger is still booked for Thursday 24 December at 10:00.
+
+So that we can prepare, is there a date by which you need the ticket tracing or your first change in place?
+
+Kind regards,
+Selam Bekele's agent

@@ -22,5 +22,5 @@ done
 rm -rf traces/week memory/week-*
 mkdir -p traces/week memory
 cp -r "$home/traces" traces/week/traces
-cp "$home/judge.json" "$home/summary.json" "$home/killed-1" "$home/killed-2" traces/week/
+cp "$home/code.txt" "$home/judge.json" "$home/summary.json" "$home/killed-1" "$home/killed-2" traces/week/
 cp -r "$home"/memory/* memory/

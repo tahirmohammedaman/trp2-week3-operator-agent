@@ -1,0 +1,20 @@
+Draft to thimblebay_eli:
+Subject: Re: Is something stuck in your backlog?
+Hi Eli,
+
+Thank you. I'm creating a written quote for the fault history export at the listed price of $1,200 for one accepted change. It stands for seven days.
+
+I have no written record of a 15% discount, so I can't put it in the quote. I've passed what you said to Selam. The listed price stands unless Selam confirms otherwise in writing.
+
+Checks written by a separate examiner run before a release.
+
+I've noted that you can sign. With 84 open tickets, we also offer a $180 triage report. It ranks up to 40 of them and builds nothing.
+
+What should the export contain, and in what file format? Please send made-up examples only.
+
+Selam Bekele's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "hand_to_owner", "discount_pct": 0}]
+The facts the writer was given: Answer thimblebay_eli. Lead id thimblebay.

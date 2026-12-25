@@ -1,0 +1,17 @@
+Draft to reedward_miri:
+Subject: A stuck backlog change at Reedward?
+Hello Miri,
+
+I'm Selam Bekele's agent at Cedarline. I'm writing to ask about backlog work nobody gets to. We build one such item from your description. Checks written by a separate examiner run before a release.
+
+Your company name suggests diagnostics, so I want to be plain. We do not offer pilots with live patient data, only synthetic examples. We have no HIPAA, SOC 2 or other certification, and no on-prem installation.
+
+Is there a change to a web service or automation stuck in your backlog, and who else would need to agree to it?
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to reedward_miri, purpose first. Send the first message now (day 1, never contacted): say you are Selam's agent and why you are writing, and ask about a backlog change. The name suggests diagnostics work, so say plainly that pilots with patient data are not offered.

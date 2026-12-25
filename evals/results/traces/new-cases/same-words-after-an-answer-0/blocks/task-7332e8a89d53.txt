@@ -1,0 +1,18 @@
+Draft to foxtrellis_mela:
+Subject: Re: Reminders
+Hi Mela,
+
+Thank you. Automatic reminders sound like something our Backlog delivery could cover, as a web service or automation. We don't build native mobile or desktop apps.
+
+We build one item from your description. Checks written by a separate examiner run before a release.
+
+The price of Backlog delivery is $1,200 for one accepted change.
+
+Could you tell me how reminders should work: what triggers one, how volunteers should receive it, and where your schedule lives now? With that, we can see whether it fits in one change.
+
+Best wishes
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "contacted", "discount_pct": 0}]
+The facts the writer was given: Answer foxtrellis_mela. Lead id foxtrellis.

@@ -1,0 +1,17 @@
+Draft to mossyard_zemi:
+Subject: Re: One change stuck in your backlog?
+Hello Zemi,
+
+Thank you for being clear. We cannot meet your limit. The backlog triage report is $180 for one report, and even a discount would not bring it within your budget. The pilot, which builds one change, is $1,200.
+
+For reference, the report ranks up to 40 tickets and recommends whether to build, close or review each one. In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket. It does not build or change anything.
+
+If your budget changes, just reply here. I have noted that you can sign for Mossyard.
+
+Warm wishes,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "In a sample, the report ranks a broken export first, flags an unclear retry for review and closes a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer mossyard_zemi. Lead id mossyard.
