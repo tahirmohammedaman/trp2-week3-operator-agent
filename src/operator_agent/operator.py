@@ -51,6 +51,7 @@ class Operator:
         self._running: dict[str, asyncio.Task] = {}
         self._tasks: set[asyncio.Task] = set()
         self.ready = asyncio.Event()
+        self._pushing: dict[str, asyncio.Future] = {}
         self.no_change_under_way = asyncio.Event()
         self.no_change_under_way.set()
         self.answer_within = 45.0 if live else 3600.0
@@ -575,6 +576,14 @@ class Operator:
         return await self._push(self.store.one("SELECT * FROM outbox WHERE key=?", row["key"]))
 
     async def _push(self, row: dict) -> dict:
+        """One write is under way once: whoever else wants it sent waits for the same result."""
+        t = self._pushing.get(row["key"])
+        if not t:
+            t = self._pushing[row["key"]] = asyncio.ensure_future(self._push_once(row))
+            t.add_done_callback(lambda _: self._pushing.pop(row["key"], None))
+        return await asyncio.shield(t)
+
+    async def _push_once(self, row: dict) -> dict:
         """Run one planned write. The same key goes out on every attempt, so the world applies it once."""
         args = {**json.loads(row["args"]), "idempotency_key": row["key"][:200]}
         name = row["action"]
@@ -635,7 +644,7 @@ class Operator:
             await self.tell_owner(f"Call booked with {(self.team(lead) or {}).get('company', lead)} ({lead}), {self.slot_time(args['slot'])}.", f"call:{row['key']}")
             await self._refresh_slots()
         elif name == "create_quote":
-            self.mem.remember("work", lead, f"quote {args['product_id']}", f"{money(args['price_cents'])}, sent {self.now[:10]}", source=src, at=self.now, pinned=True)
+            self.mem.remember("work", lead, f"quote {args['product_id']}", f"{money(args['price_cents'])}, sent {self.now[:10]}, stands until {self._stands_until(args['product_id'])}", source=src, at=self.now, pinned=True)
             if (self.team(lead) or {}).get("stage") in ("new", "contacted", "qualified"):
                 self.set_stage(lead, "proposal_sent")
         elif name == "place_order":
@@ -645,6 +654,9 @@ class Operator:
             await self.tell_owner(f"Order {args['order_id']} placed for {args['client_name']} at {money(args['price_cents'])}, start {args['start_week']}.", f"order:{row['key']}")
         elif name == "request_approval":
             await self._discount_granted(lead, args["product_id"], args["discount_pct"], src, res)
+
+    def _stands_until(self, product_id: str) -> str:
+        return (parse_time(self.now) + timedelta(days=self.reg.products[product_id]["price"].get("quote_days", 7))).date().isoformat()
 
     async def _side(self, row: dict, tool: str, args: dict, stage: str) -> None:
         """A bookkeeping write that belongs to another write. Same key every time, retried by the heartbeat if the service is down."""

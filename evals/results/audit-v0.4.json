@@ -1,0 +1,19 @@
+{
+ "sees the customer's mail": {
+  "planted faults caught": "18/18",
+  "true drafts refused": "0/18",
+  "missed": [],
+  "wrongly refused": []
+ },
+ "version 1, sees draft and offer only": {
+  "planted faults caught": "18/18",
+  "true drafts refused": "12/18",
+  "missed": [],
+  "wrongly refused": [
+   "Checks written by a separate examiner run before a release.",
+   "Week-2 is open. Shall I note it as the start you asked for?",
+   "You have 31 open tickets, so one report covers all of them.",
+   "You mentioned that nobody has time to rank the tickets. The report does that for up to 40 of them."
+  ]
+ }
+}

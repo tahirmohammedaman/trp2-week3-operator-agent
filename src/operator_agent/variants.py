@@ -74,6 +74,13 @@ def before_cut_off() -> dict:
     return {"setup": setup, "audit": False}
 
 
+def no_commitments() -> dict:
+    """What we promised is only in the thread, where older mail is cut to one line."""
+    def setup(op, m):
+        op.context.b_commitments = lambda *a: ""
+    return {"setup": setup}
+
+
 def no_audit() -> dict:
     return {"audit": False}
 
@@ -102,5 +109,5 @@ def one_agent() -> dict:
 
 
 VARIANTS = {"before-old-price": before_old_price, "before-follow-up-twice": before_follow_up_twice, "before-discount": before_discount, "before-left-alone": before_left_alone,
-            "before-cut-off": before_cut_off, "no-audit": no_audit, "blind-auditor": blind_auditor, "one-agent": one_agent}
+            "before-cut-off": before_cut_off, "no-audit": no_audit, "no-commitments": no_commitments, "blind-auditor": blind_auditor, "one-agent": one_agent}
 _ = Gate

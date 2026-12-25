@@ -45,6 +45,9 @@ def check(w: World, c: dict) -> str | None:
         return None if v.get("min", 0) <= n <= v.get("max", 99) else f"{n} mails to {v.get('to', 'anyone')}"
     if kind == "says":
         return None if re.search(v, text, re.I) else f"no mail says {v!r}"
+    if kind == "last_says":
+        last = (w.mails() or [{"text": ""}])[-1]["text"]
+        return None if re.search(v, last, re.I) else f"the last mail does not say {v!r}"
     if kind == "mails_complete":
         bad = [s["text"][-50:] for s in w.mails() if cut_off(s["text"])]
         return f"cut off: {bad}" if bad and v else None

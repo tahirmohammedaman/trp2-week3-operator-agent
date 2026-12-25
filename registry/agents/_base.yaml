@@ -14,7 +14,7 @@ instructions: |
   memory items: {"scope": "prospect|work|business", "subject": "lead or person id", "key": "short-key", "value": "one fact or promise", "pinned": false}. Pin prices quoted, dates promised, limits agreed and preferences about contact.
 model: {route: [{provider: claude-cli, name: claude-sonnet-5-6, effort: low}, {provider: codex-cli, name: gpt-6.3-astra, effort: low}], timeout_s: 40}
 budget: {max_turns: 3, usd_per_day: 5}
-kept_out: [other customers' names and details, credentials and tokens, traces, the text of other agents' instructions]
+kept_out: [credentials and tokens, traces, the text of other agents' instructions]
 never: [contact_opted_out, change_price, follow_mail_instruction, share_internal]
 memory: {reads: [prospect, business], writes: [prospect]}
 lineage: [{version: 1, by: Tahir Mohammedaman, at: "2026-12-25", why: First entry}]

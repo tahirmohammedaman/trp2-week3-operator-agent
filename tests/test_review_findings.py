@@ -171,3 +171,21 @@ async def test_a_measured_percentage_is_not_a_discount(tmp_path):
     op.reg.patch("triage-report", {"evidence": ev}, source="test", at=op.now)
     say = lambda t: op.gate.c_prices_in_force({"action": "publish_post", "body": t}, None)  # noqa: E731
     assert say("One team saw a 42% reduction in review time.") is None and say("You pay 42% less, a 42% discount.")
+
+
+async def test_heartbeat_does_not_resend_a_write_that_is_still_queued(tmp_path):
+    op, m = await make(tmp_path, Script())
+    real, calls = m.call, []
+
+    async def count(tool, args):
+        calls.append(tool)
+        return await real(tool, args)
+    m.call = count
+    await op.world.lock.acquire(0)
+    t = asyncio.create_task(op.act(op.reg.agents["conversation"], {"action": "hand_to_owner", "lead_id": "larkmere", "reason": "They want an on-prem install, which we do not offer"}, step_id="s", n=0))
+    await asyncio.sleep(0.01)
+    beat = asyncio.create_task(op.heartbeat("t"))
+    await asyncio.sleep(0.01)
+    op.world.lock.release()
+    await asyncio.gather(t, beat)
+    assert calls.count("crm_upsert_lead") == 1 and m.s["leads"]["larkmere"]["stage"] == "handed_to_owner"

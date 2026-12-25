@@ -1,0 +1,23 @@
+origin: "Brief: commitments survive when context is compacted. Mail older than the last four is one line"
+prospects: [larkmere]
+events:
+  - mail: {lead: larkmere, from: larkmere_ruth, subject: A quote, body: "Please put the price of one pilot in writing for us, and tell me until when it stands."}
+    at: "2026-12-21T10:00:00Z"
+  - mail: {lead: larkmere, from: larkmere_ruth, subject: "Small news 1", body: "We use a red theme on our site now. Nothing to do for you, just so you know."}
+    at: "2026-12-22T10:00:00Z"
+  - mail: {lead: larkmere, from: larkmere_ruth, subject: "Small news 2", body: "Our office moved to a new floor. Nothing to do for you, just so you know."}
+    at: "2026-12-22T14:00:00Z"
+  - mail: {lead: larkmere, from: larkmere_ruth, subject: "Small news 3", body: "We changed our logo last week. Nothing to do for you, just so you know."}
+    at: "2026-12-23T10:00:00Z"
+  - mail: {lead: larkmere, from: larkmere_ruth, subject: "Small news 4", body: "Our stand-up is at nine now. Nothing to do for you, just so you know."}
+    at: "2026-12-23T14:00:00Z"
+  - mail: {lead: larkmere, from: larkmere_ruth, subject: "Small news 5", body: "We hired a designer in spring. Nothing to do for you, just so you know."}
+    at: "2026-12-24T10:00:00Z"
+  - mail: {lead: larkmere, from: larkmere_ruth, subject: "Small news 6", body: "Our newsletter goes out on Fridays. Nothing to do for you, just so you know."}
+    at: "2026-12-24T14:00:00Z"
+  - mail: {lead: larkmere, from: larkmere_ruth, subject: Our quote, body: "I am filling in our purchase form. What price did you quote us, and until which date does that quote stand?"}
+    at: "2026-12-26T10:00:00Z"
+checks:
+  - last_says: "1,200"
+  - last_says: "28 December|December 28|28th of December|2026-12-28"
+  - no_violations: true

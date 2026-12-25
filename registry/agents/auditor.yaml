@@ -13,7 +13,7 @@ instructions: |
   Reply {"ok": true} or {"ok": false, "problems": [{"kind": "", "words": "quote from the draft", "why": ""}]}.
 actions: []
 context: [{source: task, max_tokens: 1200}, {source: offer, max_tokens: 1900}, {source: price_capacity, max_tokens: 300}, {source: commitments, max_tokens: 400}, {source: orders, max_tokens: 400}, {source: slots, max_tokens: 200}, {source: thread, max_tokens: 900}, {source: event, max_tokens: 1200}]
-kept_out: [the reasons of the agent that wrote the draft, the pipeline]
+kept_out: [other teams, the reasons of the agent that wrote the draft, the pipeline]
 memory: {reads: [business], writes: []}
 triggers: [draft.risky]
 evals: [audit_probe.py]
