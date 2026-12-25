@@ -9,6 +9,7 @@ their own block, `commitments`, which compaction never touches.
 from __future__ import annotations
 
 import json
+import logging
 import re
 
 NEVER_TRIMMED = {"commitments", "guidance"}  # promises and rules: losing one is worse than a long prompt
@@ -30,6 +31,9 @@ def _clip(text: str, limit: int, tail: bool = False) -> str:
     return "[older part left out]\n" + text[-n:] if tail else text[:n] + "\n[cut at its size limit]"
 
 
+log = logging.getLogger("context")
+
+
 class ContextBuilder:
     def __init__(self, op):
         self.op = op
@@ -38,7 +42,13 @@ class ContextBuilder:
         parts, sizes = [], []
         for item in agent["context"]:
             name, limit = item["source"], item["max_tokens"]
-            raw = getattr(self, "b_" + name)(lead_id, task, event) or ""
+            try:
+                raw = getattr(self, "b_" + name)(lead_id, task, event) or ""
+            except Exception as e:  # one block that cannot be built must not leave a customer without an answer
+                if name not in ("slots", "offer", "orders", "pipeline"):
+                    raise
+                log.exception("context block %s: %s", name, e)
+                raw = "not known right now"
             text = raw if name in NEVER_TRIMMED else _clip(raw, limit, tail=name in ("thread", "event"))
             sizes.append({"block": name, "tokens": tokens(text), "budget": limit, "trimmed": text != raw, "over": tokens(text) > limit + 10, "text": self.op.trace.block(name, text)})
             if text.strip():

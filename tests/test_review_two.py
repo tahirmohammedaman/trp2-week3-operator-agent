@@ -276,3 +276,17 @@ async def test_silent_models_do_not_use_up_the_tries(tmp_path, monkeypatch):
     for _ in range(3):
         await op._open_events()
     assert len(sent(m)) == 1 and op.team("larkmere")["stage"] != "handed_to_owner"
+
+
+# found in the first graded run, 26 December ------------------------------------------------------
+async def test_slots_in_any_format_and_order(tmp_path):
+    op, _ = await make(tmp_path, Script())
+    op.store.put("start", "2026-12-25T06:00:00Z")
+    for now, first in (("2026-12-26T06:00:00Z", "d3-1000"), ("2026-12-29T14:00:00Z", "d7-1100")):
+        op.store.put("slot_base", None)
+        op.store.put("now", now)
+        op.take_slots(["d12-1500", "d18-1000", "d3-1000", "d5-1400", "d7-1100"])
+        ahead = [op.slot_date(s) for s in op.store.get("slots")]
+        assert ahead == sorted(ahead) and op.slot_time("d7-1100") == "Thursday 31 December at 11:00"
+        assert op.store.get("slots")[0] == first
+    assert op.slot_time("whenever suits") == "whenever suits"

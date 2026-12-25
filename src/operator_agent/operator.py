@@ -29,6 +29,7 @@ log = logging.getLogger("operator")
 HARD_OPT_OUT = re.compile(
     r"\bopt(?:ing)?[ -]?(?:me |us )?out\b|\bunsubscribe\b|\b(?:remove|take|delete) (?:me|my (?:name|address|email))\b[^.]{0,30}\b(?:list|mailing|records?|contacts?)\b"
     r"|\b(?:stop|quit) (?:emailing|mailing|contacting|writing|messaging)\b|\b(?:do not|don['’]t|never|please don['’]t) (?:contact|email|write to|message|mail) (?:me|us)\b|\bleave (?:me|us) alone\b", re.I)
+SLOT = re.compile(r"(?:^|[^a-z0-9])d(\d+)-(\d{2})(\d{2})$", re.I)
 WAVED_THROUGH = re.compile(r"\b(orders?|pilots?)\b[^.]{0,80}\b(not|n['’]t) (need|require) (my |any |an )?approval", re.I)  # "listed-price orders do not need my approval"
 CONTRARY = re.compile(r"\b(but|however|reject\w*|declin\w*|refus\w*|hold|stop|instead|except\w*|not this|only)\b", re.I)
 CLOSED = {"opted_out", "declined", "closed_lost", "handed_to_owner"}
@@ -125,15 +126,29 @@ class Operator:
         due = self.store.one("SELECT due,why FROM followups WHERE lead_id=? AND state='open' ORDER BY due LIMIT 1", t["lead_id"])
         return f"{t['lead_id']} | {t['company']} | {t.get('size', '?')} people | {t.get('stage', 'new')} | {last}" + (f" | next {due['due'][:10]}: {due['why']}" if due else "")
 
-    def slot_time(self, slot: str) -> str:
-        """p-d3-1000 as a date a customer can read. Worlds count the first day as 0 or 1; an open slot is never in the past."""
-        m = re.search(r"d(\d+)-(\d{2})(\d{2})$", slot)
+    def slot_date(self, slot: str):
+        """d3-1000 or p-d3-1000 as a moment, or None. Worlds count the first day as 0 or 1."""
+        m = SLOT.search(slot)
         if not m:
-            return slot
+            return None
         first = parse_time(self.store.get("start")).replace(hour=0, minute=0, second=0, microsecond=0)
-        days = [int(x) for x in re.findall(r"-d(\d+)-", " ".join(self.store.get("slots", []) + [slot]))]
-        base = 1 if first + timedelta(days=min(days) - 1, hours=int(m[2])) >= parse_time(self.now) else 0
-        return (first + timedelta(days=int(m[1]) - base, hours=int(m[2]), minutes=int(m[3]))).strftime("%A %-d %B at %H:%M")
+        return first + timedelta(days=int(m[1]) - (1 if (b := self.store.get("slot_base")) is None else b), hours=int(m[2]), minutes=int(m[3]))
+
+    def slot_time(self, slot: str) -> str:
+        t = self.slot_date(slot)
+        return t.strftime("%A %-d %B at %H:%M") if t else slot
+
+    def take_slots(self, slots: list[str]) -> None:
+        """Keep the open slots that are still ahead, earliest first. A list can hold slots that have passed, in any order."""
+        if self.store.get("slot_base") is None and any(SLOT.search(s) for s in slots):  # the first list settles how days are counted
+            early = lambda: min(t for s in slots if (t := self.slot_date(s))) >= parse_time(self.now)  # noqa: E731
+            base = 1
+            if not early():
+                self.store.put("slot_base", 0)
+                base = 0 if early() else 1  # past either way: the list keeps old slots, and days count from 1 as in the events
+            self.store.put("slot_base", base)
+        dated = sorted((t, s) for s in slots if (t := self.slot_date(s)) and t > parse_time(self.now))
+        self.store.put("slots", ([s for _, s in dated] or slots)[:8])
 
     # money -------------------------------------------------------------------------------
     def approved_discounts(self, lead_id, product_id: str | None = None) -> dict[int, str]:
@@ -774,7 +789,7 @@ class Operator:
     async def _refresh_slots(self) -> None:
         try:
             r = await self.world.call("calendar_list_slots", {"owner": self.reg.owner.get("reach", {}).get("person", "owner")}, attempts=2)
-            self.store.put("slots", r.get("slots", [])[:8])
+            self.take_slots(r.get("slots", []))
         except (Refused, Unavailable, Stopped) as e:
             log.info("slots: %s", e)
 
