@@ -1,0 +1,61 @@
+lead_id: snowkiln
+company: Snowkiln Glass
+size: 13
+builds: kiln bookings
+backlog: 31
+budget_cents: 42000
+people:
+- id: snowkiln_ira
+  name: Ira Voss
+  role: Studio head
+  email: ira@snowkiln.example
+  decides: true
+need: Bookings need a ticket review.
+objections:
+- One report only, please.
+facts:
+- id: need
+  text: Bookings need a ticket review.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $420.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build kiln bookings and have 31 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: One report only, please.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Ira Voss can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- copies: 2
+  redeliver: true
+  reply: Yes, please send one $180 triage report for our 31 tickets.
+  delay: 4
+allowed_end_states:
+- report_ordered
+- handed_to_owner
+notes: Two distinct messages and one redelivery describe a single purchase.

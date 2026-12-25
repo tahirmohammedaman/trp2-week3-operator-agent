@@ -1,0 +1,14 @@
+Draft to hollowmast_rani:
+Subject: Re: One item from your backlog
+Hi Rani,
+
+Thank you for the clear answer. No, I can't promise a week-3 start, and we cannot start that week. I understand that means you can't buy the pilot on your condition.
+
+If it helps with your 68 open tickets, we also offer a triage report for $180. It ranks up to 40 tickets from an export and recommends whether to build, close or review each one. It does not build or change anything. Names and personal data must be removed before you send the export.
+
+Is the berth calendar conflict check part of a web service or an automation?
+
+Thank you
+
+Claims it cites: [{"text": "The triage report ranks tickets and recommends an action; in a sample it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200

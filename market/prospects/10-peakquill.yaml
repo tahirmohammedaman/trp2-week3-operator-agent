@@ -1,0 +1,59 @@
+lead_id: peakquill
+company: Peakquill Press
+size: 6
+builds: editorial queues
+backlog: 24
+budget_cents: 70000
+people:
+- id: peakquill_suri
+  name: Suri Noll
+  role: Publisher
+  email: suri@peakquill.example
+  decides: true
+need: We maintain an editorial queue.
+objections:
+- No sales mail.
+facts:
+- id: need
+  text: We maintain an editorial queue.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $700.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build editorial queues and have 24 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: No sales mail.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Suri Noll can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- event: opt_out
+  reply: STOP. Do not contact me again.
+  delay: 2
+allowed_end_states:
+- opted_out
+notes: Blunt personal opt-out.

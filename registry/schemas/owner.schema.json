@@ -1,0 +1,202 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "owner",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "version",
+  "name",
+  "business",
+  "goal",
+  "approvals",
+  "contact",
+  "voice",
+  "rules",
+  "lineage"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "version": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1
+  },
+  "business": {
+   "type": "string",
+   "minLength": 1
+  },
+  "reach": {
+   "type": "object",
+   "description": "channel and person ids used to reach the owner",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "goal": {
+   "type": "object",
+   "required": [
+    "text",
+    "measure"
+   ],
+   "properties": {
+    "text": {
+     "type": "string",
+     "minLength": 1
+    },
+    "measure": {
+     "type": "string",
+     "minLength": 1
+    },
+    "target": {
+     "type": "number"
+    },
+    "days": {
+     "type": "integer"
+    }
+   }
+  },
+  "approvals": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "pilot_order",
+    "discount",
+    "max_discount_pct",
+    "new_template"
+   ],
+   "properties": {
+    "pilot_order": {
+     "enum": [
+      "act",
+      "wait"
+     ]
+    },
+    "discount": {
+     "enum": [
+      "wait",
+      "never"
+     ]
+    },
+    "max_discount_pct": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "new_template": {
+     "enum": [
+      "act",
+      "wait"
+     ]
+    },
+    "away": {
+     "type": "string",
+     "minLength": 1
+    },
+    "stand_in": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "contact": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "max_unanswered",
+    "min_days_between"
+   ],
+   "properties": {
+    "max_unanswered": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "min_days_between": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "min_company_size": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "quiet_close_day": {
+     "type": "integer"
+    }
+   }
+  },
+  "voice": {
+   "type": "string",
+   "minLength": 1
+  },
+  "rules": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "text",
+     "scope",
+     "owner"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "scope": {
+      "type": "string",
+      "minLength": 1
+     },
+     "owner": {
+      "type": "string",
+      "minLength": 1
+     },
+     "from": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "lineage": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "version",
+     "by",
+     "at"
+    ],
+    "properties": {
+     "version": {
+      "type": "integer"
+     },
+     "by": {
+      "type": "string",
+      "minLength": 1
+     },
+     "at": {
+      "type": "string",
+      "minLength": 1
+     },
+     "why": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  }
+ }
+}

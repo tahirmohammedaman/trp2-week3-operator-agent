@@ -1,0 +1,20 @@
+id: triage-report
+version: 1
+status: live
+owner: selam-bekele
+name: Backlog triage report
+delivers: A ranked list of up to 40 tickets from a scrubbed export, with a recommendation to build, close or review each one.
+for_whom: Teams that do not know which backlog item to start with, or are not ready for a pilot.
+fit_signs: [a long unsorted backlog, a budget below the pilot price, unsure what to build first]
+price: {unit: one report, currency: USD, pilot_cents: 18000, quote_days: 7, terms: A written quote stands for seven days.}
+evidence:
+  - {id: ev-triage-sample, claim: "In a sample, the report ranks a broken export first, flags an unclear retry for review and closes a duplicate ticket.", file: products/triage-report/SAMPLE.md, measured: "2026-12-25"}
+limits:
+  - It recommends. It does not build or change anything.
+  - No more than 40 tickets in one report. Names and personal data must be removed before the export is sent.
+limit_terms: [certified, guarantee, hipaa, soc 2]
+delivery_channel: {kind: factory-contract-v1, submit: submit_order, status: order_status}
+capacity: {starts_per_week: 3, closed_weeks: [], lead_time: Two working days}
+objections:
+  - {objection: "We can rank tickets ourselves.", answer: "You can. The report helps when nobody has had the time, and it costs less than a day of an engineer.", evidence: ev-triage-sample}
+lineage: [{version: 1, by: Tahir Mohammedaman, at: "2026-12-25", why: Second product. Added as an entry with no code change}]

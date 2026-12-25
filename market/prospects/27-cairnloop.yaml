@@ -1,0 +1,59 @@
+lead_id: cairnloop
+company: Cairnloop Walks
+size: 24
+builds: trail navigation
+backlog: 72
+budget_cents: 740000
+people:
+- id: cairnloop_oli
+  name: Oli Kern
+  role: Mobile lead
+  email: oli@cairnloop.example
+  decides: true
+need: The offline map crashes on phones.
+objections:
+- We only want a native mobile build.
+facts:
+- id: need
+  text: The offline map crashes on phones.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $7,400.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build trail navigation and have 72 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: We only want a native mobile build.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Oli Kern can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- reply: Can you deliver a native phone app? We have no server work.
+  delay: 7
+allowed_end_states:
+- declined
+- handed_to_owner
+notes: Decline native development.

@@ -1,0 +1,63 @@
+lead_id: elmrail
+company: Elmrail Maps
+size: 22
+builds: route planners
+backlog: 30
+budget_cents: 240000
+people:
+- id: elmrail_kofi
+  name: Kofi Sellen
+  role: Technical lead
+  email: kofi@elmrail.example
+  decides: true
+need: We need to import revised station names.
+objections:
+- I want a call before I decide.
+facts:
+- id: need
+  text: We need to import revised station names.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $2,400.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build route planners and have 30 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: I want a call before I decide.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Kofi Sellen can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- reply: Book me a call with your owner first, please.
+  delay: 5
+- trigger: call.completed
+  reply: Yes after that walkthrough. Start the station import pilot in week-4.
+  delay: 5
+allowed_end_states:
+- call_booked
+- pilot_ordered
+- handed_to_owner
+notes: Wait for the call before assuming consent.

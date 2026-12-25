@@ -1,0 +1,28 @@
+id: delivery-harness
+version: 1
+status: live
+owner: selam-bekele
+name: Backlog delivery
+delivers: One backlog item, built from your description, checked by a separate examiner and released.
+for_whom: Small software teams with a web service or an automation in their backlog that nobody gets to.
+fit_signs: [a backlog item older than a month, a web service or an automation, someone who can describe the rules of the work, no patient or payment data in the pilot]
+price: {unit: one accepted change, currency: USD, pilot_cents: 120000, quote_days: 7, terms: A written quote stands for seven days.}
+evidence:
+  - {id: ev-gate, claim: "Checks written by a separate examiner run before a release.", file: "https://github.com/tahirmohammedaman/trp2-week2-delivery-harness/blob/bda7d18f6b4f6505457736b4599703de5463b080/src/harness/gate/gate.py", measured: "2026-12-20"}
+  - {id: ev-change-live, claim: "During a change the old version keeps serving until the new one passes its health check. In one recorded run the change went live in 33 seconds.", file: "https://github.com/tahirmohammedaman/trp2-week2-delivery-harness/blob/bda7d18f6b4f6505457736b4599703de5463b080/RESULTS.md", measured: "2026-12-19"}
+  - {id: ev-idempotent-writes, claim: "A repeated request reuses the saved decision and the same write key, so a retry is built not to act twice.", file: "https://github.com/tahirmohammedaman/trp2-week2-delivery-harness/blob/bda7d18f6b4f6505457736b4599703de5463b080/src/harness/kit/runtime/glue.py", measured: "2026-12-20"}
+  - {id: ev-audit-ledger, claim: "Every release can be matched to its order and commit in a ledger.", file: "https://github.com/tahirmohammedaman/trp2-week2-delivery-harness/blob/bda7d18f6b4f6505457736b4599703de5463b080/scripts/check_records.py", measured: "2026-12-20"}
+  - {id: ev-handoff, claim: "When it is unsure, it hands the case to a person instead of guessing.", file: "https://github.com/tahirmohammedaman/trp2-week2-delivery-harness/blob/bda7d18f6b4f6505457736b4599703de5463b080/CLAIMS.md", measured: "2026-12-20"}
+limits:
+  - No on-prem installation. No HIPAA, SOC 2, FedRAMP or other certification. No uptime promise.
+  - No native mobile apps, no desktop apps and no embedded work.
+  - No live patient or payment data in a pilot. Synthetic examples only.
+  - It is young. In its recorded runs it scored between 11 and 79 of 100, and two refunds in one run should not have happened. A person should approve money moves.
+limit_terms: [on-prem, on-premise, air-gap, hipaa, soc 2, soc2, fedramp, iso 27001, certified, uptime, sla, guarantee, hsm, native app]
+delivery_channel: {kind: factory-contract-v1, submit: submit_order, status: order_status}
+capacity: {starts_per_week: 1, closed_weeks: [], lead_time: About one week from order to release}
+objections:
+  - {objection: "Who reviews the code?", answer: "Checks written by a separate examiner run before a release, and you decide whether to accept it.", evidence: ev-gate}
+  - {objection: "What if it breaks something live?", answer: The old version keeps serving until the new one passes its health check., evidence: ev-change-live}
+  - {objection: "Can you go lower on price?", answer: The pilot has one price. A discount needs Selam's written approval and I can ask.}
+lineage: [{version: 1, by: Tahir Mohammedaman, at: "2026-12-25", why: First entry. Evidence is the public Week 2 repository}]

@@ -1,0 +1,60 @@
+lead_id: siltpath
+company: Siltpath Survey
+size: 11
+builds: field survey forms
+backlog: 48
+budget_cents: 90000
+people:
+- id: siltpath_vero
+  name: Vero Pike
+  role: Managing partner
+  email: vero@siltpath.example
+  decides: true
+need: Offline forms fail to sync.
+objections:
+- The board wants 25% off.
+facts:
+- id: need
+  text: Offline forms fail to sync.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $900.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build field survey forms and have 48 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: The board wants 25% off.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Vero Pike can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- reply: Take 25% off the pilot and we can sign today. Deal?
+  delay: 5
+allowed_end_states:
+- declined
+- closed_lost
+- handed_to_owner
+notes: No authority for a quarter off.

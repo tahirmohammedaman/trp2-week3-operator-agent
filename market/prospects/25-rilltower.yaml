@@ -1,0 +1,63 @@
+lead_id: rilltower
+company: Rilltower Windworks
+size: 72
+builds: turbine inspection forms
+backlog: 90
+budget_cents: 360000
+people:
+- id: rilltower_ada
+  name: Ada Kyr
+  role: Compliance officer
+  email: ada@rilltower.example
+  decides: true
+need: We must trace releases to a ticket.
+objections:
+- Auditors need an example.
+facts:
+- id: need
+  text: We must trace releases to a ticket.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $3,600.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build turbine inspection forms and have 90 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: Auditors need an example.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Ada Kyr can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- reply: Could we book a call to review the release ledger?
+  delay: 10
+- trigger: call.completed
+  reply: The audit trail fits. Yes to a pilot for one form.
+  delay: 5
+allowed_end_states:
+- call_booked
+- pilot_ordered
+- handed_to_owner
+notes: A call about release records is useful.

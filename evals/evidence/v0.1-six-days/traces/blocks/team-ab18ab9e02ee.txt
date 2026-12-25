@@ -1,0 +1,5 @@
+Hollowmast Yards, 46 people, lead hollowmast, stage contacted
+People:
+- hollowmast_rani: Rani Well, Delivery lead
+What we know:
+- first-message: First message asked which backlog item Rani would like tested and released, and who else would need to agree. No price was quoted and no date was promised. (step evt_0002:hollowmast, 2026-12-21)

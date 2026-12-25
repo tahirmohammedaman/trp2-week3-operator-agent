@@ -1,0 +1,19 @@
+Draft to larkmere_ruth:
+Subject: Re: Stuck backlog work at Larkmere
+Hi Ruth,
+
+Yes. I've booked Selam for the first open slot, p-d1-1000. If that doesn't suit you, tell me and we'll find another.
+
+On checking: checks written by a separate examiner run before a release, and you decide whether to accept the change.
+
+The price is $1,200 for one accepted change.
+
+A pilot uses synthetic data only, with no live patient data. Please invite Colin to the call if you'd like him to review that early. We need the call done before any pilot can start.
+
+For the call: what goes wrong with reminder resends today, and when would you like it fixed?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200

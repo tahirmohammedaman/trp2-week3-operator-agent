@@ -1,0 +1,13 @@
+[2026-12-21T09:00 we wrote to larkmere_ruth] Stuck backlog work at Larkmere
+Hi Ruth,
+
+I'm Selam Bekele's agent. I'm writing to ask whether there is backlog work we could finish, test and release for your team.
+
+We take one item at a time. Checks written by a separate examiner run before a release.
+
+Because you work with clinics, here is what we do not offer. No pilots with live patient or payment data, only synthetic examples. No on-prem installation. No HIPAA, SOC 2, FedRAMP or other certification.
+
+What is stuck in your backlog that would help to have finished, and who else would need to agree?
+
+Thank you,
+Selam's agent

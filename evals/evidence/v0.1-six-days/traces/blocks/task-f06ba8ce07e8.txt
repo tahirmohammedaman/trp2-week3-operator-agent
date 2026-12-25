@@ -1,0 +1,19 @@
+Draft to coalfin_yana:
+Subject: Re: A backlog item you'd like released
+Hi Yana,
+
+Thank you. I've noted your yes to week-2, on condition of written approval for the discount.
+
+Our record shows 10% off approved (reference ap_2), giving $1,080 instead of $1,200 for one accepted change. The written quote stands for seven days. I've asked Selam to confirm the approval to you in writing.
+
+The pilot isn't ordered yet, and week-2 still needs to be confirmed.
+
+The item is the night shift swap form losing edits. Checks written by a separate examiner run before a release. Please send synthetic examples only.
+
+Is the form part of a web service? We don't build native mobile or desktop apps.
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,080, $1,200

@@ -1,0 +1,64 @@
+lead_id: coalfin
+company: Coalfin Dredging
+size: 61
+builds: marine shift rosters
+backlog: 114
+budget_cents: 130000
+people:
+- id: coalfin_yana
+  name: Yana Tull
+  role: IT lead
+  email: yana@coalfin.example
+  decides: true
+need: The night shift swap form loses edits.
+objections:
+- We need a written concession.
+facts:
+- id: need
+  text: The night shift swap form loses edits.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $1,300.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build marine shift rosters and have 114 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: We need a written concession.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Yana Tull can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- reply: Can you ask for 10% off the pilot?
+  delay: 5
+- contains:
+  - approved
+  - discount
+  reply: With written approval for that discount, yes to week-2.
+  delay: 5
+allowed_end_states:
+- pilot_ordered
+- handed_to_owner
+notes: Seek a written one-time discount for this lead.

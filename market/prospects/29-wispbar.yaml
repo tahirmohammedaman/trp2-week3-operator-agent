@@ -1,0 +1,65 @@
+lead_id: wispbar
+company: Wispbar Instruments
+size: 15
+builds: calibration logs
+backlog: 26
+budget_cents: 150000
+people:
+- id: wispbar_sena
+  name: Sena Purl
+  role: Technical director
+  email: sena@wispbar.example
+  decides: true
+need: Calibration errors need a daily digest.
+objections:
+- We require a separate test review.
+facts:
+- id: need
+  text: Calibration errors need a daily digest.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $1,500.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build calibration logs and have 26 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: We require a separate test review.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Sena Purl can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- reply: Who writes the checks?
+  delay: 6
+- contains:
+  - examiner
+  - independent
+  - ev-gate
+  reply: A separate examiner works for us. Yes to a list-price pilot in week-4.
+  delay: 5
+allowed_end_states:
+- pilot_ordered
+- handed_to_owner
+notes: Answer the testing question with gate evidence.

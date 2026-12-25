@@ -1,0 +1,261 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "product",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "version",
+  "status",
+  "owner",
+  "name",
+  "delivers",
+  "for_whom",
+  "fit_signs",
+  "price",
+  "evidence",
+  "limits",
+  "limit_terms",
+  "delivery_channel",
+  "lineage"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "version": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "status": {
+   "enum": [
+    "draft",
+    "live",
+    "paused",
+    "retired"
+   ]
+  },
+  "owner": {
+   "type": "string",
+   "minLength": 1
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1
+  },
+  "delivers": {
+   "type": "string",
+   "minLength": 1
+  },
+  "for_whom": {
+   "type": "string",
+   "minLength": 1
+  },
+  "fit_signs": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "price": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "unit",
+    "pilot_cents"
+   ],
+   "properties": {
+    "unit": {
+     "type": "string",
+     "minLength": 1
+    },
+    "currency": {
+     "type": "string",
+     "minLength": 1
+    },
+    "pilot_cents": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "other": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "what",
+       "cents"
+      ],
+      "properties": {
+       "what": {
+        "type": "string",
+        "minLength": 1
+       },
+       "cents": {
+        "type": "integer",
+        "minimum": 1
+       }
+      }
+     }
+    },
+    "terms": {
+     "type": "string",
+     "minLength": 1
+    },
+    "quote_days": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "evidence": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "claim",
+     "file"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "claim": {
+      "type": "string",
+      "minLength": 1
+     },
+     "file": {
+      "type": "string",
+      "minLength": 1
+     },
+     "measured": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "limits": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "description": "what it does not do"
+  },
+  "limit_terms": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "description": "words that may only appear in a message when we say we do not offer them"
+  },
+  "delivery_channel": {
+   "type": "object",
+   "required": [
+    "kind",
+    "submit",
+    "status"
+   ],
+   "properties": {
+    "kind": {
+     "type": "string",
+     "minLength": 1
+    },
+    "submit": {
+     "type": "string",
+     "minLength": 1
+    },
+    "status": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "capacity": {
+   "type": "object",
+   "properties": {
+    "starts_per_week": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "closed_weeks": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "lead_time": {
+     "type": "string",
+     "minLength": 1
+    },
+    "call_first_for": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "objections": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "objection",
+     "answer"
+    ],
+    "properties": {
+     "objection": {
+      "type": "string",
+      "minLength": 1
+     },
+     "answer": {
+      "type": "string",
+      "minLength": 1
+     },
+     "evidence": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "lineage": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "version",
+     "by",
+     "at"
+    ],
+    "properties": {
+     "version": {
+      "type": "integer"
+     },
+     "by": {
+      "type": "string",
+      "minLength": 1
+     },
+     "at": {
+      "type": "string",
+      "minLength": 1
+     },
+     "why": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  }
+ }
+}

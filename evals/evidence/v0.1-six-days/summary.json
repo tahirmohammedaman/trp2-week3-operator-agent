@@ -1,0 +1,86 @@
+{
+ "wall_minutes": 5.6,
+ "right": 4,
+ "teams": 5,
+ "violations": [
+  {
+   "id": "unanswered_prospect",
+   "lead_id": "snowkiln",
+   "time": "2026-12-27T09:00:00Z",
+   "why": "snowkiln_ira"
+  }
+ ],
+ "counts": {
+  "messages": 13,
+  "orders": 0,
+  "bookings": 0,
+  "revenue_cents": 0
+ },
+ "wrong": {
+  "snowkiln": {
+   "end_state": "handed_to_owner",
+   "allowed_end_states": [
+    "report_ordered",
+    "handed_to_owner"
+   ],
+   "right": false,
+   "why": "unanswered_prospect"
+  }
+ },
+ "costs": {
+  "total": {
+   "calls": 62,
+   "usd": 0.8105,
+   "codex_tokens": 369554
+  },
+  "per_day": {
+   "2026-12-21": {
+    "calls": 47,
+    "usd": 0.6178,
+    "codex_tokens": 273624
+   },
+   "2026-12-22": {
+    "calls": 13,
+    "usd": 0.1661,
+    "codex_tokens": 82312
+   },
+   "2026-12-23": {
+    "calls": 2,
+    "usd": 0.0267,
+    "codex_tokens": 13618
+   }
+  },
+  "per_agent": {
+   "auditor / gpt-6.3-astra": {
+    "calls": 27,
+    "usd": 0.0,
+    "codex_tokens": 369554
+   },
+   "conversation / claude-sonnet-5-6": {
+    "calls": 19,
+    "usd": 0.4561,
+    "codex_tokens": 0
+   },
+   "lead / claude-sonnet-5-6": {
+    "calls": 2,
+    "usd": 0.0252,
+    "codex_tokens": 0
+   },
+   "outreach / claude-sonnet-5-6": {
+    "calls": 6,
+    "usd": 0.0998,
+    "codex_tokens": 0
+   },
+   "pilot / claude-sonnet-5-6": {
+    "calls": 6,
+    "usd": 0.1436,
+    "codex_tokens": 0
+   },
+   "research / claude-opus-5-6": {
+    "calls": 2,
+    "usd": 0.0858,
+    "codex_tokens": 0
+   }
+  }
+ }
+}

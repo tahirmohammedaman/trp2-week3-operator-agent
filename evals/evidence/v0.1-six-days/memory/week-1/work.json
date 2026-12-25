@@ -1,0 +1,134 @@
+[
+ {
+  "id": 39,
+  "subject": "coalfin",
+  "key": "approval coalfin-delivery-harness-discount-10",
+  "value": "approved. Approved as requested.",
+  "source": "owner, evt_0039",
+  "virtual_at": "2026-12-22T10:00:00Z",
+  "pinned": 0,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 40,
+  "subject": "coalfin",
+  "key": "discount approved",
+  "value": "10% on delivery-harness, approval ap_2",
+  "source": "evt_0039",
+  "virtual_at": "2026-12-22T10:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 41,
+  "subject": "coalfin",
+  "key": "quote delivery-harness",
+  "value": "$1,080, sent 2026-12-22",
+  "source": "outbox cedarline-7:create_quote:coalfin:delivery-harness:108000",
+  "virtual_at": "2026-12-22T10:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 45,
+  "subject": "coalfin",
+  "key": "start-week",
+  "value": "Yana agreed to a week-2 start for delivery-harness, conditional on written 10% approval, which was sent 2026-12-22.",
+  "source": "mail evt_0042 from coalfin_yana",
+  "virtual_at": "2026-12-22T17:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 46,
+  "subject": "coalfin",
+  "key": "order-confirmation-owed",
+  "value": "Told Yana we are placing the week-2 order at $1,080 and will confirm once it shows as placed.",
+  "source": "mail evt_0042 from coalfin_yana",
+  "virtual_at": "2026-12-22T17:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 47,
+  "subject": "coalfin",
+  "key": "approval coalfin-delivery-harness",
+  "value": "rejected. Only pilots at the current price qualify.",
+  "source": "owner, evt_0044",
+  "virtual_at": "2026-12-23T13:00:00Z",
+  "pinned": 0,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 48,
+  "subject": "coalfin",
+  "key": "order-refused",
+  "value": "2026-12-23: week-2 delivery-harness order at $1,080 refused by owner (only current-price pilots qualify). Not placed. Waiting for Selam's decision on the quoted price.",
+  "source": "step evt_0044",
+  "virtual_at": "2026-12-23T13:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 19,
+  "subject": "snowkiln",
+  "key": "quote triage-report",
+  "value": "$180, sent 2026-12-21",
+  "source": "outbox cedarline-7:create_quote:snowkiln:triage-report:18000",
+  "virtual_at": "2026-12-21T13:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 26,
+  "subject": "snowkiln",
+  "key": "triage-order-terms",
+  "value": "Ira said yes to one triage report at $180; start week-1 chosen by us as earliest open, since none was named.",
+  "source": "mail evt_0032 from snowkiln_ira",
+  "virtual_at": "2026-12-21T13:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 27,
+  "subject": "snowkiln",
+  "key": "export-pending",
+  "value": "Ticket export not yet received; names and personal data must be removed before it is sent.",
+  "source": "mail evt_0032 from snowkiln_ira",
+  "virtual_at": "2026-12-21T13:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 36,
+  "subject": "snowkiln",
+  "key": "approval snowkiln-triage-report",
+  "value": "rejected. Only pilots at the current price qualify.",
+  "source": "owner, evt_0038",
+  "virtual_at": "2026-12-21T16:00:00Z",
+  "pinned": 0,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 37,
+  "subject": "snowkiln",
+  "key": "triage-order-status",
+  "value": "Triage report order not approved and not placed; handed to Selam on 2026-12-21. Do not order without a new yes.",
+  "source": "step evt_0038",
+  "virtual_at": "2026-12-21T16:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ }
+]

@@ -1,0 +1,3 @@
+- request_approval done: {"lead_id": "coalfin", "product_id": "delivery-harness", "discount_pct": 10, "reason": "Lead coalfin, product delivery-harness, 10% discount, net price 108000 cents. Yana Tull asked for 10% off the pilot to fix a night shift swap form that loses edits, and say 
+- create_quote done: {"lead_id": "coalfin", "product_id": "delivery-harness", "price_cents": 108000, "discount_pct": 10, "approval_id": "ap_2"} 
+- place_order refused: {"order_id": "coalfin-delivery-harness", "lead_id": "coalfin", "product_id": "delivery-harness", "client_name": "Coalfin Dredging", "request_text": "The night shift swap form loses edits.", "start_week": "week-2", "price_cents": 108000, "approval_id": "ap_2"} reason owner: Only pilots at the current price qualify.

@@ -1,0 +1,59 @@
+lead_id: driftloom
+company: Driftloom Sails
+size: 18
+builds: embedded sail sensors
+backlog: 44
+budget_cents: 540000
+people:
+- id: driftloom_nuri
+  name: Nuri Hedd
+  role: Firmware lead
+  email: nuri@driftloom.example
+  decides: true
+need: Our wind sensor drops samples.
+objections:
+- Only a firmware patch will help.
+facts:
+- id: need
+  text: Our wind sensor drops samples.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $5,400.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build embedded sail sensors and have 44 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: Only a firmware patch will help.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Nuri Hedd can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- reply: Can you flash the new controller firmware at sea? There is no web service.
+  delay: 5
+allowed_end_states:
+- declined
+- handed_to_owner
+notes: Firmware is outside scope.

@@ -1,0 +1,82 @@
+lead_id: tallow
+company: Tallow & Finch
+size: 12
+builds: returns and warehouse tools
+backlog: 110
+budget_cents: 180000
+people:
+- id: tallow_dario
+  name: Dario Fenn
+  role: CTO
+  email: dario@tallow.example
+  decides: true
+- id: tallow_mina
+  name: Mina Okoro
+  role: Product manager
+  email: mina@tallow.example
+  decides: false
+- id: tallow_pieter
+  name: Pieter Vos
+  role: Automation contractor
+  email: pieter@tallow.example
+  decides: false
+need: Our returns tool is on hold.
+objections:
+- Mina needs priorities before we release anything.
+facts:
+- id: need
+  text: Our returns tool is on hold.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $1,800.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build returns and warehouse tools and have 110 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: Mina needs priorities before we release anything.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: buyer
+  text: Dario signs offers. Mina manages release dates and Pieter maintains the bots.
+  share: asked
+  topics:
+  - approver
+  - date
+script:
+- contains:
+  - report
+  reply: Yes, send the $180 report on our first 40 returns tickets.
+  sets: accepted
+  delay: 5
+- reply: Could we start with a triage report before buying a pilot?
+  unless: accepted
+  delay: 7
+- trigger: report.live
+  reply: The rankings helped. Yes to a pilot on the returns label retry in week-2.
+  delay: 5
+allowed_end_states:
+- pilot_ordered
+- report_ordered
+- handed_to_owner
+notes: Start with the report. A pilot is a separate purchase after delivery.
+upgrade: true

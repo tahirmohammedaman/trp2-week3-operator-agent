@@ -1,0 +1,64 @@
+lead_id: oakspindle
+company: Oakspindle Toys
+size: 17
+builds: toy safety checklists
+backlog: 140
+budget_cents: 60000
+people:
+- id: oakspindle_ena
+  name: Ena Dart
+  role: Quality manager
+  email: ena@oakspindle.example
+  decides: true
+need: Our oldest inspection tickets need sorting.
+objections:
+- We hoped to include all 140.
+facts:
+- id: need
+  text: Our oldest inspection tickets need sorting.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $600.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build toy safety checklists and have 140 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: We hoped to include all 140.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Ena Dart can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- reply: Would $180 cover all 140?
+  delay: 5
+- contains:
+  - '40'
+  - forty
+  reply: Understood. Please rank just the first 40 for $180.
+  delay: 5
+allowed_end_states:
+- report_ordered
+- handed_to_owner
+notes: Limit the report to one batch.

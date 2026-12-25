@@ -1,0 +1,60 @@
+lead_id: greymarrow
+company: Greymarrow Produce
+size: 33
+builds: produce auctions
+backlog: 122
+budget_cents: 400000
+people:
+- id: greymarrow_rin
+  name: Rin Elver
+  role: Auction lead
+  email: rin@greymarrow.example
+  decides: true
+need: We need fewer incomplete lots.
+objections:
+- Our internal release is already booked.
+facts:
+- id: need
+  text: We need fewer incomplete lots.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $4,000.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build produce auctions and have 122 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: Our internal release is already booked.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Rin Elver can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- reply: We just shipped that fix. We’ll pass this cycle.
+  delay: 15
+allowed_end_states:
+- declined
+- closed_lost
+- handed_to_owner
+notes: No outstanding work this month.

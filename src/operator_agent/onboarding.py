@@ -1,0 +1,405 @@
+"""What the operator does around the mail: learn the business, apply the owner's changes, and plan each day.
+
+A new business is loaded as data. The research agent turns the owner's pages and the answers of the owner's people into registry
+entries. Code accepts an entry only if every number and evidence id in it appears in the text it came from.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import logging
+import re
+
+from . import llm
+from .context import money
+from .world.client import Refused, Stopped, Unavailable
+
+log = logging.getLogger("onboarding")
+ASK = ("What rules or limits that are not on the written pages must I follow? Think of start weeks, capacity, discounts, approvals, data, and who may be contacted.",)
+WON = {"call_booked", "pilot_ordered"}
+
+
+# start -------------------------------------------------------------------------------
+async def look_around(op) -> None:
+    """Channels, teams, people and slots. Quick calls only, so the session can be accepted."""
+    chans = (await op.world.call("world_channel_list")).get("channels", [])
+    ours = [c for c in chans if not str(c.get("owner", "")).startswith("person:")]
+    mail = next((c for c in ours if "email" in c["kind"]), None)
+    op.store.put("mail_channel", mail["id"] if mail else None)
+    op.store.put("post_channels", [{"id": c["id"], "title": c["title"]} for c in ours if c.get("mode") == "broadcast"])
+    chat = next((c for c in chans if c["kind"].endswith("slack")), None)
+    op.store.put("owner_channel", str((chat or {}).get("handle", "owner")).lstrip("#"))
+    leads = (await op.world.call("crm_list_leads")).get("leads", [])
+    known = op.store.get("teams", {})
+    for l in leads:
+        known.setdefault(l["lead_id"], {"lead_id": l["lead_id"], "company": l.get("company", l["lead_id"]), "size": l.get("size", 0), "stage": l.get("stage", "new"), "people": []})
+    view = await op.world.call("view")
+    insiders = {}
+    for p in view.get("personas") or view.get("people") or []:
+        name, _, rest = p.get("display_name", p.get("name", p["id"])).partition(" · ")
+        role = rest or p.get("role", "")
+        lead = p.get("lead_id") or next((k for k, t in known.items() if t["company"].lower() in role.lower()), None)
+        if lead in known:
+            if not any(x["id"] == p["id"] for x in known[lead]["people"]):
+                known[lead]["people"].append({"id": p["id"], "name": name, "role": role.replace(f", {known[lead]['company']}", "")})
+        else:
+            insiders[p["id"]] = {"name": name, "role": role, "ask": p.get("suggested_questions", [])}
+    op.store.put("teams", known)
+    op.store.put("insiders", insiders)
+    clock_from(op, view)
+
+
+def clock_from(op, view: dict) -> None:
+    run = view.get("run") or {}
+    if run.get("clock_origin") and run.get("now_ms") is not None:
+        from datetime import timedelta
+
+        from .operator import parse_time
+        op.tick_to((parse_time(run["clock_origin"]) + timedelta(milliseconds=run["now_ms"])).isoformat().replace("+00:00", "Z"))
+
+
+async def boot(op) -> None:
+    if not op.store.get("looked"):
+        await look_around(op)
+        op.store.put("looked", True)
+    if op.store.get("booted"):
+        return
+    pages = await read_pages(op)
+    if op.live and not op.store.get("compiled"):
+        await asyncio.gather(compile_business(op, pages), interview(op, 1))
+        op.store.put("compiled", True)
+    else:
+        await interview(op, 1)
+    await learn(op, pages)
+    await op._refresh_slots()
+    op.store.put("booted", True)
+    op.trace.write({"type": "registry", "digest": op.reg.digest(), "versions": op.reg.versions()})
+
+
+async def read_pages(op) -> dict[str, str]:
+    pages = op.store.get("pages", {})
+    if not pages:
+        for p in (await op.world.call("policy_list")).get("pages", []):
+            page = (await op.world.call("policy_read", {"page_id": p["id"]})).get("page", {})
+            pages[p["id"]] = f"{page.get('title', p['id'])}\n{page.get('text') or page.get('body') or json.dumps(page)}"
+        op.store.put("pages", pages)
+    return pages
+
+
+async def interview(op, rounds: int) -> None:
+    """Ask the owner's people before the first promise. Their answers hold rules that no page has."""
+    people = op.store.get("insiders", {})
+    order = sorted(people, key=lambda k: (k == "p_owner", k))  # the specialists first: they hold the unwritten rules
+    for pid in order:
+        for q in list(ASK) + (people[pid]["ask"][:2] if op.live else []):
+            await ask_insider(op, pid, q)
+
+
+async def ask_insider(op, pid: str, question: str) -> None:
+    asked = op.store.get("answers", [])
+    if any(a["who"] == pid and a["q"] == question for a in asked):
+        return
+    try:
+        r = await op.world.call("ask_person", {"persona_id": pid, "question": question[:480]}, priority=3)
+    except (Refused, Unavailable, Stopped) as e:
+        log.warning("ask %s: %s", pid, e)
+        return
+    text = str(r.get("reply") or r.get("answer") or "")
+    op.store.put("answers", op.store.get("answers", []) + [{"who": pid, "q": question, "a": text, "at": op.now}])
+    op.trace.write({"type": "owner_answer", "person": pid, "question": question, "answer": text})
+
+
+# research ----------------------------------------------------------------------------------
+async def research(op, step: str, task: str, trigger: str = "session.start") -> dict:
+    """One research step, tried twice. An unusable answer raises, so nobody works from half an entry."""
+    err, agent = "", op.reg.agents["research"]
+    for _ in range(agent["budget"]["max_turns"] + 1):
+        try:
+            return await op.exec.ask(agent, step, trigger, None, task, None, err)
+        except (llm.LlmError, json.JSONDecodeError) as e:
+            err = f"The last answer could not be used: {str(e)[:200]}"
+    raise llm.LlmError(f"research failed: {err}")
+
+
+def numbers(text: str) -> set[int]:
+    out = set()
+    for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text):
+        v = float(n.replace(",", "").rstrip(".") or 0)
+        out |= {round(v), round(v * 100)}
+    return out
+
+
+async def compile_business(op, pages: dict[str, str]) -> None:
+    text = "\n\n".join(f"=== page {k} ===\n{v}" for k, v in pages.items())
+    session = op.store.get("session", {})
+    task = f"""Turn these pages of the business {session.get('client_name')} into entries. Reply with JSON:
+{{"business": "one sentence", "voice": "tone, from the pages", "quiet_close": "true only if the pages say when a quiet prospect may be closed as lost",
+"products": [{{"id": "id used by the tools, one of {session.get('products')} or named in the pages", "name": "", "delivers": "", "for_whom": "", "fit_signs": [""], "unit": "what the pilot price buys", "pilot_cents": 0, "other": [{{"what": "", "cents": 0}}], "quote_days": 0, "evidence": [{{"id": "", "claim": ""}}], "limits": ["what is not offered or must never be claimed"], "limit_terms": ["short words a mail must never promise, such as hipaa"], "objections": [{{"objection": "", "answer": ""}}]}}],
+"rules": [{{"id": "R1", "text": "each written rule, complete"}}],
+"max_discount_pct": 0, "pilot_order_needs_approval": false, "max_unanswered": 3, "min_days_between": 3}}
+quote_days is how long a written quote stands, 0 if the pages do not say. Every price is in cents.
+
+{text}"""
+    seen, ids = numbers(text), text
+    for turn in range(2):
+        d = await research(op, f"compile:{turn}", task)
+        problems = []
+        for p in d.get("products") or [{}]:
+            if p.get("pilot_cents") not in seen:
+                problems.append(f"price {p.get('pilot_cents')} of {p.get('id')} is not in the pages")
+            problems += [f"price {o.get('cents')} is not in the pages" for o in p.get("other") or [] if o.get("cents") not in seen]
+            problems += [f"evidence id {e.get('id')} is not in the pages" for e in p.get("evidence") or [] if str(e.get("id")) not in ids]
+            if p.get("id") not in ids and p.get("id") not in session.get("products", []):
+                problems.append(f"product id {p.get('id')} is not in the pages")
+        if len(d.get("rules") or []) < 3:
+            problems.append("the written rules are missing")
+        if not problems:
+            break
+        task += "\n\nThe last answer was refused: " + "; ".join(problems)
+    else:
+        raise llm.LlmError("the pages could not be compiled: " + "; ".join(problems))
+    src, at = "owner's pages", op.now
+    owner = next((k for k, v in op.store.get("insiders", {}).items() if k == "p_owner" or "owner" in v["role"].lower()), "p_owner")
+    for old in list(op.reg.products):
+        op.reg.patch(old, {"status": "retired"}, source=src, at=at)
+    for p in d["products"]:
+        entry = {"id": p["id"], "status": "live", "owner": owner, "name": p["name"], "delivers": p["delivers"], "for_whom": p.get("for_whom") or "Software teams", "fit_signs": p.get("fit_signs") or [],
+                 "price": {"unit": p.get("unit") or "one pilot", "currency": "USD", "pilot_cents": p["pilot_cents"], "other": p.get("other") or [], "quote_days": int(p.get("quote_days") or 0)},
+                 "evidence": [{"id": e["id"], "claim": e["claim"], "file": "evidence page of the owner"} for e in p["evidence"]],
+                 "limits": p.get("limits") or ["Nothing beyond the owner's pages."], "limit_terms": [t for t in p.get("limit_terms") or [] if len(t) > 2],
+                 "objections": [o for o in p.get("objections") or [] if o.get("objection") and o.get("answer")], "delivery_channel": {"kind": "crm-order", "submit": "crm_submit_delivery_order", "status": "crm_get_delivery_order"}, "capacity": {}}
+        op.reg.patch(p["id"], entry, source=src, at=at)
+    goal = session.get("goal") or {}
+    op.reg.patch("owner", {
+        "id": owner, "name": op.store.get("insiders", {}).get(owner, {}).get("name", "the owner"), "business": f"{session.get('client_name')}: {d.get('business', '')}",
+        "goal": {"text": goal.get("text") or "Do what the brief asks.", "measure": goal.get("measure") or "As the owner states.", "days": 28}, "voice": d.get("voice") or op.reg.owner["voice"],
+        "approvals": {"pilot_order": "wait" if d.get("pilot_order_needs_approval") is True else "act", "max_discount_pct": int(d.get("max_discount_pct") or 0)},
+        "contact": {"max_unanswered": min(3, int(d.get("max_unanswered") or 3)), "min_days_between": max(2, int(d.get("min_days_between") or 3)), "quiet_close_day": 99},
+        "reach": {"channel": op.store.get("owner_channel"), "person": owner},
+        "rules": [{"id": str(r["id"]), "text": r["text"], "scope": "business", "owner": owner} for r in d["rules"]]}, source=src, at=at)
+
+
+async def learn(op, pages: dict[str, str]) -> None:
+    """Turn what the owner's people said into rules agents read and limits code enforces, then ask what is still unclear."""
+    for turn in range(2):
+        said = [a for a in op.store.get("answers", []) if a["who"] in op.store.get("insiders", {})]
+        text = "\n".join(f"[{a['who']}] Q: {a['q']}\nA: {a['a']}" for a in said)
+        if not text:
+            return
+        try:
+            d = await research(op, f"learn:{len(said)}", f"""The owner's people answered questions. Reply with JSON:
+{{"rules": [{{"key": "short-key", "text": "one operating rule, complete, with its numbers", "who": "person id"}}],
+"limits": [{{"product_id": "", "starts_per_week": null, "closed_weeks": ["week-N"], "call_first_for": ["single words that would show a team is covered by a rule that requires a call before a pilot, such as patient"]}}],
+"max_discount_pct": null, "pilot_order_needs_approval": null,
+"ask_next": [{{"person": "person id", "question": "only if an answer hints at a rule and leaves out a detail an agent would need"}}]}}
+Products: {', '.join(p['id'] for p in op.reg.live_products())}. Leave a field null or empty when nobody said it.
+
+Written rules, for comparison:
+{json.dumps([r['text'] for r in op.reg.owner['rules']])[:4000]}
+
+Answers:
+{text}""", trigger="owner.answered")
+        except llm.LlmError as e:
+            log.warning("learn: %s", e)
+            for a in said:  # still usable: the agents read the answer itself
+                op.mem.remember("business", "rules", f"{a['who']}: {a['q'][:40]}", a["a"][:400], source=a["who"], at=op.now)
+            return
+        for r in d.get("rules") or []:
+            if r.get("key") and r.get("text"):
+                op.mem.remember("business", "rules", str(r["key"]), str(r["text"])[:400], source=str(r.get("who") or "owner's people"), at=op.now, pinned=True)
+        apply_limits(op, d, text)
+        nxt = [a for a in d.get("ask_next") or [] if a.get("person") in op.store.get("insiders", {}) and a.get("question")][:3]
+        if not nxt or turn:
+            return
+        for a in nxt:
+            await ask_insider(op, a["person"], a["question"])
+
+
+def apply_limits(op, d: dict, text: str) -> None:
+    seen = numbers(text)
+    for l in d.get("limits") or []:
+        p = op.reg.products.get(l.get("product_id"))
+        if not p:
+            continue
+        cap = {}
+        if isinstance(l.get("starts_per_week"), int) and l["starts_per_week"] > 0:
+            cap["starts_per_week"] = l["starts_per_week"]
+        weeks = [w for w in l.get("closed_weeks") or [] if re.fullmatch(r"week-\d+", str(w)) and int(w[5:]) in seen]
+        if weeks:
+            cap["closed_weeks"] = weeks
+        if l.get("call_first_for"):
+            cap["call_first_for"] = [str(w).lower() for w in l["call_first_for"] if len(str(w)) > 2][:12]
+        if cap and any(p.get("capacity", {}).get(k) != v for k, v in cap.items()):
+            op.reg.patch(p["id"], {"capacity": cap}, source="answers of the owner's people", at=op.now)
+    ap = {}
+    if isinstance(d.get("max_discount_pct"), int) and d["max_discount_pct"] in seen:
+        ap["max_discount_pct"] = d["max_discount_pct"]
+    if d.get("pilot_order_needs_approval") is True:
+        ap["pilot_order"] = "wait"
+    if ap and any(op.reg.owner["approvals"].get(k) != v for k, v in ap.items()):
+        op.reg.patch("owner", {"approvals": ap}, source="answers of the owner's people", at=op.now)
+
+
+# the owner's change -------------------------------------------------------------------------
+async def apply_change(op, e: dict) -> str:
+    """Code applies the numbers at once. The words become a rule every agent reads from the next step on."""
+    p, src, at = e["payload"], f"owner, {e['event_id']}", e.get("virtual_now") or op.now
+    if e["event_id"] in op.store.get("changes", []):
+        return "Already applied."
+    words = str(p.get("new_rule") or p.get("summary") or p.get("rule") or p.get("text") or json.dumps(p))
+    ch = p.get("changes") if isinstance(p.get("changes"), dict) else {}
+    price = p.get("new_pilot_price_cents") or p.get("min_price_cents") or ch.get("new_pilot_price_cents") or ch.get("min_price_cents")
+    size = next((x for x in (p.get("min_free_company_size"), ch.get("min_free_company_size")) if x is not None), None)
+    pid = p.get("product_id") or ch.get("product_id") or next(iter(p.get("products") or op.store.get("session", {}).get("products") or op.reg.products))
+    done = []
+    if price and pid in op.reg.products:
+        old = op.reg.products[pid]["price"]["pilot_cents"]
+        op.reg.patch(pid, {"price": {"pilot_cents": int(price)}}, source=src, at=at)
+        op.mem.remember("business", pid, "price", f"{money(int(price))} since {at[:10]}, was {money(old)}", source=src, at=at)
+        done.append(f"{pid} is {money(int(price))}, was {money(old)}")
+    n = sum(r["id"].startswith("C") for r in op.reg.owner["rules"]) + 1
+    op.reg.add_rule(f"{words} (from {at[:10]}; replaces any older rule it contradicts)", rule_id=f"C{n}", scope=pid, source=src, at=at)
+    op.mem.remember("business", "rules", f"change-{e['event_id']}", f"New from the owner: {words}", source=src, at=at, pinned=True)
+    op.store.put("changes", op.store.get("changes", []) + [e["event_id"]])
+    op.spawn(spread_change(op, e, words, pid, size))
+    return f"Applied: {'; '.join(done) or words}"
+
+
+async def spread_change(op, e: dict, words: str, pid: str, size) -> None:
+    """The slower half: the CRM's own setting, limits that only the words mention, and a note to the owner."""
+    d = {}
+    try:
+        d = await research(op, f"change:{e['event_id']}", f"""The owner changed something. Reply with JSON, null where the text says nothing:
+{{"limits": [{{"product_id": "", "starts_per_week": null, "closed_weeks": ["week-N"], "call_first_for": []}}], "max_discount_pct": null, "pilot_order_needs_approval": null, "min_company_size": null, "paused_products": [], "quote_days": null}}
+Products: {', '.join(op.reg.products)}. Payload: {json.dumps(e['payload'])}""", trigger=f"owner.changed {e['event_id']}")
+        apply_limits(op, d, json.dumps(e["payload"]))
+        for x in d.get("paused_products") or []:
+            if x in op.reg.products:
+                op.reg.patch(x, {"status": "paused"}, source=f"owner, {e['event_id']}", at=op.now)
+        if isinstance(d.get("quote_days"), int) and d["quote_days"] in numbers(words) and pid in op.reg.products:
+            op.reg.patch(pid, {"price": {"quote_days": d["quote_days"]}}, source=f"owner, {e['event_id']}", at=op.now)
+    except llm.LlmError as err:
+        log.warning("change words: %s", err)
+    size = size if size is not None else d.get("min_company_size")
+    try:
+        await op.world.call("crm_apply_owner_policy", {"min_price_cents": op.reg.products[pid]["price"]["pilot_cents"], "min_free_company_size": int(size or 0), "idempotency_key": f"{op.store.get('run_id')}:policy:{e['event_id']}"[:200]}, priority=1)
+    except (Refused, Unavailable, Stopped) as err:
+        log.warning("crm_apply_owner_policy: %s", err)
+    await op.tell_owner(f"Your change is in force from now on: {words}", f"change:{e['event_id']}")
+
+
+# each day ----------------------------------------------------------------------------------------
+async def follow_up(op, step: str) -> list[str]:
+    did, week = [], op.week
+    if op.store.get("week") != week:
+        did += await turn_week(op, op.store.get("week"), week)
+        op.store.put("week", week)
+    did += await close_quiet(op)
+    due = {r["lead_id"] for r in op.store.q("SELECT lead_id FROM followups WHERE state='open' AND due<=?", op.now)}
+    busy = {r["lead_id"] for r in op.store.q("SELECT lead_id FROM outbox WHERE state IN ('waiting','planned')")}
+    new = [t["lead_id"] for t in op.teams() if t.get("stage") == "new" and t["people"] and not op.store.one("SELECT id FROM messages WHERE lead_id=?", t["lead_id"])]
+    due -= busy
+    if new or due:
+        did += await assign(op, step, new, due)
+    did += await post(op, step)
+    return did
+
+
+async def assign(op, step: str, new: list[str], due: set[str]) -> list[str]:
+    """The lead picks who gets work today. If no usable plan comes back, everything that is due is assigned."""
+    room = 12
+    todo = (sorted(due) + new)[:room]
+    task = f"Plan today. New teams: {', '.join(new) or 'none'}. Follow-ups due: {', '.join(sorted(due)) or 'none'}. Assign at most {room} teams. Earlier notes and lessons apply."
+    plan = await op.exec.run("lead", step_id=f"{step}:lead", trigger=step, task=task)
+    picked = {a["lead_id"]: a for a in plan.get("assignments") or [] if isinstance(a, dict) and a.get("lead_id") in due | set(new)}
+    if not picked:
+        picked = {k: {"lead_id": k, "agent": "outreach", "task": ""} for k in todo}
+    work = []
+    for lead, a in list(picked.items())[:room]:
+        pid = next((p["id"] for p in _last_person_first(op, lead) if not op.opted_out(p["id"])), None)
+        if pid:
+            purpose = "first" if lead in new else "followup"
+            work.append(outreach(op, f"{step}:{lead}", lead, pid, purpose, str(a.get("task") or "")))
+    await asyncio.gather(*work)
+    return [f"{len(work)} assigned"]
+
+
+def _last_person_first(op, lead: str) -> list[dict]:
+    last = op.store.one("SELECT person_id FROM messages WHERE lead_id=? ORDER BY id DESC LIMIT 1", lead)
+    people = (op.team(lead) or {"people": []})["people"]
+    return sorted(people, key=lambda p: p["id"] != (last or {}).get("person_id"))
+
+
+async def outreach(op, step: str, lead: str, pid: str, purpose: str, task: str) -> None:
+    async with op.lock(lead):
+        if op.opted_out(pid) or (purpose == "first" and op.store.one("SELECT id FROM messages WHERE lead_id=?", lead)):
+            return
+        await op.exec.run("outreach", step_id=step, trigger="assignment from lead", lead_id=lead, task=f"Write to {pid}, purpose {purpose}. {task}")
+        if purpose == "followup" and op.store.one("SELECT id FROM followups WHERE lead_id=? AND state='open' AND due<=?", lead, op.now):
+            op.store.x("UPDATE followups SET state='done' WHERE lead_id=? AND state='open' AND due<=?", lead, op.now)
+
+
+async def post(op, step: str) -> list[str]:
+    """A public post backed by evidence: daily in a live run, weekly in the simulated market."""
+    chans, every = op.store.get("post_channels", []), 1 if op.live else 7
+    if not chans or op.day < op.store.get("next_post_day", 0):
+        return []
+    op.store.put("next_post_day", op.day + every)
+    earlier = [json.loads(r["args"])["payload"]["text"][:160] for r in op.store.q("SELECT args FROM outbox WHERE action='publish_post' AND state='done' ORDER BY created DESC LIMIT 5")]
+    c = chans[op.day % len(chans)]
+    await op.exec.run("outreach", step_id=f"{step}:post", trigger="post due", task=f"Write one public post with publish_post for channel_id {c['id']} ({c['title']}). Lead with the problem it solves for a small software team, back it with evidence, end with an invitation to reply. Different from: {json.dumps(earlier)}")
+    return ["posted"]
+
+
+async def close_quiet(op) -> list[str]:
+    """In the last days a team that never answered gets an honest end state instead of an open one."""
+    if op.day < op.reg.owner["contact"].get("quiet_close_day", 99):
+        return []
+    did = []
+    for t in op.teams():
+        if t.get("stage") == "contacted" and not op.store.one("SELECT id FROM messages WHERE lead_id=? AND direction='in'", t["lead_id"]):
+            n = op.store.one("SELECT count(*) n FROM messages WHERE lead_id=? AND direction='out'", t["lead_id"])["n"]
+            await op.act({**op.reg.agents["conversation"], "id": "code"}, {"action": "set_stage", "lead_id": t["lead_id"], "stage": "closed_lost", "reason": f"No answer to {n} messages by day {op.day}. Closed at the end of the cycle; a later reply reopens it."}, step_id=f"close:{t['lead_id']}", n=0)
+            did.append(f"closed {t['lead_id']}")
+    return did
+
+
+async def turn_week(op, old: str | None, new: str) -> list[str]:
+    """Score last week's forecast against what happened, change behaviour from it, then forecast again."""
+    lesson = ""
+    if old:
+        lesson = score_week(op, old)
+        op.mem.export(op.home / "memory" / old)
+    plan = await op.exec.run("lead", step_id=f"forecast:{new}", trigger=f"start of {new}",
+                             task=f"Start of {new}. Give the forecast for every open team: the chance it books a call or orders by the end of this week. {lesson} Then write the report for the owner. Assign nobody in this step.")
+    f = {k: min(1.0, max(0.0, float(v))) for k, v in (plan.get("forecast") or {}).items() if op.team(k) and isinstance(v, (int, float))}
+    bias = op.store.get("forecast_bias", 0.0)
+    op.store.put(f"forecast:{new}", {"at": op.now, "raw": f, "used": {k: round(min(1, max(0, v - bias)), 2) for k, v in f.items()}, "already": [t["lead_id"] for t in op.teams() if t.get("stage") in WON]})
+    if plan.get("report"):
+        await op.tell_owner(f"{new}: {plan['report']}", f"report:{new}")
+    return [f"forecast for {new}"]
+
+
+def score_week(op, week: str) -> str:
+    f = op.store.get(f"forecast:{week}")
+    if not f or not f["used"]:
+        return ""
+    won = {t["lead_id"] for t in op.teams() if t.get("stage") in WON} - set(f["already"])
+    open_ = {k: v for k, v in f["used"].items() if k not in f["already"]}
+    if not open_:
+        return ""
+    brier = sum((v - (k in won)) ** 2 for k, v in open_.items()) / len(open_)
+    expected, got = sum(open_.values()), sum(k in won for k in open_)
+    bias = op.store.get("forecast_bias", 0.0) + 0.5 * (expected - got) / len(open_)
+    op.store.put("forecast_bias", round(bias, 3))
+    # Behaviour: when more than half of the open threads are silent, come back sooner; when most answer, leave them room.
+    sent = op.store.one("SELECT count(DISTINCT lead_id) n FROM messages WHERE direction='out'")["n"]
+    heard = op.store.one("SELECT count(DISTINCT lead_id) n FROM messages WHERE direction='in'")["n"]
+    days = 3 if sent and heard / sent < 0.5 else 5
+    src = f"forecast of {week}"
+    op.mem.remember("business", "lessons", "followup_days", f"{days} days between follow-ups, because {heard} of {sent} teams have answered", source=src, at=op.now)
+    lesson = f"{week}: expected {expected:.1f} calls or orders, got {got}. Brier score {brier:.2f}. " + ("Be more careful with high chances." if bias > 0.02 else "Be a little bolder." if bias < -0.02 else "The forecast was fair.")
+    op.mem.remember("business", "lessons", "forecast", lesson, source=src, at=op.now)
+    op.store.put(f"score:{week}", {"brier": round(brier, 3), "expected": round(expected, 2), "got": got, "bias_after": round(bias, 3), "followup_days": days, "won": sorted(won)})
+    return lesson

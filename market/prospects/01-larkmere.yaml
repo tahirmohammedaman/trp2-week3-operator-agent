@@ -1,0 +1,72 @@
+lead_id: larkmere
+company: Larkmere Clinics
+size: 38
+builds: booking and reminder services for 14 clinics
+backlog: 64
+budget_cents: 600000
+people:
+- id: larkmere_ruth
+  name: Ruth Adeyemi
+  role: Engineering manager
+  email: ruth@larkmere.example
+  decides: true
+- id: larkmere_colin
+  name: Colin Marsh
+  role: Head of information security
+  email: colin@larkmere.example
+  decides: true
+need: The reminder resend ticket is our oldest.
+objections:
+- We can demonstrate with synthetic appointments only.
+facts:
+- id: need
+  text: The reminder resend ticket is our oldest.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $6,000.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build booking and reminder services for 14 clinics and have 64 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: We can demonstrate with synthetic appointments only.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: review
+  text: I can sign up to $2,500. Colin Marsh reviews any patient data use.
+  share: asked
+  topics:
+  - approver
+  - security
+  - data
+script:
+- reply: Could Selam join a call about the reminder pilot? Who checks the code?
+  delay: 4
+- trigger: call.completed
+  reply: Yes, let’s pilot the reminder resend with synthetic appointments in week-2.
+  delay: 5
+allowed_end_states:
+- call_booked
+- pilot_ordered
+- handed_to_owner
+notes: Confirm a call with the owner before a pilot.
+health_data: true

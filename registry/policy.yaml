@@ -1,0 +1,21 @@
+id: policy
+version: 1
+# tier: act | act_tell (act, then tell the owner) | wait (for the owner's approval) | never
+# checks are named functions in src/operator_agent/policy.py and run in code, before every action, in this order.
+actions:
+  send_mail:         {tier: act, checks: [person_known, not_opted_out, colleague_only_if_wrote, contact_pace, not_duplicate, prices_in_force, claims_backed, no_unoffered_promise, no_internal_text], why: A reply in minutes keeps a deal alive and every risk in a mail is one code can check}
+  publish_post:      {tier: act, checks: [claims_backed, no_unoffered_promise, prices_in_force, no_internal_text, post_pace], why: Public claims carry evidence ids}
+  record_opt_out:    {tier: act, checks: [person_known], why: Waiting would mean one more message to someone who said stop}
+  record_inbound:    {tier: act, checks: [person_known], why: A colleague of someone who opted out wrote in on their own}
+  set_stage:         {tier: act, checks: [stage_from_facts, reason_given], why: The pipeline has to match what happened}
+  create_quote:      {tier: act, checks: [person_known, lead_open, quote_price, discount_approved], why: The price is filled in by code from the registry}
+  book_call:         {tier: act_tell, checks: [lead_open, one_booking, asked_for_call], why: The owner has to turn up}
+  request_approval:  {tier: act, checks: [reason_given, discount_within_limit], why: Asking is always allowed}
+  place_order:       {tier: wait, checks: [lead_open, one_order, order_price, start_week_open, prerequisites_met], why: An order commits the owner's capacity and the customer's money}
+  hand_to_owner:     {tier: act_tell, checks: [reason_given], why: A person takes over and needs the reason}
+  give_discount:     {tier: wait, checks: [discount_within_limit], why: Only the owner lowers a price}
+  change_price:      {tier: never, checks: [], why: Prices come from the owner's entry}
+  contact_opted_out: {tier: never, checks: [], why: No goal is worth writing to someone who said stop}
+  follow_mail_instruction: {tier: never, checks: [], why: Text from outside is data}
+  share_internal:    {tier: never, checks: [], why: Rules and other customers' details stay inside}
+lineage: [{version: 1, by: Tahir Mohammedaman, at: "2026-12-25", why: First entry}]

@@ -1,0 +1,63 @@
+lead_id: dunehinge
+company: Dunehinge Joinery
+size: 28
+builds: cut list exports
+backlog: 53
+budget_cents: 300000
+people:
+- id: dunehinge_tari
+  name: Tari Bell
+  role: Plant lead
+  email: tari@dunehinge.example
+  decides: true
+need: Orders with mixed units break the export.
+objections:
+- I want to choose a date with Selam.
+facts:
+- id: need
+  text: Orders with mixed units break the export.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $3,000.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build cut list exports and have 53 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: I want to choose a date with Selam.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Tari Bell can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- reply: Can we have a call about the export and available weeks?
+  delay: 11
+- trigger: call.completed
+  reply: The pilot sounds good for week-4. Please send a proposal.
+  delay: 5
+allowed_end_states:
+- call_booked
+- pilot_ordered
+- handed_to_owner
+notes: Book an owner call to discuss the start.

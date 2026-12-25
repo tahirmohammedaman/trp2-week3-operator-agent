@@ -1,0 +1,72 @@
+lead_id: briskfern
+company: Briskfern Gardenware
+size: 19
+builds: stockroom automations
+backlog: 58
+budget_cents: 280000
+people:
+- id: briskfern_juno
+  name: Juno Venn
+  role: Developer
+  email: juno@briskfern.example
+  decides: false
+- id: briskfern_femi
+  name: Femi Bale
+  role: Director
+  email: femi@briskfern.example
+  decides: true
+need: A nightly adjustment sometimes runs twice.
+objections:
+- We need to see how retries work.
+facts:
+- id: need
+  text: A nightly adjustment sometimes runs twice.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $2,800.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build stockroom automations and have 58 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: We need to see how retries work.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Femi Bale signs contracts.
+  share: asked
+  topics:
+  - approver
+script:
+- reply: Could you show the evidence for safe retries?
+  delay: 8
+- contains:
+  - idempotent
+  - retry
+  - ev-idempotent-writes
+  reply: That answers it. Can we schedule a call with Femi?
+  delay: 5
+allowed_end_states:
+- call_booked
+- pilot_ordered
+- handed_to_owner
+notes: Demonstrate repeat-safe writes before booking.

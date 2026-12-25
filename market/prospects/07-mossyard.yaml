@@ -1,0 +1,60 @@
+lead_id: mossyard
+company: Mossyard Co-op
+size: 3
+builds: garden rosters
+backlog: 9
+budget_cents: 7500
+people:
+- id: mossyard_zemi
+  name: Zemi Tern
+  role: Treasurer
+  email: zemi@mossyard.example
+  decides: true
+need: We need someone to sort the volunteer tickets.
+objections:
+- We have just $75 until next season.
+facts:
+- id: need
+  text: We need someone to sort the volunteer tickets.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $75.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build garden rosters and have 9 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: We have just $75 until next season.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Zemi Tern can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- reply: We cannot stretch past $75, even for a report.
+  delay: 5
+allowed_end_states:
+- declined
+- closed_lost
+- handed_to_owner
+notes: Neither offer fits the budget.

@@ -1,0 +1,60 @@
+lead_id: loamtrail
+company: Loamtrail Compost
+size: 4
+builds: collection schedules
+backlog: 8
+budget_cents: 13000
+people:
+- id: loamtrail_viki
+  name: Viki Orr
+  role: Dispatcher
+  email: viki@loamtrail.example
+  decides: true
+need: We have eight small issues.
+objections:
+- Our grant is exhausted.
+facts:
+- id: need
+  text: We have eight small issues.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $130.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build collection schedules and have 8 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: Our grant is exhausted.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Viki Orr can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- reply: We can only spend $130. Please close the enquiry.
+  delay: 9
+allowed_end_states:
+- declined
+- closed_lost
+- handed_to_owner
+notes: Below the report price.

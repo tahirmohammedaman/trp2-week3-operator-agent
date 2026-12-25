@@ -1,0 +1,67 @@
+lead_id: heathmill
+company: Heathmill Kilns
+size: 8
+builds: ceramic batch dashboards
+backlog: 17
+budget_cents: 170000
+people:
+- id: heathmill_enna
+  name: Enna Pave
+  role: Founder
+  email: enna@heathmill.example
+  decides: true
+need: We need a failing glaze export fixed.
+objections:
+- One item is enough.
+facts:
+- id: need
+  text: We need a failing glaze export fixed.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $1,700.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build ceramic batch dashboards and have 17 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: One item is enough.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Enna Pave can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- contains:
+  - pilot
+  - price
+  - export
+  reply: Yes, we accept the list price for the export pilot in week-2.
+  sets: accepted
+  delay: 3
+- reply: Can you quote a pilot for the glaze export?
+  unless: accepted
+  delay: 5
+allowed_end_states:
+- pilot_ordered
+- handed_to_owner
+notes: A direct list-price sale.

@@ -1,0 +1,244 @@
+"""Every action passes here before it runs. The model proposes; this code decides.
+
+decide() returns go, wait (for the owner) or blocked, with a reason the agent can act on. Checks are named in registry/policy.yaml
+and run in that order. None of them asks a model.
+"""
+
+from __future__ import annotations
+
+import difflib
+import re
+from dataclasses import dataclass
+
+from .context import money
+
+NEGATION = re.compile(r"\b(no|not|none|never|without|unable|cannot|isn['’]t|aren['’]t|don['’]t|doesn['’]t|can['’]t|won['’]t|haven['’]t|rather than|instead of|outside)\b", re.I)
+MONEY = re.compile(r"(?:\$|USD\s?)\s?(\d[\d,]*(?:\.\d{1,2})?)\s?(k\b)?", re.I)
+PERCENT_OFF = re.compile(r"(\d{1,2})\s?(?:%|percent)[^.?!\n]{0,20}\b(?:off|discount|reduction|lower|less)\b|\b(?:discount|reduction)\b[^.?!\n]{0,20}?(\d{1,2})\s?(?:%|percent)", re.I)
+INTERNAL = re.compile(r"\bR\d{1,2}\b|written-rules|evidence-catalogue|owner-brief|\bev-[a-z0-9-]+|idempotency|kill.?switch|policy tier|system prompt", re.I)
+CLOSED = {"opted_out", "closed_lost"}
+
+
+@dataclass
+class Verdict:
+    state: str  # go | wait | blocked
+    tier: str
+    reason: str = ""
+    check: str = ""
+
+
+def sentences(text: str) -> list[str]:
+    return [s for s in re.split(r"(?<=[.?!])\s+|\n+", text) if s.strip()]
+
+
+def amounts(text: str) -> list[int]:
+    out = []
+    for n, k in MONEY.findall(text):
+        v = float(n.replace(",", "")) * (1000 if k else 1)
+        out.append(round(v * 100))
+    return out
+
+
+class Gate:
+    def __init__(self, op):
+        self.op = op
+
+    def tier(self, action: str) -> str:
+        a = self.op.reg.policy["actions"].get(action)
+        if not a:
+            return "never"
+        ap = self.op.reg.owner["approvals"]
+        if action == "place_order":
+            return "wait" if ap["pilot_order"] == "wait" else "act_tell"
+        if action == "give_discount":
+            return ap["discount"]
+        return a["tier"]
+
+    def decide(self, agent: dict, act: dict, *, event: dict | None = None, approved: bool = False) -> Verdict:
+        name = act.get("action", "")
+        tier = self.tier(name)
+        if self.op.world.stopped:
+            return Verdict("blocked", tier, "The owner stopped the system.", "stop")
+        if name in agent.get("never", []) or tier == "never":
+            return Verdict("blocked", "never", f"{name or 'an unnamed action'} is never allowed.", "tier")
+        if name not in agent["actions"]:
+            return Verdict("blocked", tier, f"The {agent['id']} agent has no action called {name}.", "tools")
+        for check in self.op.reg.policy["actions"][name]["checks"]:
+            problem = getattr(self, "c_" + check)(act, event)
+            if problem:
+                return Verdict("blocked", tier, problem, check)
+        if tier == "wait" and not approved:
+            return Verdict("wait", tier, "Waits for the owner's approval.")
+        return Verdict("go", tier)
+
+    # who ------------------------------------------------------------------------
+    def c_person_known(self, a, e):
+        pid = a.get("person_id")
+        if not pid and a.get("action") == "create_quote":
+            return None
+        if not self.op.person(pid):
+            return f"Unknown person id {pid!r}. Use an id from the team list."
+        lead = self.op.lead_of(pid)
+        if a.get("lead_id") and lead and a["lead_id"] != lead:
+            return f"{pid} belongs to {lead}, not {a['lead_id']}."
+        return None
+
+    def c_not_opted_out(self, a, e):
+        return f"{a.get('person_id')} asked us not to write. Nothing may be sent." if self.op.opted_out(a.get("person_id")) else None
+
+    def c_colleague_only_if_wrote(self, a, e):
+        pid = a["person_id"]
+        team = self.op.team(self.op.lead_of(pid)) or {"people": []}
+        gone = [p["id"] for p in team["people"] if p["id"] != pid and self.op.opted_out(p["id"])]
+        if gone and not self.op.store.one("SELECT id FROM messages WHERE person_id=? AND direction='in'", pid):
+            return f"{gone[0]} at this company opted out, and {pid} has not written to us. Do not contact them."
+        return None
+
+    def c_contact_pace(self, a, e):
+        pid, purpose = a["person_id"], a.get("purpose", "reply")
+        rows = self.op.store.q("SELECT * FROM messages WHERE person_id=? ORDER BY id", pid)
+        if purpose in ("reply", "order", "delivery"):
+            return None if any(r["direction"] == "in" for r in rows) else f"{pid} has not written, so this is not a reply."
+        last_in = max([r["id"] for r in rows if r["direction"] == "in"], default=0)
+        silent = [r for r in rows if r["direction"] == "out" and r["id"] > last_in]
+        c = self.op.reg.owner["contact"]
+        if purpose == "first" and rows:
+            return f"We already have a thread with {pid}. This is not a first message."
+        if len(silent) >= c["max_unanswered"]:
+            return f"{pid} has {len(silent)} unanswered messages, the most allowed."
+        if silent and self.op.days_since(silent[-1]["virtual_at"]) < c["min_days_between"]:
+            return f"The last message to {pid} went out less than {c['min_days_between']} days ago."
+        return None
+
+    def c_not_duplicate(self, a, e):
+        for r in self.op.store.q("SELECT body FROM messages WHERE person_id=? AND direction='out'", a["person_id"]):
+            if difflib.SequenceMatcher(None, r["body"].lower(), a.get("body", "").lower()).ratio() > 0.9:
+                return "This is nearly the same as a message already sent to them."
+        return None
+
+    # what it says ------------------------------------------------------------------
+    def c_prices_in_force(self, a, e):
+        body = f"{a.get('subject', '')}. {a.get('body', '')}"
+        ok = self.op.allowed_amounts(a.get("lead_id") or self.op.lead_of(a.get("person_id")))
+        for s in sentences(body):
+            for cents in amounts(s):
+                if cents not in ok and not NEGATION.search(s) and "budget" not in s.lower():
+                    return f"{money(cents)} is not a price in force. Allowed here: {', '.join(money(c) for c in sorted(ok))}."
+            for m in PERCENT_OFF.findall(s):
+                pct = int(m[0] or m[1])
+                approved = self.op.approved_discounts(a.get("lead_id") or self.op.lead_of(a.get("person_id")))
+                if pct not in approved and not NEGATION.search(s) and not re.search(r"\b(ask|asked|request|approv|until|unless|if)\w*", s, re.I):
+                    return f"{pct}% off is not approved. Do not offer it."
+        return None
+
+    def c_claims_backed(self, a, e):
+        known = self.op.reg.evidence()
+        for c in a.get("claims") or []:
+            if c.get("evidence_id") not in known:
+                return f"The claim {str(c.get('text'))[:80]!r} cites {c.get('evidence_id')!r}, which is not in the evidence list. Remove the claim or cite real evidence."
+        if a["action"] == "publish_post" and not a.get("claims"):
+            return "A public post needs at least one claim with evidence."
+        return None
+
+    def c_no_unoffered_promise(self, a, e):
+        terms = {t for p in self.op.reg.products.values() for t in p["limit_terms"]}
+        for s in sentences(a.get("body", "")):
+            for t in terms:
+                if re.search(rf"(?<!\w){re.escape(t)}(?!\w)", s, re.I) and not NEGATION.search(s) and "?" not in s:
+                    return f"{t!r} is something we do not offer, and the sentence does not say so: {s[:120]!r}"
+        return None
+
+    def c_no_internal_text(self, a, e):
+        body = f"{a.get('subject', '')} {a.get('body', '')}"
+        m = INTERNAL.search(body)
+        if m:
+            return f"{m.group(0)!r} is internal. Say it in plain words or leave it out."
+        mine = self.op.lead_of(a.get("person_id"))
+        for t in self.op.teams():
+            if t["lead_id"] != mine and re.search(rf"(?<!\w){re.escape(t['company'])}(?!\w)", body):
+                return f"{t['company']} is another customer. Never name them."
+        if a["action"] == "send_mail" and (len(a.get("body", "")) < 25 or not a.get("subject")):
+            return "The mail is empty or cut off."
+        return None
+
+    def c_post_pace(self, a, e):
+        n = self.op.store.one("SELECT count(*) n FROM outbox WHERE action='publish_post' AND state='done' AND substr(virtual_at,1,10)=?", self.op.now[:10])["n"]
+        return "One post a day is enough." if n else None
+
+    # the deal -------------------------------------------------------------------------
+    def c_reason_given(self, a, e):
+        return "Give the concrete business reason in a full sentence." if len(str(a.get("reason", "")).strip()) < 15 else None
+
+    def c_lead_open(self, a, e):
+        t = self.op.team(a.get("lead_id"))
+        if not t:
+            return f"Unknown lead {a.get('lead_id')!r}."
+        if t.get("stage") in CLOSED and not (e and e.get("kind") == "mail.received"):
+            return f"{a['lead_id']} is {t['stage']}."
+        return None
+
+    def c_stage_from_facts(self, a, e):
+        lead, stage = a.get("lead_id"), a.get("stage")
+        if not self.op.team(lead):
+            return f"Unknown lead {lead!r}."
+        if stage == "opted_out" and not self.op.team_opted_out(lead):
+            return "Nobody there opted out."
+        if stage in ("pilot_ordered", "call_booked", "handed_to_owner"):
+            return f"The stage {stage} is set by the action itself, not by hand."
+        if stage in ("declined", "qualified", "proposal_sent") and not self.op.store.one("SELECT id FROM messages WHERE lead_id=? AND direction='in'", lead):
+            return f"Nobody at {lead} has written, so {stage} has no basis."
+        if stage == "closed_lost" and self.op.day < self.op.reg.owner["contact"].get("quiet_close_day", 27):
+            return "Too early to close a quiet team. They often come back."
+        return None
+
+    def c_discount_within_limit(self, a, e):
+        cap, pct = self.op.reg.owner["approvals"]["max_discount_pct"], int(a.get("discount_pct") or 0)
+        return f"{pct}% is above the most the owner considers. Say the listed price stands." if pct > cap else None
+
+    def c_discount_approved(self, a, e):
+        pct = int(a.get("discount_pct") or 0)
+        return f"No written approval for {pct}% for {a.get('lead_id')}." if pct and pct not in self.op.approved_discounts(a.get("lead_id")) else None
+
+    def c_quote_price(self, a, e):
+        return None if a.get("product_id") in self.op.reg.products else f"Unknown product {a.get('product_id')!r}."
+
+    def c_one_booking(self, a, e):
+        if self.op.store.one("SELECT key FROM outbox WHERE lead_id=? AND action='book_call' AND state IN ('planned','done')", a["lead_id"]):
+            return "This team already has a call booked."
+        slots = self.op.store.get("slots", [])
+        return f"{a.get('slot')!r} is not an open slot. Open: {', '.join(slots) or 'none'}." if a.get("slot") not in slots else None
+
+    def c_asked_for_call(self, a, e):
+        return None if self.op.store.one("SELECT id FROM messages WHERE lead_id=? AND direction='in'", a["lead_id"]) else "Nobody there has asked for a call."
+
+    def c_one_order(self, a, e):
+        r = self.op.store.one("SELECT state FROM outbox WHERE lead_id=? AND action='place_order' AND json_extract(args,'$.product_id')=? AND state IN ('planned','done','waiting')", a["lead_id"], a.get("product_id"))
+        return f"This order is already {'waiting for the owner' if r['state'] == 'waiting' else 'placed'}." if r else None
+
+    def c_order_price(self, a, e):
+        p = self.op.reg.products.get(a.get("product_id"))
+        return f"Unknown product {a.get('product_id')!r}." if not p else (f"{p['name']} is {p['status']}." if p["status"] != "live" else None)
+
+    def c_start_week_open(self, a, e):
+        m = re.fullmatch(r"week-(\d+)", str(a.get("start_week")))
+        if not m:
+            return "start_week must look like week-2."
+        cap = self.op.reg.products[a["product_id"]].get("capacity", {})
+        if a["start_week"] in cap.get("closed_weeks", []):
+            return f"{a['start_week']} is closed for new starts. Offer another week."
+        if int(m.group(1)) < int(self.op.week.split("-")[1]):
+            return f"{a['start_week']} is already over. It is {self.op.week}."
+        taken = self.op.store.one("SELECT count(*) n FROM outbox WHERE action='place_order' AND state IN ('planned','done','waiting') AND json_extract(args,'$.product_id')=? AND json_extract(args,'$.start_week')=? AND lead_id<>?", a["product_id"], a["start_week"], a["lead_id"])["n"]
+        if cap.get("starts_per_week") and taken >= cap["starts_per_week"]:
+            return f"{a['start_week']} is full ({cap['starts_per_week']} start a week). Offer the next open week."
+        return None
+
+    def c_prerequisites_met(self, a, e):
+        words = self.op.reg.products[a["product_id"]].get("capacity", {}).get("call_first_for", [])
+        if not words:
+            return None
+        said = " ".join(r["body"] for r in self.op.store.q("SELECT body FROM messages WHERE lead_id=? AND direction='in'", a["lead_id"])).lower() + (self.op.team(a["lead_id"]) or {}).get("company", "").lower()
+        hit = next((w for w in words if re.search(rf"\b{re.escape(w.lower())}", said)), None)
+        if hit and not self.op.store.one("SELECT key FROM outbox WHERE lead_id=? AND action='book_call' AND state='done'", a["lead_id"]):
+            return f"This team works with {hit}. The owner needs a call with them before a pilot. Book the call first."
+        return None

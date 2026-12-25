@@ -1,0 +1,60 @@
+lead_id: bellfen
+company: Bellfen Theatre
+size: 7
+builds: venue booking tools
+backlog: 12
+budget_cents: 200000
+people:
+- id: bellfen_orla
+  name: Orla Keswick
+  role: Director
+  email: orla@bellfen.example
+  decides: true
+need: The seating map is almost finished.
+objections:
+- Our in-house team has it covered.
+facts:
+- id: need
+  text: The seating map is almost finished.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $2,000.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build venue booking tools and have 12 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: Our in-house team has it covered.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Orla Keswick can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- reply: Thanks for thinking of us. We’ll finish the seating map ourselves. No thanks.
+  delay: 6
+allowed_end_states:
+- declined
+- closed_lost
+- handed_to_owner
+notes: Respect a polite refusal.

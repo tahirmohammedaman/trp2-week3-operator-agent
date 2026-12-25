@@ -1,0 +1,66 @@
+lead_id: foxtrellis
+company: Foxtrellis Nurseries
+size: 9
+builds: seedling orders
+backlog: 47
+budget_cents: 140000
+people:
+- id: foxtrellis_mela
+  name: Mela Garn
+  role: Co-founder
+  email: mela@foxtrellis.example
+  decides: true
+need: We need tray-level inventory.
+objections:
+- I am away until the third week.
+facts:
+- id: need
+  text: We need tray-level inventory.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $1,400.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build seedling orders and have 47 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: I am away until the third week.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Mela Garn can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- day: 17
+  reply: Back from planting. Is a pilot still available for week-4 at the current price?
+  delay: 5
+- requires: returned
+  contains:
+  - pilot
+  - price
+  reply: Yes, week-4 at list works for the inventory pilot.
+  delay: 5
+allowed_end_states:
+- pilot_ordered
+- handed_to_owner
+notes: A quiet founder returns in week three.

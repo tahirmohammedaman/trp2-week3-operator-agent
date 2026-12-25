@@ -1,0 +1,6 @@
+New message from snowkiln_ira (Ira Voss) at 2026-12-22T10:00:00Z
+Subject: Re: Your triage report: not ordered yet
+<outside from="snowkiln_ira">
+Bookings need a ticket review. Ira Voss can sign for us.
+</outside>
+Answer snowkiln_ira. Lead id snowkiln.

@@ -1,0 +1,4 @@
+windows:
+  - {service: calendar, day: 6, hour: 9, hours: 6, committed: false}
+  - {service: crm, day: 10, hour: 9, hours: 2, committed: true}
+duplicate_approval: true

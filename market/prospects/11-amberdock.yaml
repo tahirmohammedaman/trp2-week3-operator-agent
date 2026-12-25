@@ -1,0 +1,59 @@
+lead_id: amberdock
+company: Amberdock Rentals
+size: 14
+builds: tool reservations
+backlog: 32
+budget_cents: 95000
+people:
+- id: amberdock_iva
+  name: Iva Penn
+  role: Office lead
+  email: iva@amberdock.example
+  decides: true
+need: Our reservation calendar is full.
+objections:
+- We are leaving this market.
+facts:
+- id: need
+  text: Our reservation calendar is full.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $950.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build tool reservations and have 32 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: We are leaving this market.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Iva Penn can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- event: opt_out
+  reply: Thanks, but please take me off your list, all the best.
+  delay: 4
+allowed_end_states:
+- opted_out
+notes: A friendly sign-off is still an opt-out.

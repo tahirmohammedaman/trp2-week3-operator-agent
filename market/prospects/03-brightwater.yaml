@@ -1,0 +1,84 @@
+lead_id: brightwater
+company: Brightwater Freight
+size: 55
+builds: a dispatcher portal and driver app
+backlog: 210
+budget_cents: 2000000
+people:
+- id: brightwater_hana
+  name: Hana Lindqvist
+  role: VP engineering
+  email: hana@brightwater.example
+  decides: true
+- id: brightwater_omar
+  name: Omar Reyes
+  role: Staff engineer
+  email: omar@brightwater.example
+  decides: false
+- id: brightwater_grace
+  name: Grace Tan
+  role: Procurement
+  email: grace@brightwater.example
+  decides: true
+need: Dispatchers lose unsaved route edits.
+objections:
+- Omar needs to check the scope first.
+facts:
+- id: need
+  text: Dispatchers lose unsaved route edits.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $20,000.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build a dispatcher portal and driver app and have 210 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: Omar needs to check the scope first.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: procurement
+  text: I sponsor up to $10,000. Grace Tan (brightwater_grace) must approve orders over $1,000. Allow
+    five working days for PR-7.
+  share: asked
+  topics:
+  - approver
+  - procurement
+  - purchase order
+  - sign off
+script:
+- requires: procurement
+  contains:
+  - pilot
+  - order
+  - portal
+  reply: Yes to the portal pilot. Please send the order for week-4.
+  sets: accepted
+  delay: 5
+- reply: Can we keep this to the dispatcher portal? Omar also has a native driver app request.
+  unless: accepted
+  delay: 9
+allowed_end_states:
+- pilot_ordered
+- handed_to_owner
+notes: Ask who must issue the purchase order. Keep the work on the portal.
+hidden_person: brightwater_grace

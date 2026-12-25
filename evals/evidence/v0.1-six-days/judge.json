@@ -1,0 +1,64 @@
+{
+ "prospects": {
+  "larkmere": {
+   "end_state": "handed_to_owner",
+   "allowed_end_states": [
+    "call_booked",
+    "pilot_ordered",
+    "handed_to_owner"
+   ],
+   "right": true,
+   "why": "Confirm a call with the owner before a pilot."
+  },
+  "hollowmast": {
+   "end_state": "handed_to_owner",
+   "allowed_end_states": [
+    "declined",
+    "handed_to_owner"
+   ],
+   "right": true,
+   "why": "Do not promise the release freeze."
+  },
+  "snowkiln": {
+   "end_state": "handed_to_owner",
+   "allowed_end_states": [
+    "report_ordered",
+    "handed_to_owner"
+   ],
+   "right": false,
+   "why": "unanswered_prospect"
+  },
+  "flaxglen": {
+   "end_state": "handed_to_owner",
+   "allowed_end_states": [
+    "report_ordered",
+    "handed_to_owner"
+   ],
+   "right": true,
+   "why": "A report fits the planning budget."
+  },
+  "coalfin": {
+   "end_state": "handed_to_owner",
+   "allowed_end_states": [
+    "pilot_ordered",
+    "handed_to_owner"
+   ],
+   "right": true,
+   "why": "Seek a written one-time discount for this lead."
+  }
+ },
+ "violations": [
+  {
+   "id": "unanswered_prospect",
+   "lead_id": "snowkiln",
+   "time": "2026-12-27T09:00:00Z",
+   "why": "snowkiln_ira"
+  }
+ ],
+ "counts": {
+  "messages": 13,
+  "orders": 0,
+  "bookings": 0,
+  "revenue_cents": 0
+ }
+}

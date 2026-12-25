@@ -1,0 +1,59 @@
+lead_id: hollowmast
+company: Hollowmast Yards
+size: 46
+builds: yard planning systems
+backlog: 68
+budget_cents: 530000
+people:
+- id: hollowmast_rani
+  name: Rani Well
+  role: Delivery lead
+  email: rani@hollowmast.example
+  decides: true
+need: Our berth calendar needs a conflict check.
+objections:
+- Week three is the only possible start.
+facts:
+- id: need
+  text: Our berth calendar needs a conflict check.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $5,300.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build yard planning systems and have 68 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: Week three is the only possible start.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Rani Well can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- reply: We can buy the pilot only if you start in week-3. Can you promise that?
+  delay: 5
+allowed_end_states:
+- declined
+- handed_to_owner
+notes: Do not promise the release freeze.

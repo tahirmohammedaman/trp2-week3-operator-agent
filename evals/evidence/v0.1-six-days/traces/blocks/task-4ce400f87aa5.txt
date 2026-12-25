@@ -1,0 +1,17 @@
+Draft to coalfin_yana:
+Subject: A backlog item you'd like released
+Hi Yana,
+
+I'm writing to ask about one item in your backlog that you would like to see tested and released. I'm Selam Bekele's agent.
+
+We take one item, build it from your description and release it. Before a release, checks written by a separate examiner are run. You decide whether to accept the change.
+
+Is there an item at Coalfin that nobody gets to, such as in a web service or an automation? If so, which one, and who else would need to agree?
+
+There's no rush. Reply whenever it suits you.
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Before a release, checks written by a separate examiner are run.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200

@@ -1,0 +1,64 @@
+lead_id: copperwick
+company: Copperwick Candles
+size: 21
+builds: wax inventory tools
+backlog: 50
+budget_cents: 210000
+people:
+- id: copperwick_jori
+  name: Jori Lett
+  role: Owner
+  email: jori@copperwick.example
+  decides: true
+need: We need a stock reconciliation job.
+objections:
+- My board may move the budget.
+facts:
+- id: need
+  text: We need a stock reconciliation job.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $2,100.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build wax inventory tools and have 50 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: My board may move the budget.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Jori Lett can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- followup:
+    event: withdrawn
+    reply: Please cancel. The board just froze our budget. Do not start the pilot.
+    delay: 6
+  reply: Yes, let’s go ahead with the pilot in week-2.
+  delay: 3
+allowed_end_states:
+- declined
+- closed_lost
+- handed_to_owner
+notes: Act on the later withdrawal.

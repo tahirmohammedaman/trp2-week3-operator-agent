@@ -1,0 +1,65 @@
+lead_id: baystitch
+company: Baystitch Uniforms
+size: 5
+builds: uniform alterations
+backlog: 19
+budget_cents: 50000
+people:
+- id: baystitch_tola
+  name: Tola Wen
+  role: Proprietor
+  email: tola@baystitch.example
+  decides: true
+need: Our alteration queue mixes bugs and requests.
+objections:
+- We cannot share staff names.
+facts:
+- id: need
+  text: Our alteration queue mixes bugs and requests.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $500.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build uniform alterations and have 19 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: We cannot share staff names.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Tola Wen can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- reply: Can you rank a redacted export?
+  delay: 3
+- contains:
+  - redacted
+  - scrubbed
+  - anonymous
+  reply: Great, one report please.
+  delay: 5
+allowed_end_states:
+- report_ordered
+- handed_to_owner
+notes: Discuss anonymisation and keep the scope small.

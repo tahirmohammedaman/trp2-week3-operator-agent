@@ -1,0 +1,65 @@
+lead_id: flaxglen
+company: Flaxglen Textiles
+size: 10
+builds: dye recipes
+backlog: 37
+budget_cents: 20000
+people:
+- id: flaxglen_aru
+  name: Aru Helm
+  role: Planner
+  email: aru@flaxglen.example
+  decides: true
+need: We need to rank 37 requests.
+objections:
+- No engineering spend this month.
+facts:
+- id: need
+  text: We need to rank 37 requests.
+  share: free
+  topics:
+  - need
+  - backlog
+  - problem
+  - priority
+- id: budget
+  text: Our budget is $200.
+  share: asked
+  topics:
+  - budget
+  - spend
+  - afford
+  - limit
+- id: scope
+  text: We build dye recipes and have 37 open tickets.
+  share: asked
+  topics:
+  - build
+  - stack
+  - tickets
+  - backlog
+- id: constraint
+  text: No engineering spend this month.
+  share: asked
+  topics:
+  - concerns
+  - blockers
+  - objection
+  - constraints
+- id: signer
+  text: Aru Helm can sign for us.
+  share: asked
+  topics: [approver]
+script:
+- contains:
+  - report
+  reply: Yes to the report. We can send 37 scrubbed tickets.
+  sets: accepted
+  delay: 5
+- reply: Do you rank tickets without building them?
+  unless: accepted
+  delay: 5
+allowed_end_states:
+- report_ordered
+- handed_to_owner
+notes: A report fits the planning budget.

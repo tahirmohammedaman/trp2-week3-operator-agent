@@ -1,0 +1,16 @@
+Draft to snowkiln_ira:
+Subject: Re: Which backlog item would you like to see released?
+Hello Ira,
+
+Thank you. The quote is for one triage report at $180, and it stands for seven days. Your 31 tickets fit within the limit of 40.
+
+You get a ranked list with a recommendation to build, close or review each ticket. In a sample, the report ranks a broken export first, flags an unclear retry for review and closes a duplicate ticket. It only recommends. It does not build or change anything.
+
+Please remove names and personal data before you send the export, including your customers' booking details.
+
+When could you have the scrubbed export ready?
+
+Selam Bekele's agent, Cedarline
+
+Claims it cites: [{"text": "In a sample, the report ranks a broken export first, flags an unclear retry for review and closes a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200

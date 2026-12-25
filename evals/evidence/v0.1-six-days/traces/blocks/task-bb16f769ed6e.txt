@@ -1,0 +1,16 @@
+Draft to coalfin_yana:
+Subject: Re: A backlog item you'd like released
+Hi Yana,
+
+Thank you. A night shift swap form that loses edits is a clear item to start from.
+
+Your request for 10% off goes to Selam for a decision, as any discount needs written approval. Until Selam answers, the listed price stands: $1,200 for one accepted change.
+
+Checks written by a separate examiner run before a release, and you decide whether to accept the change. For a pilot, we use synthetic examples only.
+
+Is the swap form part of a web service, and what happens when an edit gets lost? We don't build native mobile or desktop apps.
+
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
