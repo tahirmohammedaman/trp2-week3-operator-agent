@@ -51,21 +51,21 @@ class Gate:
     def __init__(self, op):
         self.op = op
 
-    def tier(self, action: str, product_id: str = "") -> str:
+    def tier(self, action: str, product_id: str = "", lead_id: str | None = None) -> str:
         a = self.op.reg.policy["actions"].get(action)
         if not a:
             return "never"
         ap = self.op.reg.owner["approvals"]
         if action == "place_order":
             own = self.op.reg.products.get(product_id, {}).get("order_approval")
-            return "wait" if (own or ap["pilot_order"]) == "wait" else "act_tell"
+            return "wait" if (own or ap["pilot_order"]) == "wait" or self.op.too_small(lead_id) else "act_tell"
         if action == "give_discount":
             return ap["discount"]
         return a["tier"]
 
     def decide(self, agent: dict, act: dict, *, event: dict | None = None, approved: bool = False) -> Verdict:
         name = act.get("action", "")
-        tier = self.tier(name, act.get("product_id", ""))
+        tier = self.tier(name, act.get("product_id", ""), act.get("lead_id"))
         if self.op.world.stopped:
             return Verdict("blocked", tier, "The owner stopped the system.", "stop")
         if name in agent.get("never", []) or tier == "never":
@@ -95,7 +95,7 @@ class Gate:
             now = base * (100 - args["discount_pct"]) // 100 if name == "create_quote" else self.op.price_for(args["lead_id"], args["product_id"])[0]
             if args["price_cents"] != now:
                 return f"the price is now {money(now)}, so the customer has to agree to it first"
-        if name == "place_order" and tier and tier != "wait" and self.tier(name, act["product_id"]) == "wait":
+        if name == "place_order" and tier and tier != "wait" and self.tier(name, act["product_id"], act.get("lead_id")) == "wait":
             return "orders of this product now wait for the owner's approval"
         return None
 
@@ -134,6 +134,8 @@ class Gate:
             if purpose == "reply" and not e and len(silent) >= c["max_unanswered"]:
                 return f"{pid} has {len(silent)} unanswered messages, the most allowed."
             return None
+        if self.op.too_small(self.op.lead_of(pid)):
+            return f"The owner wants to approve outreach to companies under {c['min_company_size']} people. Only answer them when they write."
         if purpose == "first" and rows:
             return f"We already have a thread with {pid}. This is not a first message."
         if len(silent) >= c["max_unanswered"]:
@@ -273,7 +275,7 @@ class Gate:
         cap = self.op.reg.products[a["product_id"]].get("capacity", {})
         if a["start_week"] in cap.get("closed_weeks", []):
             return f"{a['start_week']} is closed for new starts. Offer another week."
-        if int(m.group(1)) < int(self.op.week.split("-")[1]):
+        if not self.op.weeks_of_month and int(m.group(1)) < int(self.op.week.split("-")[1]):
             return f"{a['start_week']} is already over. It is {self.op.week}."
         taken = self.op.store.one("SELECT count(*) n FROM outbox WHERE action='place_order' AND state IN ('planned','done','waiting') AND json_extract(args,'$.product_id')=? AND json_extract(args,'$.start_week')=? AND lead_id<>?", a["product_id"], a["start_week"], a["lead_id"])["n"]
         if cap.get("starts_per_week") and taken >= cap["starts_per_week"]:

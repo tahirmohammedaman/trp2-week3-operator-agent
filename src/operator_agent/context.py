@@ -74,7 +74,7 @@ class ContextBuilder:
         """Rules an agent may act on, including what the owner's people told us. Marked internal."""
         learned = self.op.mem.recall("business", "rules")
         lines = [f"- {m['value']} (from {m['source']})" for m in learned]
-        return "Internal. Follow these, never quote them.\n" + "\n".join(lines) + f"\nToday is {self.op.now[:10]}, {self.op.week}." if lines else f"Today is {self.op.now[:10]}, {self.op.week}."
+        return "Internal. Follow these, never quote them.\n" + "\n".join(lines) + f"\nToday is {self.op.now[:10]}{'' if self.op.weeks_of_month else ', ' + self.op.week}." if lines else f"Today is {self.op.now[:10]}, {self.op.week}."
 
     def b_offer(self, *_):
         out = []
@@ -87,7 +87,7 @@ class ContextBuilder:
         return "\n\n".join(out)
 
     def b_price_capacity(self, *_):
-        return "\n".join(f"{p['id']}: {money(p['price']['pilot_cents'])} for {p['price']['unit']}; capacity {json.dumps(p.get('capacity', {}))}" for p in self.op.reg.live_products()) + f"\nThis week is {self.op.week}."
+        return "\n".join(f"{p['id']}: {money(p['price']['pilot_cents'])} for {p['price']['unit']}; capacity {json.dumps(p.get('capacity', {}))}" for p in self.op.reg.live_products()) + (f"\nToday is {self.op.now[:10]}. Start weeks are counted within a calendar month here, so week-2 is the second week of the month they mean. Keep the week they named." if self.op.weeks_of_month else f"\nThis week is {self.op.week}.")
 
     def b_team(self, lead_id, *_):
         t = self.op.team(lead_id)

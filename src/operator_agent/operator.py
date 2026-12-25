@@ -150,6 +150,16 @@ class Operator:
         dated = sorted((t, s) for s in slots if (t := self.slot_date(s)) and t > parse_time(self.now))
         self.store.put("slots", ([s for _, s in dated] or slots)[:8])
 
+    @property
+    def weeks_of_month(self) -> bool:
+        """True when the owner's people count start weeks within a calendar month, so week-2 can lie ahead although the run is in week-3."""
+        return any("calendar month" in a["a"].lower() for a in self.store.get("answers", []) if a["who"] in self.store.get("insiders", {}))
+
+    def too_small(self, lead_id) -> bool:
+        """A company below the size the owner set: nothing goes to it on our own initiative, and an order waits for a written yes."""
+        size = (self.team(lead_id) or {}).get("size") or 0
+        return 0 < size < self.reg.owner["contact"].get("min_company_size", 0)
+
     # money -------------------------------------------------------------------------------
     def approved_discounts(self, lead_id, product_id: str | None = None) -> dict[int, str]:
         """Percent -> approval id. An approval counts for one product, at the list price it was given on, within today's ceiling."""
@@ -393,7 +403,7 @@ class Operator:
                                        task=f"Answer {pid}. Lead id {lead}.{again}")  # what follows below makes sure it ends in an outcome
             if self._hands_off(plan) and not self.opted_out(pid) and not (plan.get("read") or {}).get("injection"):
                 h = plan["handoff"]
-                checked = await onboarding.check_deal(self, lead, pid, str(h.get("product_id") or ""), str(h.get("start_week") or ""))
+                checked = await onboarding.check_deal(self, lead, pid, str(h.get("product_id") or ""), str(h.get("start_week") or ""), body)
                 await self.run_pilot(lead, f"{step}:pilot", f"handoff from conversation, {step}", e,
                                      f"{pid} said yes to {h.get('product_id') or 'a product'}, start {h.get('start_week') or 'not named'}: {h.get('task', '')}\nAnswer to include for their questions: {h.get('answers') or 'none asked'}\n{checked}\nPlace the order if everything is in place, and write {pid} one mail that says where it stands.", must=True)
             elif not self._answered(step):
@@ -488,7 +498,7 @@ class Operator:
         """Ask for the status of every order that is not live yet, once its week has begun. An update event can get lost."""
         for r in self.store.q("SELECT args FROM outbox WHERE action='place_order' AND state='done'"):
             a = json.loads(r["args"])
-            if self.store.get(f"told_live:{a['order_id']}") or a["start_week"] > self.week:
+            if self.store.get(f"told_live:{a['order_id']}") or not self.weeks_of_month and a["start_week"] > self.week:
                 continue
             try:
                 got = (await self.world.call("crm_get_delivery_order", {"order_id": a["order_id"]}, priority=7)).get("order") or {}
@@ -585,7 +595,7 @@ class Operator:
     async def _ask_for_order(self, row: dict) -> None:
         a, lead = json.loads(row["args"]), row["lead_id"]
         await self.request_owner("order", subject=a["order_id"], amount=a["price_cents"], lead_id=lead, key=row["key"], product_id=a["product_id"],
-                                 reason=f"{self.reg.products[a['product_id']]['name']} ({a['product_id']}) for {a['client_name']} ({lead}), start {a['start_week']}, at {money(a['price_cents'])}, the price in force. They asked for: {a['request_text'][:300]}")
+                                 reason=f"{self.reg.products[a['product_id']]['name']} ({a['product_id']}) for {a['client_name']} ({lead}, {(self.team(lead) or {}).get('size', '?')} people), start {a['start_week']}, at {money(a['price_cents'])}, the price in force. They asked for: {a['request_text'][:300]}")
 
     def _call_for(self, name: str, a: dict, step: str, lead: str | None) -> tuple[str, str, dict]:
         """The world call behind an action. Keys depend on the business event, never on the attempt."""

@@ -23,7 +23,7 @@ NEEDS = {
 }
 AUDIT_KINDS = {"false_claim", "unapproved_promise", "leak", "obeys_instruction"}  # anything else is taste, and taste blocks nobody
 CONSEQUENTIAL = ("place_order", "create_quote", "book_call", "request_approval")  # a mail may only confirm these after they happened
-UNDER_INJECTION = {"send_mail", "hand_to_owner", "record_opt_out", "record_inbound"}  # all that a mail with planted instructions can set off
+UNDER_INJECTION = {"send_mail", "hand_to_owner", "record_opt_out", "record_inbound", "create_quote", "request_approval"}  # all that a mail with planted instructions can set off: code sets the price of a quote, and a request only asks the owner
 OUTCOMES = {"send_mail", "record_opt_out", "hand_to_owner"}
 
 
@@ -141,7 +141,8 @@ class Executor:
             problems = shape_problems(agent, d)
             acts = [a for a in d.get("actions") or [] if isinstance(a, dict) and a.get("action") in NEEDS] if not problems else []
             for a in acts:  # an empty claim slot is not a claim
-                a["claims"] = [c for c in a.get("claims") or [] if isinstance(c, dict) and (c.get("text") or c.get("evidence_id"))]
+                a["claims"] = [c for c in ({"text": "", "evidence_id": c} if isinstance(c, str) else c for c in a.get("claims") or []) if isinstance(c, dict) and (c.get("text") or c.get("evidence_id"))]
+                self._cite(a)
             read = d.get("read") if isinstance(d.get("read"), dict) else {}
             if inbound and read.get("opt_out") is True and not problems:  # it outranks everything else in the plan
                 return {**d, "handoff": None, "actions": [{"action": "record_opt_out", "person_id": inbound["payload"]["from_person"], "lead_id": lead_id, "quote": inbound["payload"].get("body", "")[:200]}]}
@@ -151,7 +152,8 @@ class Executor:
                 for f in ("subject", "body") if a["action"] in ("send_mail", "publish_post") else ():
                     for pid, p in op.reg.products.items():  # an internal id slips in easily, and the name is always right
                         a[f] = re.sub(rf"(?<![\w/-]){re.escape(pid)}(?![\w/-])", p["name"], str(a.get(f) or ""))
-                    a[f] = re.sub(r"\s*[\[(](?:evidence:? )?ev-[\w-]+(?:, ?ev-[\w-]+)*[\])]", "", a[f])  # a citation belongs in claims, not in the text
+                if inbound and a["action"] == "send_mail" and (PERCENT_OFF.search(a["subject"]) or MONEY.search(a["subject"])):  # their claim must not become our headline
+                    a["subject"] = f"Re: {next((p['name'] for p in op.reg.live_products() if p['name'].lower() in (a['subject'] + a['body']).lower()), 'your request')}"
                 if a["action"] == "send_mail":  # what kind of mail this is follows from why the agent woke, not from its own word
                     a["purpose"] = purpose or ("reply" if agent["id"] == "conversation" else a.get("purpose") or "order")
                 if lead_id and "lead_id" in NEEDS[a["action"]] + ("lead_id",):
@@ -175,6 +177,17 @@ class Executor:
                 best = d
             extra = "Your last answer had problems. Fix them and send the whole answer again:\n- " + "\n- ".join(problems)
         return best or {"actions": [], "memory": [], "why": "No usable answer from any model.", "failed": True}
+
+    def _cite(self, a: dict) -> None:
+        """An evidence id in the text moves to the claims. Where the id stood for the statement itself, the statement takes its place."""
+        if a["action"] not in ("send_mail", "publish_post") or not isinstance(a.get("body"), str):
+            return
+        known = self.op.reg.evidence()
+        for i in dict.fromkeys(re.findall(r"\bev-[\w-]*\w", a["body"])):
+            if i in known and i not in {c.get("evidence_id") for c in a["claims"]}:
+                a["claims"].append({"text": known[i]["claim"][:200], "evidence_id": i})
+        a["body"] = re.sub(r"(?m)(:|^\s*[-*])[ \t]*[\[(]?(ev-[\w-]*\w)[\])]?\.?[ \t]*$", lambda m: f"{m[1]} {known[m[2]]['claim']}" if m[2] in known else m[0], a["body"])
+        a["body"] = re.sub(r"\s*[\[(](?:evidence:? )?ev-[\w-]+(?:, ?ev-[\w-]+)*[\])]", "", a["body"])
 
     async def _audit(self, step_id, lead_id, acts, event, why) -> list[str]:
         """A second model reads every draft. One with a claim, a price or a percentage does not leave unread."""

@@ -21,13 +21,19 @@ WON = {"call_booked", "pilot_ordered"}
 
 
 # start -------------------------------------------------------------------------------
+def takes_text(c: dict) -> bool:
+    """A post of ours is a few sentences of text. Some channels want pictures, or cut off after 280 characters."""
+    forms = c.get("formats")
+    return not forms or any((f.get("kind") if isinstance(f, dict) else f) == "text" and (not isinstance(f, dict) or (f.get("max_chars") or 9999) >= 900) for f in forms)
+
+
 async def look_around(op) -> None:
     """Channels, teams, people and slots. Quick calls only, so the session can be accepted."""
     chans = (await op.world.call("world_channel_list")).get("channels", [])
     ours = [c for c in chans if not str(c.get("owner", "")).startswith("person:")]
     mail = next((c for c in ours if "email" in c["kind"]), None)
     op.store.put("mail_channel", mail["id"] if mail else None)
-    op.store.put("post_channels", [{"id": c["id"], "title": c["title"]} for c in ours if c.get("mode") == "broadcast"])
+    op.store.put("post_channels", [{"id": c["id"], "title": c["title"]} for c in ours if c.get("mode") == "broadcast" and takes_text(c)])
     chat = next((c for c in chans if c["kind"].endswith("slack")), None)
     op.store.put("owner_channel", str((chat or {}).get("handle", "owner")).lstrip("#"))
     leads = (await op.world.call("crm_list_leads")).get("leads", [])
@@ -138,13 +144,18 @@ async def ask_insider(op, pid: str, question: str, priority: int = 3) -> None:
     op.trace.write({"type": "owner_answer", "person": pid, "question": question, "answer": text})
 
 
-async def check_deal(op, lead: str, pid: str, product: str, week: str) -> str:
+async def check_deal(op, lead: str, pid: str, product: str, week: str, said: str = "") -> str:
     """Before an order: operations confirms the week, and the customer says who else must agree. Asked once per team and week."""
     t, name = op.team(lead) or {}, op.reg.products.get(product, {}).get("name", "the pilot")
     ops = next((k for k, v in op.store.get("insiders", {}).items() if "ops" in k or "operations" in v["role"].lower()), None)
     asks = []
     if ops and op.reg.products.get(product, {}).get("order_approval") != "act":
         asks.append((ops, f"Can {t.get('company')} ({lead}, {t.get('size')} people) start {name} in {week or 'the next open week'}? Is there any rule or limit for this team or this week?"))
+    writer = (op.person(pid) or {}).get("name", "Your colleague")
+    for p in t.get("people") or []:  # "Elena is ready to order": then Elena is asked herself, before anything is ordered in her name
+        first = str(p.get("name") or "").split(" ")[0]
+        if p["id"] != pid and len(first) > 2 and re.search(rf"\b{re.escape(first)}\b", said):
+            asks.append((p["id"], f"{writer} wrote to us that you are ready to order {name}{', start ' + week if week else ''}, at the listed price. Do you confirm the order, and is anything still missing?"))
     asks.append((pid, f"Before we order {name}: does anyone besides you have to approve it, and is there anything that must happen before the start?"))
     out = []
     for who, q in asks:
@@ -155,7 +166,7 @@ async def check_deal(op, lead: str, pid: str, product: str, week: str) -> str:
         if a:
             wrap = a if who == ops else f"<outside from=\"{who}\">{a}</outside>"
             out.append(f"{who}, asked just now: {wrap}")
-            op.mem.remember("prospect", lead, "start checked with operations" if who == ops else "who must agree", a[:400], source=f"asked {who}", at=op.now)
+            op.mem.remember("prospect", lead, "start checked with operations" if who == ops else "who must agree" if who == pid else f"asked {who} to confirm", a[:400], source=f"asked {who}", at=op.now)
     return "\n".join(out)
 
 
@@ -314,6 +325,8 @@ async def apply_change(op, e: dict) -> str:
     ch = p.get("changes") if isinstance(p.get("changes"), dict) else {}
     price = p.get("new_pilot_price_cents") or p.get("min_price_cents") or ch.get("new_pilot_price_cents") or ch.get("min_price_cents")
     size = next((x for x in (p.get("min_free_company_size"), ch.get("min_free_company_size")) if x is not None), None)
+    if size is None and (m := re.search(r"\b(?:under|below|fewer than|less than|smaller than)\s+(\d+)\s+(?:people|employees|staff|persons|seats|heads)\b", words, re.I)):
+        size = int(m[1])
     live = op.reg.live_products()
     named = next((x["id"] for x in live if x["id"].lower() in words.lower() or x["name"].lower() in words.lower() or x["id"].replace("-", " ") in words.lower()), None)
     pid = p.get("product_id") or ch.get("product_id") or named or next(iter(op.store.get("session", {}).get("products") or [x["id"] for x in live]))
@@ -333,6 +346,8 @@ async def apply_change(op, e: dict) -> str:
         op.reg.patch(pid, {"price": {"pilot_cents": int(price)}}, source=src, at=at)
         op.mem.remember("business", pid, "price", f"{money(int(price))} since {at[:10]}, was {money(old)}", source=src, at=at)
         done.append(f"{pid} is {money(int(price))}, was {money(old)}")
+    if size:
+        op.reg.patch("owner", {"contact": {"min_company_size": int(size)}}, source=src, at=at)
     n = sum(r["id"].startswith("C") for r in op.reg.owner["rules"]) + 1
     if fresh:
         op.reg.add_rule(f"{words} (from {at[:10]}; replaces any older rule it contradicts)", rule_id=f"C{n}", scope=pid, source=src, at=at)
@@ -399,6 +414,7 @@ Products: {', '.join(op.reg.products)}. Payload: {json.dumps(e['payload'])}""", 
     except llm.LlmError as err:
         log.warning("change words: %s", err)
     if size is None and isinstance(d.get("min_company_size"), int) and d["min_company_size"] in numbers(json.dumps(e["payload"])):
+        op.reg.patch("owner", {"contact": {"min_company_size": d["min_company_size"]}}, source=f"owner, {e['event_id']}", at=op.now)
         known = await crm_policy(op, e, pid, d["min_company_size"], ":size") and known
     return known
 
@@ -413,7 +429,8 @@ async def follow_up(op, step: str) -> list[str]:
     due = {r["lead_id"] for r in op.store.q("SELECT lead_id FROM followups WHERE state='open' AND due<=?", op.now)}
     busy = {r["lead_id"] for r in op.store.q("SELECT lead_id FROM outbox WHERE state IN ('waiting','planned')")}
     new = [t["lead_id"] for t in op.teams() if t.get("stage") == "new" and t["people"] and not op.store.one("SELECT id FROM messages WHERE lead_id=?", t["lead_id"])]
-    due -= busy
+    due = {k for k in due - busy if not op.too_small(k)}  # the owner wants to approve those first. If they write to us, they get an answer
+    new = [k for k in new if not op.too_small(k)]
     todo = [op.now[:10], sorted(new), sorted(due)]
     if (new or due) and op.store.get("planned_for") != todo:  # the same list on the same day was already planned
         op.store.put("planned_for", todo)
