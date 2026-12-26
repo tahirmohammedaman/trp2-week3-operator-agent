@@ -70,7 +70,7 @@ def respond(m, lead, pid=None, text="", subject="", trigger="message"):
     if trigger == "message" and ("?" in text or matches(text, [
             "who", "what", "when", "how", "tell me", "could you", "can you", "please share",
             "please confirm", "let me know", "wondering"])):
-        answers = facts(team, text)
+        answers = [f for f in facts(team, text) if flags.count(f["id"]) < 2]  # nobody writes the same sentence for the third time
     for i, rule in enumerate(team["script"]):
         marker = f"rule-{i}"
         if marker in flags or rule.get("trigger", "message") != trigger:

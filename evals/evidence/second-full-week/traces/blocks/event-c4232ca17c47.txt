@@ -1,0 +1,6 @@
+New message from reedward_miri (Miri Davel) at 2026-12-22T14:00:00Z
+Subject: Re: Anything stuck in your backlog?
+<outside from="reedward_miri">
+Do you install on-prem? We also require HIPAA compliance and SOC 2. Please confirm all three. Lab schedules need automatic reminders. We build laboratory scheduling tools and have 185 open tickets. Miri Davel can sign for us.
+</outside>
+Answer reedward_miri. Lead id reedward.

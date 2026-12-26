@@ -1,0 +1,19 @@
+Draft to dunehinge_tari:
+Subject: Re: A software job nobody gets to?
+Hello Tari,
+
+Thank you. I've booked your call with Selam for Thursday 24 December at 10:00. That is the earliest open time, and you can move it if it doesn't suit you.
+
+You can talk through the export problem with mixed units then. I can't confirm a start week yet, so please raise available weeks on the call too.
+
+One question to check the fit: is the cut list export part of a web service or an automation, or is it a desktop app? We don't do desktop apps.
+
+Please don't send any live patient or payment data. Made-up example orders that show the mixed units problem are what we would work from.
+
+Thank you,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "book_call", "slot": "p-d4-1000", "discount_pct": 0}, {"action": "set_stage", "stage": "qualified", "discount_pct": 0}]
+The facts the writer was given: Answer dunehinge_tari. Lead id dunehinge.

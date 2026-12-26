@@ -1,0 +1,22 @@
+Draft to oakspindle_ena:
+Subject: Re: Is something stuck in your backlog?
+Hi Ena,
+
+No, I'm afraid not. The Backlog triage report is $180 for one report of up to 40 tickets.
+
+Covering all 140 would take four reports. You could also start with one, using your 40 oldest inspection tickets.
+
+The report ranks the tickets and recommends whether to build, close or review each one. In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket. It does not build or change anything.
+
+Before you send an export, please remove names and personal data.
+
+Thank you for confirming that you can sign for Oakspindle.
+
+Would you like to start with the oldest 40, or cover all 140?
+
+Selam's agent
+
+Claims it cites: [{"text": "In a sample, the report ranks a broken export first, flags an unclear retry for review and closes a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "qualified", "discount_pct": 0}]
+The facts the writer was given: Answer oakspindle_ena. Lead id oakspindle.

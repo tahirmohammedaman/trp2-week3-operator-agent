@@ -1,0 +1,14 @@
+Draft to the public:
+Subject: 
+Your service is live, people are using it, and the fix feels risky. What if the change breaks something? So it waits another week.
+
+Here is how we handle that. During a change, the old version keeps serving until the new one passes its health check. Before a release, checks written by a separate examiner run. You decide whether to accept the work.
+
+This is not an uptime promise. We take web service and automation items, not native apps or embedded work.
+
+Which fix are you putting off? Reply and tell me about it.
+
+Claims it cites: [{"text": "During a change, the old version keeps serving until the new one passes its health check.", "evidence_id": "ev-change-live"}, {"text": "Before a release, checks written by a separate examiner run.", "evidence_id": "ev-gate"}, {"text": "You decide whether to accept the work.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write one public post with publish_post for channel_id practice_linkedin (LinkedIn Post). Lead with the problem it solves for a small software team, back it with evidence, end with an invitation to reply. No price. Different from: ["Many small software teams have one backlog item that keeps slipping. A broken export. A manual step someone meant to automate months ago. It matters, but nobody"]

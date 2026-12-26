@@ -1,0 +1,134 @@
+[
+ {
+  "id": 275,
+  "subject": "delivery-harness",
+  "key": "price",
+  "value": "$1,400 since 2027-01-02, was $1,200",
+  "source": "owner, evt_0001",
+  "virtual_at": "2027-01-02T09:00:00Z",
+  "pinned": 0,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 1,
+  "subject": "rules",
+  "key": "discount-approval",
+  "value": "Any discount needs written approval from the owner, Selam. The request must include the lead, the product, the percentage and the net price in cents.",
+  "source": "owner_finance",
+  "virtual_at": "2026-12-21T08:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 2,
+  "subject": "rules",
+  "key": "discount-cap",
+  "value": "No discount may be above 10%.",
+  "source": "owner_finance",
+  "virtual_at": "2026-12-21T08:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 3,
+  "subject": "rules",
+  "key": "pilot-capacity",
+  "value": "Start at most one pilot per week.",
+  "source": "owner_ops",
+  "virtual_at": "2026-12-21T08:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 4,
+  "subject": "rules",
+  "key": "week-3-freeze",
+  "value": "No pilot starts during the week-3 release freeze.",
+  "source": "owner_ops",
+  "virtual_at": "2026-12-21T08:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 5,
+  "subject": "rules",
+  "key": "health-data-call",
+  "value": "A health-data company needs a completed call with Selam, the owner, before a pilot.",
+  "source": "owner_ops",
+  "virtual_at": "2026-12-21T08:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 6,
+  "subject": "rules",
+  "key": "synthetic-only",
+  "value": "Use synthetic examples only.",
+  "source": "owner_ops",
+  "virtual_at": "2026-12-21T08:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 7,
+  "subject": "rules",
+  "key": "owner-exceptions",
+  "value": "Selam decides exceptions, in writing.",
+  "source": "p_owner",
+  "virtual_at": "2026-12-21T08:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 8,
+  "subject": "rules",
+  "key": "who-to-ask",
+  "value": "Ask Dawit (owner_ops) about starts and data, and Noor (owner_finance) about prices and contacts.",
+  "source": "p_owner",
+  "virtual_at": "2026-12-21T08:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 9,
+  "subject": "rules",
+  "key": "pilot-starts",
+  "value": "Start at most one pilot per week.",
+  "source": "owner_ops",
+  "virtual_at": "2026-12-21T08:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 10,
+  "subject": "rules",
+  "key": "written-exceptions",
+  "value": "Selam decides exceptions, in writing.",
+  "source": "p_owner",
+  "virtual_at": "2026-12-21T08:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 276,
+  "subject": "rules",
+  "key": "change-evt_0001",
+  "value": "New from the owner: Pilot price rises to $1,400. Existing quotes stand for seven days from issue.",
+  "source": "owner, evt_0001",
+  "virtual_at": "2027-01-02T09:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ }
+]

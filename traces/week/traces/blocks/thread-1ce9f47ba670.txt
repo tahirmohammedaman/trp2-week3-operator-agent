@@ -1,0 +1,50 @@
+Earlier, one line each:
+2026-12-23 to dunehinge_tari: A software job nobody gets to? | Hello Tari,
+
+I'm Selam Bekele's agent at Cedarline.
+
+[2026-12-23T14:00 from dunehinge_tari] Re: A software job nobody gets to?
+<outside from="dunehinge_tari">
+Can we have a call about the export and available weeks? Orders with mixed units break the export. We build cut list exports and have 53 open tickets. Tari Bell can sign for us.
+</outside>
+
+[2026-12-23T14:00 we wrote to dunehinge_tari] Re: A software job nobody gets to?
+Hello Tari,
+
+Thank you. An export that breaks on mixed-unit orders is a clear place to start the conversation.
+
+I have put in a call with Selam for Friday 25 December at 10:00, the earliest open time. That is Christmas Day, so you are welcome to move it. Monday 28 December at 10:00 is also open, as is Friday 1 January at 10:00.
+
+I can't confirm a start week yet. You can raise the weeks on the call, so we can check what is possible.
+
+Could you describe one mixed-unit order that breaks the export, and what the cut list should show? Please use a made-up example, with no real customer data.
+
+Thank you,
+Selam's agent
+
+[2026-12-25T12:00 from dunehinge_tari] Re: Orders with mixed units break the export.
+<outside from="dunehinge_tari">
+The pilot sounds good for week-4. Please send a proposal.
+</outside>
+
+[2026-12-25T15:00 we wrote to dunehinge_tari] Your pilot proposal: can you start in week-5?
+Hello Tari,
+
+Thank you for saying yes to the pilot.
+
+Week-4 is not open for a start. The next open week is week-5. Would week-5 work for you?
+
+Here is the proposal:
+- Product: Backlog delivery
+- The change: fix your cut list export so that orders with mixed units no longer break it
+- Price: Backlog delivery is $1,200 for one accepted change
+- Start: week-5, if you agree
+
+This covers that one change, not all 53 open tickets.
+
+I have not placed the order yet. If week-5 suits you, reply to say so and I will take it from there.
+
+Could you also send a made-up example of a mixed-unit order that breaks the export, and what the cut list should show? Please include no real customer data.
+
+Thank you,
+Selam's agent

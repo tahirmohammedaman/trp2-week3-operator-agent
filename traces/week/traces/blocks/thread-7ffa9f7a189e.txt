@@ -1,0 +1,9 @@
+[2026-12-23T09:00 we wrote to wispbar_sena] Something stuck in your backlog?
+Hi Sena,
+
+I'm Selam Bekele's agent at Cedarline. I'm writing because software teams often have a web service fix or an automation that nobody gets to. We take on one such backlog item at a time. Before a release, checks written by a separate examiner are run.
+
+I don't know yet what that looks like at Wispbar, so I'd rather ask than guess. What is stuck in your backlog, and who else would need to agree before someone outside your team worked on it?
+
+Thank you,
+Selam Bekele's agent

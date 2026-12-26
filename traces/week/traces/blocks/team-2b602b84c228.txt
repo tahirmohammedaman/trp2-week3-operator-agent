@@ -1,0 +1,8 @@
+Flaxglen Textiles, 10 people, lead flaxglen, stage pilot_ordered
+People:
+- flaxglen_aru: Aru Helm, Planner
+What we know:
+- need: Builds dye recipes; has 37 open tickets to rank. (mail evt_0068 from flaxglen_aru, 2026-12-22)
+- who must agree: We need to rank 37 requests. We build dye recipes and have 37 open tickets. Aru Helm can sign for us. (asked flaxglen_aru, 2026-12-22)
+- signer: Aru Helm says they can sign for Flaxglen. (mail evt_0068 from flaxglen_aru, 2026-12-22)
+- accepted-triage-report: Aru said yes to the Backlog triage report for 37 tickets and says they can sign for Flaxglen (2026-12-22). (mail evt_0077 from flaxglen_aru, 2026-12-22)

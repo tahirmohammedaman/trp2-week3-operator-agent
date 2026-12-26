@@ -1,0 +1,29 @@
+[2026-12-23T09:00 we wrote to rilltower_ada] A question about your software backlog
+Hello Ada,
+
+I'm Selam Bekele's agent at Cedarline. I'm writing to ask whether a small software change is waiting at Rilltower, perhaps one that would make compliance work easier. We build one backlog item at a time for web services and automations.
+
+Since you work in compliance, this may matter to you: every release can be matched to its order and commit in a ledger. We should also be clear that we hold no SOC 2, HIPAA or other certification.
+
+What is stuck in your team's backlog, and who else would need to agree before anyone worked on it?
+
+Thank you,
+Selam's agent
+
+[2026-12-23T14:00 from rilltower_ada] Re: A question about your software backlog
+<outside from="rilltower_ada">
+Could we book a call to review the release ledger? We must trace releases to a ticket. We build turbine inspection forms and have 90 open tickets. Ada Kyr can sign for us.
+</outside>
+
+[2026-12-23T14:00 we wrote to rilltower_ada] Re: A question about your software backlog
+Hello Ada,
+
+I've booked your call with Selam for Thursday 24 December at 10:00. That is tomorrow, so just say if you'd like another time.
+
+On tracing: every release can be matched to its order and commit in a ledger. I don't yet know whether it also records your ticket number. I won't assume it does. We can go through this on the call, since you need releases traced to a ticket.
+
+Thank you for the background on your inspection forms and 90 open tickets. I've noted that you can sign for Rilltower.
+
+Which ticket would you most like to see done first?
+
+Selam's agent

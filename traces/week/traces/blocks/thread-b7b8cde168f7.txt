@@ -1,0 +1,49 @@
+Earlier, one line each:
+2026-12-22 to foxtrellis_mela: What's stuck in your backlog? | Hello Mela,
+
+I'm writing to ask whether something in your team's backlog has been waiting too long.
+
+[2026-12-27T09:00 we wrote to foxtrellis_mela] Choosing where to start
+Hello Mela,
+
+If the hard part is choosing where to start, our Backlog triage report may help. It ranks up to 40 tickets and suggests whether to build, close or review each one. In a sample, the report ranks a broken export first, flags an unclear retry for review and closes a duplicate ticket.
+
+It only recommends. It does not build or change anything. Names and personal data must be removed before you send us a ticket export.
+
+Would a ranked list like this be useful to you?
+
+Thank you,
+Selam's agent
+
+[2027-01-01T09:00 we wrote to foxtrellis_mela] Changing something that's already running
+Hello Mela,
+
+Sometimes a small fix waits because the service it touches is in daily use, and nobody wants to disturb it.
+
+With our Backlog delivery, the old version keeps serving during a change until the new one passes its health check. That covers the switch itself. It is not an uptime promise, which we don't offer.
+
+Is there a change in your web service or automations that you've been putting off for this reason?
+
+Thank you,
+Selam's agent
+
+[2027-01-06T10:00 from foxtrellis_mela] Re: What's stuck in your backlog?
+<outside from="foxtrellis_mela">
+Back from planting. Is a pilot still available for week-4 at the current price?
+</outside>
+
+[2027-01-06T12:00 we wrote to foxtrellis_mela] Re: What's stuck in your backlog?
+Hello Mela,
+
+Welcome back from planting.
+
+The current price of a Backlog delivery pilot is $1,400 for one accepted change.
+
+I can't promise week-4 yet. We start at most one pilot per week, and the week has to be checked before an order is placed.
+
+Checks written by a separate examiner run before a release, and you decide whether to accept it.
+
+What would you like built? A few lines in your own words are enough. Please leave out any real personal data. If you want to go ahead in week-4, say so with your description and we will check the week.
+
+Thank you,
+Selam's agent

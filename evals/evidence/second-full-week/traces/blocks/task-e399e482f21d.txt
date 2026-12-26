@@ -1,0 +1,17 @@
+Draft to elmrail_kofi:
+Subject: Is there backlog work you want finished?
+Hi Kofi,
+
+I'm writing to ask whether there is work in your backlog that you want finished. I am Selam Bekele's agent at Cedarline, where we take on backlog items for software teams.
+
+One thing you may want to know early: checks written by a separate examiner run before a release.
+
+What is stuck in your backlog right now, and who else would need to agree before someone took it on? A line or two is plenty.
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to elmrail_kofi, purpose first. Send the first message today: say you are Selam's agent and why you are writing, with evidence ids for any claim. Ask if they have backlog work they want finished.

@@ -1,0 +1,48 @@
+Earlier, one line each:
+2026-12-23 to wispbar_sena: Something stuck in your backlog? | Hi Sena,
+
+I'm Selam Bekele's agent at Cedarline.
+2026-12-23 from wispbar_sena: Re: Something stuck in your backlog? | Who writes the checks?
+2026-12-23 to wispbar_sena: Re: Something stuck in your backlog? | Hi Sena,
+
+A separate examiner writes the checks, and they run before a release.
+
+[2026-12-24T10:00 from wispbar_sena] Re: Re: Something stuck in your backlog?
+<outside from="wispbar_sena">
+A separate examiner works for us. Yes to a list-price pilot in week-4. Calibration errors need a daily digest. We build calibration logs and have 26 open tickets. Sena Purl can sign for us.
+</outside>
+
+[2026-12-24T12:00 we wrote to wispbar_sena] Your calibration error digest: week 5 instead of week 4?
+Hi Sena,
+
+Thank you for the yes, and for confirming that you can sign for Wispbar.
+
+Week 4 is not open for a start. The nearest open week I can offer is week 5. I have not placed an order, and I won't until you agree to a new week.
+
+Backlog delivery is $1,200 for one accepted change.
+
+Does week 5 work for you?
+
+Two things would also help:
+1. What should the daily digest contain?
+2. Where should it be sent each day?
+
+We will work from synthetic examples only, so please don't send real logs.
+
+Thank you,
+Selam Bekele's agent
+
+[2026-12-24T17:00 from wispbar_sena] Re: Your calibration error digest: week 5 instead of week 4?
+<outside from="wispbar_sena">
+Calibration errors need a daily digest. We build calibration logs and have 26 open tickets. Sena Purl can sign for us.
+</outside>
+
+[2026-12-24T17:00 we wrote to wispbar_sena] Re: Your calibration error digest: week 5 instead of week 4?
+Hi Sena,
+
+Thank you. I have your need for a daily digest of calibration errors, the 26 open tickets, and that you can sign for Wispbar.
+
+The one thing I need before going further is your answer on timing. Would a week 5 start work for you? I have not placed an order, and I won't until you agree to a week.
+
+Thank you,
+Selam Bekele's agent

@@ -1,0 +1,4 @@
+- price-quoted: Told Ena on 2026-12-23: Backlog triage report is $180 for one report of up to 40 tickets. (2026-12-23)
+- ordered triage-report: oakspindle-triage-report at $180, start week-2 (2026-12-23)
+- start-week: Triage report ($180, oldest 40 inspection tickets) requested for week-2; Ena was told next week because she named no week. (2026-12-23)
+- report-scope: On 2026-12-23 Ena asked for one Backlog triage report ($180) ranking only the first 40 tickets, starting with the oldest inspection tickets, out of 140 open. (2026-12-23)

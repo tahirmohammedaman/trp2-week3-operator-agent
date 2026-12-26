@@ -1,0 +1,21 @@
+Draft to elmrail_kofi:
+Subject: Your station import is ordered for week-4
+Hi Kofi,
+
+Selam has approved your order, and the station import is now ordered. Work is set to start in week-4.
+
+What happens next:
+
+1. Now: please send a few made-up examples of the revised station names, in the format you use. Please also tell us where they need to be imported. Use invented examples only, not real data.
+2. Week-4: work on the change starts.
+3. After that: the change is tested and released, and you decide whether to accept it.
+
+I do not have an exact release date yet. I will find out and write to you with it.
+
+Thank you,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Selam approved the order and it is placed. Tell the customer in one mail what happens next and when.

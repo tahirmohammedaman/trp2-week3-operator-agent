@@ -1,0 +1,41 @@
+Earlier, one line each:
+2026-12-21 to elmrail_kofi: Is there backlog work you want finished? | Hi Kofi,
+
+I'm writing to ask whether there is work in your backlog that you want finished.
+2026-12-21 from elmrail_kofi: Re: Is there backlog work you want finished? | Book me a call with your owner first, please.
+2026-12-22 to elmrail_kofi: Re: Is there backlog work you want finished? | Hi Kofi,
+
+Thank you.
+2026-12-22 from elmrail_kofi: Re: Re: Is there backlog work you want finished? | We need to import revised station names.
+2026-12-23 from elmrail_kofi: Re: We need to import revised station names. | Yes after that walkthrough.
+2026-12-24 to elmrail_kofi: Your station import is ordered for week-4 | Hi Kofi,
+
+Selam has approved your order, and the station import is now ordered.
+
+[2026-12-24T16:00 from elmrail_kofi] Re: Your station import is ordered for week-4
+<outside from="elmrail_kofi">
+We need to import revised station names. Kofi Sellen can sign for us.
+</outside>
+
+[2026-12-24T17:00 we wrote to elmrail_kofi] Re: Your station import is ordered for week-4
+Hi Kofi,
+
+Thank you, I have both noted: you need to import revised station names, and you can sign for your team.
+
+When you are ready, please send the made-up examples and tell us where the names need to be imported.
+
+Thank you,
+Selam's agent
+
+[2026-12-25T09:00 from elmrail_kofi] Re: Re: Your station import is ordered for week-4
+<outside from="elmrail_kofi">
+We need to import revised station names. Kofi Sellen can sign for us.
+</outside>
+
+[2026-12-25T09:00 we wrote to elmrail_kofi] Re: Re: Your station import is ordered for week-4
+Hi Kofi,
+
+Thank you, I have that noted. The only things I still need from you are a few made-up station name examples and where the names should be imported, whenever you are ready.
+
+Thank you,
+Selam's agent

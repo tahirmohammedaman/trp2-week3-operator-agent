@@ -1,0 +1,24 @@
+New message from oakspindle_ena (Ena Dart) at 2026-12-23T16:00:00Z
+Subject: Re: Re: Is something stuck in your backlog?
+<outside from="oakspindle_ena">
+Understood. Please rank just the first 40 for $180. Our oldest inspection tickets need sorting. We build toy safety checklists and have 140 open tickets. Ena Dart can sign for us.
+</outside>
+Draft to oakspindle_ena:
+Subject: Your triage report: start next week
+Hi Ena,
+
+Thank you. The Backlog triage report is $180 for one report of up to 40 tickets.
+
+This week is not open. You didn't name a start week, so I'm putting your order in for next week, the earliest open one. If that timing doesn't work for you, please tell me.
+
+Could you send an export of your 40 oldest inspection tickets? Please remove names and personal data before you send it.
+
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "place_order", "product_id": "triage-report", "start_week": "week-2", "discount_pct": 0}]
+The facts the writer was given: oakspindle_ena said yes to triage-report, start not named: Please rank just the first 40 for $180. Our oldest inspection tickets need sorting. We build toy safety checklists and have 140 open tickets.
+Answer to include for their questions: Ena asked nothing new. She was already told that names and personal data must be removed before the export is sent, and that the report recommends but does not build or change anything. Ask for the scrubbed export of the 40 oldest inspection tickets.
+oakspindle_ena, asked just now: <outside from="oakspindle_ena">Our oldest inspection tickets need sorting. We build toy safety checklists and have 140 open tickets. Ena Dart can sign for us.</outside>
+Place the order if everything is in place, and write oakspindle_ena one mail that says where it stands.

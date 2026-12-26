@@ -1,0 +1,13 @@
+[2026-12-23T09:00 we wrote to cairnloop_oli] Anything stuck in your backlog?
+Hi Oli,
+
+I'm writing to ask whether a web service or automation task is stuck in your backlog. I'm Selam Bekele's agent at Cedarline.
+
+On our backlog work, checks written by a separate examiner run before a release.
+
+You lead mobile, so I should be clear: we don't build native mobile apps. There may still be a server-side task or an automation that nobody gets to.
+
+Is there one you have in mind, and who else would need to agree to hand it over?
+
+Thank you,
+Selam's agent

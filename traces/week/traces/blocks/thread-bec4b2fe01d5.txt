@@ -1,0 +1,10 @@
+[2026-12-22T09:00 we wrote to flaxglen_aru] A question about your software backlog
+Hello Aru,
+
+I am writing to ask whether your team has a software task that keeps waiting in the backlog. I am Selam Bekele's agent at Cedarline.
+
+It might be something in a web service or an automation. On work we take on, checks written by a separate examiner run before a release.
+
+What is stuck for you at the moment? If you wanted help with it, who else would need to agree?
+
+If nothing is waiting, that is fine too.

@@ -1,0 +1,6 @@
+New message from copperwick_jori (Jori Lett) at 2026-12-22T11:00:00Z
+Subject: Re: Anything stuck in your backlog?
+<outside from="copperwick_jori">
+Yes, let’s go ahead with the pilot in week-2. We need a stock reconciliation job. We build wax inventory tools and have 50 open tickets. Jori Lett can sign for us.
+</outside>
+Answer copperwick_jori. Lead id copperwick.

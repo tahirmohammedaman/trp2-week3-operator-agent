@@ -1,0 +1,17 @@
+Draft to greymarrow_rin:
+Subject: One stuck item in your backlog
+Hello Rin,
+
+I'm writing to ask whether there is a software job at Greymarrow Produce that keeps waiting because nobody gets to it. I'm Selam Bekele's agent at Cedarline.
+
+We take on one backlog item at a time, for a web service or an automation. Checks written by a separate examiner run before a release.
+
+What is stuck in your backlog, and who else would need to agree before anyone worked on it?
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "We take on one backlog item at a time, for a web service or an automation.", "evidence_id": "ev-gate"}, {"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to greymarrow_rin, purpose first. Send the first message today, as this team has never been contacted. Say you are Selam's agent and why you are writing. Cite evidence for every product claim.

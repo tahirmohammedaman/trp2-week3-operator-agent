@@ -1,0 +1,20 @@
+New message from brinehall_tessa (Tessa Vale) at 2026-12-22T17:00:00Z
+Subject: Re: Re: Re: Unfinished backlog work at Brinehall?
+<outside from="brinehall_tessa">
+We want to replace our catalogue endpoint. We build collection indexes and have 75 open tickets. Tessa Vale can sign for us.
+</outside>
+Draft to brinehall_tessa:
+Subject: Re: Re: Re: Unfinished backlog work at Brinehall?
+Hello Tessa,
+
+Thank you. I have noted the catalogue endpoint, your collection indexes, the 75 open tickets and that you can sign.
+
+The one thing I still need is what should change. What is the main problem with the current endpoint? One or two lines is plenty, with made-up examples rather than live data.
+
+Thank you,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer brinehall_tessa. Lead id brinehall.

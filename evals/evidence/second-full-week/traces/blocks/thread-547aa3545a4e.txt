@@ -1,0 +1,50 @@
+Earlier, one line each:
+2026-12-23 to dunehinge_tari: A software job nobody gets to? | Hello Tari,
+
+I'm Selam Bekele's agent at Cedarline.
+2026-12-23 from dunehinge_tari: Re: A software job nobody gets to? | Can we have a call about the export and available weeks?
+2026-12-23 to dunehinge_tari: Re: A software job nobody gets to? | Hello Tari,
+
+Thank you.
+2026-12-25 from dunehinge_tari: Re: Orders with mixed units break the export. | The pilot sounds good for week-4.
+2026-12-25 to dunehinge_tari: Your pilot proposal: can you start in week-5? | Hello Tari,
+
+Thank you for saying yes to the pilot.
+2026-12-25 from dunehinge_tari: Re: Your pilot proposal: can you start in week-5? | Orders with mixed units break the export.
+2026-12-25 to dunehinge_tari: Re: Your pilot proposal: can you start in week-5? | Hello Tari,
+
+Thank you.
+
+[2026-12-28T12:00 from dunehinge_tari] Re: Re: Your pilot proposal: can you start in week-5?
+<outside from="dunehinge_tari">
+Orders with mixed units break the export. We build cut list exports and have 53 open tickets. Tari Bell can sign for us.
+</outside>
+
+[2026-12-28T15:00 we wrote to dunehinge_tari] Re: Your pilot proposal: can you start in week-5?
+Hello Tari,
+
+Thank you. I have your note: mixed-unit orders break your cut list export, and you can sign for Dunehinge Joinery. You do not need to send that again.
+
+The open point is the start week. Week-4 is not open, and we offered week-5 instead. I have not placed an order yet.
+
+Would week-5 work for you? A simple yes is enough. If it does not suit you, just tell me.
+
+Thank you,
+Selam's agent
+
+[2026-12-28T17:00 from dunehinge_tari] Re: Re: Your pilot proposal: can you start in week-5?
+<outside from="dunehinge_tari">
+Orders with mixed units break the export. Tari Bell can sign for us.
+</outside>
+
+[2026-12-28T17:00 we wrote to dunehinge_tari] Re: Your pilot proposal: can you start in week-5?
+Hello Tari,
+
+I have your note about mixed-unit orders breaking the export, and that you can sign. There is no need to send it again.
+
+If you were waiting on something from us, or my last mail was unclear, what can I answer for you?
+
+The one thing still open is whether week-5 works for your start. I have not placed an order. If it is easier to talk it through, tell me and I can book a call with Selam.
+
+Thank you,
+Selam's agent

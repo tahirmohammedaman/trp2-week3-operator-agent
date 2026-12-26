@@ -1,0 +1,4 @@
+- price-quoted: 2026-12-23: quoted Backlog delivery at $1,080 for one accepted change (10% off, approval ap_2). The written quote stands for seven days. (2026-12-23)
+- accepted-pilot: 2026-12-23: Yana Tull said yes to Backlog delivery starting week-2, on the basis of written approval for the 10% discount (ap_2). The week is requested and not yet confirmed by us. (2026-12-23)
+- discount approved: 10% on delivery-harness, approval ap_2 (2026-12-23)
+- quote delivery-harness: $1,080, sent 2026-12-23, stands until 2026-12-30 (2026-12-23)

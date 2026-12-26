@@ -1,0 +1,8 @@
+Bellfen Theatre, 7 people, lead bellfen, stage declined
+People:
+- bellfen_orla: Orla Keswick, Director
+What we know:
+- declined: Said no thanks on 2026-12-21. They will finish the almost-finished seating map themselves. No request to stop contact. (mail evt_0038 from bellfen_orla, 2026-12-22)
+- backlog: They build venue booking tools and have 12 open tickets. (mail evt_0038 from bellfen_orla, 2026-12-22)
+- first-contact: First mail prepared 2026-12-26: asked what backlog work is stuck and who else would need to agree. No price quoted, nothing promised. (step evt_0002:bellfen, 2026-12-21)
+- signer: Orla Keswick can sign for Bellfen Theatre. (mail evt_0038 from bellfen_orla, 2026-12-22)

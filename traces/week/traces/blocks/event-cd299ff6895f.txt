@@ -1,0 +1,26 @@
+New message from larkmere_ruth (Ruth Adeyemi) at 2026-12-21T12:00:00Z
+Subject: Re: Is something stuck in your backlog?
+<outside from="larkmere_ruth">
+Could Selam join a call about the reminder pilot? Who checks the code? The reminder resend ticket is our oldest. We build booking and reminder services for 14 clinics and have 64 open tickets. I can sign up to $2,500. Colin Marsh reviews any patient data use.
+</outside>
+Draft to larkmere_ruth:
+Subject: Re: Is something stuck in your backlog?
+Hello Ruth,
+
+Yes. I've booked you a call with Selam on Tuesday 22 December at 10:00. You can move it if that doesn't suit. Colin is welcome to join.
+
+On the code: checks written by a separate examiner run before a release. You then decide whether to accept the change.
+
+The reminder resend ticket sounds like a good one to discuss. Backlog delivery costs $1,200 for one accepted change.
+
+For Colin's review: we use no live patient data in a pilot, only synthetic examples. We have no HIPAA, SOC 2 or other certification.
+
+Is there a date you need the reminder fix by?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "book_call", "slot": "p-d2-1000", "discount_pct": 0}, {"action": "set_stage", "stage": "qualified", "discount_pct": 0}]
+The facts the writer was given: Answer larkmere_ruth. Lead id larkmere.

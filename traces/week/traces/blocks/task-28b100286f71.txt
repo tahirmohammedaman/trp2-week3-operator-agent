@@ -1,0 +1,19 @@
+Draft to mossyard_zemi:
+Subject: Re: Re: Unfinished backlog work at Mossyard?
+Hello Zemi,
+
+Thank you for telling me again. Sorting your volunteer tickets is something our report does, but we cannot do it within your budget.
+
+The Backlog triage report is $180 for one report.
+
+It ranks your tickets and recommends whether to build, close or review each one. In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket. It does not build or change anything.
+
+I am sorry we cannot help within your limit. If your budget changes, you are welcome to reply here.
+
+Warm wishes,
+Selam's agent
+
+Claims it cites: [{"text": "In a sample, the report ranks a broken export first, flags an unclear retry for review and closes a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer mossyard_zemi. Lead id mossyard.

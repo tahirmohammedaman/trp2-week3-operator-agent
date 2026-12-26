@@ -1,0 +1,22 @@
+New message from hollowmast_rani (Rani Well) at 2026-12-22T16:00:00Z
+Subject: Re: A stuck item in your backlog?
+<outside from="hollowmast_rani">
+We can buy the pilot only if you start in week-3. Can you promise that? Our berth calendar needs a conflict check. We build yard planning systems and have 68 open tickets. Rani Well can sign for us.
+</outside>
+Draft to hollowmast_rani:
+Subject: Re: A stuck item in your backlog?
+Hi Rani,
+
+No, I can't promise that. We are not starting any pilot in week-3. I understand that you can only buy if it starts then, and I don't want you planning around it.
+
+The berth calendar conflict check sounds like a clear single item. A pilot covers one item in a web service or an automation. Checks written by a separate examiner run before a release.
+
+If another week could work for you, which one would it be? And is your berth calendar part of a web service?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "qualified", "discount_pct": 0}]
+The facts the writer was given: Answer hollowmast_rani. Lead id hollowmast.

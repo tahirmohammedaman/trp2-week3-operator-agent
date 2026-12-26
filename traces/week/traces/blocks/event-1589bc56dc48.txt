@@ -1,0 +1,15 @@
+New message from loamtrail_viki (Viki Orr) at 2026-12-23T14:00:00Z
+Subject: Re: Is any software work stuck at Loamtrail?
+<outside from="loamtrail_viki">
+We can only spend $130. Please close the enquiry. We have eight small issues. We build collection schedules and have 8 open tickets. Viki Orr can sign for us.
+</outside>
+Draft to loamtrail_viki:
+Subject: Re: Is any software work stuck at Loamtrail?
+Hi Viki,
+
+Thank you for telling me plainly. Your budget is below our prices, so I am closing the enquiry as you asked. I wish you well with your collection schedules and your eight tickets.
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "declined", "discount_pct": 0}]
+The facts the writer was given: Answer loamtrail_viki. Lead id loamtrail.

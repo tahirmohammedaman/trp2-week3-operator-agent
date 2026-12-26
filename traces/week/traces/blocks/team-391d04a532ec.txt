@@ -1,0 +1,5 @@
+Thimblebay Weaving, 36 people, lead thimblebay, stage contacted
+People:
+- thimblebay_eli: Eli Dallow, Buyer
+What we know:
+- first-mail: First mail asked what is stuck in the backlog and who else would need to agree. It used ev-gate and quoted no price. (step evt_0003:thimblebay, 2026-12-22)

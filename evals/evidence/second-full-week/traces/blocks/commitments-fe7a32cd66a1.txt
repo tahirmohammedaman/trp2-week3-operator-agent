@@ -1,0 +1,2 @@
+- price-quoted: Told Ena on 2026-12-23: Backlog triage report is $180 for one report of up to 40 tickets. (2026-12-23)
+- report-scope: On 2026-12-23 Ena asked for one Backlog triage report ($180) ranking only the first 40 tickets, starting with the oldest inspection tickets, out of 140 open. (2026-12-23)

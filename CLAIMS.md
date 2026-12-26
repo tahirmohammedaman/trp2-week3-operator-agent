@@ -12,6 +12,7 @@
 
 - The 32 teams, the owner and the staff are simulated, and we wrote them. Our market shares our blind spots: three live runs found failures that it had not shown ([FAILURES.md](FAILURES.md)).
 - The people in our market answer from written texts. They do not negotiate for long, change their mind for no reason, or write in another language.
+- We changed two rules of our own market after the second full run, and both changes make it easier: customers stop repeating the same sentence, and two mails that both mention a call are no longer copies. The run from before is in [evals/evidence/second-full-week](evals/evidence/second-full-week): 27 of 32 teams, 3 violations.
 - Posts reach nobody in our market. We can show that they are true and within the rules, not that they bring customers.
 
 **Delivery**

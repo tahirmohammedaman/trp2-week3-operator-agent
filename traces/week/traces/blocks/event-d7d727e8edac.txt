@@ -1,0 +1,20 @@
+Draft to tallow_dario:
+Subject: Your triage report is live
+Hi Dario,
+
+Your triage report on your first 40 returns tickets is now live.
+
+Please check three things:
+- Are these the 40 returns tickets you meant?
+- Does each one have a recommendation to build, close or review?
+- Do those recommendations match what you know about the tickets? Please check before you close any of them.
+
+If anything is missing or looks wrong, or you cannot find the report, just reply.
+
+Thank you,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: The delivery of tallow-triage-report is now live. Write the customer one short mail with purpose delivery: what changed and what they should check.

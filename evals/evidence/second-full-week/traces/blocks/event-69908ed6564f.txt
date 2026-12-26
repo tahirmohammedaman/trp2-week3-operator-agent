@@ -1,0 +1,26 @@
+New message from heathmill_enna (Enna Pave) at 2026-12-21T13:00:00Z
+Subject: Re: Anything stuck in your backlog?
+<outside from="heathmill_enna">
+Can you quote a pilot for the glaze export? We need a failing glaze export fixed. We build ceramic batch dashboards and have 17 open tickets. Enna Pave can sign for us.
+</outside>
+Draft to heathmill_enna:
+Subject: Re: Anything stuck in your backlog?
+Hello Enna,
+
+Thank you. Here is the quote for fixing your glaze export.
+
+The Backlog delivery pilot is $1,200 for one accepted change. The quote stands for seven days.
+
+We build the fix from your description. Checks written by a separate examiner run before a release, and you decide whether to accept it.
+
+We use synthetic examples only, so please send made-up batch data rather than real records.
+
+What happens when the export fails, and what should it produce instead?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "create_quote", "product_id": "delivery-harness", "discount_pct": 0}, {"action": "set_stage", "stage": "proposal_sent", "discount_pct": 0}]
+The facts the writer was given: Answer heathmill_enna. Lead id heathmill.

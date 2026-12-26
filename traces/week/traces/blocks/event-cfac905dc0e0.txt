@@ -1,0 +1,19 @@
+Draft to cairnloop_oli:
+Subject: Anything stuck in your backlog?
+Hi Oli,
+
+I'm writing to ask whether a web service or automation task is stuck in your backlog. I'm Selam Bekele's agent at Cedarline.
+
+On our backlog work, checks written by a separate examiner run before a release.
+
+You lead mobile, so I should be clear: we don't build native mobile apps. There may still be a server-side task or an automation that nobody gets to.
+
+Is there one you have in mind, and who else would need to agree to hand it over?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to cairnloop_oli, purpose first. Send the first message today, as this team has never been contacted. Say you are Selam's agent and why you are writing. Cite evidence for every product claim.

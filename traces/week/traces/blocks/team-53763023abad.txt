@@ -1,0 +1,7 @@
+Larkmere Clinics, 38 people, lead larkmere, stage qualified
+People:
+- larkmere_ruth: Ruth Adeyemi, Engineering manager
+- larkmere_colin: Colin Marsh, Head of information security
+What we know:
+- oldest-ticket: The reminder resend ticket is their oldest; they have 64 open tickets. (mail evt_0044 from larkmere_ruth, 2026-12-22)
+- what-they-build: Booking and reminder services for 14 clinics. (mail evt_0044 from larkmere_ruth, 2026-12-22)

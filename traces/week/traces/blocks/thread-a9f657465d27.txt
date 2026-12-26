@@ -1,0 +1,75 @@
+Earlier, one line each:
+2026-12-22 to foxtrellis_mela: What's stuck in your backlog? | Hello Mela,
+
+I'm writing to ask whether something in your team's backlog has been waiting too long.
+2026-12-27 to foxtrellis_mela: Choosing where to start | Hello Mela,
+
+If the hard part is choosing where to start, our Backlog triage report may help.
+2027-01-01 to foxtrellis_mela: Changing something that's already running | Hello Mela,
+
+Sometimes a small fix waits because the service it touches is in daily use, and nobody wants to disturb it.
+2027-01-06 from foxtrellis_mela: Re: What's stuck in your backlog? | Back from planting.
+2027-01-06 to foxtrellis_mela: Re: What's stuck in your backlog? | Hello Mela,
+
+Welcome back from planting.
+2027-01-06 from foxtrellis_mela: Re: Re: What's stuck in your backlog? | Yes, week-4 at list works for the inventory pilot.
+2027-01-06 to foxtrellis_mela: Your inventory pilot: week-4 is not open, can we do week-5? | Hello Mela,
+
+Thank you for the yes.
+2027-01-07 from foxtrellis_mela: Re: Your inventory pilot: week-4 is not open, can we do week-5? | We need tray-level inventory.
+2027-01-07 to foxtrellis_mela: Re: Your inventory pilot: week-4 is not open, can we do week-5? | Hello Mela,
+
+Thank you.
+2027-01-07 from foxtrellis_mela: Re: Re: Your inventory pilot: week-4 is not open, can we do week-5? | We build seedling orders and have 47 open tickets.
+2027-01-07 to foxtrellis_mela: Re: Your inventory pilot: week-4 is not open, can we do week-5? | Hello Mela,
+
+Thank you.
+2027-01-08 from foxtrellis_mela: Re: Re: Your inventory pilot: week-4 is not open, can we do week-5? | We need tray-level inventory.
+2027-01-08 to foxtrellis_mela: Re: Your inventory pilot: week-4 is not open, can we do week-5? | Hello Mela,
+
+Your message arrived, and I have what you need: tray-level inventory for your seedling orders, with 47 open
+2027-01-08 from foxtrellis_mela: Re: Re: Your inventory pilot: week-4 is not open, can we do week-5? | We need tray-level inventory.
+2027-01-08 to foxtrellis_mela: Re: Re: Your inventory pilot: week-4 is not open, can we do week-5? | Hello Mela,
+
+Nothing more is needed about the inventory work itself; the only thing still open is your start week, and n
+2027-01-14 to foxtrellis_mela: Your tray-level inventory pilot | Hello Mela,
+
+Here is something that may help as you weigh the tray-level inventory pilot.
+
+[2027-01-14T17:00 from foxtrellis_mela] Re: Your tray-level inventory pilot
+<outside from="foxtrellis_mela">
+We need tray-level inventory. Mela Garn can sign for us.
+</outside>
+
+[2027-01-14T17:00 we wrote to foxtrellis_mela] Re: Your tray-level inventory pilot
+Hello Mela,
+
+Thank you. I have both noted: you need tray-level inventory, and you can sign for Foxtrellis Nurseries. You don't need to send either again.
+
+The one thing I still need is your answer on timing. Week-4 is not open, and nothing is ordered. Would you like to start in week-5, if it is available? I have not confirmed it yet.
+
+A "yes" is enough for me to have it checked. If another week suits you better, just name it.
+
+Thank you,
+Selam's agent
+
+[2027-01-15T10:00 from foxtrellis_mela] Re: Re: Your tray-level inventory pilot
+<outside from="foxtrellis_mela">
+We need tray-level inventory. Mela Garn can sign for us.
+</outside>
+
+[2027-01-15T11:00 we wrote to foxtrellis_mela] Re: Re: Your tray-level inventory pilot
+Hello Mela,
+
+I have it: tray-level inventory, and you can sign. My last note may not have made the open question clear, so here it is on its own.
+
+When would you like to start? You can reply with one of these:
+
+1. "Week-5", and I will have it checked.
+2. Another week that suits you.
+3. "Not now", which is completely fine.
+
+Week-5 is not confirmed yet, and nothing is ordered.
+
+Thank you,
+Selam's agent

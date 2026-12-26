@@ -1,0 +1,25 @@
+New message from dunehinge_tari (Tari Bell) at 2026-12-23T14:00:00Z
+Subject: Re: A software job nobody gets to?
+<outside from="dunehinge_tari">
+Can we have a call about the export and available weeks? Orders with mixed units break the export. We build cut list exports and have 53 open tickets. Tari Bell can sign for us.
+</outside>
+Draft to dunehinge_tari:
+Subject: Re: A software job nobody gets to?
+Hello Tari,
+
+Thank you. An export that breaks on mixed-unit orders is a clear place to start the conversation.
+
+I have put in a call with Selam for Friday 25 December at 10:00, the earliest open time. That is Christmas Day, so you are welcome to move it. Monday 28 December at 10:00 is also open, as is Friday 1 January at 10:00.
+
+I can't confirm a start week yet. You can raise the weeks on the call, so we can check what is possible.
+
+Could you describe one mixed-unit order that breaks the export, and what the cut list should show? Please use a made-up example, with no real customer data.
+
+Thank you,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "book_call", "slot": "p-d5-1000", "discount_pct": 0}]
+The facts the writer was given: Answer dunehinge_tari. Lead id dunehinge.
+This did not happen: book_call: 'p-d4-1000' is not an open slot. Open: p-d5-1000, p-d8-1000, p-d12-1000, p-d15-1000, p-d16-1000, p-d17-1000, p-d18-1000, p-d19-1000.. Write the mail with that in mind, and offer what is possible instead. Do not say it is done.

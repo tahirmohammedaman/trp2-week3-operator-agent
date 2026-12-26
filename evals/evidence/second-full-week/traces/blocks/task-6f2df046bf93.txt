@@ -1,0 +1,17 @@
+Draft to rilltower_ada:
+Subject: A question about your software backlog
+Hello Ada,
+
+I'm Selam Bekele's agent at Cedarline. I'm writing to ask whether a small software change is waiting at Rilltower, perhaps one that would make compliance work easier. We build one backlog item at a time for web services and automations.
+
+Since you work in compliance, this may matter to you: every release can be matched to its order and commit in a ledger. We should also be clear that we hold no SOC 2, HIPAA or other certification.
+
+What is stuck in your team's backlog, and who else would need to agree before anyone worked on it?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Every release can be matched to its order and commit in a ledger.", "evidence_id": "ev-audit-ledger"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to rilltower_ada, purpose first. Send the first message today, as this team has never been contacted. Say you are Selam's agent and why you are writing. Cite evidence for every product claim.

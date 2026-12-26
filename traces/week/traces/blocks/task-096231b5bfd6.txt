@@ -1,0 +1,21 @@
+Draft to elmrail_kofi:
+Subject: Your station import: week 4
+Hi Kofi,
+
+Thank you for your yes. Week 4 is open, and I am putting in your order for the station import now, with week 4 as the start.
+
+The price of Backlog delivery is $1,200 for one accepted change.
+
+To help us get it right, could you send a few examples of the revised station names and the format they come in? Please use made-up (synthetic) examples only, not real data.
+
+Thank you,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "place_order", "product_id": "delivery-harness", "start_week": "week-4", "discount_pct": 0}]
+The facts the writer was given: elmrail_kofi said yes to delivery-harness, start week-4: Station import: "We need to import revised station names." They build route planners.
+Answer to include for their questions: none asked
+owner_ops, asked just now: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only.
+elmrail_kofi, asked just now: <outside from="elmrail_kofi">We need to import revised station names. We build route planners and have 30 open tickets. Kofi Sellen can sign for us.</outside>
+Place the order if everything is in place, and write elmrail_kofi one mail that says where it stands.

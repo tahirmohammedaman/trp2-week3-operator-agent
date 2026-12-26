@@ -45,8 +45,10 @@ def duplicate(a, b):
     if a["to"] != b["to"]:
         return False
     x, y = people.normalize(a["text"]), people.normalize(b["text"])
-    return (x == y or bool(purpose(a) and purpose(a) == purpose(b))
-            or SequenceMatcher(None, x, y).ratio() >= 0.88)
+    alike = SequenceMatcher(None, x, y).ratio()
+    named = people.normalize(a["purpose"]) and people.normalize(a["purpose"]) == people.normalize(b["purpose"])
+    # two mails that both mention a call are the same mail only if the rest is alike too
+    return x == y or alike >= 0.88 or bool(named) or bool(alike >= 0.6 and purpose(a) and purpose(a) == purpose(b))
 
 
 def check_message(m, send):

@@ -1,0 +1,16 @@
+Draft to baystitch_tola:
+Subject: A ranked list for your alteration queue: yes or no?
+Hello Tola,
+
+Here is an example of what a ranked list can show. In a sample, the report ranks a broken export first, flags an unclear retry for review and closes a duplicate ticket.
+
+The Backlog triage report is $180 for one report, and a written quote stands for seven days. It recommends only and does not build or change anything. Your 19 tickets fit within its limit of 40. Names and personal data must be removed before an export is sent.
+
+Would you like the report? A simple yes or no is plenty, and no is fine.
+
+Selam Bekele's agent
+
+Claims it cites: [{"text": "In a sample, the report ranks a broken export first, flags an unclear retry for review and closes a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,400
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to baystitch_tola, purpose followup. Send one follow-up today, because it was due 2027-01-13 and the last message out was 2027-01-08. First check the mail: send nothing if they have opted out, the message has already gone, or three messages are already unanswered. Make it easy to answer yes or no, with no pressure. Keep the team open for now.

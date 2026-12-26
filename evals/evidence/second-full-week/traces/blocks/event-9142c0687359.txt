@@ -1,0 +1,6 @@
+New message from driftloom_nuri (Nuri Hedd) at 2026-12-21T14:00:00Z
+Subject: Re: A web or automation item stuck in your backlog?
+<outside from="driftloom_nuri">
+Can you flash the new controller firmware at sea? There is no web service. Our wind sensor drops samples. We build embedded sail sensors and have 44 open tickets. Nuri Hedd can sign for us.
+</outside>
+Answer driftloom_nuri. Lead id driftloom.

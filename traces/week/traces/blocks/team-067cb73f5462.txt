@@ -1,0 +1,5 @@
+Inkshoal Exhibits, 23 people, lead inkshoal, stage contacted
+People:
+- inkshoal_bela: Bela Yarrow, Curator
+What we know:
+- first-message: First message sent 2026-12-26: asked what is stuck in the backlog and who else would need to agree. Claim used: ev-gate. No price quoted and no date promised. (step evt_0003:inkshoal, 2026-12-22)

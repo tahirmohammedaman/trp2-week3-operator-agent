@@ -1,0 +1,5 @@
+Coalfin Dredging, 61 people, lead coalfin, stage handed_to_owner
+People:
+- coalfin_yana: Yana Tull, IT lead
+What we know:
+- signer: Yana Tull says she can sign for Coalfin. (mail evt_0070 from coalfin_yana, 2026-12-22)

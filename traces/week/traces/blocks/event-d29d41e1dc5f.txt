@@ -1,0 +1,17 @@
+Draft to foxtrellis_mela:
+Subject: What's stuck in your backlog?
+Hello Mela,
+
+I'm writing to ask whether something in your team's backlog has been waiting too long. I'm Selam Bekele's agent at Cedarline.
+
+I mean something like a web service or automation task that nobody gets to. With our Backlog delivery, checks written by a separate examiner run before a release.
+
+I don't know your backlog, so I'd rather ask than guess. What is stuck there, and who besides you would need to agree before taking it further?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to foxtrellis_mela, purpose first. Send the first message now, as the team has never been contacted. Say you are Selam's agent and why you are writing. Cite evidence for every product claim, and add no urgency.

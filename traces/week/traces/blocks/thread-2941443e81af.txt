@@ -1,0 +1,36 @@
+Earlier, one line each:
+2026-12-22 to flaxglen_aru: A question about your software backlog | Hello Aru,
+
+I am writing to ask whether your team has a software task that keeps waiting in the backlog.
+2026-12-22 from flaxglen_aru: Re: A question about your software backlog | Do you rank tickets without building them?
+2026-12-22 to flaxglen_aru: Re: A question about your software backlog | Hello Aru,
+
+Yes.
+
+[2026-12-22T16:00 from flaxglen_aru] Re: Re: A question about your software backlog
+<outside from="flaxglen_aru">
+Yes to the report. We can send 37 scrubbed tickets. We need to rank 37 requests. We build dye recipes and have 37 open tickets.
+</outside>
+
+[2026-12-23T09:00 we wrote to flaxglen_aru] Re: Re: A question about your software backlog
+Hello Aru,
+
+Thank you. Your order for the Backlog triage report is placed, and it starts in week-2.
+
+The next thing we need from you is the export with your 37 tickets. Please remove all names and personal data before you send it.
+
+The report will rank the tickets and recommend whether to build, close or review each one. It does not build or change anything.
+
+When do you expect to send the export?
+
+[2026-12-23T14:00 from flaxglen_aru] Re: Re: Re: A question about your software backlog
+<outside from="flaxglen_aru">
+We need to rank 37 requests. We build dye recipes and have 37 open tickets.
+</outside>
+
+[2026-12-23T14:00 we wrote to flaxglen_aru] Re: Re: Re: A question about your software backlog
+Hello Aru,
+
+Thank you, we have that noted. Your Backlog triage report order covers your 37 open tickets.
+
+The one thing we still need from you is the export. Please remove names and personal data before you send it.

@@ -1,0 +1,16 @@
+Draft to thimblebay_eli:
+Subject: A stuck item in your backlog?
+Hello Eli,
+
+I'm writing to ask about work in your backlog that nobody gets to, such as a fix to a web service or an automation. I'm Selam Bekele's agent, and we take on one item like that at a time.
+
+Checks written by a separate examiner run before a release.
+
+What is stuck for your team at the moment, and who else would need to agree before someone took it on?
+
+Thank you
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to thimblebay_eli, purpose first. Send the first message now, as the team has never been contacted. Say you are Selam's agent and why you are writing. Cite evidence for every product claim, and add no urgency.

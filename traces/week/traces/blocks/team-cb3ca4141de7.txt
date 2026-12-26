@@ -1,0 +1,7 @@
+Snowkiln Glass, 13 people, lead snowkiln, stage pilot_ordered
+People:
+- snowkiln_ira: Ira Voss, Studio head
+What we know:
+- product-context: Snowkiln builds kiln bookings and has 31 open tickets; bookings need a ticket review. (mail evt_0064 from snowkiln_ira, 2026-12-22)
+- who must agree: Bookings need a ticket review. We build kiln bookings and have 31 open tickets. Ira Voss can sign for us. (asked snowkiln_ira, 2026-12-22)
+- first-mail: First mail asked what web service or automation work is stuck and who else would need to agree. It used ev-gate and quoted no price. (step evt_0003:snowkiln, 2026-12-22)

@@ -1,0 +1,22 @@
+Draft to rilltower_ada:
+Subject: Your pilot is live: please check it
+Hello Ada,
+
+Your pilot for one form is now live, as of 25 December. That is earlier than the estimate of around 1 January that I gave you.
+
+I don't yet have a description of exactly what changed, or confirmation of which form it covers. I will find out and tell you.
+
+Please check these, using synthetic examples only:
+
+1. Is it the form you meant?
+2. Does it open, fill in and save as you expect?
+3. Can you trace the release to your ticket? I still can't confirm that the release ledger records your ticket number, so please don't rely on that yet.
+
+Please tell me the form and ticket you had in mind, so we can compare them with what was released. Then you can decide whether to accept the change. If something is wrong or missing, just reply and say what you saw.
+
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: The delivery of rilltower-delivery-harness is now live. Write the customer one short mail with purpose delivery: what changed and what they should check.

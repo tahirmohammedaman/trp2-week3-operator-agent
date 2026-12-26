@@ -1,0 +1,23 @@
+Draft to baystitch_tola:
+Subject: Re: Is any software job stuck at Baystitch?
+Hello Tola,
+
+Yes, we can. Your 19 tickets fit within the limit of 40 for one report.
+
+The Backlog triage report is $180 for one report.
+
+It gives you a ranked list, with a recommendation to build, close or review each ticket. In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.
+
+It only recommends. It does not build or change anything.
+
+Before you send the export, please remove all names and personal data, including your customers'.
+
+Would you like to go ahead with the report?
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "In a sample, the report ranks a broken export first, flags an unclear retry for review and closes a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "qualified", "discount_pct": 0}]
+The facts the writer was given: Answer baystitch_tola. Lead id baystitch.

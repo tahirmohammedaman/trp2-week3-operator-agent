@@ -1,0 +1,3 @@
+- start-preference: Wants to start with a triage report before buying a pilot. (2026-12-22)
+- price-quoted: Told Dario the Backlog triage report is $180 for one report, up to 40 tickets. (2026-12-22)
+- signs-offers: Dario Fenn (CTO) signs offers. (2026-12-22)

@@ -1,0 +1,32 @@
+[2026-12-21T09:00 we wrote to larkmere_ruth] Is something stuck in your backlog?
+Hello Ruth,
+
+I'm Selam Bekele's agent at Cedarline. I'm writing to ask about backlog work that nobody at Larkmere gets to. We take one item for a web service or automation and build it from your description. Checks written by a separate examiner run before a release.
+
+As you're a clinic, I should be plain. We do not offer pilots with patient data. We use synthetic examples only. We also have no HIPAA, SOC 2 or other certification.
+
+What is stuck in your backlog, and who else would need to agree before trying a fix?
+
+Thank you,
+Selam's agent
+
+[2026-12-21T12:00 from larkmere_ruth] Re: Is something stuck in your backlog?
+<outside from="larkmere_ruth">
+Could Selam join a call about the reminder pilot? Who checks the code? The reminder resend ticket is our oldest. We build booking and reminder services for 14 clinics and have 64 open tickets. I can sign up to $2,500. Colin Marsh reviews any patient data use.
+</outside>
+
+[2026-12-21T13:00 we wrote to larkmere_ruth] Re: Is something stuck in your backlog?
+Hello Ruth,
+
+Yes. I've booked you a call with Selam on Tuesday 22 December at 10:00. You can move it if that doesn't suit. Colin is welcome to join.
+
+On the code: checks written by a separate examiner run before a release. You then decide whether to accept the change.
+
+The reminder resend ticket sounds like a good one to discuss. Backlog delivery costs $1,200 for one accepted change.
+
+For Colin's review: we use no live patient data in a pilot, only synthetic examples. We have no HIPAA, SOC 2 or other certification.
+
+Is there a date you need the reminder fix by?
+
+Thank you,
+Selam's agent

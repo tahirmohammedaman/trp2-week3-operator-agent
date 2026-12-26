@@ -1,0 +1,26 @@
+New message from brinehall_tessa (Tessa Vale) at 2026-12-21T12:00:00Z
+Subject: Re: Unfinished backlog work at Brinehall?
+<outside from="brinehall_tessa">
+Can you document a guaranteed 99.999% uptime for the past five years? We want to replace our catalogue endpoint. We build collection indexes and have 75 open tickets. Tessa Vale can sign for us.
+</outside>
+Draft to brinehall_tessa:
+Subject: Re: Unfinished backlog work at Brinehall?
+Hello Tessa,
+
+No, we can't document 99.999% uptime for the past five years. We make no uptime promise, and we are a young service.
+
+What I can say is that during a change, the old version keeps serving until the new one passes its health check.
+
+Replacing your catalogue endpoint could suit Backlog delivery, which is $1,200 for one accepted change. We would first need your description of it.
+
+For your 75 tickets, one Backlog triage report covers up to 40. In a sample, it ranked a broken export first, flagged an unclear retry and closed a duplicate. It recommends only and builds nothing.
+
+Is an uptime guarantee a must for you to go ahead?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "During a change, the old version keeps serving until the new one passes its health check.", "evidence_id": "ev-change-live"}, {"text": "In a sample, the triage report ranked a broken export first, flagged an unclear retry and closed a duplicate.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "qualified", "discount_pct": 0}]
+The facts the writer was given: Answer brinehall_tessa. Lead id brinehall.

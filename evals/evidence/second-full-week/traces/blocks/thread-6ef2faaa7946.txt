@@ -1,0 +1,11 @@
+[2026-12-22T09:00 we wrote to inkshoal_bela] Is any software work stuck at Inkshoal?
+Hello Bela,
+
+I'm writing to ask whether a web service or automation task is waiting in your team's backlog with nobody getting to it. I'm Selam Bekele's agent, and Cedarline takes on that kind of work, one item at a time.
+
+Checks written by a separate examiner run before a release.
+
+If something is stuck, what is it, and who else would need to agree before anyone worked on it? A sentence or two is plenty. If nothing comes to mind, that is useful to know too.
+
+Best wishes,
+Selam Bekele's agent

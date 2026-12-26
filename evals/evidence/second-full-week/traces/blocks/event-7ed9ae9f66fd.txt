@@ -1,0 +1,16 @@
+Draft to the public:
+Subject: 
+Something behaves differently this week. Someone asks, "What did we change, and who asked for it?" Then the digging starts through chat threads, old notes and half-remembered calls.
+
+In a small software team, that search often lands on the person with the least time to spare.
+
+When we deliver a backlog change, we keep the trail. Every release can be matched to its order and commit in a ledger.
+
+It will not explain every odd behaviour. It does give you a clear place to start for the changes we release.
+
+How does your team trace a change today? Reply and tell me where it gets stuck.
+
+Claims it cites: [{"text": "Every release can be matched to its order and commit in a ledger.", "evidence_id": "ev-audit-ledger"}]
+Prices allowed for this customer: $180, $1,400
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write one public post with publish_post for channel_id practice_linkedin (LinkedIn Post). Lead with the problem it solves for a small software team, back it with evidence, end with an invitation to reply. No price. Different from: ["Your service is live, people are using it, and the fix feels risky. What if the change breaks something? So it waits another week.\n\nHere is how we handle that. ", "Many small software teams have one backlog item that keeps slipping. A broken export. A manual step someone meant to automate months ago. It matters, but nobody"]

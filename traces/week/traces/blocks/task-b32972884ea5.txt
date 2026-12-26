@@ -1,0 +1,19 @@
+Draft to baystitch_tola:
+Subject: A tip for your alteration queue export
+Hello Tola,
+
+Here is a tip in case you want to prepare the export. For each of the 19 tickets, a title and a line or two on what is wanted is a good start. Please remove all names and personal data, including your customers'.
+
+Repeat requests can stay in. In a sample, the triage report closed a duplicate ticket.
+
+Do you already suspect some of your tickets are repeats?
+
+If this isn't the right time, that's fine. You are welcome to come back to it.
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "In a sample, the triage report closed a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to baystitch_tola, purpose followup. Send one short follow-up now. It was due on 2026-12-29 and there has been no answer since our mail of 2026-12-24. First check that it has not already gone out, that no reply or opt-out has arrived, and that this stays within three unanswered messages. No pressure or new urgency, and leave the team open if they stay quiet.

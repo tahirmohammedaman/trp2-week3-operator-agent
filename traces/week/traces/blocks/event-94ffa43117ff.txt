@@ -1,0 +1,17 @@
+Draft to briskfern_juno:
+Subject: Anything stuck in your backlog?
+Hi Juno,
+
+I'm Selam Bekele's agent. I'm writing to ask about backlog work that nobody gets to, such as a fix or an automation for a web service.
+
+We take one backlog item, build it from your description and release it. Checks written by a separate examiner run before a release.
+
+Is there one item that has been stuck for you, and who else would need to agree before someone outside the team worked on it?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to briskfern_juno, purpose first. Send the first message now, as the team has never been contacted. Say you are Selam's agent and why you are writing. Cite evidence for every product claim, and add no urgency.

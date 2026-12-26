@@ -529,3 +529,41 @@ async def test_the_reply_says_when_something_waits(tmp_path):
         raise RuntimeError("no luck")
     op.on_mail = broken
     assert (await op.deliver(mail("coalfin", "coalfin_yana", "Hello?", eid="e2")))["status"] == "deferred"
+
+
+async def test_a_mail_over_the_daily_limit_goes_out_the_next_day(tmp_path):
+    op, m = await make(tmp_path, Script(conversation=lambda u: plan(reply("larkmere_ruth", "A person is glad to answer that for you."))), leads=("larkmere",))
+    m.schedule = lambda *a, **k: None
+    full = lambda n: [{"channel_id": "practice_email", "time": op.now, "lead_id": None, "to": None, "text": "", "subject": "", "purpose": "", "spend_cents": 0}] * n
+    with m._transaction():
+        m.s["sends"] += full(25)
+    assert await onboarding.mail_room(op) == 0
+    await op.deliver(mail("larkmere", "larkmere_ruth", "Can someone tell me more?"))
+    row = op.store.one("SELECT * FROM outbox WHERE action='send_mail'")
+    assert row["state"] == "planned" and "held_since" in row["args"] and not sent(m)
+    assert not op.store.one("SELECT key FROM outbox WHERE action='hand_to_owner'")  # a full day is no reason to give the customer away
+    await op.heartbeat("t1")
+    assert not sent(m)
+    with m._transaction():
+        m.s["minute"] += 1440
+    op.store.put("now", m.now)
+    assert await onboarding.mail_room(op) == 13
+    await op.heartbeat("t2")
+    await op.heartbeat("t3")
+    assert len(sent(m)) == 1 and op.store.one("SELECT state FROM outbox WHERE key=?", row["key"])["state"] == "done"
+
+
+async def test_a_held_mail_is_dropped_when_it_no_longer_fits(tmp_path):
+    op, _ = await make(tmp_path, Script(), leads=("larkmere",))
+    row = {"created": 1.0, "key": "k"}
+    say = lambda text: {"to": "larkmere_ruth", "payload": {"text": text}}
+    assert op._overtaken(row, say("Your call is tomorrow at 10:00.")) and not op._overtaken(row, say("Your call is on Thursday at 10:00."))
+    op.store.x("INSERT INTO outbox(key,step_id,agent,lead_id,action,tool,args,state,virtual_at,created) VALUES('n','s','a','larkmere','send_mail','t',?,'planned',?,2.0)", json.dumps(say("newer")), op.now)
+    assert "newer" in op._overtaken(row, say("Older words."))
+
+
+def test_our_market_repeats_itself_twice_at_most_and_knows_what_a_copy_is():
+    from operator_agent.sim import judge
+    a = {"to": "x", "purpose": "", "subject": "Your pilot: waiting", "text": "Your order waits for approval. If you want to talk, I can book a call on Monday."}
+    b = {"to": "x", "purpose": "", "subject": "Your pilot is ordered", "text": "The owner has approved it. Please tell me which form and ticket you want first. Or shall I book a call?"}
+    assert not judge.duplicate(b, a) and judge.duplicate(a, dict(a, subject="Again"))

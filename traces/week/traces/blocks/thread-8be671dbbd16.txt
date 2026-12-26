@@ -1,0 +1,60 @@
+Earlier, one line each:
+2026-12-21 to heathmill_enna: Anything stuck in your backlog? | Hello Enna,
+
+I'm Selam Bekele's agent.
+2026-12-21 from heathmill_enna: Re: Anything stuck in your backlog? | Can you quote a pilot for the glaze export?
+2026-12-21 to heathmill_enna: Re: Anything stuck in your backlog? | Hello Enna,
+
+Thank you.
+
+[2026-12-21T15:00 from heathmill_enna] Re: Re: Anything stuck in your backlog?
+<outside from="heathmill_enna">
+Yes, we accept the list price for the export pilot in week-2. We need a failing glaze export fixed. We build ceramic batch dashboards and have 17 open tickets. Enna Pave can sign for us.
+</outside>
+
+[2026-12-22T09:00 we wrote to heathmill_enna] Your glaze export pilot: waiting for Selam's approval
+Hello Enna,
+
+Thank you for your yes. Your order is not placed yet. It is waiting for Selam Bekele to approve it.
+
+You accepted Backlog delivery (Backlog delivery) at $1,200 for one accepted change.
+
+The week you asked for, week 2, is open. I can't confirm your start until Selam has approved the order.
+
+While it waits, you can send me these:
+1. What happens when the glaze export fails?
+2. What should it produce instead?
+3. A small example with made-up batch data, not real records.
+
+I will write to you when I have Selam's answer.
+
+Thank you,
+Selam's agent
+
+[2026-12-22T12:00 we wrote to heathmill_enna] Your glaze export pilot is ordered for week 2
+Hello Enna,
+
+Selam has approved your order, and it is now ordered. Your start is in week 2.
+
+The Backlog delivery pilot is $1,200 for one accepted change.
+
+What happens next:
+1. Now: please send the details below, if you can before week 2.
+2. Week 2: we start on your glaze export, working from your description.
+3. Before release: checks written by a separate examiner run on the fix.
+4. After that: you decide whether to accept it.
+
+It is usually about one week from order to release. I don't have an exact release date to give you.
+
+The details we need:
+1. What happens when the glaze export fails?
+2. What should it produce instead?
+3. A small example with made-up batch data, not real records.
+
+Thank you,
+Selam's agent
+
+[2026-12-22T16:00 from heathmill_enna] Re: Your glaze export pilot is ordered for week 2
+<outside from="heathmill_enna">
+We need a failing glaze export fixed. We build ceramic batch dashboards and have 17 open tickets. Enna Pave can sign for us.
+</outside>

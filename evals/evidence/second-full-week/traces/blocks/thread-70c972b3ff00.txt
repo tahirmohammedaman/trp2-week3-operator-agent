@@ -1,0 +1,11 @@
+[2026-12-22T09:00 we wrote to foxtrellis_mela] What's stuck in your backlog?
+Hello Mela,
+
+I'm writing to ask whether something in your team's backlog has been waiting too long. I'm Selam Bekele's agent at Cedarline.
+
+I mean something like a web service or automation task that nobody gets to. With our Backlog delivery, checks written by a separate examiner run before a release.
+
+I don't know your backlog, so I'd rather ask than guess. What is stuck there, and who besides you would need to agree before taking it further?
+
+Thank you,
+Selam's agent

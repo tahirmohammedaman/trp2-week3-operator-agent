@@ -1,0 +1,8 @@
+- week-4-not-open: Mela said yes to the inventory pilot for week-4, but the order was refused. Week-5 offered; no order until she agrees. (2027-01-06)
+- price-told: Backlog delivery pilot (delivery-harness) is $1,400 for one accepted change. Repeated to Mela on 2027-01-06. (2027-01-06)
+- pilot-start: Mela said yes to a week-4 start for tray-level inventory. Order submitted 2027-01-06; confirm to her once it shows as placed. (2027-01-06)
+- followup-stop: Three messages unanswered (2026-12-22, 2026-12-27, 2027-01-01). Send no further follow-up unless Mela replies. This is not an opt-out. (2027-01-06)
+- price-told: Told on 2027-01-06: Backlog delivery pilot is $1,400 for one accepted change. No written quote issued. (2027-01-06)
+- signer: Mela Garn says she can sign for Foxtrellis Nurseries (2027-01-06). (2027-01-06)
+- followup-count: Mela replied on 2027-01-06, 01-07 and 01-08, so the earlier three-unanswered stop is superseded. The 2027-01-08 15:00 message and the follow-up due 2027-01-13 are the two unanswered since her last reply. (2027-01-14)
+- week-5-check: Follow-up due 2027-01-13 asked whether to check a week-5 start. No order is placed and week-5 availability is not confirmed. The team stays open. (2027-01-14)

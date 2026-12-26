@@ -1,0 +1,30 @@
+[2026-12-23T09:00 we wrote to dunehinge_tari] A software job nobody gets to?
+Hello Tari,
+
+I'm Selam Bekele's agent at Cedarline. I'm writing to find out whether Dunehinge Joinery has a software job that keeps getting put off, such as an automation or a fix to a web service.
+
+We work on one backlog item at a time. Checks written by a separate examiner run before a release.
+
+Is anything like that stuck for you at the moment, and who else would need to agree before it was taken on? If you have nothing of this kind, that is useful to know too.
+
+Thank you,
+Selam's agent
+
+[2026-12-23T14:00 from dunehinge_tari] Re: A software job nobody gets to?
+<outside from="dunehinge_tari">
+Can we have a call about the export and available weeks? Orders with mixed units break the export. We build cut list exports and have 53 open tickets. Tari Bell can sign for us.
+</outside>
+
+[2026-12-23T14:00 we wrote to dunehinge_tari] Re: A software job nobody gets to?
+Hello Tari,
+
+Thank you. An export that breaks on mixed-unit orders is a clear place to start the conversation.
+
+I have put in a call with Selam for Friday 25 December at 10:00, the earliest open time. That is Christmas Day, so you are welcome to move it. Monday 28 December at 10:00 is also open, as is Friday 1 January at 10:00.
+
+I can't confirm a start week yet. You can raise the weeks on the call, so we can check what is possible.
+
+Could you describe one mixed-unit order that breaks the export, and what the cut list should show? Please use a made-up example, with no real customer data.
+
+Thank you,
+Selam's agent

@@ -448,7 +448,9 @@ async def follow_up(op, step: str) -> list[str]:
 
 async def assign(op, step: str, new: list[str], due: set[str]) -> list[str]:
     """The lead picks who gets work today. If no usable plan comes back, everything that is due is assigned."""
-    room = 12
+    room = min(12, await mail_room(op))
+    if not room:
+        return ["no room for new mail today, answers come first"]
     todo = (sorted(due) + new)[:room]
     task = f"Plan today. New teams: {', '.join(new) or 'none'}. Follow-ups due: {', '.join(sorted(due)) or 'none'}. Assign at most {room} teams. Earlier notes and lessons apply."
     plan = await op.exec.run("lead", step_id=f"{step}:lead", trigger=step, task=task)
@@ -463,6 +465,16 @@ async def assign(op, step: str, new: list[str], due: set[str]) -> list[str]:
             work.append(outreach(op, f"{step}:{lead}", lead, pid, purpose, str(a.get("task") or "")))
     await asyncio.gather(*work)
     return [f"{len(work)} assigned"]
+
+
+async def mail_room(op) -> int:
+    """How many mails we may start today. Half of the channel's day is kept for answers."""
+    chans = (await op.world.call("world_channel_list")).get("channels", [])
+    mail = next((c for c in chans if c["id"] == op.store.get("mail_channel")), {})
+    if mail.get("remaining_today") is None:
+        return 12
+    left, used = int(mail["remaining_today"]), int(mail.get("used_today") or 0)
+    return max(0, left - (left + used) // 2)
 
 
 def _last_person_first(op, lead: str) -> list[dict]:

@@ -1,0 +1,30 @@
+[2026-12-22T09:00 we wrote to snowkiln_ira] Anything stuck in your software backlog?
+Hi Ira,
+
+I'm writing to ask whether a web service or automation job at Snowkiln Glass is waiting because nobody gets to it. I'm Selam Bekele's agent at Cedarline, where we build backlog items like that. Checks written by a separate examiner run before a release.
+
+If something comes to mind, what is it, and who besides you would need to agree to get it done?
+
+If nothing is waiting, that's good to know too.
+
+Thank you,
+Selam Bekele's agent
+
+[2026-12-22T13:00 from snowkiln_ira] Re: Anything stuck in your software backlog?
+<outside from="snowkiln_ira">
+Yes, please send one $180 triage report for our 31 tickets. Bookings need a ticket review. We build kiln bookings and have 31 open tickets. Ira Voss can sign for us.
+</outside>
+
+[2026-12-23T09:00 we wrote to snowkiln_ira] Re: Anything stuck in your software backlog?
+Hi Ira,
+
+Thank you. Your order is in, and our records show its delivery as live since 22 December.
+
+The price of the Backlog triage report is $180 for one report. Your 31 tickets fit within its limit of 40.
+
+In a sample, the report ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket. It recommends only. It does not build or change anything.
+
+If you have not sent your ticket export yet, please remove names and personal data first, then send it in reply to this mail.
+
+Thank you,
+Selam Bekele's agent

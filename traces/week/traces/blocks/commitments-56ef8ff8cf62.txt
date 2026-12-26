@@ -1,0 +1,2 @@
+- limits-stated-first-mail: First mail on 2026-12-26 said: no pilots with patient data, synthetic examples only, no HIPAA, SOC 2 or other certification. No price quoted. (2026-12-21)
+- scope-limit: Nuri Hedd is Firmware lead. The first mail says we do no embedded work and asks only about web service or automation items. (2026-12-21)

@@ -1,0 +1,23 @@
+New message from flaxglen_aru (Aru Helm) at 2026-12-22T12:00:00Z
+Subject: Re: A question about your software backlog
+<outside from="flaxglen_aru">
+Do you rank tickets without building them? We need to rank 37 requests. We build dye recipes and have 37 open tickets. Aru Helm can sign for us.
+</outside>
+Draft to flaxglen_aru:
+Subject: Re: A question about your software backlog
+Hello Aru,
+
+Yes. Our Backlog triage report ranks tickets and does not build or change anything. You get a ranked list, with a recommendation to build, close or review each ticket. In a sample, the report ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.
+
+One report takes up to 40 tickets, so your 37 fit.
+
+The Backlog triage report costs $180 for one report.
+
+We work from a scrubbed export. Please remove names and personal data before you send it.
+
+Would you like to order the report for your 37 tickets?
+
+Claims it cites: [{"text": "In a sample, the report ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "qualified", "discount_pct": 0}]
+The facts the writer was given: Answer flaxglen_aru. Lead id flaxglen.

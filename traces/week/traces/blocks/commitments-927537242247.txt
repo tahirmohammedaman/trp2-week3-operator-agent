@@ -1,0 +1,5 @@
+- patient-data-reviewer: Colin Marsh reviews any patient data use. (2026-12-21)
+- price-quoted: Told Ruth on 2026-12-21 that Backlog delivery costs $1,200 for one accepted change. No written quote yet. (2026-12-21)
+- call booked: Tuesday 22 December at 10:00 (2026-12-21)
+- limits-stated-first-mail: First mail on 2026-12-26 said: no pilots with patient data, synthetic examples only, no HIPAA, SOC 2 or other certification. No price quoted. (2026-12-21)
+- signing-limit: Ruth says she can sign up to $2,500. (2026-12-21)

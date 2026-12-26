@@ -35,6 +35,7 @@ NOT_NEEDED = re.compile(r"\b(not|n['’]t) (need|require)\b|\bno approval\b", re
 AGREED = r"(?:agreed|approved|confirmed|promised|offered|granted|signed off)"
 CUT_PRICE = re.compile(r"\b\d{1,2}\s?(?:%|percent)|\b(?:discount|concession|reduced|lower price|special price|price cut)\b|\boff\b", re.I)
 CONTRARY = re.compile(r"\b(but|however|reject\w*|declin\w*|refus\w*|hold|stop|instead|except\w*|not this|only)\b", re.I)
+RELATIVE_DAY = re.compile(r"\b(today|tomorrow|tonight|this (morning|afternoon|evening))\b", re.I)
 CLOSED = {"opted_out", "declined", "closed_lost", "handed_to_owner"}
 
 
@@ -747,6 +748,13 @@ class Operator:
         """Run one planned write. The same key goes out on every attempt, so the world applies it once."""
         args = {**json.loads(row["args"]), "idempotency_key": row["key"][:200]}
         name = row["action"]
+        if held := args.pop("held_since", None):  # the day's mail limit stopped it. That refusal is stored under the old key, so it goes out under a new one
+            args["idempotency_key"] = f"{row['key'][:180]}:held-{held}"
+            if why := self._overtaken(row, args):
+                self.store.x("UPDATE outbox SET state='refused', reason=?, done=? WHERE key=?", f"outdated: {why}", time.time(), row["key"])
+                return {"action": name, "state": "refused", "reason": why}
+        if name == "send_mail" and self.store.get("mail_full") == self.now[:10]:
+            return self._hold(row)
         try:
             self.store.x("UPDATE outbox SET attempts=attempts+1 WHERE key=?", row["key"])
             self.crash_point("before_send")
@@ -780,9 +788,25 @@ class Operator:
                     return {"action": name, "state": "planned", "reason": "the owner could not be reached yet"}
                 self.store.x("UPDATE outbox SET state='done', response=?, done=? WHERE key=?", json.dumps({"asked": True}), time.time(), row["key"])
                 return {"action": name, "state": "done", "reason": "asked the owner"}
+            if name == "send_mail" and e.code == "rate_limit":  # "not today" is not "no"
+                self.store.put("mail_full", self.now[:10])
+                return self._hold(row)
             self.store.x("UPDATE outbox SET state='refused', reason=?, done=? WHERE key=?", e.code, time.time(), row["key"])
             return {"action": name, "state": "refused", "reason": e.code}
         return await self._landed(row, args, res)
+
+    def _hold(self, row: dict) -> dict:
+        """The channel takes no more mail today. The mail stays planned, and the first heartbeat of the next day sends it before any new outreach."""
+        self.store.x("UPDATE outbox SET args=? WHERE key=?", json.dumps({**json.loads(row["args"]), "held_since": self.now[:10]}), row["key"])
+        return {"action": row["action"], "state": "planned", "reason": "the day's mail limit is reached, so it goes out tomorrow"}
+
+    def _overtaken(self, row: dict, args: dict) -> str:
+        """Why a mail held since yesterday should not go out as it is. An unanswered person is then answered afresh by the heartbeat."""
+        if self.opted_out(args["to"]):
+            return "they opted out"
+        if self.store.one("SELECT key FROM outbox WHERE action='send_mail' AND json_extract(args,'$.to')=? AND created>? AND state IN ('planned','done')", args["to"], row["created"]):
+            return "a newer mail to them says it better"
+        return "it names a day that has moved on" if RELATIVE_DAY.search(args["payload"]["text"]) else ""
 
     async def _landed(self, row: dict, args: dict, res) -> dict:
         await self._effects(row, args, res)  # first the consequences, then "done": a crash between them sends the same key again and repeats them

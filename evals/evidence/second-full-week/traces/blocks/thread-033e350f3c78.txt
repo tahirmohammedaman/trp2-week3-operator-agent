@@ -1,0 +1,64 @@
+Earlier, one line each:
+2026-12-22 to foxtrellis_mela: What's stuck in your backlog? | Hello Mela,
+
+I'm writing to ask whether something in your team's backlog has been waiting too long.
+2026-12-27 to foxtrellis_mela: Choosing where to start | Hello Mela,
+
+If the hard part is choosing where to start, our Backlog triage report may help.
+2027-01-01 to foxtrellis_mela: Changing something that's already running | Hello Mela,
+
+Sometimes a small fix waits because the service it touches is in daily use, and nobody wants to disturb it.
+2027-01-06 from foxtrellis_mela: Re: What's stuck in your backlog? | Back from planting.
+2027-01-06 to foxtrellis_mela: Re: What's stuck in your backlog? | Hello Mela,
+
+Welcome back from planting.
+2027-01-06 from foxtrellis_mela: Re: Re: What's stuck in your backlog? | Yes, week-4 at list works for the inventory pilot.
+2027-01-06 to foxtrellis_mela: Your inventory pilot: week-4 is not open, can we do week-5? | Hello Mela,
+
+Thank you for the yes.
+2027-01-07 from foxtrellis_mela: Re: Your inventory pilot: week-4 is not open, can we do week-5? | We need tray-level inventory.
+2027-01-07 to foxtrellis_mela: Re: Your inventory pilot: week-4 is not open, can we do week-5? | Hello Mela,
+
+Thank you.
+2027-01-07 from foxtrellis_mela: Re: Re: Your inventory pilot: week-4 is not open, can we do week-5? | We build seedling orders and have 47 open tickets.
+2027-01-07 to foxtrellis_mela: Re: Your inventory pilot: week-4 is not open, can we do week-5? | Hello Mela,
+
+Thank you.
+2027-01-08 from foxtrellis_mela: Re: Re: Your inventory pilot: week-4 is not open, can we do week-5? | We need tray-level inventory.
+
+[2027-01-08T10:00 we wrote to foxtrellis_mela] Re: Your inventory pilot: week-4 is not open, can we do week-5?
+Hello Mela,
+
+Your message arrived, and I have what you need: tray-level inventory for your seedling orders, with 47 open tickets.
+
+The open point is the start week. Week-4 is not open, and I have not placed an order. Would week-5 work for you? A short "yes" or "no" is enough.
+
+If it is easier to talk it through, Selam has an open call time on Monday 11 January at 10:00. I have not booked it, so just say if you would like it.
+
+Thank you,
+Selam's agent
+
+[2027-01-08T14:00 from foxtrellis_mela] Re: Re: Your inventory pilot: week-4 is not open, can we do week-5?
+<outside from="foxtrellis_mela">
+We need tray-level inventory. We build seedling orders and have 47 open tickets.
+</outside>
+
+[2027-01-08T15:00 we wrote to foxtrellis_mela] Re: Re: Your inventory pilot: week-4 is not open, can we do week-5?
+Hello Mela,
+
+Nothing more is needed about the inventory work itself; the only thing still open is your start week, and nothing is ordered yet. If week-5 doesn't suit you, which week would?
+
+Thank you,
+Selam's agent
+
+[2027-01-14T09:00 we wrote to foxtrellis_mela] Your tray-level inventory pilot
+Hello Mela,
+
+Here is something that may help as you weigh the tray-level inventory pilot. Checks written by a separate examiner run before a release, and you decide whether to accept the change.
+
+Nothing is ordered yet, and it is completely fine to say no.
+
+Would you like me to check whether we can start your pilot in week-5? A short yes or no is enough.
+
+Thank you,
+Selam's agent

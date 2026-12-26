@@ -1,0 +1,50 @@
+Earlier, one line each:
+2026-12-22 to foxtrellis_mela: What's stuck in your backlog? | Hello Mela,
+
+I'm writing to ask whether something in your team's backlog has been waiting too long.
+2026-12-27 to foxtrellis_mela: Choosing where to start | Hello Mela,
+
+If the hard part is choosing where to start, our Backlog triage report may help.
+2027-01-01 to foxtrellis_mela: Changing something that's already running | Hello Mela,
+
+Sometimes a small fix waits because the service it touches is in daily use, and nobody wants to disturb it.
+
+[2027-01-06T10:00 from foxtrellis_mela] Re: What's stuck in your backlog?
+<outside from="foxtrellis_mela">
+Back from planting. Is a pilot still available for week-4 at the current price?
+</outside>
+
+[2027-01-06T12:00 we wrote to foxtrellis_mela] Re: What's stuck in your backlog?
+Hello Mela,
+
+Welcome back from planting.
+
+The current price of a Backlog delivery pilot is $1,400 for one accepted change.
+
+I can't promise week-4 yet. We start at most one pilot per week, and the week has to be checked before an order is placed.
+
+Checks written by a separate examiner run before a release, and you decide whether to accept it.
+
+What would you like built? A few lines in your own words are enough. Please leave out any real personal data. If you want to go ahead in week-4, say so with your description and we will check the week.
+
+Thank you,
+Selam's agent
+
+[2027-01-06T16:00 from foxtrellis_mela] Re: Re: What's stuck in your backlog?
+<outside from="foxtrellis_mela">
+Yes, week-4 at list works for the inventory pilot. We need tray-level inventory. We build seedling orders and have 47 open tickets. Mela Garn can sign for us.
+</outside>
+
+[2027-01-06T16:00 we wrote to foxtrellis_mela] Your inventory pilot: week-4 is not open, can we do week-5?
+Hello Mela,
+
+Thank you for the yes. Week-4 is not open, so I have not placed the order.
+
+The nearest week I can offer is week-5. Would that work for you? If so, just reply "yes, week-5" and I will place the order for your inventory pilot then.
+
+The Backlog delivery pilot is $1,400 for one accepted change.
+
+I have your need as tray-level inventory for the seedling orders you build. Since the pilot covers one change, is there one of your 47 open tickets you want done first? A few lines are enough. Please use made-up examples only, with no real customer or personal data.
+
+Thank you,
+Selam's agent

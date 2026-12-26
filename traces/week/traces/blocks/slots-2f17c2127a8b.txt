@@ -1,0 +1,2 @@
+Open call slots with the owner (id for the action = date and time for the mail):
+p-d26-1000 = Friday 15 January at 10:00

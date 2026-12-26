@@ -1,0 +1,16 @@
+Draft to driftloom_nuri:
+Subject: Re: A web or automation item stuck in your backlog?
+Hi Nuri,
+
+No, we can't flash your controller firmware, at sea or anywhere else. We do no embedded work, so we can't fix the wind sensor dropping samples either. I wouldn't want you to plan around us for that.
+
+Thank you for explaining your setup, and for saying you can sign for Driftloom Sails.
+
+You mentioned there is no web service. Is there an automation task away from the device and its firmware that nobody gets to, such as a script your team runs by hand? If not, that's completely fine.
+
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "hand_to_owner", "discount_pct": 0}]
+The facts the writer was given: Answer driftloom_nuri. Lead id driftloom.

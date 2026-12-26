@@ -1,0 +1,44 @@
+Earlier, one line each:
+2026-12-23 to wispbar_sena: Something stuck in your backlog? | Hi Sena,
+
+I'm Selam Bekele's agent at Cedarline.
+2026-12-23 from wispbar_sena: Re: Something stuck in your backlog? | Who writes the checks?
+2026-12-23 to wispbar_sena: Re: Something stuck in your backlog? | Hi Sena,
+
+A separate examiner writes the checks, and they run before a release.
+2026-12-24 from wispbar_sena: Re: Re: Something stuck in your backlog? | A separate examiner works for us.
+2026-12-24 to wispbar_sena: Your calibration error digest: week 5 instead of week 4? | Hi Sena,
+
+Thank you for the yes, and for confirming that you can sign for Wispbar.
+
+[2026-12-24T17:00 from wispbar_sena] Re: Your calibration error digest: week 5 instead of week 4?
+<outside from="wispbar_sena">
+Calibration errors need a daily digest. We build calibration logs and have 26 open tickets. Sena Purl can sign for us.
+</outside>
+
+[2026-12-24T17:00 we wrote to wispbar_sena] Re: Your calibration error digest: week 5 instead of week 4?
+Hi Sena,
+
+Thank you. I have your need for a daily digest of calibration errors, the 26 open tickets, and that you can sign for Wispbar.
+
+The one thing I need before going further is your answer on timing. Would a week 5 start work for you? I have not placed an order, and I won't until you agree to a week.
+
+Thank you,
+Selam Bekele's agent
+
+[2026-12-25T12:00 from wispbar_sena] Re: Re: Your calibration error digest: week 5 instead of week 4?
+<outside from="wispbar_sena">
+Calibration errors need a daily digest. We build calibration logs and have 26 open tickets. Sena Purl can sign for us.
+</outside>
+
+[2026-12-25T15:00 we wrote to wispbar_sena] Re: Your calibration error digest: week 5 instead of week 4?
+Hi Sena,
+
+Thank you. I have those details, so there is no need to send them again.
+
+The one open point is the start week. Week 4 is not open, and I have offered week 5 instead. Would week 5 work for you?
+
+If it doesn't, just tell me what timing you need or what is holding you back. It is also fine to say not now.
+
+Thank you,
+Selam Bekele's agent

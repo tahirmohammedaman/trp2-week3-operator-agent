@@ -1,0 +1,9 @@
+Dunehinge Joinery, 28 people, lead dunehinge, stage call_booked
+People:
+- dunehinge_tari: Tari Bell, Plant lead
+What we know:
+- fit-unknown: Not yet known whether Dunehinge Joinery has a software team, web service or automation backlog. No price has been quoted. (step evt_0004:dunehinge, 2026-12-23)
+- need: Orders with mixed units break their cut list export. They have 53 open tickets. (mail evt_0092 from dunehinge_tari, 2026-12-23)
+- start checked with operations: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only. (asked owner_ops, 2026-12-25)
+- who must agree: Orders with mixed units break the export. We build cut list exports and have 53 open tickets. Tari Bell can sign for us. (asked dunehinge_tari, 2026-12-25)
+- signer: Tari Bell says they can sign for Dunehinge Joinery. (mail evt_0092 from dunehinge_tari, 2026-12-23)

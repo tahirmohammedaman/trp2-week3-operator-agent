@@ -1,0 +1,57 @@
+Earlier, one line each:
+2026-12-23 to baystitch_tola: Is any software job stuck at Baystitch? | Hello Tola,
+
+I'm writing to ask whether Baystitch has a small web or automation job that nobody gets to.
+2026-12-23 from baystitch_tola: Re: Is any software job stuck at Baystitch? | Can you rank a redacted export?
+2026-12-23 to baystitch_tola: Re: Is any software job stuck at Baystitch? | Hello Tola,
+
+Yes, we can.
+2026-12-23 from baystitch_tola: Re: Re: Is any software job stuck at Baystitch? | Our alteration queue mixes bugs and requests.
+2026-12-23 to baystitch_tola: Re: Is any software job stuck at Baystitch? | Hello Tola,
+
+Thank you for telling me your budget.
+2026-12-24 from baystitch_tola: Re: Re: Is any software job stuck at Baystitch? | Our alteration queue mixes bugs and requests.
+2026-12-24 to baystitch_tola: Re: Re: Is any software job stuck at Baystitch? | Hello Tola,
+
+The only thing open is your go-ahead for the triage report: if you would like it, please reply yes and send
+
+[2026-12-30T09:00 we wrote to baystitch_tola] A tip for your alteration queue export
+Hello Tola,
+
+Here is a tip in case you want to prepare the export. For each of the 19 tickets, a title and a line or two on what is wanted is a good start. Please remove all names and personal data, including your customers'.
+
+Repeat requests can stay in. In a sample, the triage report closed a duplicate ticket.
+
+Do you already suspect some of your tickets are repeats?
+
+If this isn't the right time, that's fine. You are welcome to come back to it.
+
+Thank you,
+Selam Bekele's agent
+
+[2026-12-30T17:00 from baystitch_tola] Re: A tip for your alteration queue export
+<outside from="baystitch_tola">
+We build uniform alterations and have 19 open tickets.
+</outside>
+
+[2026-12-30T17:00 we wrote to baystitch_tola] Re: A tip for your alteration queue export
+Hello Tola,
+
+Thank you. I have that noted: you build uniform alterations and have 19 open tickets.
+
+If you would like the triage report, just reply yes and send the export with all names and personal data removed. There is no rush.
+
+Thank you,
+Selam Bekele's agent
+
+[2027-01-05T09:00 we wrote to baystitch_tola] Which alteration ticket hurts most?
+Hello Tola,
+
+Since your queue mixes bugs and requests, it may help to mark each ticket "bug" or "request" where you know which it is. "Not sure" is fine too.
+
+The triage report recommends whether to build, close or review each ticket. In a sample, it ranked a ticket about a broken export first. It does not build or change anything.
+
+Is there one ticket that is getting in the way of your work most right now?
+
+Thank you,
+Selam Bekele's agent

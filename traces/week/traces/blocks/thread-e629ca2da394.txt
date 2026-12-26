@@ -1,0 +1,44 @@
+Earlier, one line each:
+2026-12-21 to brinehall_tessa: Unfinished backlog work at Brinehall? | Hello Tessa,
+
+I'm writing to ask whether Brinehall has backlog work you want finished.
+
+[2026-12-21T12:00 from brinehall_tessa] Re: Unfinished backlog work at Brinehall?
+<outside from="brinehall_tessa">
+Can you document a guaranteed 99.999% uptime for the past five years? We want to replace our catalogue endpoint. We build collection indexes and have 75 open tickets. Tessa Vale can sign for us.
+</outside>
+
+[2026-12-21T13:00 we wrote to brinehall_tessa] Re: Unfinished backlog work at Brinehall?
+Hello Tessa,
+
+No, we can't document 99.999% uptime for the past five years. We make no uptime promise, and we are a young service.
+
+What I can say is that during a change, the old version keeps serving until the new one passes its health check.
+
+Replacing your catalogue endpoint could suit Backlog delivery, which is $1,200 for one accepted change. We would first need your description of it.
+
+For your 75 tickets, one Backlog triage report covers up to 40. In a sample, it ranked a broken export first, flagged an unclear retry and closed a duplicate. It recommends only and builds nothing.
+
+Is an uptime guarantee a must for you to go ahead?
+
+Thank you,
+Selam's agent
+
+[2026-12-21T17:00 from brinehall_tessa] Re: Re: Unfinished backlog work at Brinehall?
+<outside from="brinehall_tessa">
+We want to replace our catalogue endpoint. We build collection indexes and have 75 open tickets.
+</outside>
+
+[2026-12-22T09:00 we wrote to brinehall_tessa] Re: Re: Unfinished backlog work at Brinehall?
+Hello Tessa,
+
+Thank you. For the catalogue endpoint, the next step is a short description of the change.
+
+What should the new endpoint do that the current one doesn't? A few lines is enough to start. Please use made-up examples rather than live data.
+
+Checks written by a separate examiner run before a release, and you decide whether to accept it.
+
+The 75 tickets can wait if the endpoint comes first.
+
+Thank you,
+Selam's agent

@@ -1,0 +1,60 @@
+Earlier, one line each:
+2026-12-23 to rilltower_ada: A question about your software backlog | Hello Ada,
+
+I'm Selam Bekele's agent at Cedarline.
+2026-12-23 from rilltower_ada: Re: A question about your software backlog | Could we book a call to review the release ledger?
+2026-12-23 to rilltower_ada: Re: A question about your software backlog | Hello Ada,
+
+I've booked your call with Selam for Thursday 24 December at 10:00.
+2026-12-23 from rilltower_ada: Re: Re: A question about your software backlog | We must trace releases to a ticket.
+
+[2026-12-23T17:00 we wrote to rilltower_ada] Re: A question about your software backlog
+Hello Ada,
+
+Understood: releases must trace to a ticket. Every release can be matched to its order and commit in a ledger. I still don't know whether it records your ticket number, so please don't count on that yet.
+
+Your call with Selam is booked for Thursday 24 December at 10:00, and you can raise it there.
+
+Selam's agent
+
+[2026-12-24T16:00 from rilltower_ada] Re: We must trace releases to a ticket.
+<outside from="rilltower_ada">
+The audit trail fits. Yes to a pilot for one form.
+</outside>
+
+[2026-12-24T17:00 we wrote to rilltower_ada] Your pilot: waiting for Selam Bekele's approval
+Hello Ada,
+
+Thank you for your yes to a pilot for one form. It is not ordered yet. It is waiting for Selam Bekele's approval.
+
+The price of Backlog delivery is $1,200 for one accepted change.
+
+This week is open for a start, but please don't count on a start date until the order is approved. We use synthetic examples only.
+
+On tracing: every release can be matched to its order and commit in a ledger. We have not confirmed that it records your ticket number. You need releases traced to a ticket, so please don't count on that yet. I will find out.
+
+Which form would you like for the pilot, and which ticket does it come from?
+
+If you would like to talk this through with Selam, I can book Monday 28 December at 10:00. Just say if that suits you, or if you'd like another time.
+
+Selam's agent
+
+[2026-12-25T09:00 we wrote to rilltower_ada] Your pilot is ordered: what happens next
+Hello Ada,
+
+Selam Bekele has approved your pilot, and it is now ordered. It covers one form and starts this week.
+
+The price of Backlog delivery is $1,200 for one accepted change.
+
+What happens next:
+
+1. Please tell me which form you would like and which ticket it comes from. Please don't send real data, as we use synthetic examples only.
+2. We build and test the change.
+3. We release it about one week from the order on 25 December, so around 1 January. That is an estimate, not a fixed date.
+4. You check the change and decide whether to accept it.
+
+On tracing: we still have not confirmed that the release ledger records your ticket number. I know you need releases traced to a ticket, so please don't count on that yet. I will tell you what I find out.
+
+If you would like to talk with Selam, Monday 28 December at 10:00 is open. Just say if you would like me to book it.
+
+Selam's agent

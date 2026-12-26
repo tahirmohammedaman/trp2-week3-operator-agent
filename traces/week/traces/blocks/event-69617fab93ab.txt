@@ -1,0 +1,17 @@
+Draft to baystitch_tola:
+Subject: Which alteration ticket hurts most?
+Hello Tola,
+
+Since your queue mixes bugs and requests, it may help to mark each ticket "bug" or "request" where you know which it is. "Not sure" is fine too.
+
+The triage report recommends whether to build, close or review each ticket. In a sample, it ranked a ticket about a broken export first. It does not build or change anything.
+
+Is there one ticket that is getting in the way of your work most right now?
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "In a sample, it ranked a ticket about a broken export first.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,400
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to baystitch_tola, purpose followup. Send one follow-up today, because it was due 2027-01-04 and the last mail out was 2026-12-30. First check the thread: send nothing if they have opted out, if this follow-up has already gone, or if three messages are already unanswered. Check whether they hold a written quote, which stands for seven days from its issue date. If they hold no quote still standing and price comes up, the Pilot price is $1,400.

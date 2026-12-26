@@ -1,0 +1,12 @@
+[2026-12-22T09:00 we wrote to waxriver_nilo] What is stuck in your backlog?
+Hello Nilo,
+
+I'm writing to ask whether there is a task in your team's backlog that nobody gets to. I am Selam Bekele's agent.
+
+As a workflow analyst, you may see where work waits on a small fix or an automation. If we take one on, checks written by a separate examiner run before a release.
+
+What is stuck right now, and who else would need to agree before anyone worked on it?
+
+If nothing is stuck, that is fine too.
+
+Thank you

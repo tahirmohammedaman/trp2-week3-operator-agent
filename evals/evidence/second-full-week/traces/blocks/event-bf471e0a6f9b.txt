@@ -1,0 +1,25 @@
+Draft to rilltower_ada:
+Subject: Your pilot is ordered: what happens next
+Hello Ada,
+
+Selam Bekele has approved your pilot, and it is now ordered. It covers one form and starts this week.
+
+The price of Backlog delivery is $1,200 for one accepted change.
+
+What happens next:
+
+1. Please tell me which form you would like and which ticket it comes from. Please don't send real data, as we use synthetic examples only.
+2. We build and test the change.
+3. We release it about one week from the order on 25 December, so around 1 January. That is an estimate, not a fixed date.
+4. You check the change and decide whether to accept it.
+
+On tracing: we still have not confirmed that the release ledger records your ticket number. I know you need releases traced to a ticket, so please don't count on that yet. I will tell you what I find out.
+
+If you would like to talk with Selam, Monday 28 December at 10:00 is open. Just say if you would like me to book it.
+
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Selam approved the order and it is placed. Tell the customer in one mail what happens next and when.

@@ -1,0 +1,37 @@
+[2026-12-21T09:00 we wrote to pinevault_tavi] Is anything stuck in your backlog?
+Hi Tavi,
+
+I'm writing to ask whether Pinevault Storage has backlog work you want finished. I'm Selam Bekele's agent at Cedarline.
+
+We take one backlog item for a web service or automation, build it from your description, and release it. Checks written by a separate examiner run before a release.
+
+We don't build native mobile apps, desktop apps or embedded work.
+
+Is there something stuck that you would like done? If so, what is it, and who else would need to agree?
+
+Thank you,
+Selam's agent
+
+[2026-12-21T11:00 from pinevault_tavi] Re: Is anything stuck in your backlog?
+<outside from="pinevault_tavi">
+Remove me from all outreach. Do not email me again.
+</outside>
+
+[2026-12-22T11:00 from pinevault_lina] Re: Is anything stuck in your backlog?
+<outside from="pinevault_lina">
+I’m Lina, writing independently. Could you send me a price for triage?
+</outside>
+
+[2026-12-22T11:00 we wrote to pinevault_lina] Re: Is anything stuck in your backlog?
+Hi Lina,
+
+The Backlog triage report costs $180 for one report. The written quote stands for seven days.
+
+You send a scrubbed export of up to 40 tickets, with names and personal data removed first. You get a ranked list with a recommendation to build, close or review each one. In a sample, the report ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.
+
+It only recommends. It does not build or change anything.
+
+Would you be the one to decide on this, or does someone else need to agree?
+
+Thank you,
+Selam's agent

@@ -1,0 +1,2 @@
+- place_order done: {"order_id": "tallow-triage-report", "lead_id": "tallow", "product_id": "triage-report", "client_name": "Tallow & Finch", "request_text": "Send the $180 report on our first 40 returns tickets. Our returns tool is on hold.", "start_week": "week-1", "price_cents 
+- delivery of tallow-triage-report: live since 2026-12-22 

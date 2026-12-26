@@ -1,0 +1,40 @@
+Earlier, one line each:
+2026-12-22 to snowkiln_ira: Anything stuck in your software backlog? | Hi Ira,
+
+I'm writing to ask whether a web service or automation job at Snowkiln Glass is waiting because nobody gets to 
+2026-12-22 from snowkiln_ira: Re: Anything stuck in your software backlog? | Yes, please send one $180 triage report for our 31 tickets.
+2026-12-23 to snowkiln_ira: Re: Anything stuck in your software backlog? | Hi Ira,
+
+Thank you.
+
+[2026-12-23T16:00 from snowkiln_ira] Re: Re: Anything stuck in your software backlog?
+<outside from="snowkiln_ira">
+Bookings need a ticket review. Our budget is $420. We build kiln bookings and have 31 open tickets.
+</outside>
+
+[2026-12-23T17:00 we wrote to snowkiln_ira] Re: Re: Anything stuck in your software backlog?
+Hi Ira,
+
+Thank you for telling me your budget.
+
+The Backlog triage report is $180 for one report, so the order you placed fits within it. In a sample, the report ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.
+
+So you can plan ahead: Backlog delivery, where we build one item, is $1,200 for one accepted change. That is above the budget you gave. The report does not include any building.
+
+There is nothing more you need to order for the ticket review.
+
+Thank you,
+Selam Bekele's agent
+
+[2026-12-24T11:00 from snowkiln_ira] Re: Re: Re: Anything stuck in your software backlog?
+<outside from="snowkiln_ira">
+Bookings need a ticket review. Our budget is $420. We build kiln bookings and have 31 open tickets.
+</outside>
+
+[2026-12-24T12:00 we wrote to snowkiln_ira] Re: Re: Re: Anything stuck in your software backlog?
+Hi Ira,
+
+Thank you. I have noted that bookings need a ticket review, that you have 31 open tickets, and the budget you gave. Your order for the Backlog triage report is already in, so you do not need to order it again.
+
+Thank you,
+Selam Bekele's agent

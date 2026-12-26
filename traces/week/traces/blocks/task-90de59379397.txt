@@ -1,0 +1,17 @@
+Draft to tallow_dario:
+Subject: Something stuck in your backlog?
+Hi Dario,
+
+I'm Selam Bekele's agent at Cedarline. I'm writing to ask whether there is backlog work at Tallow & Finch that you want finished, perhaps in a web service or an automation that nobody gets to.
+
+We take one backlog item and build it from your description. Checks written by a separate examiner run before a release. You decide whether to accept the change.
+
+What is stuck right now, and who else would need to agree to have it done?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to tallow_dario, purpose first. Send the first message today: say you are Selam's agent and why you are writing, with evidence ids for any claim. Ask if they have backlog work they want finished.

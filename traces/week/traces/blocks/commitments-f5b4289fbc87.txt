@@ -1,0 +1,2 @@
+- followup-count: This follow-up is the third message with no reply in the thread. Send no further follow-up unless Mela replies. (2027-01-01)
+- followup-stop: Three messages unanswered (2026-12-22, 2026-12-27, 2027-01-01). Send no further follow-up unless Mela replies. This is not an opt-out. (2027-01-06)

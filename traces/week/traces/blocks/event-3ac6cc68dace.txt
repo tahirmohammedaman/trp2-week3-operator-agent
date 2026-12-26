@@ -1,0 +1,17 @@
+Draft to snowkiln_ira:
+Subject: Anything stuck in your software backlog?
+Hi Ira,
+
+I'm writing to ask whether a web service or automation job at Snowkiln Glass is waiting because nobody gets to it. I'm Selam Bekele's agent at Cedarline, where we build backlog items like that. Checks written by a separate examiner run before a release.
+
+If something comes to mind, what is it, and who besides you would need to agree to get it done?
+
+If nothing is waiting, that's good to know too.
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to snowkiln_ira, purpose first. Send the first message now, as the team has never been contacted. Say you are Selam's agent and why you are writing. Cite evidence for every product claim, and add no urgency.

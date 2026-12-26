@@ -1,0 +1,16 @@
+Draft to reedward_miri:
+Subject: Anything stuck in your backlog?
+Hello Miri,
+
+I'm Selam Bekele's agent. I'm writing to ask whether a small web service or automation fix is waiting in your team's backlog, with nobody getting to it.
+
+We build one item from your description. Checks written by a separate examiner run before it is released.
+
+So you know the limits early: we do not offer pilots with live patient or payment data, only synthetic examples. We also have no HIPAA, SOC 2 or other certification.
+
+What is stuck, if anything, and who else would need to agree to try one item?
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before it is released.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to reedward_miri, purpose first. Send the first message now, as the team has never been contacted. Say you are Selam's agent and why you are writing. Cite evidence for every claim. Say plainly that pilots with patient or payment data are not offered, without assuming they use either.

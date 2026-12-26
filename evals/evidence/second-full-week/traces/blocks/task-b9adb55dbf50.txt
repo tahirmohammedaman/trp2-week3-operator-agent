@@ -1,0 +1,14 @@
+Draft to oakspindle_ena:
+Subject: Re: Re: Re: Re: Your triage report is live
+Hi Ena,
+
+Your note about the oldest inspection tickets arrived again. I have asked Selam to take a look, in case something is going wrong with our mails or with the report.
+
+You don't need to send it again. If you have something to add, just reply here.
+
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "hand_to_owner", "discount_pct": 0}]
+The facts the writer was given: Answer oakspindle_ena. Lead id oakspindle.

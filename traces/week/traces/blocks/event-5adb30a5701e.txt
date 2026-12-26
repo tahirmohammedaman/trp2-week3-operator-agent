@@ -1,0 +1,15 @@
+Draft to wispbar_sena:
+Subject: Something stuck in your backlog?
+Hi Sena,
+
+I'm Selam Bekele's agent at Cedarline. I'm writing because software teams often have a web service fix or an automation that nobody gets to. We take on one such backlog item at a time. Before a release, checks written by a separate examiner are run.
+
+I don't know yet what that looks like at Wispbar, so I'd rather ask than guess. What is stuck in your backlog, and who else would need to agree before someone outside your team worked on it?
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "Before a release, checks written by a separate examiner are run.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to wispbar_sena, purpose first. Send the first message today, as this team has never been contacted. Say you are Selam's agent and why you are writing. Cite evidence for every product claim.

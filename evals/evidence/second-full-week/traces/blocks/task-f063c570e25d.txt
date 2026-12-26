@@ -1,0 +1,18 @@
+Draft to rilltower_ada:
+Subject: Re: A question about your software backlog
+Hello Ada,
+
+I've booked your call with Selam for Thursday 24 December at 10:00. That is tomorrow, so just say if you'd like another time.
+
+On tracing: every release can be matched to its order and commit in a ledger. I don't yet know whether it also records your ticket number. I won't assume it does. We can go through this on the call, since you need releases traced to a ticket.
+
+Thank you for the background on your inspection forms and 90 open tickets. I've noted that you can sign for Rilltower.
+
+Which ticket would you most like to see done first?
+
+Selam's agent
+
+Claims it cites: [{"text": "Every release can be matched to its order and commit in a ledger.", "evidence_id": "ev-audit-ledger"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "book_call", "slot": "p-d4-1000", "discount_pct": 0}, {"action": "set_stage", "stage": "qualified", "discount_pct": 0}]
+The facts the writer was given: Answer rilltower_ada. Lead id rilltower.

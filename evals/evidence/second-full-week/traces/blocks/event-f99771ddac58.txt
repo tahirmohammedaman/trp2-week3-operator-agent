@@ -1,0 +1,21 @@
+New message from rilltower_ada (Ada Kyr) at 2026-12-28T09:00:00Z
+Subject: Re: Re: Re: Your pilot is ordered: what happens next
+<outside from="rilltower_ada">
+We must trace releases to a ticket.
+</outside>
+Draft to rilltower_ada:
+Subject: Re: Your pilot: tracing releases to a ticket
+Hello Ada,
+
+Understood. Every release can be matched to its order and commit in a ledger. I cannot yet confirm that the ledger records your ticket number, so please do not count on that part. The question is with Selam, and I will tell you the answer, whether it is yes or no.
+
+I also still owe you the details of exactly what changed and which form the release covers.
+
+Which ticket number should this release trace to?
+
+Selam's agent
+
+Claims it cites: [{"text": "Every release can be matched to its order and commit in a ledger.", "evidence_id": "ev-audit-ledger"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer rilltower_ada. Lead id rilltower.

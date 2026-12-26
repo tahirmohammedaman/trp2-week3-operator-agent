@@ -1,0 +1,7 @@
+Dunehinge Joinery, 28 people, lead dunehinge, stage call_booked
+People:
+- dunehinge_tari: Tari Bell, Plant lead
+What we know:
+- fit-unknown: Not yet known whether Dunehinge Joinery has a software team, web service or automation backlog. No price has been quoted. (step evt_0004:dunehinge, 2026-12-23)
+- need: Orders with mixed units break their cut list export. They have 53 open tickets. (mail evt_0092 from dunehinge_tari, 2026-12-23)
+- signer: Tari Bell says they can sign for Dunehinge Joinery. (mail evt_0092 from dunehinge_tari, 2026-12-23)
