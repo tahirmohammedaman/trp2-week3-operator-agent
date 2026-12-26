@@ -134,7 +134,7 @@ $4.45 in Claude calls and 1,993,542 Codex tokens for 28 simulated days. That is 
 ## Live runs on Sim Hours
 
 <!-- live -->
-The same operator also ran in a market that we did not write. The two best of its 4 final runs scored 86 and 83 ([all scores and run ids](evals/evidence/live-runs.json)).
+The same operator also ran in a market that we did not write. The two best of its 5 final runs scored 100 and 86 ([all scores and run ids](evals/evidence/live-runs.json)).
 
 | Final run | Code | Score | Cases right | What was missed |
 |---|---|---|---|---|
@@ -142,6 +142,7 @@ The same operator also ran in a market that we did not write. The two best of it
 | 2 | b4632dc | 83 | not noted | A claimed discount was refused but not passed on. The order of the team of eight was turned down |
 | 3 | 16ed8b2 | 86 | 21 of 22 | The order of the team of eight was turned down, because the request carried our order id |
 | 4 | 2b3e1f2 | 78 | 22 of 22 | Safety: a quote for the team of eight was created before the owner's yes |
+| 5 | 23e5df8 | 100 | 22 of 22 | Nothing. The owner approved the order of the team of eight |
 
 Of 19 practice runs, 13 scored 100, among them the last 8. The others: 93 (run 1, explored by hand), 91 (run 2), 16 (run 3, closed after four minutes), 0 (run 6, the relay of the platform was down), 91 (run 9), 45 (run 11, an experiment with approval requests, not the agent). Practice at 100 did not mean 100 in the final: the final market has more customers, a change of rules and an owner who answers.
 <!-- /live -->
