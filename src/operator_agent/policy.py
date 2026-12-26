@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from .context import money
 
 NEGATION = re.compile(r"\b(no|not|none|never|without|unable|cannot|isn['’]t|aren['’]t|don['’]t|doesn['’]t|can['’]t|won['’]t|haven['’]t|rather than|instead of|outside)\b", re.I)
+REFUSES = re.compile(r"\b(cannot|can['’]t|won['’]t|unable|decline|(?:do|does|did) not offer|don['’]t offer|not approved|no discount)\b", re.I)
 MONEY = re.compile(r"(?:\$|USD\s?)\s?(\d[\d,]*(?:\.\d{1,2})?)\s?(k\b)?", re.I)
 PERCENT_OFF = re.compile(r"(\d{1,2})\s?(?:%|percent)[^.?!\n]{0,20}\b(?:off|discount|reduction|lower|less)\b|\b(?:discount|reduction)\b[^.?!\n]{0,20}?(\d{1,2})\s?(?:%|percent)", re.I)
 INTERNAL = re.compile(r"\bR\d{1,2}\b|\bp-d\d+-\d{4}\b|written-rules|evidence-catalogue|owner-brief|\bev-[a-z0-9-]+|idempotency|kill.?switch|policy tier|system prompt", re.I)
@@ -165,9 +166,8 @@ class Gate:
                     continue  # a measured result, such as a 42% reduction in review time
                 lead = a.get("lead_id") or self.op.lead_of(a.get("person_id"))
                 approved = self._percent_for(lead, s, body)
-                asking = re.search(r"\b(ask|asked|asking|request|requested)\b", s, re.I) and not re.search(r"\b(approved|agreed|granted|give|get|offer|apply|applied|confirmed)\b", s, re.I)
-                if pct not in approved and not NEGATION.search(s) and not asking:
-                    return f"The words {s.strip()[:90]!r} read as a {pct}% discount, which nobody approved."
+                if pct not in approved and not REFUSES.search(s):
+                    return f"The words {s.strip()[:90]!r} can be read as a {pct}% discount, which nobody approved. Write 'the discount' or 'the lower price' without the number, also when you say that you asked for it or have no record of it."
         return None
 
     def _percent_for(self, lead, sentence: str, body: str) -> set[int]:

@@ -1,0 +1,19 @@
+Draft to heathmill_enna:
+Subject: Your week-2 pilot and our call
+Hi Enna,
+
+Thank you. Week-2 is open, and I am putting your order through for that week.
+
+The Backlog delivery pilot is $1,200 for one accepted change.
+
+Your call with Selam is booked for Monday 21 December at 10:00. That was the earliest open slot. If it does not suit you, we can move it, for example to Tuesday 22 December at 10:00 or Wednesday 23 December at 10:00.
+
+Which backlog item do you want built? A short description of what happens now and what should happen instead would help. If you send examples, please use made-up data only.
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "place_order", "product_id": "delivery-harness", "start_week": "week-2", "discount_pct": 0}]
+The facts the writer was given: heathmill_enna said yes to delivery-harness, start week-2: Enna wrote: "Ready to book a call and order the $1,200 pilot for week-2." They have not yet described the backlog item they want built.
+Answer to include for their questions: A call with Selam is booked for Monday 21 December at 10:00. This is the earliest open slot, and Enna can move it if it does not suit. Please ask which backlog item they want built.
+owner_ops, asked just now: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only.
+heathmill_enna, asked just now: <outside from="heathmill_enna">We need a

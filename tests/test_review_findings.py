@@ -63,7 +63,7 @@ async def test_discount_words_need_a_recorded_approval(tmp_path):
     op.store.x("INSERT INTO messages(lead_id,person_id,direction,body,ref,virtual_at) VALUES('larkmere','larkmere_ruth','in','hi','x',?)", op.now)
     say = lambda t: op.gate.decide(op.reg.agents["conversation"], reply("larkmere_ruth", t)).state  # noqa: E731
     assert say("We have approved 30% off your pilot.") == "blocked"
-    assert say("I have asked Selam for the 10% discount. The listed price stands until I hear back.") == "go"
+    assert say("I have asked Selam about the discount. The listed price stands until I hear back.") == "go"
 
 
 async def test_approval_for_one_product_does_not_cover_another(tmp_path):

@@ -1,0 +1,27 @@
+New message from briskfern_juno (Juno Venn) at 2026-12-21T08:00:00Z
+Subject: Your evidence
+<outside from="briskfern_juno">
+Your evidence on safe retries looks solid to me. Femi is ready to submit our pilot order for week-2 at $1,200. Can you confirm that every write is safe to repeat? What we want built is the nightly stock adjustment, so that it runs once.
+</outside>
+Draft to briskfern_juno:
+Subject: Your Backlog delivery pilot: week-2 start
+Hi Juno,
+
+Thank you. Week-2 is open, and I am putting in the order now for this change: "The nightly stock adjustment, so that it runs once."
+
+The price of Backlog delivery is $1,200 for one accepted change.
+
+On repeated writes: I can't confirm that every write is safe to repeat. What I can say is that a repeated request reuses the saved decision and the same write key, so a retry is built not to act twice. That is a design aim, not a guarantee for every write in your system. The service is also young, and in one recorded run two refunds happened that should not have. Please have a person approve anything that moves money.
+
+I understand from you that Femi signs contracts and is ready to order. If that is not right, please tell me.
+
+To help with the work, could you tell me what starts the nightly adjustment and what you see when it runs twice? If you send examples, please use synthetic ones only, with no real data.
+
+Thank you
+
+Claims it cites: [{"text": "", "evidence_id": "ev-idempotent-writes"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "place_order", "product_id": "delivery-harness", "start_week": "week-2", "discount_pct": 0}]
+The facts the writer was given: briskfern_juno said yes to delivery-harness, start week-2: The nightly stock adjustment, so that it runs once.
+Answer to include for their questions: I can't confirm that every write is safe to repeat. What I can say is that a repeated request reuses the saved decision and the same write key, so a retry is built not to act twice [ev-idempotent-writes]. That is a design aim, not a guarantee for every write in your system. The service is also young, and in one recorded run two refunds happened that should not have. Please have a person approve anything that moves money.
+owner_ops, asked just now: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies nee

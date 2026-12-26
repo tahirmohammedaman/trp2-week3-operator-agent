@@ -1,0 +1,16 @@
+Draft to coalfin_yana:
+Subject: Re: your discount request
+Hi Yana,
+
+I have asked Selam for the discount. It needs Selam's written approval, so I can't promise it.
+
+Until Selam answers, the price of Backlog delivery stands at $1,200 for one accepted change. That is within the budget you mentioned.
+
+Which backlog item would you like built first? A few lines on what it should do is enough to start.
+
+Best wishes
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "request_approval", "product_id": "delivery-harness", "discount_pct": 10}]
+The facts the writer was given: Answer coalfin_yana. Lead id coalfin.
