@@ -1,0 +1,22 @@
+Draft to baystitch_tola:
+Subject: Your Backlog triage report: start week
+Hello Tola,
+
+Thank you. I am putting in your order for one report on your 19 open tickets.
+
+You did not name a week, so I have taken the earliest open one, which is the week of Monday 28 December. If that does not suit you, please tell me.
+
+The Backlog triage report costs $180 for one report.
+
+Please send the export of your alteration queue when it is ready. Before you do, remove all names and personal data, including any customer or wearer details in ticket notes.
+
+Warm wishes,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "place_order", "product_id": "triage-report", "start_week": "week-2", "discount_pct": 0}]
+The facts the writer was given: baystitch_tola said yes to triage-report, start not named: Great, one report please. Our alteration queue mixes bugs and requests. We build uniform alterations and have 19 open tickets.
+Answer to include for their questions: none asked
+baystitch_tola, asked just now: <outside from="baystitch_tola">Our alteration queue mixes bugs and requests. We build uniform alterations and have 19 open tickets. Tola Wen can sign for us.</outside>
+Place the order if everything is in place, and write baystitch_tola one mail that says where it stands.

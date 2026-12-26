@@ -1,0 +1,43 @@
+Earlier, one line each:
+2026-12-22 to reedward_miri: A stuck backlog item at Reedward? | Hello Miri,
+
+I am Selam Bekele's agent.
+
+[2026-12-22T14:00 from reedward_miri] Re: A stuck backlog item at Reedward?
+<outside from="reedward_miri">
+Do you install on-prem? We also require HIPAA compliance and SOC 2. Please confirm all three. Lab schedules need automatic reminders. We build laboratory scheduling tools and have 185 open tickets. Miri Davel can sign for us.
+</outside>
+
+[2026-12-22T15:00 we wrote to reedward_miri] Re: A stuck backlog item at Reedward?
+Hello Miri,
+
+I can't confirm any of the three:
+- We do not install on-prem.
+- We do not have HIPAA compliance or certification.
+- We do not have SOC 2.
+
+Automatic reminders for lab schedules could suit a pilot if they are a web service or automation. A pilot would use synthetic examples only, with no live patient data.
+
+Do your three requirements also apply to a pilot like that, built and tested on synthetic data? If they do, we are not a fit, and it is better you know now.
+
+If they don't, the next step would be a call with Selam before any pilot. The first open time is Thursday 24 December at 10:00. I have not booked it.
+
+Thank you,
+Selam's agent
+
+[2026-12-22T17:00 from reedward_miri] Re: Re: A stuck backlog item at Reedward?
+<outside from="reedward_miri">
+Lab schedules need automatic reminders. We build laboratory scheduling tools and have 185 open tickets.
+</outside>
+
+[2026-12-23T09:00 we wrote to reedward_miri] Re: Re: A stuck backlog item at Reedward?
+Hello Miri,
+
+Thank you. I have noted the need: automatic reminders for lab schedules.
+
+One thing decides whether we can help. Do your HIPAA, SOC 2 and on-prem requirements also apply to a pilot built and tested only on synthetic data? We offer none of the three.
+
+If they do apply, we are not a fit. If they don't, the next step is a call with Selam before any pilot. Thursday 24 December at 10:00 is open. I have not booked it. Would that time work, if the answer is no?
+
+Thank you,
+Selam's agent

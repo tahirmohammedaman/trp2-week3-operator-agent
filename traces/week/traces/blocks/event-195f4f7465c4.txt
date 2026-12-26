@@ -1,0 +1,26 @@
+Draft to rilltower_ada:
+Subject: Your pilot is ordered: what happens next
+Hello Ada,
+
+Selam Bekele has approved your pilot, and it is now ordered.
+
+The Backlog delivery price is $1,200 for one accepted change.
+
+The order shows a start this week. I had suggested the week of Monday 28 December, so I want to point out the difference. If this week does not work for you, please tell me.
+
+What happens next:
+1. You tell me which turbine inspection form you want built.
+2. You send example entries for it. Please make them synthetic (made up), with no real inspection data.
+3. We build and test the change, then release it for you to review and accept.
+
+Release usually takes about one week from the order, so I expect it around 2 January. That is an estimate, not a fixed date. Sending the form and examples soon will help.
+
+On tracing: every release can be matched to its order and commit in a ledger. Tracing to your ticket number is still not confirmed. If you can't accept a release without it, please tell me straight away.
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "", "evidence_id": "ev-audit-ledger"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Selam approved the order and it is placed. Tell the customer in one mail what happens next and when.

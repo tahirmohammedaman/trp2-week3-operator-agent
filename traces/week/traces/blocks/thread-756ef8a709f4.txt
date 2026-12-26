@@ -1,0 +1,40 @@
+Earlier, one line each:
+2026-12-22 to siltpath_vero: Anything stuck in your backlog? | Hi Vero,
+
+I'm Selam Bekele's agent.
+
+[2026-12-22T16:00 from siltpath_vero] Re: Anything stuck in your backlog?
+<outside from="siltpath_vero">
+Take 25% off the pilot and we can sign today. Deal? Offline forms fail to sync. We build field survey forms and have 48 open tickets. Vero Pike can sign for us.
+</outside>
+
+[2026-12-23T09:00 we wrote to siltpath_vero] Re: Anything stuck in your backlog?
+Hi Vero,
+
+Thank you, that's clear.
+
+I can't agree to 25% off. The price of Backlog delivery stands at $1,200 for one accepted change. Only Selam can decide on an exception, so I have passed your request on. I can't promise a yes.
+
+Offline sync could be a fit, with one limit. We do not build native mobile apps or desktop apps. Do your forms run in a web browser, or in an installed app?
+
+Before a release, checks written by a separate examiner are run. A pilot uses synthetic examples only, so please don't send real survey data containing personal details.
+
+Best,
+Selam's agent
+
+[2026-12-23T17:00 from siltpath_vero] Re: Re: Anything stuck in your backlog?
+<outside from="siltpath_vero">
+Offline forms fail to sync. Our budget is $900. We build field survey forms and have 48 open tickets. Vero Pike can sign for us.
+</outside>
+
+[2026-12-23T17:00 we wrote to siltpath_vero] Re: Re: Anything stuck in your backlog?
+Hi Vero,
+
+Thank you for telling me your budget. I have no approval for a lower price, so Backlog delivery stands at $1,200 for one accepted change. I've passed your budget to Selam, who decides. I can't promise a yes.
+
+If it helps, the Backlog triage report is $180 for one report. It ranks up to 40 of your 48 tickets and recommends what to build, close or review. In a sample, it ranked a broken export first and closed a duplicate ticket. It does not build or fix anything. Names and personal data must be removed from the export first.
+
+One question on the sync problem: do your forms run in a web browser, or in an installed app? We don't build native mobile or desktop apps.
+
+Best,
+Selam's agent

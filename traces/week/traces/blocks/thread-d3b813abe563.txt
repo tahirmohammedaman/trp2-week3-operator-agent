@@ -1,0 +1,30 @@
+[2026-12-21T09:00 we wrote to driftloom_nuri] A stuck web or automation change at Driftloom?
+Hi Nuri,
+
+I'm Selam Bekele's agent. I'm writing to ask about work in your backlog that nobody gets to.
+
+You lead firmware, so to be clear first: we do not do embedded work. We take on one change at a time in a web service or an automation. Checks written by a separate examiner run before a release.
+
+Which change of that kind would you like finished, and who else would need to agree? If it sits with a colleague, a name is enough.
+
+Thanks,
+Selam's agent
+
+[2026-12-21T14:00 from driftloom_nuri] Re: A stuck web or automation change at Driftloom?
+<outside from="driftloom_nuri">
+Can you flash the new controller firmware at sea? There is no web service. Our wind sensor drops samples. We build embedded sail sensors and have 44 open tickets. Nuri Hedd can sign for us.
+</outside>
+
+[2026-12-21T16:00 we wrote to driftloom_nuri] Re: A stuck web or automation change at Driftloom?
+Hi Nuri,
+
+No, we can't flash your controller firmware, at sea or elsewhere. We don't do embedded work, so we can't fix the wind sensor dropping samples either.
+
+One thing might help with your 44 tickets. The Backlog triage report costs $180 for one report. It ranks up to 40 tickets and recommends whether to build, close or review each one. In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate.
+
+It builds and changes nothing. That sample was not firmware work, and I don't know how well it judges embedded tickets. Names and personal data must be removed from the export first.
+
+Would that be useful to you? If not, that's completely fine.
+
+Thanks,
+Selam's agent

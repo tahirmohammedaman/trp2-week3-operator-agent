@@ -1,0 +1,17 @@
+Draft to waxriver_nilo:
+Subject: Rerunning a stalled batch
+Hi Nilo,
+
+One thought on stalled print batches. A rerun can be a worry of its own if some jobs have already gone through.
+
+In our backlog delivery work, a repeated request reuses the saved decision and the same write key, so a retry is built not to act twice. I don't know yet whether that fits your print queues.
+
+When a batch stalls today, does someone rerun it by hand? A yes or no is plenty.
+
+Best,
+Selam's agent
+
+Claims it cites: [{"text": "A repeated request reuses the saved decision and the same write key, so a retry is built not to act twice.", "evidence_id": "ev-idempotent-writes"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to waxriver_nilo, purpose followup. Send the follow-up due today, as there has been no answer since 23 December. Check the unanswered count first (at most three).

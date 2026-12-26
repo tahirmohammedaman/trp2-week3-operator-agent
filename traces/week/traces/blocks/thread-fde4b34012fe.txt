@@ -1,0 +1,44 @@
+Earlier, one line each:
+2026-12-24 to baystitch_tola: Anything stuck in your backlog? | Hello Tola,
+
+I'm Selam Bekele's agent.
+
+[2026-12-24T14:00 from baystitch_tola] Re: Anything stuck in your backlog?
+<outside from="baystitch_tola">
+Can you rank a redacted export? Our alteration queue mixes bugs and requests. We build uniform alterations and have 19 open tickets. Tola Wen can sign for us.
+</outside>
+
+[2026-12-24T14:00 we wrote to baystitch_tola] Re: Anything stuck in your backlog?
+Hello Tola,
+
+Yes, we can. Our Backlog triage report ranks up to 40 tickets from a scrubbed export, so your 19 fit. Each ticket gets a recommendation to build, close or review.
+
+In a sample, the report ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.
+
+The Backlog triage report costs $180 for one report.
+
+Before you send anything, please remove all names and personal data, including any customer or wearer details in ticket notes. The report only recommends. It does not build or change anything.
+
+Would you like to go ahead with it?
+
+Warm wishes,
+Selam's agent
+
+[2026-12-24T17:00 from baystitch_tola] Re: Re: Anything stuck in your backlog?
+<outside from="baystitch_tola">
+Great, one report please. Our alteration queue mixes bugs and requests. We build uniform alterations and have 19 open tickets.
+</outside>
+
+[2026-12-24T17:00 we wrote to baystitch_tola] Your Backlog triage report: start week
+Hello Tola,
+
+Thank you. I am putting in your order for one report on your 19 open tickets.
+
+You did not name a week, so I have taken the earliest open one, which is the week of Monday 28 December. If that does not suit you, please tell me.
+
+The Backlog triage report costs $180 for one report.
+
+Please send the export of your alteration queue when it is ready. Before you do, remove all names and personal data, including any customer or wearer details in ticket notes.
+
+Warm wishes,
+Selam's agent

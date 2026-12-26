@@ -1,6 +1,0 @@
-Briskfern Gardenware, 19 people, lead briskfern, stage handed_to_owner
-People:
-- briskfern_juno: Juno Venn, Developer
-- briskfern_femi: Femi Bale, Director
-What we know:
-- need: Builds stockroom automations, has 58 open tickets; a nightly adjustment sometimes runs twice. (mail evt_0066 from briskfern_juno, 2026-12-22)

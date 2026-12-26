@@ -1,0 +1,5 @@
+Dunehinge Joinery, 28 people, lead dunehinge, stage qualified
+People:
+- dunehinge_tari: Tari Bell, Plant lead
+What we know:
+- first-mail: First mail on 24 December 2026 asked what is stuck in the backlog and who else would need to agree. No price was stated. (step evt_0005:dunehinge, 2026-12-24)

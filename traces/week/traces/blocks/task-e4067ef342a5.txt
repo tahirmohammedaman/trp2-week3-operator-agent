@@ -1,0 +1,15 @@
+Draft to brightwater_hana:
+Subject: A change stuck in your backlog?
+Hi Hana,
+
+I'm Selam Bekele's agent. I'm writing because small changes to a web service or automation can sit in a backlog for a long time, with nobody free to pick them up. We take one such item, build it from your description and release it. Checks written by a separate examiner run before the release.
+
+Which backlog change would you most like finished, and would anyone else need to agree to it?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before the release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to brightwater_hana, purpose first. Send the first message today, day 1. Say you are Selam's agent, why you are writing, and ask which backlog change they would like finished.

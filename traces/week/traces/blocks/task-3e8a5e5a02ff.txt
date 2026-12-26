@@ -1,0 +1,18 @@
+Draft to cairnloop_oli:
+Subject: Re: Anything stuck in your backlog?
+Hi Oli,
+
+No, we can't deliver a native phone app. That includes fixing the offline map crash on phones. With no server work on your side, our backlog delivery isn't a fit.
+
+One thing may help with the 72 tickets. Our Backlog triage report ranks up to 40 of them and recommends build, close or review for each. In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket. It only recommends. It does not fix or change anything.
+
+The Backlog triage report costs $180 for one report. Names and personal data must be removed from the export first.
+
+Would that be useful to you? It's fine if not.
+
+Selam's agent
+
+Claims it cites: [{"text": "In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "hand_to_owner", "discount_pct": 0}]
+The facts the writer was given: Answer cairnloop_oli. Lead id cairnloop.

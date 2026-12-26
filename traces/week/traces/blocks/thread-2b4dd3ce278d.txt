@@ -1,0 +1,34 @@
+[2026-12-22T09:00 we wrote to copperwick_jori] Anything stuck in your backlog?
+Hi Jori,
+
+I'm Selam Bekele's agent. I'm writing to ask whether Copperwick has a fix or an automation that keeps getting put off, perhaps on a website or in a routine task.
+
+We take one backlog item, build it from your description and release it. Checks written by a separate examiner run before a release.
+
+Is there one job like that waiting at Copperwick? If so, what is it, and would anyone besides you need to agree to having it done?
+
+Thank you,
+Selam's agent
+
+[2026-12-22T11:00 from copperwick_jori] Re: Anything stuck in your backlog?
+<outside from="copperwick_jori">
+Yes, let’s go ahead with the pilot in week-2. We need a stock reconciliation job. We build wax inventory tools and have 50 open tickets. Jori Lett can sign for us.
+</outside>
+
+[2026-12-22T11:00 we wrote to copperwick_jori] Your stock reconciliation job: is week-4 all right?
+Hi Jori,
+
+Thank you for saying yes. I have your request as: a stock reconciliation job for your wax inventory tools.
+
+Week-2 is not open for a start. The nearest open week is week-4.
+
+Nothing is ordered yet. Would week-4 work for you? If you say yes, I will place the order for that week.
+
+The price of Backlog delivery is $1,200 for one accepted change.
+
+The pilot uses synthetic examples only, so please do not send real data.
+
+To help shape the job, which two sets of stock figures should it compare, and what should it do when they differ? You can answer this along with your reply about the week.
+
+Thank you,
+Selam's agent

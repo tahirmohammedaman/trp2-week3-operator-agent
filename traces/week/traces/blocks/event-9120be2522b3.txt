@@ -1,0 +1,17 @@
+Draft to elmrail_kofi:
+Subject: Which backlog change would you like finished?
+Hi Kofi,
+
+I'm Selam Bekele's agent. I'm writing to find out whether there is a change in your backlog that nobody gets to, and that we could finish for you.
+
+We build one item from your description. Before it is released, checks written by a separate examiner are run. You decide whether to accept it.
+
+Which change would you most like finished, and would anyone else need to agree to it? A line or two in your own words is plenty.
+
+Best wishes,
+Selam's agent
+
+Claims it cites: [{"text": "Before it is released, checks written by a separate examiner are run.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to elmrail_kofi, purpose first. Send the first message today, day 1. Say you are Selam's agent, why you are writing, and ask which backlog change they would like finished.

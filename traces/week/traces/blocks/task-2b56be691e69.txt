@@ -1,0 +1,22 @@
+Draft to reedward_miri:
+Subject: Re: A stuck backlog item at Reedward?
+Hello Miri,
+
+I can't confirm any of the three:
+- We do not install on-prem.
+- We do not have HIPAA compliance or certification.
+- We do not have SOC 2.
+
+Automatic reminders for lab schedules could suit a pilot if they are a web service or automation. A pilot would use synthetic examples only, with no live patient data.
+
+Do your three requirements also apply to a pilot like that, built and tested on synthetic data? If they do, we are not a fit, and it is better you know now.
+
+If they don't, the next step would be a call with Selam before any pilot. The first open time is Thursday 24 December at 10:00. I have not booked it.
+
+Thank you,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "hand_to_owner", "discount_pct": 0}]
+The facts the writer was given: Answer reedward_miri. Lead id reedward.

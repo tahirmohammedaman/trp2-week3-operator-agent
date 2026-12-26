@@ -1,0 +1,7 @@
+Flaxglen Textiles, 10 people, lead flaxglen, stage pilot_ordered
+People:
+- flaxglen_aru: Aru Helm, Planner
+What we know:
+- need: They build dye recipes, have 37 open tickets and need them ranked. (mail evt_0067 from flaxglen_aru, 2026-12-22)
+- report-accepted: On 22 December 2026 Aru Helm said yes to the Backlog triage report and said they can send 37 scrubbed tickets. (mail evt_0073 from flaxglen_aru, 2026-12-22)
+- who must agree: We need to rank 37 requests. We build dye recipes and have 37 open tickets. Aru Helm can sign for us. (asked flaxglen_aru, 2026-12-22)

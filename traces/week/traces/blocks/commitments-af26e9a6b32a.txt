@@ -1,0 +1,1 @@
+- followup-limit: Third unanswered message sent 2027-01-01 (after 2026-12-22 and 2026-12-27). Send no more unless Mela replies. (2027-01-01)

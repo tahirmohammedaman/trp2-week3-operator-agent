@@ -1,0 +1,6 @@
+Wispbar Instruments, 15 people, lead wispbar, stage qualified
+People:
+- wispbar_sena: Sena Purl, Technical director
+What we know:
+- need: Wispbar builds calibration logs and needs a daily digest of calibration errors. They have 26 open tickets. (mail evt_0093 from wispbar_sena, 2026-12-24)
+- signer: Sena Purl says they can sign for Wispbar. (mail evt_0093 from wispbar_sena, 2026-12-24)

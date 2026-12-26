@@ -1,0 +1,22 @@
+Draft to flaxglen_aru:
+Subject: Your Backlog triage report: start next week
+Hi Aru,
+
+Thank you for confirming that you can sign for Flaxglen.
+
+You didn't name a week. This week isn't open, so I'm putting your order in for next week, the week of 28 December. That is the earliest open week. If it doesn't suit you, please tell me.
+
+The price of the Backlog triage report is $180 for one report.
+
+Please send your 37 scrubbed tickets when you're ready. Remove names and personal data before you send the export.
+
+Thank you,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "place_order", "product_id": "triage-report", "start_week": "week-2", "discount_pct": 0}]
+The facts the writer was given: flaxglen_aru said yes to triage-report, start not named: Rank 37 requests. "We build dye recipes and have 37 open tickets." "We can send 37 scrubbed tickets."
+Answer to include for their questions: They asked no new question. We already told them the report only recommends, and that names and personal data must be removed before the export is sent.
+flaxglen_aru, asked just now: <outside from="flaxglen_aru">We need to rank 37 requests. We build dye recipes and have 37 open tickets. Aru Helm can sign for us.</outside>
+Place the order if everything is in place, and write flaxglen_aru one mail that says where it stands.

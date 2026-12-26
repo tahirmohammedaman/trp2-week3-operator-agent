@@ -1,0 +1,19 @@
+Draft to dunehinge_tari:
+Subject: Re: Anything stuck in your software backlog?
+Hello Tari,
+
+Thank you. I have booked a call with Selam on Friday 25 December at 10:00. That is Christmas Day, so please say if you want to move it. Monday 28 December at 10:00 is also open.
+
+On weeks: no pilot can start in the week of 4 January. I can't promise another week yet. It needs to be checked first.
+
+The mixed-units export sounds like a clear single item to discuss. Checks written by a separate examiner run before a release. For the call, a made-up example of an order that breaks it would help. Please don't send real customer data.
+
+Which week would you like to start, if you decide to go ahead?
+
+Kind regards,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "book_call", "slot": "p-d5-1000", "discount_pct": 0}, {"action": "set_stage", "stage": "qualified", "discount_pct": 0}]
+The facts the writer was given: Answer dunehinge_tari. Lead id dunehinge.

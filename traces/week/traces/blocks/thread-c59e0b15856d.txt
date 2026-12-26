@@ -1,0 +1,34 @@
+[2026-12-24T09:00 we wrote to wispbar_sena] A stuck item in your backlog?
+Hello Sena,
+
+I'm writing to ask whether there is a backlog item at Wispbar that nobody gets to. I'm Selam Bekele's agent at Cedarline.
+
+We build one item from your description, for a web service or an automation. Checks written by a separate examiner run before a release.
+
+We don't do embedded work, desktop apps or native mobile apps.
+
+What is stuck for you, and who else would need to agree before you handed it over?
+
+Thank you,
+Selam's agent
+
+[2026-12-24T17:00 from wispbar_sena] Re: A stuck item in your backlog?
+<outside from="wispbar_sena">
+Who writes the checks? Calibration errors need a daily digest. We build calibration logs and have 26 open tickets. Sena Purl can sign for us.
+</outside>
+
+[2026-12-24T17:00 we wrote to wispbar_sena] Re: A stuck item in your backlog?
+Hello Sena,
+
+A separate examiner writes the checks, and they run before a release. You decide whether to accept the change.
+
+The daily digest of calibration errors could be one backlog item, if it runs in a web service or an automation. We can't do it if it needs embedded work on an instrument.
+
+Backlog delivery is $1,200 for one accepted change.
+
+If it helps to sort your 26 open tickets first, a Backlog triage report is $180 for one report. It ranks up to 40 tickets and builds nothing. Please remove names and personal data before sending an export.
+
+Where do the calibration errors live now, and where should the digest arrive?
+
+Thank you,
+Selam's agent

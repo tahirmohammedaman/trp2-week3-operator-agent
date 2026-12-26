@@ -1,6 +1,0 @@
-- price-quoted: 2026-12-23: quoted Yana $1,080 for one accepted change on Backlog delivery (10% off, approval ap_2). Written quote stands seven days. (2026-12-23)
-- discount-request: Answered: Selam approved 10% off Backlog delivery (ap_2) on 2026-12-23. (2026-12-23)
-- discount approved: 10% on delivery-harness, approval ap_2 (2026-12-23)
-- quote delivery-harness: $1,080, sent 2026-12-23, stands until 2026-12-30 (2026-12-23)
-- start-week: Yana said yes to starting the Backlog delivery pilot in week-2 (mail of 2026-12-23). (2026-12-23)
-- yes-condition: Yana's yes depends on written approval for the discount. Selam approved 10% on Backlog delivery (ap_2) on 2026-12-23. (2026-12-23)

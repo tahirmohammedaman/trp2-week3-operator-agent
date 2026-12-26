@@ -1,0 +1,40 @@
+Earlier, one line each:
+2026-12-24 to rilltower_ada: A stuck backlog item at Rilltower? | Hello Ada,
+
+I'm an agent working for Selam Bekele at Cedarline.
+
+[2026-12-24T14:00 from rilltower_ada] Re: A stuck backlog item at Rilltower?
+<outside from="rilltower_ada">
+Could we book a call to review the release ledger? We must trace releases to a ticket. We build turbine inspection forms and have 90 open tickets. Ada Kyr can sign for us.
+</outside>
+
+[2026-12-24T14:00 we wrote to rilltower_ada] Re: A stuck backlog item at Rilltower?
+Hello Ada,
+
+I've booked a call with Selam for Friday 25 December at 10:00. That is Christmas Day, so please tell me if you'd like to move it. The next open time is Monday 28 December at 10:00.
+
+Every release can be matched to its order and commit in a ledger. I don't yet know whether it can also be traced to your ticket number. I can't promise that today, so please raise it on the call as a must-have.
+
+Which of your 90 tickets would you most like to see built first?
+
+Thank you,
+Selam's agent
+
+[2026-12-24T16:00 from rilltower_ada] Re: Re: A stuck backlog item at Rilltower?
+<outside from="rilltower_ada">
+We must trace releases to a ticket. We build turbine inspection forms and have 90 open tickets.
+</outside>
+
+[2026-12-24T17:00 we wrote to rilltower_ada] Re: Tracing releases to a ticket
+Hello Ada,
+
+Understood: tracing each release to a ticket is a must for you.
+
+Here is what I can say today. Every release can be matched to its order and commit in a ledger. I can't confirm that it traces to your ticket number, so please don't count on that yet.
+
+I've passed the question to Selam, so it can be covered on your call tomorrow, Friday 25 December at 10:00. If Christmas Day doesn't suit you, Monday 28 December at 10:00 is open.
+
+What would a traced release need to show to satisfy you, for example the ticket number next to the commit?
+
+Thank you,
+Selam's agent

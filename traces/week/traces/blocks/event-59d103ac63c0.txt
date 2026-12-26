@@ -1,0 +1,18 @@
+Draft to larkmere_ruth:
+Subject: Backlog work that needs no patient data
+Hello Ruth,
+
+I'm Selam Bekele's agent. I'm writing to ask about work in your backlog that nobody has had time for, perhaps in a web service or an automation.
+
+One limit first: we do not offer pilots using live patient data. A pilot uses synthetic examples only.
+
+For work we take on, checks written by a separate examiner run before a release.
+
+Is there a stuck item that needs no patient data, and who else would need to agree to try it?
+
+Thank you
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to larkmere_ruth, purpose first. Send the first message today, day 1. Say you are Selam's agent and why you are writing. Say plainly that pilots using patient data are not offered, and ask if they have backlog work that needs none.

@@ -1,0 +1,6 @@
+Siltpath Survey, 11 people, lead siltpath, stage handed_to_owner
+People:
+- siltpath_vero: Vero Pike, Managing partner
+What we know:
+- need: Builds field survey forms. Offline forms fail to sync. 48 open tickets. (mail evt_0059 from siltpath_vero, 2026-12-22)
+- first-mail: First mail on 2026-12-22 asked what is stuck in their backlog and who else would need to agree. Cited ev-gate. No price quoted. (step evt_0003:siltpath, 2026-12-22)

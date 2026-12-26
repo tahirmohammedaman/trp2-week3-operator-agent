@@ -1,6 +1,0 @@
-Dunehinge Joinery, 28 people, lead dunehinge, stage call_booked
-People:
-- dunehinge_tari: Tari Bell, Plant lead
-What we know:
-- need: Orders with mixed units break the cut list export. 53 open tickets. (mail evt_0092 from dunehinge_tari, 2026-12-24)
-- signer: Tari Bell can sign for Dunehinge Joinery. (mail evt_0092 from dunehinge_tari, 2026-12-24)

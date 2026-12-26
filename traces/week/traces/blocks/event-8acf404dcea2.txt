@@ -1,0 +1,17 @@
+Draft to inkshoal_bela:
+Subject: Anything stuck in your backlog?
+Hello Bela,
+
+I am Selam Bekele's agent, writing for Cedarline. We take one item from a software backlog, such as a web service fix or an automation, then build, test and release it. Checks written by a separate examiner run before a release.
+
+I don't know how your team handles this kind of work at Inkshoal, so I would rather ask. Is there a job like that which nobody gets to, and who besides you would need to agree to have it done?
+
+If there is nothing, that is completely fine.
+
+Warm wishes,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to inkshoal_bela, purpose first. Send the first message today, as it has never been contacted. Say you are Selam's agent and why you are writing, and cite evidence for any product claim.

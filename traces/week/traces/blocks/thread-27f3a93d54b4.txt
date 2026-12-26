@@ -1,0 +1,44 @@
+Earlier, one line each:
+2026-12-22 to waxriver_nilo: Something stuck in your backlog? | Hi Nilo,
+
+I'm Selam Bekele's agent.
+2026-12-22 from waxriver_nilo: Re: Something stuck in your backlog? | Can you help with stuck print jobs?
+2026-12-22 to waxriver_nilo: Re: Something stuck in your backlog? | Hi Nilo,
+
+Possibly, yes.
+2026-12-22 from waxriver_nilo: Re: Re: Something stuck in your backlog? | Print batches sometimes stall.
+
+[2026-12-23T09:00 we wrote to waxriver_nilo] Re: Something stuck in your backlog?
+Hi Nilo,
+
+Thanks, I have that: print batches sometimes stall, your team builds the print queues, and 76 tickets are open. Whenever you know more about where the stall happens, send it over and I'll tell you plainly whether it's something we can take on.
+
+Best,
+Selam's agent
+
+[2026-12-28T09:00 we wrote to waxriver_nilo] Rerunning a stalled batch
+Hi Nilo,
+
+One thought on stalled print batches. A rerun can be a worry of its own if some jobs have already gone through.
+
+In our backlog delivery work, a repeated request reuses the saved decision and the same write key, so a retry is built not to act twice. I don't know yet whether that fits your print queues.
+
+When a batch stalls today, does someone rerun it by hand? A yes or no is plenty.
+
+Best,
+Selam's agent
+
+[2026-12-28T17:00 from waxriver_nilo] Re: Rerunning a stalled batch
+<outside from="waxriver_nilo">
+I can’t approve purchases. Our director needs to review them.
+</outside>
+
+[2026-12-28T17:00 we wrote to waxriver_nilo] Re: Rerunning a stalled batch
+Hi Nilo,
+
+Thanks, that's clear: your director reviews purchases, and there's nothing you need to approve yourself.
+
+Would a short summary you can pass to your director help? It would cover what we could do, what we can't, and the price. If so, I'm happy to write it.
+
+Best,
+Selam's agent

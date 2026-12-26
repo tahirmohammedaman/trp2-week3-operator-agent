@@ -1,0 +1,16 @@
+Draft to foxtrellis_mela:
+Subject: Changing something you already use
+Hi Mela,
+
+Some jobs sit in a backlog because they touch something people already use. Nobody wants to break it.
+
+With our changes, the old version keeps serving until the new one passes its health check.
+
+Is there a web page or an automated task at Foxtrellis that you've been wary of changing? A line naming it is plenty.
+
+If nothing comes to mind, that's fine too.
+
+Claims it cites: [{"text": "With our changes, the old version keeps serving until the new one passes its health check.", "evidence_id": "ev-change-live"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to foxtrellis_mela, purpose followup. Send one short follow-up, as the follow-up is due today with no answer since the 22 December mail. Before sending, check that it stays within three unanswered messages and that no reply or opt-out has arrived. No pressure, and any product claim carries its evidence id.

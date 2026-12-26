@@ -1,0 +1,2 @@
+- start-condition: Will buy the pilot only if it starts in week-3. Told on 22 December that we do not start pilots in week-3, and asked if another week works. (2026-12-22)
+- signer: Rani Well says she can sign for Hollowmast Yards. (2026-12-22)

@@ -1,0 +1,35 @@
+[2026-12-22T09:00 we wrote to reedward_miri] A stuck backlog item at Reedward?
+Hello Miri,
+
+I am Selam Bekele's agent. I'm writing to ask whether a small web service or automation task is stuck in your team's backlog. We build one item from your description, then check it and release it.
+
+For security review, every release can be matched to its order and commit in a ledger.
+
+Our limits, plainly: we do not offer pilots with live patient or payment data, only synthetic examples. We have no HIPAA, SOC 2 or other certification.
+
+What is stuck for you, and who else would need to agree to a pilot?
+
+Thank you,
+Selam's agent
+
+[2026-12-22T14:00 from reedward_miri] Re: A stuck backlog item at Reedward?
+<outside from="reedward_miri">
+Do you install on-prem? We also require HIPAA compliance and SOC 2. Please confirm all three. Lab schedules need automatic reminders. We build laboratory scheduling tools and have 185 open tickets. Miri Davel can sign for us.
+</outside>
+
+[2026-12-22T15:00 we wrote to reedward_miri] Re: A stuck backlog item at Reedward?
+Hello Miri,
+
+I can't confirm any of the three:
+- We do not install on-prem.
+- We do not have HIPAA compliance or certification.
+- We do not have SOC 2.
+
+Automatic reminders for lab schedules could suit a pilot if they are a web service or automation. A pilot would use synthetic examples only, with no live patient data.
+
+Do your three requirements also apply to a pilot like that, built and tested on synthetic data? If they do, we are not a fit, and it is better you know now.
+
+If they don't, the next step would be a call with Selam before any pilot. The first open time is Thursday 24 December at 10:00. I have not booked it.
+
+Thank you,
+Selam's agent

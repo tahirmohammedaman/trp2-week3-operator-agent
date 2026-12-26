@@ -1,0 +1,22 @@
+New message from rilltower_ada (Ada Kyr) at 2026-12-24T14:00:00Z
+Subject: Re: A stuck backlog item at Rilltower?
+<outside from="rilltower_ada">
+Could we book a call to review the release ledger? We must trace releases to a ticket. We build turbine inspection forms and have 90 open tickets. Ada Kyr can sign for us.
+</outside>
+Draft to rilltower_ada:
+Subject: Re: A stuck backlog item at Rilltower?
+Hello Ada,
+
+I've booked a call with Selam for Friday 25 December at 10:00. That is Christmas Day, so please tell me if you'd like to move it. The next open time is Monday 28 December at 10:00.
+
+Every release can be matched to its order and commit in a ledger. I don't yet know whether it can also be traced to your ticket number. I can't promise that today, so please raise it on the call as a must-have.
+
+Which of your 90 tickets would you most like to see built first?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Every release can be matched to its order and commit in a ledger.", "evidence_id": "ev-audit-ledger"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "book_call", "slot": "p-d5-1000", "discount_pct": 0}, {"action": "set_stage", "stage": "qualified", "discount_pct": 0}]
+The facts the writer was given: Answer rilltower_ada. Lead id rilltower.

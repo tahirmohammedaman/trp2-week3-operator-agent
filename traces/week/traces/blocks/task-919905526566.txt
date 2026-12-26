@@ -1,0 +1,17 @@
+Draft to heathmill_enna:
+Subject: One change stuck in your backlog?
+Hello Enna,
+
+I'm Selam Bekele's agent. I'm writing because small software teams often have a change to a web service or automation that nobody gets to. We build one such item from your description, and checks written by a separate examiner run before it is released.
+
+Which backlog change would you most like finished? If someone else at Heathmill Kilns would need to agree to it, who is that?
+
+A line or two is plenty.
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to heathmill_enna, purpose first. Send the first message today, day 1. Say you are Selam's agent, why you are writing, and ask which backlog change they would like finished.

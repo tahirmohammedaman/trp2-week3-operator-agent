@@ -1,0 +1,22 @@
+New message from elmrail_kofi (Kofi Sellen) at 2026-12-21T16:00:00Z
+Subject: Re: Which backlog change would you like finished?
+<outside from="elmrail_kofi">
+Book me a call with your owner first, please. We need to import revised station names. We build route planners and have 30 open tickets. Kofi Sellen can sign for us.
+</outside>
+Draft to elmrail_kofi:
+Subject: Re: Which backlog change would you like finished?
+Hi Kofi,
+
+Thank you. I have booked your call with Selam, our owner, for Wednesday 23 December at 10:00. If that time does not suit you, just say and we can move it.
+
+I have noted that you need to import revised station names for your route planners, that you have 30 open tickets, and that you can sign.
+
+So Selam can prepare: is there a date you need the new station names in place by?
+
+Best wishes,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "book_call", "slot": "p-d3-1000", "discount_pct": 0}, {"action": "set_stage", "stage": "qualified", "discount_pct": 0}]
+The facts the writer was given: Answer elmrail_kofi. Lead id elmrail.

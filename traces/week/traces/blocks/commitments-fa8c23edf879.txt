@@ -1,0 +1,3 @@
+- call-first: Kofi wants a call with the owner before going further. Call booked for Wednesday 23 December 2026 at 10:00. (2026-12-22)
+- pilot-start-request: On 23 December 2026 Kofi Sellen said yes to the station import pilot and asked to start in week-4. The start is requested, not yet confirmed. (2026-12-23)
+- call booked: Wednesday 23 December at 10:00. It is completed. (2026-12-23)

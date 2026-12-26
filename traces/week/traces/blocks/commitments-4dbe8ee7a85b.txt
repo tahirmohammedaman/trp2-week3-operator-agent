@@ -1,1 +1,0 @@
-- patient-data-limit: First message to Ruth states that we do not offer pilots using live patient data, only synthetic examples. (2026-12-21)

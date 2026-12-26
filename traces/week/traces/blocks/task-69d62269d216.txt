@@ -1,0 +1,19 @@
+Draft to siltpath_vero:
+Subject: Re: Anything stuck in your backlog?
+Hi Vero,
+
+Thank you, that's clear.
+
+I can't agree to 25% off. The price of Backlog delivery stands at $1,200 for one accepted change. Only Selam can decide on an exception, so I have passed your request on. I can't promise a yes.
+
+Offline sync could be a fit, with one limit. We do not build native mobile apps or desktop apps. Do your forms run in a web browser, or in an installed app?
+
+Before a release, checks written by a separate examiner are run. A pilot uses synthetic examples only, so please don't send real survey data containing personal details.
+
+Best,
+Selam's agent
+
+Claims it cites: [{"text": "Before a release, checks written by a separate examiner are run.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "qualified", "discount_pct": 0}, {"action": "hand_to_owner", "discount_pct": 0}]
+The facts the writer was given: Answer siltpath_vero. Lead id siltpath.

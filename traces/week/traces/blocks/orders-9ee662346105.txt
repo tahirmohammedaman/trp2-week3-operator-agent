@@ -1,0 +1,2 @@
+- place_order done: {"order_id": "baystitch-triage-report", "lead_id": "baystitch", "product_id": "triage-report", "client_name": "Baystitch Uniforms", "request_text": "Can you rank a redacted export? Our alteration queue mixes bugs and requests. We build uniform alterations and  
+- delivery of baystitch-triage-report: live since 2026-12-28 

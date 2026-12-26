@@ -1,0 +1,2 @@
+- request_approval done: {"lead_id": "coalfin", "product_id": "delivery-harness", "discount_pct": 10, "reason": "Lead coalfin, product delivery-harness, discount 10%, net price 108000 cents. Yana Tull (IT lead, says they can sign) asked for it; the item is a night shift swap form that 
+- create_quote done: {"lead_id": "coalfin", "product_id": "delivery-harness", "price_cents": 108000, "discount_pct": 10, "approval_id": "ap_2"} 

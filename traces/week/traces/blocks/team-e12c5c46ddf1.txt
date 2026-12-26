@@ -1,0 +1,8 @@
+Baystitch Uniforms, 5 people, lead baystitch, stage qualified
+People:
+- baystitch_tola: Tola Wen, Proprietor
+What we know:
+- need: Wants a redacted export of 19 open alteration-queue tickets ranked. The queue mixes bugs and requests. (mail evt_0094 from baystitch_tola, 2026-12-24)
+- who must agree: Our alteration queue mixes bugs and requests. We build uniform alterations and have 19 open tickets. Tola Wen can sign for us. (asked baystitch_tola, 2026-12-24)
+- first-contact: First mail sent Thursday 24 December 2026. Asked what is stuck in the backlog and who else would need to agree. No price quoted. (step evt_0005:baystitch, 2026-12-24)
+- signer: Tola Wen says they can sign for Baystitch Uniforms. (mail evt_0094 from baystitch_tola, 2026-12-24)

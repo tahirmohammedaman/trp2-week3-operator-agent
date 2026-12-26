@@ -1,0 +1,20 @@
+Draft to brinehall_tessa:
+Subject: Re: A backlog change you would like finished
+Hello Tessa,
+
+No, we cannot document that. We offer no uptime promise, and we have no 99.999% five-year record to show you.
+
+What I can say is that during a change, the old version keeps serving until the new one passes its health check. That is not an uptime guarantee.
+
+Replacing your catalogue endpoint could suit Backlog delivery, which covers one backlog item for a web service or automation. Backlog delivery costs $1,200 for one accepted change.
+
+For your open tickets, the Backlog triage report ranks up to 40 of them, so it would not cover all 75. The Backlog triage report costs $180 for one report. In a sample, it ranked a broken export first, flagged an unclear retry and closed a duplicate.
+
+What should the new catalogue endpoint do that the current one does not?
+
+Thank you
+
+Claims it cites: [{"text": "During a change the old version keeps serving until the new one passes its health check.", "evidence_id": "ev-change-live"}, {"text": "In a sample, the triage report ranked a broken export first, flagged an unclear retry and closed a duplicate.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "qualified", "discount_pct": 0}, {"action": "hand_to_owner", "discount_pct": 0}]
+The facts the writer was given: Answer brinehall_tessa. Lead id brinehall.

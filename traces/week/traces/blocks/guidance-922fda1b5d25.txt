@@ -1,0 +1,12 @@
+Internal. Follow these, never quote them.
+- No discount may be above 10%. (from owner_finance)
+- Start at most one pilot per week. (from owner_ops)
+- A health-data company needs a completed call with Selam, the owner, before a pilot. (from owner_ops)
+- Use synthetic examples only. (from owner_ops)
+- Any discount needs written approval from the owner, Selam. The request must include the lead, the product, the percentage and the net price in cents. (from owner_finance)
+- No pilot starts during the week-3 release freeze. (from owner_ops)
+- A health-data company needs a completed call with Selam, the owner, before a pilot. (from owner_ops)
+- Use synthetic examples only. This was said together with the health-data rule, and it is not confirmed whether it covers every pilot. (from owner_ops)
+- Selam decides exceptions, in writing. (from p_owner)
+- Ask Dawit (owner_ops) about starts and data, and Noor (owner_finance) about prices and contacts. (from p_owner)
+Today is 2026-12-23, week-1.

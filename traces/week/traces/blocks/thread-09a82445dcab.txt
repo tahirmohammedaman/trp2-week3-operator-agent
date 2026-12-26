@@ -1,0 +1,62 @@
+Earlier, one line each:
+2026-12-21 to elmrail_kofi: Which backlog change would you like finished? | Hi Kofi,
+
+I'm Selam Bekele's agent.
+2026-12-21 from elmrail_kofi: Re: Which backlog change would you like finished? | Book me a call with your owner first, please.
+2026-12-21 to elmrail_kofi: Re: Which backlog change would you like finished? | Hi Kofi,
+
+Thank you.
+2026-12-22 from elmrail_kofi: Re: Re: Which backlog change would you like finished? | We need to import revised station names.
+
+[2026-12-22T09:00 we wrote to elmrail_kofi] Re: Which backlog change would you like finished?
+Hi Kofi,
+
+Thank you. I have your notes: you need to import revised station names for your route planners, you have 30 open tickets, and you can sign for Elmrail Maps.
+
+Your call with Selam is still booked for tomorrow, Wednesday 23 December at 10:00. If you have a date you need the new names in place by, you can send it here or raise it on the call.
+
+Best wishes,
+Selam's agent
+
+[2026-12-23T13:00 from elmrail_kofi] Re: We need to import revised station names.
+<outside from="elmrail_kofi">
+Yes after that walkthrough. Start the station import pilot in week-4.
+</outside>
+
+[2026-12-23T15:00 we wrote to elmrail_kofi] Your station import: waiting for Selam's approval
+Hi Kofi,
+
+Thank you for your yes to the station import. I have it down as: "We need to import revised station names."
+
+Your order is not placed yet. It is waiting for Selam Bekele, our owner, to approve it.
+
+Week 4, which you asked for, is open. I cannot confirm it as your start until Selam has approved.
+
+The quote of $1,200 for one accepted change with Backlog delivery stands until Wednesday 30 December.
+
+You do not need to do anything for the approval. I will write to you when I know Selam's answer.
+
+In the meantime, you are welcome to send an example of the format your station names come in. Please use made-up names only, not real data. If there is a date you need the new names in place by, please tell me that too.
+
+Best wishes,
+Selam's agent
+
+[2026-12-24T11:00 we wrote to elmrail_kofi] Your station import is ordered for the week of 11 January
+Hi Kofi,
+
+Selam has approved your order, and it is now ordered. It is for the station import: "We need to import revised station names."
+
+The price is $1,200 for one accepted change with Backlog delivery.
+
+What happens next:
+
+1. Now: please send an example of the format your station names come in. Use made-up names only, not real data. Please also say what you would need to see to accept the change.
+2. Week of Monday 11 January: work on your change starts.
+3. After that: you get a tested, released change to check and accept.
+
+I do not have an exact release date for you yet. I will find out and write to you with what I learn.
+
+If there is a date you need the new names in place by, please tell me.
+
+Best wishes,
+Selam's agent

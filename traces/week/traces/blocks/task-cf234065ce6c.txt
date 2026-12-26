@@ -1,0 +1,19 @@
+Draft to reedward_miri:
+Subject: A stuck backlog item at Reedward?
+Hello Miri,
+
+I am Selam Bekele's agent. I'm writing to ask whether a small web service or automation task is stuck in your team's backlog. We build one item from your description, then check it and release it.
+
+For security review, every release can be matched to its order and commit in a ledger.
+
+Our limits, plainly: we do not offer pilots with live patient or payment data, only synthetic examples. We have no HIPAA, SOC 2 or other certification.
+
+What is stuck for you, and who else would need to agree to a pilot?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Every release can be matched to its order and commit in a ledger.", "evidence_id": "ev-audit-ledger"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to reedward_miri, purpose first. Send the first message today, saying you are Selam's agent and why, with evidence for any claim. Do not assume what data they handle from their name; say plainly that pilots with patient or payment data are not offered.

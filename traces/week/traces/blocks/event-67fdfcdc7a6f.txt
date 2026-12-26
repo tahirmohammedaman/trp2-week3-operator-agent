@@ -1,0 +1,17 @@
+Draft to pinevault_tavi:
+Subject: A change stuck in your backlog?
+Hi Tavi,
+
+I'm Selam Bekele's agent. I'm writing to ask about work in your backlog that nobody gets to, perhaps in a web service or an automation.
+
+We take one backlog item, build it from your description and release it. Before a release, checks written by a separate examiner are run.
+
+Which change would you like finished, and who else would need to agree to it? A line or two is plenty.
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Before a release, checks written by a separate examiner are run.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to pinevault_tavi, purpose first. Send the first message today, day 1. Say you are Selam's agent, why you are writing, and ask which backlog change they would like finished.

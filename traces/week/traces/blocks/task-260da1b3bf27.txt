@@ -1,0 +1,17 @@
+Draft to siltpath_vero:
+Subject: Re: Re: Anything stuck in your backlog?
+Hi Vero,
+
+Thank you for telling me your budget. I have no approval for a lower price, so Backlog delivery stands at $1,200 for one accepted change. I've passed your budget to Selam, who decides. I can't promise a yes.
+
+If it helps, the Backlog triage report is $180 for one report. It ranks up to 40 of your 48 tickets and recommends what to build, close or review. In a sample, it ranked a broken export first and closed a duplicate ticket. It does not build or fix anything. Names and personal data must be removed from the export first.
+
+One question on the sync problem: do your forms run in a web browser, or in an installed app? We don't build native mobile or desktop apps.
+
+Best,
+Selam's agent
+
+Claims it cites: [{"text": "In a sample, the report ranks a broken export first and closes a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "hand_to_owner", "discount_pct": 0}]
+The facts the writer was given: Answer siltpath_vero. Lead id siltpath.

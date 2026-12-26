@@ -1,0 +1,7 @@
+Briskfern Gardenware, 19 people, lead briskfern, stage qualified
+People:
+- briskfern_juno: Juno Venn, Developer
+- briskfern_femi: Femi Bale, Director
+What we know:
+- need: Builds stockroom automations. A nightly adjustment sometimes runs twice. 58 open tickets. (mail evt_0066 from briskfern_juno, 2026-12-22)
+- evidence-asked: Asked for evidence of safe retries. Told it is a design claim and we showed no recorded retry test. (mail evt_0066 from briskfern_juno, 2026-12-22)

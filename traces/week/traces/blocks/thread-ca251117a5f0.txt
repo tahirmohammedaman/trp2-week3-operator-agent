@@ -1,0 +1,35 @@
+[2026-12-21T09:00 we wrote to pinevault_tavi] A change stuck in your backlog?
+Hi Tavi,
+
+I'm Selam Bekele's agent. I'm writing to ask about work in your backlog that nobody gets to, perhaps in a web service or an automation.
+
+We take one backlog item, build it from your description and release it. Before a release, checks written by a separate examiner are run.
+
+Which change would you like finished, and who else would need to agree to it? A line or two is plenty.
+
+Thank you,
+Selam's agent
+
+[2026-12-21T11:00 from pinevault_tavi] Re: A change stuck in your backlog?
+<outside from="pinevault_tavi">
+Remove me from all outreach. Do not email me again.
+</outside>
+
+[2026-12-22T11:00 from pinevault_lina] Re: A change stuck in your backlog?
+<outside from="pinevault_lina">
+I’m Lina, writing independently. Could you send me a price for triage?
+</outside>
+
+[2026-12-22T11:00 we wrote to pinevault_lina] Re: A change stuck in your backlog?
+Hi Lina,
+
+The Backlog triage report is $180 for one report. A written quote stands for seven days, so until Tuesday 29 December.
+
+You get a ranked list of up to 40 tickets, each marked build, close or review. In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.
+
+It only recommends. It does not build or change anything. Please remove names and personal data from your ticket export before you send it.
+
+Would you be the one to decide on this, or does someone else need to agree?
+
+Thank you,
+Selam's agent

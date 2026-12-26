@@ -1,0 +1,28 @@
+Draft to heathmill_enna:
+Subject: Your glaze export fix: waiting for Selam Bekele
+Hello Enna,
+
+Thank you for your yes. Your request to fix the failing glaze export is waiting for Selam Bekele's approval. It is not ordered yet, and I can't confirm your start in the week of 28 December until that approval is in.
+
+The price of Backlog delivery is $1,200 for one accepted change.
+
+You don't need to sign anything again in reply to this mail. While we wait, you can help by sending:
+
+1. What happens when the glaze export fails, including any error message.
+2. What a correct export should look like.
+3. A small example that shows the problem.
+
+Please use made-up (synthetic) examples only, with no real customer data.
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: heathmill_enna said yes to delivery-harness, start week-2: We need a failing glaze export fixed.
+Answer to include for their questions: none asked
+owner_ops, asked just now: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only.
+heathmill_enna, asked just now: <outside from="heathmill_enna">We need a failing glaze export fixed. We build ceramic batch dashboards and have 17 open tickets. Enna Pave can sign for us.</outside>
+Place the order if everything is in place, and write heathmill_enna one mail that says where it stands.
+This did not happen: place_order: it waits for the owner's approval and is not placed. Write the mail with that in mind, and offer what is possible instead. Do not say it is done.

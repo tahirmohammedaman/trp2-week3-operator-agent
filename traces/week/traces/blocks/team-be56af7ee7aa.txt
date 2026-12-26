@@ -1,0 +1,8 @@
+Rilltower Windworks, 72 people, lead rilltower, stage pilot_ordered
+People:
+- rilltower_ada: Ada Kyr, Compliance officer
+What we know:
+- need: Builds turbine inspection forms; has 90 open tickets. (mail evt_0095 from rilltower_ada, 2026-12-24)
+- start checked with operations: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only. (asked owner_ops, 2026-12-25)
+- who must agree: We must trace releases to a ticket. We build turbine inspection forms and have 90 open tickets. Ada Kyr can sign for us. (asked rilltower_ada, 2026-12-25)
+- first-mail: First mail written 24 December 2026: asked what is stuck in the backlog and who else must agree; said we have no SOC 2, HIPAA, FedRAMP or other certification. No price given. (step evt_0005:rilltower, 2026-12-24)

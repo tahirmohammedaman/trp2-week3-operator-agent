@@ -1,3 +1,0 @@
-- call booked: Wednesday 23 December at 10:00. It is completed. (2026-12-23)
-- call-first: Wants a call with the owner first, before anything else. (2026-12-21)
-- signer: Kofi Sellen can sign for Elmrail Maps. (2026-12-21)

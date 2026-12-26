@@ -1,3 +1,0 @@
-- traceability-rule: Rilltower must trace releases to a ticket. Ticket-number tracing in our ledger is not yet confirmed; we told Ada we would find out. (2026-12-24)
-- call booked: Friday 25 December at 10:00. It is completed. (2026-12-25)
-- signer: Ada Kyr says she can sign for Rilltower. (2026-12-24)

@@ -1,0 +1,14 @@
+Draft to the public:
+Subject: 
+A small fix can wait for months when everyone is busy and nobody wants to risk breaking the live service. Is one of those sitting in your backlog?
+
+We build one backlog item from your description, for a web service or an automation. Checks written by a separate examiner run before a release. During a change, the old version keeps serving until the new one passes its health check. When the system is unsure, it hands the case to a person instead of guessing.
+
+It is young and can get things wrong. We make no uptime promise, and we don't do mobile or desktop apps.
+
+Reply and tell me which task you'd hand over first.
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}, {"text": "During a change, the old version keeps serving until the new one passes its health check.", "evidence_id": "ev-change-live"}, {"text": "When the system is unsure, it hands the case to a person instead of guessing.", "evidence_id": "ev-handoff"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write one public post with publish_post for channel_id practice_linkedin (LinkedIn Post). Lead with the problem it solves for a small software team, back it with evidence, end with an invitation to reply. No price. Different from: ["Many small software teams have a backlog item that matters but never gets picked up. A fix to a web service. A task someone still does by hand.\n\nWe take one suc"]

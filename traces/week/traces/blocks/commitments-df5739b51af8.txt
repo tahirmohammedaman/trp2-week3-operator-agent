@@ -1,7 +1,0 @@
-- week-offered: 2027-01-06: Told Mela week-4 is not open and offered week-5. Not ordered; waiting for her yes. (2027-01-06)
-- price-quoted: 2027-01-06: Told Mela the Backlog delivery pilot (delivery-harness) is $1,400 for one accepted change. (2027-01-06)
-- followup-count: Third message (triage report) prepared after the 2026-12-22 and 2026-12-27 mails. Once sent, the limit of three unanswered messages is reached. No further follow-up unless Mela replies. (2027-01-01)
-- followup-limit: Three unanswered mails sent (2026-12-22, 2026-12-27, 2027-01-01). No further follow-up unless Mela replies. The 2027-01-06 follow-up was not sent. The team stays open. (2027-01-06)
-- pilot-week-asked: On 2027-01-06 Mela asked about a pilot in week-4. The week is not confirmed. (2027-01-06)
-- price-quoted: On 2027-01-06 we told Mela the Backlog delivery pilot is $1,400 for one accepted change. No written quote issued. (2027-01-06)
-- signer: Mela Garn (Co-founder) says she can sign for Foxtrellis Nurseries. (2027-01-06)

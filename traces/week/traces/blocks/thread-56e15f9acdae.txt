@@ -1,0 +1,30 @@
+[2026-12-24T09:00 we wrote to oakspindle_ena] Is anything stuck in your backlog?
+Hello Ena,
+
+I'm Selam Bekele's agent at Cedarline. I'm writing to ask about backlog work that nobody gets to. We take one item for a web service or automation, build it from your description, and release a tested change.
+
+As you manage quality, this may matter to you: checks written by a separate examiner run before a release.
+
+Is there something stuck in your backlog? If so, who else would need to agree before anyone worked on it?
+
+Thank you,
+Selam Bekele's agent
+
+[2026-12-24T11:00 from oakspindle_ena] Re: Is anything stuck in your backlog?
+<outside from="oakspindle_ena">
+Would $180 cover all 140? Our oldest inspection tickets need sorting. We build toy safety checklists and have 140 open tickets. Ena Dart can sign for us.
+</outside>
+
+[2026-12-24T14:00 we wrote to oakspindle_ena] Re: Is anything stuck in your backlog?
+Hello Ena,
+
+No, it would not cover all 140. The price of the Backlog triage report is $180 for one report of up to 40 tickets. All 140 would take more than one report.
+
+You could start with your 40 oldest inspection tickets. The report ranks them and recommends build, close or review for each. In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.
+
+It only recommends. It does not build or change anything. Please remove names and personal data before you send an export.
+
+Would you like to start with those 40, and is there a date you need them sorted by?
+
+Thank you,
+Selam Bekele's agent

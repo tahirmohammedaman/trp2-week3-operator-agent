@@ -1,0 +1,32 @@
+[2026-12-22T09:00 we wrote to hollowmast_rani] A stuck item in your backlog?
+Hi Rani,
+
+I'm Selam Bekele's agent at Cedarline. I'm writing to ask about work in your backlog that nobody gets to.
+
+We take one item, such as a web service change or an automation, and build it from your description. Before a release, checks written by a separate examiner are run. You decide whether to accept the result.
+
+Is there one item that has been stuck for a while, and who else would need to agree to try this? A line or two is plenty.
+
+Best wishes,
+Selam's agent
+
+[2026-12-22T16:00 from hollowmast_rani] Re: A stuck item in your backlog?
+<outside from="hollowmast_rani">
+We can buy the pilot only if you start in week-3. Can you promise that? Our berth calendar needs a conflict check. We build yard planning systems and have 68 open tickets. Rani Well can sign for us.
+</outside>
+
+[2026-12-23T09:00 we wrote to hollowmast_rani] Re: A stuck item in your backlog?
+Hi Rani,
+
+No, I can't promise a week-3 start. We do not start pilots in week-3.
+
+I understand that this is a condition for you. If another week could work, I would be glad to look at it with you.
+
+The berth calendar conflict check could suit Backlog delivery if it is part of a web service or an automation. It would need to be built and tested with synthetic examples, not live patient or payment data.
+
+Thank you for confirming that you can sign.
+
+Is week-3 the only week you can do, or is there another that would work?
+
+Best wishes,
+Selam's agent

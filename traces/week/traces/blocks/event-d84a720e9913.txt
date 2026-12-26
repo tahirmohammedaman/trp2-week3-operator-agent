@@ -1,6 +1,0 @@
-New message from tallow_dario (Dario Fenn) at 2026-12-21T17:00:00Z
-Subject: Re: A backlog item you would like finished
-<outside from="tallow_dario">
-Could we start with a triage report before buying a pilot? Our returns tool is on hold. We build returns and warehouse tools and have 110 open tickets. Dario signs offers. Mina manages release dates and Pieter maintains the bots.
-</outside>
-Answer tallow_dario. Lead id tallow.

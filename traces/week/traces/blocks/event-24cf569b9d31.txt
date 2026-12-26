@@ -1,0 +1,20 @@
+New message from thimblebay_eli (Eli Dallow) at 2026-12-23T17:00:00Z
+Subject: Re: Re: Anything stuck in your backlog?
+<outside from="thimblebay_eli">
+We need a fault history export. We build loom maintenance records and have 84 open tickets. Eli Dallow can sign for us.
+</outside>
+Draft to thimblebay_eli:
+Subject: Re: Anything stuck in your backlog?
+Hi Eli,
+
+Thank you. I have noted that you need a fault history export, that you have 84 open tickets and that you can sign for Thimblebay Weaving.
+
+When you have a moment, please tell me what the export should show and in what format. A few made-up example rows would be enough.
+
+Thanks,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer thimblebay_eli. Lead id thimblebay.

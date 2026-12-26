@@ -1,0 +1,2 @@
+- requirements: Miri said they require HIPAA compliance and SOC 2 and asked about on-prem install. On 2026-12-22 we answered that we offer none of the three. (2026-12-22)
+- limits-told: On 2026-12-22 the first mail said: no pilots with live patient or payment data (synthetic only), and no HIPAA, SOC 2 or other certification. (2026-12-22)

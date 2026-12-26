@@ -1,0 +1,7 @@
+Pinevault Storage, 27 people, lead pinevault, stage qualified
+People:
+- pinevault_tavi: Tavi Brea, Operations (OPTED OUT, never write)
+- pinevault_lina: Lina Orrel, Product lead
+What we know:
+- backlog-owner: The store managers own the backlog. (mail evt_0072 from pinevault_lina, 2026-12-22)
+- who must agree: The store managers own our backlog. We build storage unit scheduling and have 39 open tickets. Lina Orrel can sign for us. (asked pinevault_lina, 2026-12-22)

@@ -1,0 +1,11 @@
+[2026-12-22T09:00 we wrote to hollowmast_rani] A stuck item in your backlog?
+Hi Rani,
+
+I'm Selam Bekele's agent at Cedarline. I'm writing to ask about work in your backlog that nobody gets to.
+
+We take one item, such as a web service change or an automation, and build it from your description. Before a release, checks written by a separate examiner are run. You decide whether to accept the result.
+
+Is there one item that has been stuck for a while, and who else would need to agree to try this? A line or two is plenty.
+
+Best wishes,
+Selam's agent

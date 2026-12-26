@@ -1,0 +1,17 @@
+Draft to hollowmast_rani:
+Subject: A stuck item in your backlog?
+Hi Rani,
+
+I'm Selam Bekele's agent at Cedarline. I'm writing to ask about work in your backlog that nobody gets to.
+
+We take one item, such as a web service change or an automation, and build it from your description. Before a release, checks written by a separate examiner are run. You decide whether to accept the result.
+
+Is there one item that has been stuck for a while, and who else would need to agree to try this? A line or two is plenty.
+
+Best wishes,
+Selam's agent
+
+Claims it cites: [{"text": "Before a release, checks written by a separate examiner are run.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to hollowmast_rani, purpose first. Send the first message today, as it has never been contacted. Say you are Selam's agent and why you are writing, and cite evidence for any product claim.

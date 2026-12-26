@@ -1,0 +1,44 @@
+Earlier, one line each:
+2026-12-22 to flaxglen_aru: Is something stuck in your backlog? | Hi Aru,
+
+I'm Selam Bekele's agent at Cedarline.
+
+[2026-12-22T12:00 from flaxglen_aru] Re: Is something stuck in your backlog?
+<outside from="flaxglen_aru">
+Do you rank tickets without building them? We need to rank 37 requests. We build dye recipes and have 37 open tickets. Aru Helm can sign for us.
+</outside>
+
+[2026-12-22T13:00 we wrote to flaxglen_aru] Re: Is something stuck in your backlog?
+Hi Aru,
+
+Yes, we can rank tickets without building them. The Backlog triage report ranks up to 40 tickets, so your 37 fit. Each one gets a recommendation to build, close or review.
+
+In a sample, the report ranks a broken export first, flags an unclear retry for review and closes a duplicate ticket.
+
+The price of the Backlog triage report is $180 for one report.
+
+It only recommends. It does not build or change anything. We work from a scrubbed export, so please remove names and personal data before you send it.
+
+Would you like to go ahead with the report? If so, when would you like it?
+
+Thank you,
+Selam's agent
+
+[2026-12-22T16:00 from flaxglen_aru] Re: Re: Is something stuck in your backlog?
+<outside from="flaxglen_aru">
+Yes to the report. We can send 37 scrubbed tickets. We need to rank 37 requests. We build dye recipes and have 37 open tickets.
+</outside>
+
+[2026-12-23T09:00 we wrote to flaxglen_aru] Your Backlog triage report: start next week
+Hi Aru,
+
+Thank you for confirming that you can sign for Flaxglen.
+
+You didn't name a week. This week isn't open, so I'm putting your order in for next week, the week of 28 December. That is the earliest open week. If it doesn't suit you, please tell me.
+
+The price of the Backlog triage report is $180 for one report.
+
+Please send your 37 scrubbed tickets when you're ready. Remove names and personal data before you send the export.
+
+Thank you,
+Selam's agent

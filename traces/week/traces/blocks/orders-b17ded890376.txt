@@ -1,0 +1,2 @@
+- place_order done: {"order_id": "flaxglen-triage-report", "lead_id": "flaxglen", "product_id": "triage-report", "client_name": "Flaxglen Textiles", "request_text": "Rank 37 requests. \"We build dye recipes and have 37 open tickets.\" \"We can send 37 scrubbed tickets.\"", "start 
+- delivery of flaxglen-triage-report: live since 2026-12-28 

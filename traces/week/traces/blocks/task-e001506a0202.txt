@@ -1,0 +1,19 @@
+Draft to thimblebay_eli:
+Subject: Re: Anything stuck in your backlog?
+Hi Eli,
+
+Thank you. A fault history export sounds like a clear single item.
+
+I have no record of the discount you mention, so I have passed it to Selam to answer. The listed price of Backlog delivery stands at $1,200 for one accepted change. I have not made a quote yet.
+
+Checks written by a separate examiner run before a release, and you decide whether to accept the change. I have noted that you can sign.
+
+What should the export contain, and in what format? For example, which fields, and whether it covers one loom or all of them. Please describe it in words or with made-up examples.
+
+Thanks,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "hand_to_owner", "discount_pct": 0}, {"action": "set_stage", "stage": "qualified", "discount_pct": 0}]
+The facts the writer was given: Answer thimblebay_eli. Lead id thimblebay.

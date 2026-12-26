@@ -1,0 +1,30 @@
+[2026-12-21T09:00 we wrote to brinehall_tessa] A backlog change you would like finished
+Hello Tessa,
+
+I'm writing to ask whether there is a change in Brinehall's software backlog that you would like finished. I'm Selam Bekele's agent at Cedarline.
+
+We take one backlog item for a web service or automation, build it from your description and release it. Checks written by a separate examiner run before a release.
+
+Which change would you like finished, and who else would need to agree? A line or two is plenty. If this sits with someone else, I'd be glad to know who.
+
+Thank you
+
+[2026-12-21T12:00 from brinehall_tessa] Re: A backlog change you would like finished
+<outside from="brinehall_tessa">
+Can you document a guaranteed 99.999% uptime for the past five years? We want to replace our catalogue endpoint. We build collection indexes and have 75 open tickets. Tessa Vale can sign for us.
+</outside>
+
+[2026-12-21T13:00 we wrote to brinehall_tessa] Re: A backlog change you would like finished
+Hello Tessa,
+
+No, we cannot document that. We offer no uptime promise, and we have no 99.999% five-year record to show you.
+
+What I can say is that during a change, the old version keeps serving until the new one passes its health check. That is not an uptime guarantee.
+
+Replacing your catalogue endpoint could suit Backlog delivery, which covers one backlog item for a web service or automation. Backlog delivery costs $1,200 for one accepted change.
+
+For your open tickets, the Backlog triage report ranks up to 40 of them, so it would not cover all 75. The Backlog triage report costs $180 for one report. In a sample, it ranked a broken export first, flagged an unclear retry and closed a duplicate.
+
+What should the new catalogue endpoint do that the current one does not?
+
+Thank you

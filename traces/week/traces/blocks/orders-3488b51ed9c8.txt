@@ -1,0 +1,2 @@
+- place_order waiting: {"order_id": "heathmill-delivery-harness", "lead_id": "heathmill", "product_id": "delivery-harness", "client_name": "Heathmill Kilns", "request_text": "We need a failing glaze export fixed.", "start_week": "week-2", "price_cents": 120000, "approval_id": ""} 
+- create_quote planned: {"lead_id": "heathmill", "product_id": "delivery-harness", "price_cents": 120000, "discount_pct": 0, "approval_id": ""} 

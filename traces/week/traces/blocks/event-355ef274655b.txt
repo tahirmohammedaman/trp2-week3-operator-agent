@@ -1,0 +1,29 @@
+New message from oakspindle_ena (Ena Dart) at 2026-12-24T16:00:00Z
+Subject: Re: Re: Is anything stuck in your backlog?
+<outside from="oakspindle_ena">
+Understood. Please rank just the first 40 for $180. Our oldest inspection tickets need sorting. We build toy safety checklists and have 140 open tickets.
+</outside>
+Draft to oakspindle_ena:
+Subject: Your triage report for the 40 oldest inspection tickets
+Hello Ena,
+
+Thank you. I'm placing your order for one Backlog triage report on your 40 oldest inspection tickets.
+
+The price of the Backlog triage report is $180 for that one report.
+
+You didn't name a start week, so I've taken the earliest open one. That is next week, the week of 28 December. If that does not suit you, please tell me.
+
+Please send the export of those 40 tickets when you're ready. Remove names and personal data before you send it.
+
+If there is a date you need them sorted by, please let me know.
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "place_order", "product_id": "triage-report", "start_week": "week-2", "discount_pct": 0}]
+The facts the writer was given: oakspindle_ena said yes to triage-report, start not named: Please rank just the first 40 for $180. Our oldest inspection tickets need sorting. We build toy safety checklists and have 140 open tickets.
+Answer to include for their questions: No new question to answer. We already told Ena that the report only recommends and that names and personal data must be removed before the export is sent. She has not given a date she needs it by. Ena earlier said she can sign for Oakspindle Toys. Her 'first 40' follows our suggestion of the 40 oldest inspection tickets.
+oakspindle_ena, asked just now: <outside from="oakspindle_ena">Our oldest inspection tickets need sorting. We build toy safety checklists and have 140 open tickets. Ena Dart can sign for us.</outside>
+Place the order if everything is in place, and write oakspindle_ena one mail that says where it stands.

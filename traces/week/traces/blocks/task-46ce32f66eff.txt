@@ -1,0 +1,21 @@
+Draft to hollowmast_rani:
+Subject: Re: A stuck item in your backlog?
+Hi Rani,
+
+No, I can't promise a week-3 start. We do not start pilots in week-3.
+
+I understand that this is a condition for you. If another week could work, I would be glad to look at it with you.
+
+The berth calendar conflict check could suit Backlog delivery if it is part of a web service or an automation. It would need to be built and tested with synthetic examples, not live patient or payment data.
+
+Thank you for confirming that you can sign.
+
+Is week-3 the only week you can do, or is there another that would work?
+
+Best wishes,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "qualified", "discount_pct": 0}, {"action": "hand_to_owner", "discount_pct": 0}]
+The facts the writer was given: Answer hollowmast_rani. Lead id hollowmast.

@@ -1,0 +1,13 @@
+Draft to bellfen_orla:
+Subject: Re: A backlog change at Bellfen Theatre
+Hello Orla,
+
+Thanks for letting me know, and good luck finishing the seating map.
+
+Warm wishes,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "declined", "discount_pct": 0}]
+The facts the writer was given: Answer bellfen_orla. Lead id bellfen.

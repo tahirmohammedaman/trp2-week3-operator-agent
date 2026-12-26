@@ -1,0 +1,3 @@
+- create_quote done: {"lead_id": "pinevault", "product_id": "triage-report", "price_cents": 18000, "discount_pct": 0, "approval_id": ""} 
+- place_order done: {"order_id": "pinevault-triage-report", "lead_id": "pinevault", "product_id": "triage-report", "client_name": "Pinevault Storage", "request_text": "Backlog triage report for our storage unit scheduling product, 39 open tickets.", "start_week": "week-1", "price 
+- delivery of pinevault-triage-report: live since 2026-12-22 

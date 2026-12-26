@@ -1,0 +1,19 @@
+Draft to pinevault_lina:
+Subject: Re: A change stuck in your backlog?
+Hi Lina,
+
+The Backlog triage report is $180 for one report. A written quote stands for seven days, so until Tuesday 29 December.
+
+You get a ranked list of up to 40 tickets, each marked build, close or review. In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.
+
+It only recommends. It does not build or change anything. Please remove names and personal data from your ticket export before you send it.
+
+Would you be the one to decide on this, or does someone else need to agree?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "In a sample, the report ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "record_inbound", "discount_pct": 0}, {"action": "create_quote", "product_id": "triage-report", "discount_pct": 0}]
+The facts the writer was given: Answer pinevault_lina. Lead id pinevault.

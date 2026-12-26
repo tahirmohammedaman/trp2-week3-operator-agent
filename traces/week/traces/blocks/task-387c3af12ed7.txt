@@ -1,0 +1,17 @@
+Draft to brightwater_hana:
+Subject: Grace's OK for the portal change
+Hi Hana,
+
+One thing to settle for your dispatcher portal pilot: Grace Tan's approval. I will place the order only once she has agreed, so no start week is reserved yet.
+
+This may help her: every release can be matched to its order and commit in a ledger. She would be able to trace what she approved to what was released.
+
+Where does Grace stand: has she approved it, or not yet?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Every release can be matched to its order and commit in a ledger.", "evidence_id": "ev-audit-ledger"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to brightwater_hana, purpose followup. Send one short follow-up to this qualified team, as it is due today with no answer since the 22 December mail. Before sending, check that it stays within three unanswered messages and that no reply or opt-out has arrived. Quote a price only if it is the one in force, and give any product claim its evidence id.

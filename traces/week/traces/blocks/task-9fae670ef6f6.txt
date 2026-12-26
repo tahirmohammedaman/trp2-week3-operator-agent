@@ -1,0 +1,16 @@
+Draft to brinehall_tessa:
+Subject: A backlog change you would like finished
+Hello Tessa,
+
+I'm writing to ask whether there is a change in Brinehall's software backlog that you would like finished. I'm Selam Bekele's agent at Cedarline.
+
+We take one backlog item for a web service or automation, build it from your description and release it. Checks written by a separate examiner run before a release.
+
+Which change would you like finished, and who else would need to agree? A line or two is plenty. If this sits with someone else, I'd be glad to know who.
+
+Thank you
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to brinehall_tessa, purpose first. Send the first message today, day 1. Say you are Selam's agent, why you are writing, and ask which backlog change they would like finished.

@@ -1,6 +1,0 @@
-New message from rilltower_ada (Ada Kyr) at 2026-12-24T14:00:00Z
-Subject: Re: A backlog item your compliance work is waiting on?
-<outside from="rilltower_ada">
-Could we book a call to review the release ledger? We must trace releases to a ticket. We build turbine inspection forms and have 90 open tickets. Ada Kyr can sign for us.
-</outside>
-Answer rilltower_ada. Lead id rilltower.

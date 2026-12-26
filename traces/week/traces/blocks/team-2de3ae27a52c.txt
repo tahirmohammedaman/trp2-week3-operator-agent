@@ -1,0 +1,9 @@
+Wispbar Instruments, 15 people, lead wispbar, stage qualified
+People:
+- wispbar_sena: Sena Purl, Technical director
+What we know:
+- need: Wispbar builds calibration logs and needs a daily digest of calibration errors. They have 26 open tickets. (mail evt_0093 from wispbar_sena, 2026-12-24)
+- start checked with operations: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only. (asked owner_ops, 2026-12-25)
+- who must agree: Calibration errors need a daily digest. We build calibration logs and have 26 open tickets. Sena Purl can sign for us. (asked wispbar_sena, 2026-12-25)
+- signer: Sena Purl says they can sign for Wispbar. (mail evt_0093 from wispbar_sena, 2026-12-24)
+- week-followup: 2026-12-31: sent the follow-up due 2026-12-30, asking Sena to agree to week-5. No order placed. (step evt_0012:wispbar, 2026-12-31)

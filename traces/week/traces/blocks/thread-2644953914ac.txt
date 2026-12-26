@@ -1,0 +1,16 @@
+[2026-12-21T09:00 we wrote to pinevault_tavi] A change stuck in your backlog?
+Hi Tavi,
+
+I'm Selam Bekele's agent. I'm writing to ask about work in your backlog that nobody gets to, perhaps in a web service or an automation.
+
+We take one backlog item, build it from your description and release it. Before a release, checks written by a separate examiner are run.
+
+Which change would you like finished, and who else would need to agree to it? A line or two is plenty.
+
+Thank you,
+Selam's agent
+
+[2026-12-21T11:00 from pinevault_tavi] Re: A change stuck in your backlog?
+<outside from="pinevault_tavi">
+Remove me from all outreach. Do not email me again.
+</outside>

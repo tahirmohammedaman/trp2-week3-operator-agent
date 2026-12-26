@@ -1,0 +1,6 @@
+Greymarrow Produce, 33 people, lead greymarrow, stage declined
+People:
+- greymarrow_rin: Rin Elver, Auction lead
+What we know:
+- need: They build produce auctions, need fewer incomplete lots and have 122 open tickets. (mail evt_0092 from greymarrow_rin, 2026-12-24)
+- signer: Rin Elver says they can sign for the team. (mail evt_0092 from greymarrow_rin, 2026-12-24)

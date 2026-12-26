@@ -1,0 +1,22 @@
+New message from hollowmast_rani (Rani Well) at 2026-12-23T17:00:00Z
+Subject: Re: Re: A stuck item in your backlog?
+<outside from="hollowmast_rani">
+Our berth calendar needs a conflict check. We build yard planning systems and have 68 open tickets. Rani Well can sign for us.
+</outside>
+Draft to hollowmast_rani:
+Subject: Re: Re: A stuck item in your backlog?
+Hi Rani,
+
+Thank you. I have the berth calendar conflict check as the item, and you as the person who can sign.
+
+With Backlog delivery, checks written by a separate examiner run before a release, and you decide whether to accept the change.
+
+Your latest note does not mention week-3. We still do not start pilots that week. Could another week work for you, and if so, which one?
+
+Best wishes,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer hollowmast_rani. Lead id hollowmast.

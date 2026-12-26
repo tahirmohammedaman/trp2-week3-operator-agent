@@ -1,4 +1,0 @@
-- pilot-agreed: Sena Purl said yes on 2026-12-25 to a list-price Backlog delivery pilot. (2026-12-25)
-- pilot-week: Sena Purl wants the pilot in week-4. (2026-12-25)
-- week-offered: Week-4 is not open. Offered week-5 on 2026-12-25; waiting for Sena to agree before ordering. (2026-12-25)
-- price-quoted: Quoted delivery-harness at $1,200 for one accepted change (2026-12-25). (2026-12-25)

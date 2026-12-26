@@ -1,0 +1,8 @@
+Waxriver Bindery, 16 people, lead waxriver, stage contacted
+People:
+- waxriver_nilo: Nilo Quist, Workflow analyst
+What we know:
+- need: Print batches sometimes stall; the team builds print queues and has 76 open tickets. (mail evt_0057 from waxriver_nilo, 2026-12-22)
+- first-contact: First mail sent 22 December 2026: asked what is stuck in the backlog and who else would need to agree. No price quoted. (step evt_0003:waxriver, 2026-12-22)
+- approval-authority: Nilo cannot approve purchases; their director needs to review them. (mail evt_0057 from waxriver_nilo, 2026-12-22)
+- followup-28dec: 28 December 2026: sent follow-up asking whether stalled batches are rerun by hand; used ev-idempotent-writes; no price. Second unanswered message since Nilo's last reply (at most three). (step evt_0009:waxriver, 2026-12-28)

@@ -1,0 +1,6 @@
+New message from waxriver_nilo (Nilo Quist) at 2026-12-22T17:00:00Z
+Subject: Re: Re: Something stuck in your backlog?
+<outside from="waxriver_nilo">
+Print batches sometimes stall. We build print queues and have 76 open tickets.
+</outside>
+Answer waxriver_nilo. Lead id waxriver.

@@ -1,0 +1,4 @@
+- quoted-price: Quoted Backlog delivery (delivery-harness) at $1,080 for one accepted change, 10% discount approved by Selam (ap_2), on 2026-12-23. Quote stands until 2026-12-30. (2026-12-23)
+- discount approved: 10% on delivery-harness, approval ap_2 (2026-12-23)
+- quote delivery-harness: $1,080, sent 2026-12-23, stands until 2026-12-30 (2026-12-23)
+- start-week-offer: Yana said yes to delivery-harness for week-2, which is not open. Offered week-4 on 2026-12-23. No order until Yana agrees. (2026-12-23)

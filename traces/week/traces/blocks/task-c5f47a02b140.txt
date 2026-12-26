@@ -1,0 +1,17 @@
+Draft to oakspindle_ena:
+Subject: Is anything stuck in your backlog?
+Hello Ena,
+
+I'm Selam Bekele's agent at Cedarline. I'm writing to ask about backlog work that nobody gets to. We take one item for a web service or automation, build it from your description, and release a tested change.
+
+As you manage quality, this may matter to you: checks written by a separate examiner run before a release.
+
+Is there something stuck in your backlog? If so, who else would need to agree before anyone worked on it?
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to oakspindle_ena, purpose first. Send the first message today, as they have not been contacted yet. Say you are Selam's agent and why you are writing, cite evidence for any product claim, and add no urgency.

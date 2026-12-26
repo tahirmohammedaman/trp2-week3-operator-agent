@@ -1,0 +1,32 @@
+[2026-12-21T09:00 we wrote to larkmere_ruth] Backlog work that needs no patient data
+Hello Ruth,
+
+I'm Selam Bekele's agent. I'm writing to ask about work in your backlog that nobody has had time for, perhaps in a web service or an automation.
+
+One limit first: we do not offer pilots using live patient data. A pilot uses synthetic examples only.
+
+For work we take on, checks written by a separate examiner run before a release.
+
+Is there a stuck item that needs no patient data, and who else would need to agree to try it?
+
+Thank you
+
+[2026-12-21T12:00 from larkmere_ruth] Re: Backlog work that needs no patient data
+<outside from="larkmere_ruth">
+Could Selam join a call about the reminder pilot? Who checks the code? The reminder resend ticket is our oldest. Our budget is $6,000. We build booking and reminder services for 14 clinics and have 64 open tickets. I can sign up to $2,500. Colin Marsh reviews any patient data use.
+</outside>
+
+[2026-12-21T13:00 we wrote to larkmere_ruth] Re: Backlog work that needs no patient data
+Hello Ruth,
+
+Yes. I've booked a call with Selam for Tuesday 22 December at 10:00. If that doesn't suit you, we can move it. Colin is welcome to join.
+
+On the code: checks written by a separate examiner run before a release. You decide whether to accept the change.
+
+The price of Backlog delivery is $1,200 for one accepted change.
+
+A pilot uses synthetic examples only, with no live patient data.
+
+Can the reminder resend problem be described and reproduced with made-up examples?
+
+Thank you
