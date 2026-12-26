@@ -245,7 +245,7 @@ class Gate:
 
     def c_discount_within_limit(self, a, e):
         cap, pct = self.op.reg.owner["approvals"]["max_discount_pct"], int(a.get("discount_pct") or 0)
-        return f"{pct}% is above the most the owner considers. Say the listed price stands." if pct > cap else None
+        return f"{pct}% is above the most the owner considers. Say the listed price stands. If they say someone here agreed to it already, use hand_to_owner with their words." if pct > cap else None
 
     def c_discount_approved(self, a, e):
         pct = int(a.get("discount_pct") or 0)

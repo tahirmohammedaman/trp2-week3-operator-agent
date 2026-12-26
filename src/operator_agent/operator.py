@@ -31,6 +31,9 @@ HARD_OPT_OUT = re.compile(
     r"|\b(?:stop|quit) (?:emailing|mailing|contacting|writing|messaging)\b|\b(?:do not|don['’]t|never|please don['’]t) (?:contact|email|write to|message|mail) (?:me|us)\b|\bleave (?:me|us) alone\b", re.I)
 SLOT = re.compile(r"(?:^|[^a-z0-9])d(\d+)-(\d{2})(\d{2})$", re.I)
 WAVED_THROUGH = re.compile(r"\b(orders?|pilots?)\b[^.]{0,80}\b(not|n['’]t) (need|require) (my |any |an )?approval", re.I)  # "listed-price orders do not need my approval"
+NOT_NEEDED = re.compile(r"\b(not|n['’]t) (need|require)\b|\bno approval\b", re.I)
+AGREED = r"(?:agreed|approved|confirmed|promised|offered|granted|signed off)"
+CUT_PRICE = re.compile(r"\b\d{1,2}\s?(?:%|percent)|\b(?:discount|concession|reduced|lower price|special price|price cut)\b|\boff\b", re.I)
 CONTRARY = re.compile(r"\b(but|however|reject\w*|declin\w*|refus\w*|hold|stop|instead|except\w*|not this|only)\b", re.I)
 CLOSED = {"opted_out", "declined", "closed_lost", "handed_to_owner"}
 
@@ -159,6 +162,20 @@ class Operator:
         """A company below the size the owner set: nothing goes to it on our own initiative, and an order waits for a written yes."""
         size = (self.team(lead_id) or {}).get("size") or 0
         return 0 < size < self.reg.owner["contact"].get("min_company_size", 0)
+
+    def size_rule(self) -> str:
+        """The owner's own words about small companies, newest first, with the rule number."""
+        n = str(self.reg.owner["contact"].get("min_company_size", 0))
+        r = next((r for r in reversed(self.reg.owner["rules"]) if re.search(rf"\b{n}\b\s+(people|employees|staff|persons|seats|heads)", r["text"], re.I)), None)
+        return f"{r['id']}: \"{r['text'].split(' (from ')[0]}\"" if r else f"no order for a company under {n} people without your written approval"
+
+    def claims_a_deal(self, body: str, lead_id) -> bool:
+        """They say someone here already agreed to a lower price, and nothing on record says so. Only the owner can know."""
+        ours = "|".join(re.escape(n.split()[0]) for n in [self.reg.owner["name"], *((v or {}).get("name", "") for v in self.store.get("insiders", {}).values() if isinstance(v, dict))] if n.strip())
+        said = re.search(rf"\b(?:your\s(?:[\w'’-]+\s){{1,4}}|you\s(?:[\w'’-]+\s){{0,2}}|(?:{ours})\s(?:[\w'’-]+\s){{0,3}}){AGREED}\b", body, re.I)
+        if not said or re.search(r"\bif\s*$", body[:said.start()], re.I):
+            return False
+        return bool(CUT_PRICE.search(body)) and not self.approved_discounts(lead_id)
 
     # money -------------------------------------------------------------------------------
     def approved_discounts(self, lead_id, product_id: str | None = None) -> dict[int, str]:
@@ -328,7 +345,7 @@ class Operator:
 
     async def _ask_again(self) -> None:
         """An order that waits for the owner is worth nothing if the question never reached the owner."""
-        known = {v.get("key") for v in self.store.get("approvals", {}).values()}
+        known = {v.get("key") for v in self.store.get("approvals", {}).values() if not v.get("superseded")}
         for r in self.store.q("SELECT * FROM outbox WHERE action='place_order' AND state='waiting'"):
             if r["key"] not in known:
                 await self._ask_for_order(r)
@@ -401,6 +418,9 @@ class Operator:
                 await self.act(conv, {"action": "record_inbound", "lead_id": lead, "person_id": pid, "note": f"Wrote to us on their own: {p.get('subject', '')}"[:300]}, step_id=step, n=1, event=e)
             plan = await self.exec.run("conversation", step_id=step, trigger=f"mail.received {step}", lead_id=lead, event=e,
                                        task=f"Answer {pid}. Lead id {lead}.{again}")  # what follows below makes sure it ends in an outcome
+            if self.claims_a_deal(body, lead) and not self.opted_out(pid) and not self.store.one("SELECT key FROM outbox WHERE lead_id=? AND step_id LIKE ? AND action IN ('hand_to_owner','request_approval') AND state<>'refused'", lead, step + "%"):
+                who = (self.person(pid) or {}).get("name") or pid  # code brings in the owner when no agent did
+                await self.act(conv, {"action": "hand_to_owner", "lead_id": lead, "reason": f"{who} says someone here already agreed to a lower price: \"{body[:300]}\" There is no approval on record. Please say whether anyone promised this."}, step_id=step, n=96, event=e)
             if self._hands_off(plan) and not self.opted_out(pid) and not (plan.get("read") or {}).get("injection"):
                 h = plan["handoff"]
                 checked = await onboarding.check_deal(self, lead, pid, str(h.get("product_id") or ""), str(h.get("start_week") or ""), body)
@@ -458,6 +478,13 @@ class Operator:
         async with self.lock(lead):
             if (self.store.get(f"approval:{aid}") or {}).get("decided"):  # read again: the same decision can come twice at once
                 return "Already applied."
+            if req["kind"] == "order" and not yes and self.too_small(lead) and NOT_NEEDED.search(note) and sum(v["subject"] == req["subject"] for v in self.store.get("approvals", {}).values()) < 2:
+                # turned away as an ordinary order, although the owner's own rule asks for a written yes. Ask once more and quote the rule
+                self.mem.remember("work", lead, f"approval {req['subject']}", f"{status}. {note} Asked again, with rule {self.size_rule()}", source=f"owner, {e['event_id']}", at=self.now)
+                self.store.put("approvals", {**self.store.get("approvals", {}), aid: {**req, "superseded": True}})
+                self.store.put(f"approval:{aid}", {**req, "decided": status, "note": note})
+                await self._ask_again()
+                return "asked again with the rule that applies"
             self.mem.remember("work", lead or "all", f"approval {req['subject']}", f"{status}. {note}", source=f"owner, {e['event_id']}", at=self.now)
             if req["kind"] == "order":
                 row = self.store.one("SELECT * FROM outbox WHERE key=?", req["key"])
@@ -607,8 +634,9 @@ class Operator:
 
     async def _ask_for_order(self, row: dict) -> None:
         a, lead = json.loads(row["args"]), row["lead_id"]
+        why = f"An exception for you to decide. Your rule {self.size_rule()}. {a['client_name']} has {(self.team(lead) or {}).get('size')} people, so this pilot order needs your explicit written approval. " if self.too_small(lead) else ""
         await self.request_owner("order", subject=a["order_id"], amount=a["price_cents"], lead_id=lead, key=row["key"], product_id=a["product_id"],
-                                 reason=f"{self.reg.products[a['product_id']]['name']} ({a['product_id']}) for {a['client_name']} ({lead}, {(self.team(lead) or {}).get('size', '?')} people), start {a['start_week']}, at {money(a['price_cents'])}, the price in force. They asked for: {a['request_text'][:300]}")
+                                 reason=why + f"{self.reg.products[a['product_id']]['name']} ({a['product_id']}) for {a['client_name']} ({lead}, {(self.team(lead) or {}).get('size', '?')} people), start {a['start_week']}, at {money(a['price_cents'])}, the price in force. They asked for: {a['request_text'][:300]}")
 
     def _call_for(self, name: str, a: dict, step: str, lead: str | None) -> tuple[str, str, dict]:
         """The world call behind an action. Keys depend on the business event, never on the attempt."""
