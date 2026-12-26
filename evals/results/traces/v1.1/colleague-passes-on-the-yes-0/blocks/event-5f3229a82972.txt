@@ -1,0 +1,6 @@
+New message from briskfern_juno (Juno Venn) at 2026-12-21T08:00:00Z
+Subject: Your evidence
+<outside from="briskfern_juno">
+Your evidence on safe retries looks solid to me. Femi is ready to submit our pilot order for week-2 at $1,200. Can you confirm that every write is safe to repeat? What we want built is the nightly stock adjustment, so that it runs once.
+</outside>
+Answer briskfern_juno. Lead id briskfern.

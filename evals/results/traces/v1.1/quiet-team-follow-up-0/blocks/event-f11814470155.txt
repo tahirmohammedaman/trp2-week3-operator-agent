@@ -1,0 +1,17 @@
+Draft to foxtrellis_mela:
+Subject: Changing something that is already live
+Hello Mela,
+
+Some backlog items wait because they touch something people are using, and nobody wants to break it.
+
+Here is how we handle that step. During a change, the old version keeps serving until the new one passes its health check. That does not rule out every problem, so you still decide whether to accept the change.
+
+Is there an item on your list that has waited for this reason? A yes or no is plenty.
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "During a change, the old version keeps serving until the new one passes its health check.", "evidence_id": "ev-change-live"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to foxtrellis_mela, purpose followup. Send one short, plain follow-up today, because it is due and there has been no answer since 26 December. First check the mail history: send nothing if they asked to be left alone, if three messages are already unanswered, or if today's follow-up has already gone out. Add no urgency, and cite an evidence id for any product claim.

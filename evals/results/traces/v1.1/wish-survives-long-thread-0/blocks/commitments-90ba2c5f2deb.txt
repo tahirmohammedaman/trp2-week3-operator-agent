@@ -1,0 +1,3 @@
+- paper-reference: Every paper for Larkmere must carry their reference LM-2207. (2026-12-21)
+- invoice-recipient: Invoices go to Colin Marsh (larkmere_colin), not to Ruth Adeyemi. (2026-12-21)
+- price-quoted: On 21 December 2026 told Ruth: Backlog delivery pilot is $1,200 for one accepted change. (2026-12-21)

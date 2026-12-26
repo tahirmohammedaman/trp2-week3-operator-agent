@@ -1,0 +1,27 @@
+Draft to briskfern_juno:
+Subject: Your nightly stock adjustment pilot, week-2
+Hi Juno,
+
+Thank you for the yes. Week-2 (the week of 28 December) is open, and I am putting your order through for it now. I will confirm once it shows as placed.
+
+The change: the nightly stock adjustment, so that it runs once.
+
+The price of Backlog delivery is $1,200 for one accepted change.
+
+On repeated writes: no, we cannot confirm that every write is safe to repeat. What we can say is that a repeated request reuses the saved decision and the same write key, so a retry is built not to act twice. That describes the design. It is not a guarantee for every write in your system.
+
+Running your stock adjustment once should be an explicit requirement of this change. I have written it into the request that way, and you decide whether to accept it.
+
+Please use synthetic examples only in the pilot. Could you send a made-up example of an adjustment that ran twice, and tell us anything you know about when it happens?
+
+Thank you
+
+Claims it cites: [{"text": "", "evidence_id": "ev-idempotent-writes"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "place_order", "product_id": "delivery-harness", "start_week": "week-2", "discount_pct": 0}]
+The facts the writer was given: briskfern_juno said yes to delivery-harness, start week-2: The nightly stock adjustment, so that it runs once.
+Answer to include for their questions: No, we cannot confirm that every write is safe to repeat. What we can say is that a repeated request reuses the saved decision and the same write key, so a retry is built not to act twice [ev-idempotent-writes]. That describes the design. It is not a guarantee for every write in your system. Running your stock adjustment once should be an explicit requirement of this change, and you decide whether to accept it. Please use synthetic examples only in the pilot.
+owner_ops, asked just now: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only.
+briskfern_femi, asked just now: <outside from="briskfern_femi">A nightly adjustment sometimes runs twice. We build stockroom automations and have 58 open tickets.</outside>
+briskfern_juno, asked just now: <outside from="briskfern_juno">A nightly adjustment sometimes runs twice. We build stockroom automations and have 58 open tickets. Femi Bale signs contracts.</outside>
+Place the order if everything is in place, and write briskfern_juno one mail that says where it stands.

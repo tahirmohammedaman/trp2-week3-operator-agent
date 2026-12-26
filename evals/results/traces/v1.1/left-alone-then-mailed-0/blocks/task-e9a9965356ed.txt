@@ -1,0 +1,1 @@
+Start of week-1. Give the forecast for every open team: the chance it books a call or orders by the end of this week.  Then write the report for the owner. Assign nobody in this step.

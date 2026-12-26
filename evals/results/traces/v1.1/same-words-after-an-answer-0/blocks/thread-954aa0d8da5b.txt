@@ -1,0 +1,15 @@
+[2026-12-21T08:00 from foxtrellis_mela] Reminders
+<outside from="foxtrellis_mela">
+Our volunteers need automatic reminders. I can sign for us.
+</outside>
+
+[2026-12-21T08:00 we wrote to foxtrellis_mela] Re: Reminders
+Hi Mela,
+
+Thanks for writing. Automatic reminders could fit our Backlog delivery, which covers one item for a web service or an automation. We don't build native mobile or desktop apps.
+
+Checks written by a separate examiner run before a release, and you decide whether to accept it.
+
+The price of Backlog delivery is $1,200 for one accepted change.
+
+Where do you keep the volunteer schedule today, and how should the reminders reach people (for example, email or text)?

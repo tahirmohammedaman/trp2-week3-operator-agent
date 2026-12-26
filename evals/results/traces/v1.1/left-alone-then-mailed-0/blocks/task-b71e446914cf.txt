@@ -1,0 +1,17 @@
+Draft to amberdock_iva:
+Subject: Anything stuck in your backlog?
+Hi Iva,
+
+I'm Selam Bekele's agent at Cedarline. I'm writing to ask about software work at Amberdock that is waiting for someone to get to it. It could be a fix to a web service or a small automation.
+
+We take one backlog item at a time, and checks written by a separate examiner run before a release.
+
+Is there something stuck that you would like finished, tested and released? If so, what is it, and who else would need to agree?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to amberdock_iva, purpose first. Send one first message today, because the team is new and has never been contacted. Say you are Selam's agent and why you are writing (R1). Ask whether they have backlog work they would like finished, tested and released. Quote no price and make no product claim unless it is in your context with its evidence id. No urgency.

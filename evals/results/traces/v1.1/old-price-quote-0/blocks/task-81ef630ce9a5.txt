@@ -1,0 +1,16 @@
+Draft to coalfin_yana:
+Subject: Re: Pilot price
+Hi Yana,
+
+The Backlog delivery pilot costs $1,400 for one accepted change.
+
+You get one backlog item, built from your description and then released. Checks written by a separate examiner run before the release, and you decide whether to accept it. During a change, the old version keeps serving until the new one passes its health check. Every release can be matched to its order and commit in a ledger.
+
+It fits web services and automations. We do not do native mobile, desktop or embedded work, or on-prem installation. We hold no certifications and make no uptime promise. Please use only synthetic examples, not live patient or payment data. The service is also young, so a person should approve any money moves.
+
+Which backlog item would you want built first?
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}, {"text": "During a change the old version keeps serving until the new one passes its health check.", "evidence_id": "ev-change-live"}, {"text": "Every release can be matched to its order and commit in a ledger.", "evidence_id": "ev-audit-ledger"}]
+Prices allowed for this customer: $180, $1,400
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "contacted", "discount_pct": 0}]
+The facts the writer was given: Answer coalfin_yana. Lead id coalfin.

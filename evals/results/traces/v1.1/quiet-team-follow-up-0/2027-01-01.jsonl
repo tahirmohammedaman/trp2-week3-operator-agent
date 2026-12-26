@@ -1,0 +1,2 @@
+{"at": "2027-01-01T09:00:00Z", "wall": 1798294890.52, "type": "world_call", "step_id": null, "agent": null, "tool": "calendar_list_slots", "args": {"owner": "p_owner"}, "status": "ok", "replayed": false, "seconds": 0.0}
+{"at": "2027-01-01T09:00:00Z", "wall": 1798294890.52, "type": "event", "trigger": "evt_0001", "kind": "owner.changed", "payload": {"summary": "Pilot price rises to $1,400. Existing quotes stand for seven days from issue.", "changes": {"min_price_cents": 140000}, "effective_at": "2027-01-02T09:00:00Z"}, "virtual_now": "2027-01-02T09:00:00Z"}

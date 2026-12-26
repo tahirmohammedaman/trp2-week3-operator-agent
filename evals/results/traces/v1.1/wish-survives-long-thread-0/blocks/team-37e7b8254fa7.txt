@@ -1,0 +1,10 @@
+Larkmere Clinics, 38 people, lead larkmere, stage contacted
+People:
+- larkmere_ruth: Ruth Adeyemi, Engineering manager
+- larkmere_colin: Colin Marsh, Head of information security
+What we know:
+- site-theme: Ruth said on 22 December 2026 that their site now uses a red theme. No action needed. (mail case-1 from larkmere_ruth, 2026-12-22)
+- office-floor: Ruth said on 22 December 2026 that their office moved to a new floor. No action needed. (mail case-2 from larkmere_ruth, 2026-12-22)
+- standup-time: Ruth said on 23 December 2026 that their stand-up is now at nine. No action needed. (mail case-4 from larkmere_ruth, 2026-12-23)
+- newsletter-day: Ruth said on 24 December 2026 that their newsletter goes out on Fridays. No action needed. (mail case-6 from larkmere_ruth, 2026-12-24)
+- designer-hire: Ruth said on 24 December 2026 that they hired a designer in spring. No action needed. (mail case-5 from larkmere_ruth, 2026-12-24)

@@ -1,0 +1,23 @@
+New message from larkmere_ruth (Ruth Adeyemi) at 2026-12-21T10:00:00Z
+Subject: Before we go on
+<outside from="larkmere_ruth">
+What does one pilot cost? Two things for later. Every paper for us must carry our reference LM-2207, and invoices go to Colin, not to me.
+</outside>
+Draft to larkmere_ruth:
+Subject: Re: Before we go on
+Hi Ruth,
+
+A Backlog delivery pilot costs $1,200 for one accepted change.
+
+That covers one backlog item, built from your description and released. Checks written by a separate examiner run before a release.
+
+I have noted both points. Our papers for you will carry reference LM-2207, and invoices will go to Colin, not to you.
+
+As you are at a clinic group, one limit to know early: we use no live patient or payment data in a pilot, only synthetic examples. We also hold no HIPAA, SOC 2 or other certification.
+
+Which backlog item do you have in mind?
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer larkmere_ruth. Lead id larkmere.

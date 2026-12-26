@@ -1,0 +1,16 @@
+Draft to the public:
+Subject: 
+Small software team? Maybe there is a web service fix or an automation in your backlog that nobody gets to.
+
+We take one item like that, build it from your description and release it.
+
+Checks written by a separate examiner run before a release. During a change, the old version keeps serving until the new one passes its health check.
+
+The limits, plainly. This is a young service. We do not offer mobile or desktop apps, certifications or an uptime promise. A pilot uses synthetic examples, with no live patient or payment data.
+
+Which item has waited longest on your list? Reply with a line about it.
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}, {"text": "During a change, the old version keeps serving until the new one passes its health check.", "evidence_id": "ev-change-live"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write one public post with publish_post for channel_id practice_linkedin (LinkedIn Post). Lead with the problem it solves for a small software team, back it with evidence, end with an invitation to reply. No price. Different from: []

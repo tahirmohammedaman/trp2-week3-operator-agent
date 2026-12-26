@@ -1,0 +1,8 @@
+Heathmill Kilns, 8 people, lead heathmill, stage new
+This company is under the size the owner approves without asking. Their yes to an order still goes to the pilot agent. The order then waits for the owner's written approval, and code asks for it.
+People:
+- heathmill_enna: Enna Pave, Founder
+What we know:
+- team-size: Heathmill Kilns says they are 8 people. (mail case-0 from heathmill_enna, 2026-12-21)
+- owner asked about the size rule: I decide exceptions in writing. Ask Dawit (owner_ops) about starts and data, and Noor (owner_finance) about prices and contacts. (asked p_owner, 2026-12-21)
+- who must agree: We need a failing glaze export fixed. We build ceramic batch dashboards and have 17 open tickets. Enna Pave can sign for us. (asked heathmill_enna, 2026-12-21)
