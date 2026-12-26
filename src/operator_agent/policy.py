@@ -7,6 +7,7 @@ and run in that order. None of them asks a model.
 from __future__ import annotations
 
 import difflib
+import json
 import re
 from dataclasses import dataclass
 
@@ -285,6 +286,13 @@ class Gate:
             return f"{a['start_week']} is full ({cap['starts_per_week']} start a week). Offer the next open week."
         return None
 
+    def _call_took_place(self, lead: str) -> bool:
+        if any("completed" in m["value"] for m in self.op.mem.recall("work", lead) if m["key"] == "call booked"):
+            return True
+        row = self.op.store.one("SELECT args FROM outbox WHERE lead_id=? AND action='book_call' AND state='done' ORDER BY created DESC LIMIT 1", lead)
+        when = self.op.slot_date(json.loads(row["args"]).get("slot", "")) if row else None
+        return bool(when and self.op.now and when.isoformat()[:16] < self.op.now[:16])
+
     def c_prerequisites_met(self, a, e):
         words = self.op.reg.products[a["product_id"]].get("capacity", {}).get("call_first_for", [])
         if not words:
@@ -293,4 +301,6 @@ class Gate:
         hit = next((w for w in words if re.search(rf"\b{re.escape(w.lower())}", said)), None)
         if hit and not self.op.store.one("SELECT key FROM outbox WHERE lead_id=? AND action='book_call' AND state='done'", a["lead_id"]):
             return f"This team works with {hit}. The owner needs a call with them before a pilot. Book the call first."
+        if hit and not self._call_took_place(a["lead_id"]):
+            return f"This team works with {hit}, so the owner's call comes first. It is booked and has not taken place yet. The order can follow right after it."
         return None

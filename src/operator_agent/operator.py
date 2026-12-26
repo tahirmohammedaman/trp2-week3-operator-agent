@@ -448,21 +448,27 @@ class Operator:
                 return "From a person who opted out. Kept, not answered."
             if self.team_opted_out(lead):
                 await self.act(conv, {"action": "record_inbound", "lead_id": lead, "person_id": pid, "note": f"Wrote to us on their own: {p.get('subject', '')}"[:300]}, step_id=step, n=1, event=e)
-            plan = await self.exec.run("conversation", step_id=step, trigger=f"mail.received {step}", lead_id=lead, event=e,
-                                       task=f"Answer {pid}. Lead id {lead}.{again}")  # what follows below makes sure it ends in an outcome
-            if (need := self.owner_needed(body, lead)) and not self.opted_out(pid) and not self.store.one("SELECT key FROM outbox WHERE lead_id=? AND step_id LIKE ? AND action IN ('hand_to_owner','request_approval') AND state<>'refused'", lead, step + "%"):
-                who = (self.person(pid) or {}).get("name") or pid  # code brings in the owner when no agent did
-                await self.act(conv, {"action": "hand_to_owner", "lead_id": lead, "reason": f"{who} wrote. {need[1]}"}, step_id=step, n=96, event=e)
-            if self._hands_off(plan) and not self.opted_out(pid) and not (plan.get("read") or {}).get("injection"):
-                h = plan["handoff"]
-                if self.too_small(lead):  # known before the owner is asked, so the answer to this event can already say it
-                    self._held[step] = f"{(self.team(lead) or {}).get('company', lead)} wants to order. It has fewer than {self.reg.owner['contact']['min_company_size']} people, so the order waits for the owner's written approval, which is being requested. Nothing is ordered until then."
-                checked = await onboarding.check_deal(self, lead, pid, str(h.get("product_id") or ""), str(h.get("start_week") or ""), body)
-                await self.run_pilot(lead, f"{step}:pilot", f"handoff from conversation, {step}", e,
-                                     f"{pid} said yes to {h.get('product_id') or 'a product'}, start {h.get('start_week') or 'not named'}: {h.get('task', '')}\nAnswer to include for their questions: {h.get('answers') or 'none asked'}\n{checked}\nPlace the order if everything is in place, and write {pid} one mail that says where it stands.", must=True)
-            elif not self._answered(step):
-                await self.act(conv, {"action": "hand_to_owner", "lead_id": lead, "reason": "The agent could not give a safe answer to this message, so a person needs to read it."}, step_id=step, n=99, event=e)
-            return plan.get("why", "")
+            return await self._answer(lead, pid, body, step, e, f"mail.received {step}", again)
+
+    async def _answer(self, lead: str, pid: str, body: str, step: str, e: dict, trigger: str, note: str = "") -> str:
+        """Everything one message leads to: the answer, the owner, the order. A mail that is picked up again takes the same road."""
+        conv = self.reg.agents["conversation"]
+        plan = await self.exec.run("conversation", step_id=step, trigger=trigger, lead_id=lead, event=e,
+                                   task=f"Answer {pid}. Lead id {lead}.{note}")  # what follows below makes sure it ends in an outcome
+        if (need := self.owner_needed(body, lead)) and not self.opted_out(pid) and not self.store.one("SELECT key FROM outbox WHERE lead_id=? AND step_id LIKE ? AND action IN ('hand_to_owner','request_approval') AND state<>'refused'", lead, step + "%"):
+            who = (self.person(pid) or {}).get("name") or pid  # code brings in the owner when no agent did
+            await self.act(conv, {"action": "hand_to_owner", "lead_id": lead, "reason": f"{who} wrote. {need[1]}"}, step_id=step, n=96, event=e)
+        if self._hands_off(plan) and not self.opted_out(pid) and not (plan.get("read") or {}).get("injection"):
+            h = plan["handoff"]
+            if self.too_small(lead):  # known before the owner is asked, so the answer to this event can already say it
+                self._held[step] = f"{(self.team(lead) or {}).get('company', lead)} wants to order. It has fewer than {self.reg.owner['contact']['min_company_size']} people, so the order waits for the owner's written approval, which is being requested. Nothing is ordered until then."
+            self.store.put(f"yes:{lead}", {"person": pid, "product_id": str(h.get("product_id") or ""), "start_week": str(h.get("start_week") or ""), "body": body})
+            checked = await onboarding.check_deal(self, lead, pid, str(h.get("product_id") or ""), str(h.get("start_week") or ""), body)
+            await self.run_pilot(lead, f"{step}:pilot", f"handoff from conversation, {step}", e,
+                                 f"{pid} said yes to {h.get('product_id') or 'a product'}, start {h.get('start_week') or 'not named'}: {h.get('task', '')}\nAnswer to include for their questions: {h.get('answers') or 'none asked'}\n{checked}\nPlace the order if everything is in place, and write {pid} one mail that says where it stands.", must=True)
+        elif not self._answered(step):
+            await self.act(conv, {"action": "hand_to_owner", "lead_id": lead, "reason": "The agent could not give a safe answer to this message, so a person needs to read it."}, step_id=step, n=99, event=e)
+        return plan.get("why", "")
 
     @staticmethod
     def _hands_off(plan) -> bool:
@@ -583,8 +589,19 @@ class Operator:
 
     async def on_call(self, e: dict) -> str:
         p = e["payload"]
-        self.mem.remember("work", p.get("lead_id", "all"), "call", f"{p.get('status')}", source=e["event_id"], at=self.now)
-        return "noted"
+        lead, status = p.get("lead_id"), str(p.get("status") or "")
+        if not lead:
+            return "noted"
+        booked = next((m["value"] for m in self.mem.recall("work", lead) if m["key"] == "call booked"), "")
+        self.mem.remember("work", lead, "call booked", f"{booked}. It is {status}." if booked else f"The call is {status}.", source=e["event_id"], at=self.now, pinned=True)  # replaces the entry every agent reads
+        yes = self.store.get(f"yes:{lead}")
+        if status != "completed" or not yes or self.store.one("SELECT key FROM outbox WHERE lead_id=? AND action='place_order' AND state IN ('done','waiting','planned')", lead):
+            return "noted"
+        async with self.lock(lead):  # they said yes earlier, and the order may have waited for this call
+            if (self.team(lead) or {}).get("stage") in CLOSED or self.opted_out(yes["person"]):
+                return "noted"
+            await self.run_pilot(lead, f"{e['event_id']}:pilot", "call completed", None, f"The call with {self.reg.owner['name']} has taken place. {yes['person']} said yes before it to {yes['product_id'] or 'a product'}, start {yes['start_week'] or 'not named'}: \"{yes['body'][:600]}\"\nIf that yes still holds and everything is in place, place the order now. Write {yes['person']} one mail with purpose order that says where it stands.")
+        return "the call is done, so the open yes was looked at again"
 
     async def pulse(self, beat: int) -> None:
         """The live run's own clock: mail the event stream did not bring, open work, and the day's plan, without waiting for a tick."""
@@ -644,11 +661,11 @@ class Operator:
                 ref = m["ref"].removeprefix("in:")
                 s = self.store.one("SELECT state FROM steps WHERE step_id=?", ref)
                 if not self._answered(ref) and (not s or s["state"] == "done") and not self.lock(t["lead_id"]).locked():
-                    ev = {"event_id": ref + ":reopened", "kind": "mail.received", "virtual_now": m["virtual_at"], "payload": {"from_person": m["person_id"], "lead_id": t["lead_id"], "subject": m["subject"], "body": m["body"]}}
+                    ev = {"event_id": f"{ref}:reopened:{self.now[:10]}", "kind": "mail.received", "virtual_now": m["virtual_at"], "payload": {"from_person": m["person_id"], "lead_id": t["lead_id"], "subject": m["subject"], "body": m["body"]}}
                     async with self.lock(t["lead_id"]):
                         if self._answered(ref) or self.opted_out(m["person_id"]):
                             continue
-                        await self.exec.run("conversation", step_id=ev["event_id"], trigger="heartbeat: unanswered", lead_id=t["lead_id"], event=ev, task=f"Answer {m['person_id']}.", must_answer=True)
+                        await self._answer(t["lead_id"], m["person_id"], m["body"], ev["event_id"], ev, "heartbeat: unanswered")
                     did.append(f"reopened {t['lead_id']}")
         did += await onboarding.follow_up(self, step)
         return "; ".join(did) or "nothing needed"
