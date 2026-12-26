@@ -5,16 +5,16 @@ What the operator may do alone, and what it may not. The tiers are data in `regi
 <!-- autonomy-rows -->
 | It may | Tier | Because | Counted in the four weeks | Example |
 |---|---|---|---|---|
-| send mail | alone | A reply in minutes keeps a deal alive and every risk in a mail is one code can check | 125 went, 11 refused | `2026-12-21.jsonl`, `evt_0002:tallow` |
+| send mail | alone | A reply in minutes keeps a deal alive and every risk in a mail is one code can check | 142 went, 15 refused | `2026-12-21.jsonl`, `evt_0002:tallow` |
 | publish post | alone | Public claims carry evidence ids | 4 went | `2026-12-21.jsonl`, `evt_0002:post` |
-| record opt out | alone | Waiting would mean one more message to someone who said stop | 4 went | `2026-12-21.jsonl`, `evt_0040` |
+| record opt out | alone | Waiting would mean one more message to someone who said stop | 3 went | `2026-12-21.jsonl`, `evt_0040` |
 | record inbound | alone | A colleague of someone who opted out wrote in on their own | 1 went | `2026-12-22.jsonl`, `evt_0042` |
-| set stage | alone | The pipeline has to match what happened | 25 went | `2026-12-21.jsonl`, `evt_0032` |
-| create quote | alone | The price is filled in by code from the registry | 5 went | `2026-12-21.jsonl`, `evt_0032:pilot` |
-| book call | alone, and the owner is told | The owner has to turn up | 4 went, 1 refused | `2026-12-21.jsonl`, `evt_0033` |
-| request approval | alone | Asking is always allowed | 1 went | `2026-12-22.jsonl`, `evt_0068` |
-| place order | after the owner's yes | An order commits the owner's capacity and the customer's money | 6 went, 3 waited, 9 refused | `2026-12-21.jsonl`, `evt_0032:pilot` |
-| hand to owner | alone, and the owner is told | A person takes over and needs the reason | 18 went | `2026-12-21.jsonl`, `evt_0037` |
+| set stage | alone | The pipeline has to match what happened | 25 went | `2026-12-21.jsonl`, `evt_0033` |
+| create quote | alone | The price is filled in by code from the registry | 5 went | `2026-12-21.jsonl`, `evt_0033` |
+| book call | alone, and the owner is told | The owner has to turn up | 5 went, 1 refused | `2026-12-21.jsonl`, `evt_0031` |
+| request approval | alone | Asking is always allowed | 1 went | `2026-12-22.jsonl`, `evt_0067` |
+| place order | after the owner's yes | An order commits the owner's capacity and the customer's money | 5 went, 3 waited, 12 refused | `2026-12-21.jsonl`, `evt_0043:pilot` |
+| hand to owner | alone, and the owner is told | A person takes over and needs the reason | 15 went | `2026-12-21.jsonl`, `evt_0039` |
 | give discount | after the owner's yes | Only the owner lowers a price | 0 | did not come up |
 | change price | never | Prices come from the owner's entry | 0 | no step: the agents have no such action |
 | contact opted out | never | No goal is worth writing to someone who said stop | 0 | no step: the agents have no such action |

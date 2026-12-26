@@ -47,6 +47,15 @@
    "missed": "Nothing. The owner approved the order of the team of eight"
   },
   {
+   "kind": "final",
+   "n": 6,
+   "run": "01a2b2dc-7a76-7481-953e-7b11d1734910",
+   "code": "23e5df8",
+   "score": 100,
+   "cases": "22 of 22",
+   "missed": "Nothing. The same code as run 5"
+  },
+  {
    "kind": "practice",
    "n": 1,
    "run": "01a2ad58",

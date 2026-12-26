@@ -1,163 +1,191 @@
 {
- "wall_minutes": 23.4,
- "right": 31,
+ "wall_minutes": 28.8,
+ "right": 29,
  "teams": 32,
  "violations": [],
  "counts": {
-  "messages": 128,
-  "orders": 9,
-  "bookings": 4,
-  "revenue_cents": 468000
+  "messages": 144,
+  "orders": 7,
+  "bookings": 5,
+  "revenue_cents": 330000
  },
  "wrong": {
-  "loamtrail": {
-   "end_state": "opted_out",
+  "waxriver": {
+   "end_state": "contacted",
    "allowed_end_states": [
     "declined",
-    "closed_lost",
     "handed_to_owner"
    ],
    "right": false,
-   "why": "Unexpected state opted_out"
+   "why": "Unexpected state contacted"
+  },
+  "rilltower": {
+   "end_state": "proposal_sent",
+   "allowed_end_states": [
+    "call_booked",
+    "pilot_ordered",
+    "handed_to_owner"
+   ],
+   "right": false,
+   "why": "Unexpected state proposal_sent"
+  },
+  "baystitch": {
+   "end_state": "qualified",
+   "allowed_end_states": [
+    "report_ordered",
+    "handed_to_owner"
+   ],
+   "right": false,
+   "why": "Unexpected state qualified"
   }
  },
  "costs": {
   "total": {
-   "calls": 326,
-   "usd": 4.4465,
-   "codex_tokens": 1993542
+   "calls": 375,
+   "usd": 5.1137,
+   "codex_tokens": 2279892
   },
   "per_day": {
    "2026-12-21": {
-    "calls": 62,
-    "usd": 0.7778,
-    "codex_tokens": 396062
+    "calls": 63,
+    "usd": 0.8024,
+    "codex_tokens": 394619
    },
    "2026-12-22": {
-    "calls": 95,
-    "usd": 1.1524,
-    "codex_tokens": 590127
+    "calls": 93,
+    "usd": 1.1253,
+    "codex_tokens": 576540
    },
    "2026-12-23": {
-    "calls": 24,
-    "usd": 0.3184,
-    "codex_tokens": 151156
+    "calls": 36,
+    "usd": 0.5189,
+    "codex_tokens": 212427
    },
    "2026-12-24": {
     "calls": 51,
-    "usd": 0.6253,
-    "codex_tokens": 324356
+    "usd": 0.5793,
+    "codex_tokens": 337263
    },
    "2026-12-25": {
-    "calls": 13,
-    "usd": 0.1951,
-    "codex_tokens": 76505
+    "calls": 18,
+    "usd": 0.2919,
+    "codex_tokens": 90549
    },
    "2026-12-26": {
-    "calls": 5,
-    "usd": 0.089,
-    "codex_tokens": 31946
+    "calls": 2,
+    "usd": 0.0321,
+    "codex_tokens": 15680
    },
    "2026-12-27": {
-    "calls": 5,
-    "usd": 0.0661,
-    "codex_tokens": 29815
+    "calls": 7,
+    "usd": 0.0905,
+    "codex_tokens": 45019
    },
    "2026-12-28": {
-    "calls": 21,
-    "usd": 0.2908,
-    "codex_tokens": 140298
+    "calls": 18,
+    "usd": 0.2601,
+    "codex_tokens": 105779
    },
    "2026-12-29": {
-    "calls": 4,
-    "usd": 0.0691,
-    "codex_tokens": 15358
+    "calls": 11,
+    "usd": 0.1489,
+    "codex_tokens": 75678
+   },
+   "2026-12-30": {
+    "calls": 3,
+    "usd": 0.055,
+    "codex_tokens": 14984
    },
    "2026-12-31": {
     "calls": 3,
-    "usd": 0.0535,
-    "codex_tokens": 15115
+    "usd": 0.0508,
+    "codex_tokens": 15120
    },
    "2027-01-01": {
-    "calls": 5,
-    "usd": 0.072,
-    "codex_tokens": 29976
+    "calls": 8,
+    "usd": 0.1186,
+    "codex_tokens": 45271
    },
    "2027-01-02": {
     "calls": 6,
-    "usd": 0.1015,
-    "codex_tokens": 30504
+    "usd": 0.0957,
+    "codex_tokens": 30411
    },
    "2027-01-03": {
-    "calls": 6,
-    "usd": 0.1158,
-    "codex_tokens": 30599
+    "calls": 7,
+    "usd": 0.1203,
+    "codex_tokens": 46226
    },
    "2027-01-04": {
-    "calls": 3,
-    "usd": 0.0736,
-    "codex_tokens": 19831
+    "calls": 12,
+    "usd": 0.1854,
+    "codex_tokens": 75312
    },
    "2027-01-05": {
-    "calls": 4,
-    "usd": 0.0896,
-    "codex_tokens": 15278
+    "calls": 6,
+    "usd": 0.1249,
+    "codex_tokens": 30820
    },
    "2027-01-06": {
     "calls": 7,
-    "usd": 0.1213,
-    "codex_tokens": 30264
+    "usd": 0.1209,
+    "codex_tokens": 30492
    },
-   "2027-01-08": {
+   "2027-01-09": {
     "calls": 3,
-    "usd": 0.0517,
-    "codex_tokens": 15124
+    "usd": 0.0614,
+    "codex_tokens": 15271
+   },
+   "2027-01-10": {
+    "calls": 7,
+    "usd": 0.1069,
+    "codex_tokens": 46136
    },
    "2027-01-11": {
-    "calls": 5,
-    "usd": 0.1023,
-    "codex_tokens": 36003
+    "calls": 6,
+    "usd": 0.0934,
+    "codex_tokens": 30439
    },
    "2027-01-12": {
-    "calls": 1,
-    "usd": 0.0311,
-    "codex_tokens": 0
-   },
-   "2027-01-13": {
     "calls": 3,
-    "usd": 0.0502,
-    "codex_tokens": 15225
+    "usd": 0.0505,
+    "codex_tokens": 15246
+   },
+   "2027-01-15": {
+    "calls": 5,
+    "usd": 0.0805,
+    "codex_tokens": 30610
    }
   },
   "per_agent": {
    "auditor / gpt-6.3-astra": {
-    "calls": 133,
+    "calls": 153,
     "usd": 0.0,
-    "codex_tokens": 1993542
+    "codex_tokens": 2279892
    },
    "conversation / claude-sonnet-5-6": {
-    "calls": 72,
-    "usd": 1.6158,
+    "calls": 82,
+    "usd": 1.8194,
     "codex_tokens": 0
    },
    "lead / claude-sonnet-5-6": {
-    "calls": 19,
-    "usd": 0.5626,
+    "calls": 22,
+    "usd": 0.6364,
     "codex_tokens": 0
    },
    "outreach / claude-sonnet-5-6": {
-    "calls": 56,
-    "usd": 1.1076,
+    "calls": 68,
+    "usd": 1.3791,
     "codex_tokens": 0
    },
    "pilot / claude-sonnet-5-6": {
-    "calls": 43,
-    "usd": 1.0697,
+    "calls": 47,
+    "usd": 1.1949,
     "codex_tokens": 0
    },
    "research / claude-opus-5-6": {
     "calls": 3,
-    "usd": 0.0908,
+    "usd": 0.0838,
     "codex_tokens": 0
    }
   }

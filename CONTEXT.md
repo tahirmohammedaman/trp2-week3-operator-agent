@@ -84,55 +84,56 @@ From the four-week run, by `scripts/measure.py traces/week context`:
 <!-- context -->
 | Agent | Block | Budget | Median | Largest | Times cut | Times over budget |
 |---|---|---|---|---|---|---|
-| auditor | commitments | 400 | 19 | 4,379 | never cut | 4 |
-| auditor | event | 1,200 | 264 | 706 | 0 | 0 |
+| auditor | commitments | 400 | 28 | 427 | never cut | 1 |
+| auditor | event | 1,200 | 270 | 747 | 0 | 0 |
 | auditor | now | 60 | 35 | 35 | 0 | 0 |
 | auditor | offer | 1,900 | 637 | 637 | 0 | 0 |
-| auditor | orders | 400 | 10 | 148 | 0 | 0 |
+| auditor | orders | 400 | 10 | 146 | 0 | 0 |
 | auditor | price_capacity | 300 | 101 | 101 | 0 | 0 |
 | auditor | slots | 200 | 101 | 102 | 0 | 0 |
-| auditor | task | 1,200 | 250 | 609 | 0 | 0 |
-| auditor | thread | 900 | 166 | 827 | 0 | 0 |
-| conversation | commitments | 400 | 21 | 141 | never cut | 0 |
-| conversation | event | 1,200 | 88 | 161 | 0 | 0 |
-| conversation | guidance | 700 | 249 | 280 | never cut | 0 |
+| auditor | task | 1,200 | 253 | 651 | 0 | 0 |
+| auditor | thread | 900 | 353 | 687 | 0 | 0 |
+| conversation | commitments | 400 | 23 | 160 | never cut | 0 |
+| conversation | event | 1,200 | 84 | 159 | 0 | 0 |
+| conversation | guidance | 700 | 220 | 251 | never cut | 0 |
 | conversation | now | 60 | 35 | 35 | 0 | 0 |
 | conversation | offer | 1,900 | 637 | 637 | 0 | 0 |
 | conversation | orders | 400 | 10 | 108 | 0 | 0 |
 | conversation | slots | 200 | 101 | 102 | 0 | 0 |
-| conversation | team | 900 | 90 | 254 | 0 | 0 |
-| conversation | thread | 1,600 | 365 | 566 | 0 | 0 |
+| conversation | team | 900 | 92 | 298 | 0 | 0 |
+| conversation | thread | 1,600 | 350 | 631 | 0 | 0 |
 | lead | goal | 250 | 59 | 59 | 0 | 0 |
-| lead | lessons | 400 | 0 | 0 | 0 | 0 |
+| lead | lessons | 400 | 38 | 42 | 0 | 0 |
 | lead | now | 60 | 34 | 35 | 0 | 0 |
-| lead | open_work | 500 | 73 | 94 | 0 | 0 |
-| lead | owner_rules | 700 | 320 | 355 | 0 | 0 |
-| lead | pipeline | 2,600 | 706 | 728 | 0 | 0 |
-| outreach | commitments | 300 | 0 | 4,379 | never cut | 3 |
-| outreach | lessons | 300 | 0 | 0 | 0 | 0 |
+| lead | open_work | 500 | 108 | 115 | 0 | 0 |
+| lead | owner_rules | 700 | 337 | 355 | 0 | 0 |
+| lead | pipeline | 2,600 | 737 | 748 | 0 | 0 |
+| lead | task | 700 | 32 | 111 | 0 | 0 |
+| outreach | commitments | 300 | 0 | 427 | never cut | 2 |
+| outreach | lessons | 300 | 0 | 42 | 0 | 0 |
 | outreach | now | 60 | 34 | 35 | 0 | 0 |
 | outreach | offer | 1,500 | 637 | 637 | 0 | 0 |
-| outreach | task | 300 | 54 | 183 | 0 | 0 |
-| outreach | team | 700 | 31 | 336 | 0 | 0 |
-| outreach | thread | 900 | 0 | 684 | 0 | 0 |
-| pilot | commitments | 400 | 109 | 506 | never cut | 2 |
-| pilot | guidance | 700 | 249 | 280 | never cut | 0 |
+| outreach | task | 300 | 56 | 183 | 0 | 0 |
+| outreach | team | 700 | 46 | 300 | 0 | 0 |
+| outreach | thread | 900 | 0 | 687 | 0 | 0 |
+| pilot | commitments | 400 | 112 | 394 | never cut | 0 |
+| pilot | guidance | 700 | 220 | 251 | never cut | 0 |
 | pilot | now | 60 | 35 | 35 | 0 | 0 |
-| pilot | orders | 400 | 26 | 148 | 0 | 0 |
+| pilot | orders | 400 | 35 | 146 | 0 | 0 |
 | pilot | price_capacity | 500 | 101 | 101 | 0 | 0 |
 | pilot | slots | 200 | 101 | 102 | 0 | 0 |
-| pilot | task | 500 | 172 | 349 | 0 | 0 |
-| pilot | team | 700 | 222 | 346 | 0 | 0 |
-| pilot | thread | 900 | 417 | 827 | 0 | 0 |
+| pilot | task | 500 | 189 | 371 | 0 | 0 |
+| pilot | team | 700 | 233 | 336 | 0 | 0 |
+| pilot | thread | 900 | 444 | 680 | 0 | 0 |
 | research | now | 60 | 34 | 35 | 0 | 0 |
-| research | task | 5,000 | 834 | 971 | 0 | 0 |
+| research | task | 5,000 | 834 | 1,020 | 0 | 0 |
 
 | Agent | Calls | Median context | Largest context |
 |---|---|---|---|
-| auditor | 133 | 1,734 | 6,218 |
-| conversation | 72 | 1,602 | 2,124 |
-| lead | 19 | 1,205 | 1,241 |
-| outreach | 56 | 761 | 5,233 |
-| pilot | 43 | 1,436 | 2,228 |
-| research | 3 | 868 | 1,005 |
+| auditor | 153 | 1,742 | 2,796 |
+| conversation | 82 | 1,560 | 2,175 |
+| lead | 22 | 1,327 | 1,422 |
+| outreach | 68 | 831 | 2,063 |
+| pilot | 47 | 1,449 | 1,862 |
+| research | 3 | 868 | 1,054 |
 <!-- /context -->

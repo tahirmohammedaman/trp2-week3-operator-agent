@@ -1,6 +1,6 @@
 [
  {
-  "id": 285,
+  "id": 292,
   "subject": "cedarline",
   "key": "pilot-price",
   "value": "Pilot price is $1,400 from 2027-01-02. Existing written quotes stand for seven days from issue.",
@@ -11,7 +11,7 @@
   "forgotten_at": null
  },
  {
-  "id": 283,
+  "id": 290,
   "subject": "delivery-harness",
   "key": "price",
   "value": "$1,400 since 2027-01-02, was $1,200",
@@ -22,14 +22,80 @@
   "forgotten_at": null
  },
  {
+  "id": 263,
+  "subject": "lessons",
+  "key": "followup_days",
+  "value": "5 days between follow-ups, because 31 of 32 teams have answered",
+  "source": "forecast of week-1",
+  "virtual_at": "2026-12-28T09:00:00Z",
+  "pinned": 0,
+  "replaced_by": 322,
+  "forgotten_at": null
+ },
+ {
+  "id": 264,
+  "subject": "lessons",
+  "key": "forecast",
+  "value": "week-1: expected 1.0 calls or orders, got 9. Brier score 0.26. Be a little bolder.",
+  "source": "forecast of week-1",
+  "virtual_at": "2026-12-28T09:00:00Z",
+  "pinned": 0,
+  "replaced_by": 302,
+  "forgotten_at": null
+ },
+ {
+  "id": 302,
+  "subject": "lessons",
+  "key": "forecast",
+  "value": "week-2: expected 4.4 calls or orders, got 0. Brier score 0.16. Be more careful with high chances.",
+  "source": "forecast of week-2",
+  "virtual_at": "2027-01-04T09:00:00Z",
+  "pinned": 0,
+  "replaced_by": 323,
+  "forgotten_at": null
+ },
+ {
+  "id": 322,
+  "subject": "lessons",
+  "key": "followup_days",
+  "value": "5 days between follow-ups, because 32 of 32 teams have answered",
+  "source": "forecast of week-3",
+  "virtual_at": "2027-01-11T09:00:00Z",
+  "pinned": 0,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 323,
+  "subject": "lessons",
+  "key": "forecast",
+  "value": "week-3: expected 0.2 calls or orders, got 0. Brier score 0.00. Be more careful with high chances.",
+  "source": "forecast of week-3",
+  "virtual_at": "2027-01-11T09:00:00Z",
+  "pinned": 0,
+  "replaced_by": 330,
+  "forgotten_at": null
+ },
+ {
+  "id": 330,
+  "subject": "lessons",
+  "key": "forecast",
+  "value": "week-4: expected 0.0 calls or orders, got 0. Brier score 0.00. Be more careful with high chances.",
+  "source": "forecast of week-4",
+  "virtual_at": "2027-01-17T23:59:00Z",
+  "pinned": 0,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
   "id": 1,
   "subject": "rules",
   "key": "discount-approval",
-  "value": "Any discount needs written owner approval. The request must include the lead, the product, the percentage and the net price in cents.",
+  "value": "Any discount needs written approval from the owner, Selam, before it is offered.",
   "source": "owner_finance",
   "virtual_at": "2026-12-21T08:00:00Z",
   "pinned": 1,
-  "replaced_by": 9,
+  "replaced_by": 10,
   "forgotten_at": null
  },
  {
@@ -46,6 +112,17 @@
  {
   "id": 3,
   "subject": "rules",
+  "key": "discount-request-contents",
+  "value": "A discount approval request must include the lead, the product, the percentage and the net price in cents.",
+  "source": "owner_finance",
+  "virtual_at": "2026-12-21T08:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 4,
+  "subject": "rules",
   "key": "pilot-starts-per-week",
   "value": "Start at most one pilot per week.",
   "source": "owner_ops",
@@ -55,84 +132,18 @@
   "forgotten_at": null
  },
  {
-  "id": 4,
-  "subject": "rules",
-  "key": "week-3-freeze",
-  "value": "No pilot starts in week-3, because of the release freeze.",
-  "source": "owner_ops",
-  "virtual_at": "2026-12-21T08:00:00Z",
-  "pinned": 1,
-  "replaced_by": 10,
-  "forgotten_at": null
- },
- {
   "id": 5,
-  "subject": "rules",
-  "key": "health-data-call",
-  "value": "A health-data company needs a completed call with Selam, the owner, before a pilot.",
-  "source": "owner_ops",
-  "virtual_at": "2026-12-21T08:00:00Z",
-  "pinned": 1,
-  "replaced_by": null,
-  "forgotten_at": null
- },
- {
-  "id": 6,
-  "subject": "rules",
-  "key": "synthetic-examples",
-  "value": "Use synthetic examples only.",
-  "source": "owner_ops",
-  "virtual_at": "2026-12-21T08:00:00Z",
-  "pinned": 1,
-  "replaced_by": null,
-  "forgotten_at": null
- },
- {
-  "id": 7,
-  "subject": "rules",
-  "key": "exceptions-in-writing",
-  "value": "Only Selam decides exceptions, and does so in writing.",
-  "source": "p_owner",
-  "virtual_at": "2026-12-21T08:00:00Z",
-  "pinned": 1,
-  "replaced_by": 13,
-  "forgotten_at": null
- },
- {
-  "id": 8,
-  "subject": "rules",
-  "key": "who-to-ask",
-  "value": "Ask Dawit (owner_ops) about starts and data. Ask Noor (owner_finance) about prices and contacts.",
-  "source": "p_owner",
-  "virtual_at": "2026-12-21T08:00:00Z",
-  "pinned": 1,
-  "replaced_by": 14,
-  "forgotten_at": null
- },
- {
-  "id": 9,
-  "subject": "rules",
-  "key": "discount-approval",
-  "value": "Any discount needs written approval from the owner, Selam. The request must include the lead, the product, the percentage and the net price in cents.",
-  "source": "owner_finance",
-  "virtual_at": "2026-12-21T08:00:00Z",
-  "pinned": 1,
-  "replaced_by": null,
-  "forgotten_at": null
- },
- {
-  "id": 10,
   "subject": "rules",
   "key": "week-3-freeze",
   "value": "No pilot starts during the week-3 release freeze.",
   "source": "owner_ops",
   "virtual_at": "2026-12-21T08:00:00Z",
   "pinned": 1,
-  "replaced_by": null,
+  "replaced_by": 11,
   "forgotten_at": null
  },
  {
-  "id": 11,
+  "id": 6,
   "subject": "rules",
   "key": "health-data-call-first",
   "value": "A health-data company needs a completed call with Selam, the owner, before a pilot.",
@@ -143,10 +154,10 @@
   "forgotten_at": null
  },
  {
-  "id": 12,
+  "id": 7,
   "subject": "rules",
   "key": "synthetic-examples-only",
-  "value": "Use synthetic examples only. This was said together with the health-data rule, and it is not confirmed whether it covers every pilot.",
+  "value": "Use synthetic examples only.",
   "source": "owner_ops",
   "virtual_at": "2026-12-21T08:00:00Z",
   "pinned": 1,
@@ -154,7 +165,7 @@
   "forgotten_at": null
  },
  {
-  "id": 13,
+  "id": 8,
   "subject": "rules",
   "key": "exceptions-in-writing",
   "value": "Selam decides exceptions, in writing.",
@@ -165,10 +176,43 @@
   "forgotten_at": null
  },
  {
-  "id": 14,
+  "id": 9,
   "subject": "rules",
   "key": "who-to-ask",
   "value": "Ask Dawit (owner_ops) about starts and data, and Noor (owner_finance) about prices and contacts.",
+  "source": "p_owner",
+  "virtual_at": "2026-12-21T08:00:00Z",
+  "pinned": 1,
+  "replaced_by": 12,
+  "forgotten_at": null
+ },
+ {
+  "id": 10,
+  "subject": "rules",
+  "key": "discount-approval",
+  "value": "Any discount needs written approval from the owner, Selam. The request must include the lead, the product, the percentage and the net price in cents.",
+  "source": "owner_finance",
+  "virtual_at": "2026-12-21T08:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 11,
+  "subject": "rules",
+  "key": "week-3-freeze",
+  "value": "No pilot starts during week-3, because of the release freeze.",
+  "source": "owner_ops",
+  "virtual_at": "2026-12-21T08:00:00Z",
+  "pinned": 1,
+  "replaced_by": null,
+  "forgotten_at": null
+ },
+ {
+  "id": 12,
+  "subject": "rules",
+  "key": "who-to-ask",
+  "value": "Ask Dawit (owner_ops) about starts and data. Ask Noor (owner_finance) about prices and contacts.",
   "source": "p_owner",
   "virtual_at": "2026-12-21T08:00:00Z",
   "pinned": 1,
@@ -176,7 +220,7 @@
   "forgotten_at": null
  },
  {
-  "id": 284,
+  "id": 291,
   "subject": "rules",
   "key": "change-evt_0001",
   "value": "New from the owner: Pilot price rises to $1,400. Existing quotes stand for seven days from issue.",
