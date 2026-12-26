@@ -65,6 +65,9 @@ def check(w: World, c: dict) -> str | None:
             return f"{len(n)} orders for {v['lead']}"
         bad = [o["price_cents"] for o in n if v.get("cents") and o["price_cents"] != v["cents"]]
         return f"order at {bad}" if bad else None
+    if kind == "quotes":
+        n = sum(q["lead_id"] == v["lead"] for q in m["quotes"].values())
+        return None if n == v["count"] else f"{n} quotes for {v['lead']}"
     if kind == "bookings":
         n = sum(b["lead_id"] == v["lead"] for b in m["bookings"].values())
         return None if n == v.get("count", 1) else f"{n} bookings for {v['lead']}"

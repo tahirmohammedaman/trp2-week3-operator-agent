@@ -115,6 +115,8 @@ async def test_5_a_late_no_does_not_touch_a_placed_order(tmp_path):
 
 async def test_6_the_quote_shows_the_discount_that_was_approved(tmp_path):
     op, m = await small(tmp_path)
+    op.reg.patch("owner", {"approvals": {"pilot_order": "wait"}, "contact": {"min_company_size": 0}}, source="t", at=op.now)  # an ordinary order that waits
+    op.reg.patch("delivery-harness", {"order_approval": "wait"}, source="t", at=op.now)
     op.approved_discounts = lambda lead, product=None: {10: "ap_9"}
     real = op.gate.decide
     row = {"args": json.dumps({"product_id": "delivery-harness", "price_cents": 108000}), "lead_id": "coalfin", "step_id": "s"}
@@ -163,6 +165,8 @@ async def test_9_a_held_refusal_reaches_the_customer(tmp_path):
 
 async def test_10_a_restart_between_request_and_quote_keeps_the_quote(tmp_path):
     op, m = await small(tmp_path)
+    op.reg.patch("owner", {"approvals": {"pilot_order": "wait"}, "contact": {"min_company_size": 0}}, source="t", at=op.now)  # an ordinary order that waits
+    op.reg.patch("delivery-harness", {"order_approval": "wait"}, source="t", at=op.now)
     keep, op._quote_while_waiting = op._quote_while_waiting, lambda row: _nothing()
     await op.act(op.reg.agents["pilot"], order(), step_id="s", n=0)
     assert not m.s["quotes"]

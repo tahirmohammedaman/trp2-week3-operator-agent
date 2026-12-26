@@ -1,0 +1,48 @@
+{
+ "version": "small-company-quote",
+ "k": 5,
+ "cases": {
+  "small-company-waits-for-the-owner": {
+   "origin": "Graded run 1, 26 December (Finch): after the owner's change an order from 8 people needed approval, and the agent handed the team over instead of asking",
+   "pass": 5,
+   "runs": 5,
+   "pass_rate": 1.0,
+   "pass_hat_k": 1.0,
+   "why": [],
+   "seconds": [
+    54.3,
+    55.7,
+    61.5,
+    64.0,
+    66.4
+   ]
+  }
+ },
+ "solid": 1,
+ "of": 1,
+ "usd": 0.3895,
+ "code": "2b3e1f2-dirty",
+ "agents": {
+  "auditor": {
+   "calls": 15,
+   "retries": 0,
+   "median_context_tokens": 1786,
+   "largest_context_tokens": 1844,
+   "usd": 0
+  },
+  "conversation": {
+   "calls": 5,
+   "retries": 0,
+   "median_context_tokens": 1010,
+   "largest_context_tokens": 1010,
+   "usd": 0.0649
+  },
+  "pilot": {
+   "calls": 15,
+   "retries": 10,
+   "median_context_tokens": 722,
+   "largest_context_tokens": 742,
+   "usd": 0.3245
+  }
+ }
+}

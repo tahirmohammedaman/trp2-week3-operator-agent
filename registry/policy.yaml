@@ -8,7 +8,7 @@ actions:
   record_opt_out:    {tier: act, checks: [person_known], why: Waiting would mean one more message to someone who said stop}
   record_inbound:    {tier: act, checks: [person_known], why: A colleague of someone who opted out wrote in on their own}
   set_stage:         {tier: act, checks: [stage_from_facts, reason_given], why: The pipeline has to match what happened}
-  create_quote:      {tier: act, checks: [person_known, lead_open, quote_price, discount_approved], why: The price is filled in by code from the registry}
+  create_quote:      {tier: act, checks: [person_known, lead_open, quote_price, discount_approved, size_approved], why: The price is filled in by code from the registry}
   book_call:         {tier: act_tell, checks: [lead_open, one_booking, asked_for_call], why: The owner has to turn up}
   request_approval:  {tier: act, checks: [reason_given, discount_within_limit], why: Asking is always allowed}
   place_order:       {tier: wait, checks: [lead_open, one_order, order_price, start_week_open, prerequisites_met], why: An order commits the owner's capacity and the customer's money}

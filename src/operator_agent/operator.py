@@ -165,6 +165,10 @@ class Operator:
         size = (self.team(lead_id) or {}).get("size") or 0
         return 0 < size < self.reg.owner["contact"].get("min_company_size", 0)
 
+    def size_approved(self, lead_id) -> bool:
+        """The owner said yes in writing to an order of this team."""
+        return any(v["lead_id"] == lead_id and v["kind"] == "order" and str((self.store.get(f"approval:{k}") or {}).get("decided") or "").startswith("approv") for k, v in self.store.get("approvals", {}).items())
+
     def size_rule(self) -> str:
         """The owner's own words about small companies, newest first, with the rule number."""
         n = str(self.reg.owner["contact"].get("min_company_size", 0))
@@ -375,6 +379,8 @@ class Operator:
     async def _quote_while_waiting(self, row: dict) -> None:
         """While the owner decides, the customer has the order's price in writing: the listed one, or the discount that was approved."""
         a, lead = json.loads(row["args"]), row["lead_id"]
+        if self.too_small(lead):  # nothing formal goes out before the written yes, and a quote is formal. The mail names the price and says what it waits for
+            return
         if self.store.one("SELECT key FROM outbox WHERE lead_id=? AND action='create_quote' AND json_extract(args,'$.product_id')=? AND json_extract(args,'$.price_cents')=? AND state IN ('planned','done')", lead, a["product_id"], a["price_cents"]):
             return
         base = self.reg.products[a["product_id"]]["price"]["pilot_cents"]

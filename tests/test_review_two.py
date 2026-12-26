@@ -472,7 +472,7 @@ async def test_a_requirement_we_lack_is_handed_over_when_the_owner_says_so(tmp_p
     assert len(sent(m)) == 1 and (op.team("larkmere")["stage"] == "handed_to_owner") is handed
 
 
-async def test_a_waiting_order_has_a_quote_and_the_owner_was_asked_first(tmp_path):
+async def test_a_small_company_gets_no_quote_before_the_owner_said_yes(tmp_path):
     op, m = await make(tmp_path, Script(pilot=plan({**reply("coalfin_yana", "We cannot start this pilot now. Nothing is ordered."), "lead_id": "coalfin", "purpose": "order"})), leads=("coalfin",))
     op.reg.patch("owner", {"approvals": {"pilot_order": "act"}, "contact": {"min_company_size": 999}}, source="t", at=op.now)
     m.schedule = lambda *a, **k: None
@@ -483,10 +483,12 @@ async def test_a_waiting_order_has_a_quote_and_the_owner_was_asked_first(tmp_pat
     await op.act(op.reg.agents["pilot"], {**YES, "lead_id": "coalfin"}, step_id="s", n=0)
     assert "When I asked you directly" not in m.s["approvals"]["ap_1"]["reason"]  # the answer was about something else
     op.mem.remember("prospect", "coalfin", "owner asked about the size rule", "Coalfin may start if you ask me in the channel.", source="t", at=op.now)
-    assert len(m.s["quotes"]) == 1 and m.s["leads"]["coalfin"]["stage"] == "proposal_sent" and not m.s["orders"]
+    assert not m.s["quotes"] and m.s["leads"]["coalfin"]["stage"] != "proposal_sent" and not m.s["orders"]
+    quote = {"action": "create_quote", "lead_id": "coalfin", "product_id": "delivery-harness", "discount_pct": 0}
+    assert (await op.act(op.reg.agents["conversation"], quote, step_id="q", n=0))["state"] == "blocked" and not m.s["quotes"]
     for i in range(2):
         await op.on_approval({"event_id": f"d{i}", "payload": {"approval_id": list(m.s["approvals"])[i], "status": "rejected", "note": NOTE}})
-    assert len(m.s["quotes"]) == 1 and any("One written yes from you reopens it" in p["text"] for p in m.s["posts"])
+    assert not m.s["quotes"] and any("One written yes from you reopens it" in p["text"] for p in m.s["posts"])
     assert m.s["leads"]["coalfin"]["stage"] == "declined" and not m.s["orders"]
     assert "Coalfin may start if you ask me" in m.s["approvals"]["ap_2"]["reason"] and [a["subject"] for a in m.s["approvals"].values()] == ["coalfin", "coalfin"]
     # the owner says in the channel that the requests were gone through: a changed answer counts, an unchanged one does nothing

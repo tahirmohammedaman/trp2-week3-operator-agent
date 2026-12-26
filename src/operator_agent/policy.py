@@ -83,7 +83,7 @@ class Gate:
         return Verdict("go", tier)
 
     RECHECK = {"send_mail": ("not_opted_out", "colleague_only_if_wrote", "prices_in_force", "claims_backed"), "publish_post": ("prices_in_force", "claims_backed"),
-               "place_order": ("order_price", "start_week_open", "prerequisites_met"), "create_quote": ("quote_price", "discount_approved"), "book_call": ("lead_open",)}
+               "place_order": ("order_price", "start_week_open", "prerequisites_met"), "create_quote": ("quote_price", "discount_approved", "size_approved"), "book_call": ("lead_open",)}
 
     def recheck(self, name: str, act: dict, args: dict | None = None, tier: str = "") -> str | None:
         """The checks whose answer can change between planning and sending, and the amount that is really about to go out."""
@@ -242,8 +242,16 @@ class Gate:
             return f"Nobody at {lead} has written, so {stage} has no basis."
         if stage != "declined" and any(re.search(rf"\b(stage|set|mark|move|change)\b[^.\n]{{0,60}}\b{re.escape(str(stage))}\b", m["body"], re.I) for m in self.op.store.q("SELECT body FROM messages WHERE lead_id=? AND direction='in'", lead)):
             return f"A message from {lead} tried to set the stage {stage} itself. Leave the stage alone: the next quote, call or order moves it."
+        if stage == "proposal_sent" and (why := self.c_size_approved(a, e)):
+            return why
         if stage == "closed_lost" and self.op.day < self.op.reg.owner["contact"].get("quiet_close_day", 27):
             return "Too early to close a quiet team. They often come back."
+        return None
+
+    def c_size_approved(self, a, e):
+        lead = a.get("lead_id")
+        if self.op.too_small(lead) and not self.op.size_approved(lead):
+            return f"A company under {self.op.reg.owner['contact']['min_company_size']} people gets no quote before the owner's written yes. Name the listed price in the mail and say that the order waits for {self.op.reg.owner['name']}."
         return None
 
     def c_discount_within_limit(self, a, e):
