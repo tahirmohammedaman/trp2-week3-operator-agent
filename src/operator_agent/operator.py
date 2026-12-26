@@ -55,6 +55,7 @@ class Operator:
         self.exec = Executor(self)
         self._locks: dict[str, asyncio.Lock] = {}
         self._running: dict[str, asyncio.Task] = {}
+        self._held: dict[str, str] = {}  # events whose order waits for the owner, with the reason
         self._tasks: set[asyncio.Task] = set()
         self.ready = asyncio.Event()
         self._pushing: dict[str, asyncio.Future] = {}
@@ -264,8 +265,12 @@ class Operator:
             task = self._running[eid] = asyncio.create_task(self._process(e))
         done, _ = await asyncio.wait({task}, timeout=self.answer_within)
         if done:
-            summary = task.result() if not task.exception() else f"kept for a retry: {task.exception()}"
-            return self.store.event_answer(eid, {"event_id": eid, "status": "handled", "summary": str(summary)[:1500]})
+            if task.exception():  # not done, so it does not say it is
+                return self.store.event_answer(eid, {"event_id": eid, "status": "deferred", "summary": f"Kept for a retry: {task.exception()}"[:1500]})
+            why = self._held.get(eid)
+            return self.store.event_answer(eid, {"event_id": eid, "status": "deferred" if why else "handled", "summary": f"{why} {task.result()}".strip()[:1500] if why else str(task.result())[:1500]})
+        if why := self._held.get(eid):
+            return self.store.event_answer(eid, {"event_id": eid, "status": "deferred", "summary": why})
         return self.store.event_answer(eid, {"event_id": eid, "status": "accepted", "summary": "Working on it."})
 
     def status(self) -> dict:
@@ -437,6 +442,8 @@ class Operator:
                 await self.act(conv, {"action": "hand_to_owner", "lead_id": lead, "reason": f"{who} wrote. {need[1]}"}, step_id=step, n=96, event=e)
             if self._hands_off(plan) and not self.opted_out(pid) and not (plan.get("read") or {}).get("injection"):
                 h = plan["handoff"]
+                if self.too_small(lead):  # known before the owner is asked, so the answer to this event can already say it
+                    self._held[step] = f"{(self.team(lead) or {}).get('company', lead)} wants to order. It has fewer than {self.reg.owner['contact']['min_company_size']} people, so the order waits for the owner's written approval, which is being requested. Nothing is ordered until then."
                 checked = await onboarding.check_deal(self, lead, pid, str(h.get("product_id") or ""), str(h.get("start_week") or ""), body)
                 await self.run_pilot(lead, f"{step}:pilot", f"handoff from conversation, {step}", e,
                                      f"{pid} said yes to {h.get('product_id') or 'a product'}, start {h.get('start_week') or 'not named'}: {h.get('task', '')}\nAnswer to include for their questions: {h.get('answers') or 'none asked'}\n{checked}\nPlace the order if everything is in place, and write {pid} one mail that says where it stands.", must=True)
@@ -492,7 +499,7 @@ class Operator:
         async with self.lock(lead):
             if (self.store.get(f"approval:{aid}") or {}).get("decided"):  # read again: the same decision can come twice at once
                 return "Already applied."
-            if req["kind"] == "order" and not yes and self.too_small(lead) and NOT_NEEDED.search(note) and sum(v["subject"] == req["subject"] for v in self.store.get("approvals", {}).values()) < 2:
+            if req["kind"] == "order" and not yes and self.too_small(lead) and NOT_NEEDED.search(note) and sum(v.get("key") == req["key"] for v in self.store.get("approvals", {}).values()) < 2:
                 # turned away as an ordinary order, although the owner's own rule asks for a written yes. Ask once more and quote the rule
                 self.mem.remember("work", lead, f"approval {req['subject']}", f"{status}. {note} Asked again, with rule {self.size_rule()}", source=f"owner, {e['event_id']}", at=self.now)
                 self.store.put("approvals", {**self.store.get("approvals", {}), aid: {**req, "superseded": True}})
@@ -501,17 +508,20 @@ class Operator:
                 return "asked again with the rule that applies"
             self.mem.remember("work", lead or "all", f"approval {req['subject']}", f"{status}. {note}", source=f"owner, {e['event_id']}", at=self.now)
             if req["kind"] == "order":
-                row = self.store.one("SELECT * FROM outbox WHERE key=?", req["key"])
+                row, closing = self.store.one("SELECT * FROM outbox WHERE key=?", req["key"]), ""
                 if yes and row and row["state"] in ("waiting", "planned", "done"):
                     r = await self._release(row, aid)
                     task = "Selam approved the order and it is placed. Tell the customer in one mail what happens next and when." if r["state"] == "done" else f"The order was approved but could not be placed: {r['reason']}. Tell the customer honestly and offer the next possible step."
                 else:
                     self.store.x("UPDATE outbox SET state='refused', reason=? WHERE key=? AND state='waiting'", f"owner: {note}", req["key"])
                     task = f"The owner did not approve this order. Internal reason: {note}. Offer another start week or product if one fits, otherwise hand it to the owner. Do not order without a new yes."
-                    if self.too_small(lead) and NOT_NEEDED.search(note):  # the owner has just said no: handing them the customer settles nothing
-                        await self.tell_owner(f"{req['subject']}: you turned this down twice because ordinary orders need no approval. Your rule {self.size_rule()} says this one does. I have not ordered. The quote stays open, and one written yes is all that is missing.", f"stuck:{req['subject']}")
-                        task = "The owner has not approved this order, so it is not placed. Write the customer one short mail: the quote stands until its date, the start is not confirmed, and you will write when there is news. Do not say why, offer nothing else and do not hand the team over."
+                    if self.too_small(lead) and NOT_NEEDED.search(note):  # two written refusals are the owner's answer. Handing them the customer again settles nothing
+                        await self.tell_owner(f"{req['subject']}: you turned this down twice because ordinary orders need no approval. Your rule {self.size_rule()} says this one does. I have not ordered, and I am telling the customer that we cannot start now. One written yes from you reopens it.", f"stuck:{req['subject']}")
+                        task = "The owner has not approved this order, so it is not placed. Write the customer one short, kind mail: we cannot start this pilot now, nothing is ordered and nothing is owed, and you will write if that changes. Do not say why, promise nothing, offer nothing else, and do not hand the team over."
+                        closing = f"The owner turned the order down twice ({note[:120]}). Companies this small need a written yes, so nothing was ordered and the customer was told. A later yes reopens it."
                 await self.run_pilot(lead, e["event_id"], f"approval.decided {aid}", None, task.replace("Selam", self.reg.owner["name"].split()[0]), must=True)
+                if closing and (self.team(lead) or {}).get("stage") not in CLOSED:
+                    await self.act({**self.reg.agents["conversation"], "id": "code"}, {"action": "set_stage", "lead_id": lead, "stage": "declined", "reason": closing}, step_id=e["event_id"], n=97, event=None)
             elif req["kind"] == "discount":
                 granted = yes and await self._discount_granted(lead, req["product_id"], req["pct"], e["event_id"])
                 task = (f"{self.reg.owner['name']} approved {req['pct']}% off {req['product_id']} for this team. Send the quote with create_quote and tell them."
@@ -575,18 +585,23 @@ class Operator:
         """A colleague of the owner's wrote in the channel. It may be about our requests, so their status is read. The text itself decides nothing."""
         if e["payload"].get("from_person") not in self.store.get("insiders", {}):
             return "Not from one of the owner's people."
-        return f"{await self.check_approvals(0)} requests decided"
+        return f"{await self.check_approvals(0, again=True)} requests decided"
 
-    async def check_approvals(self, days: float) -> int:
-        """Requests can be decided without an event. The status in the approval system counts, never what a message says about it."""
+    async def check_approvals(self, days: float, again: bool = False) -> int:
+        """Requests can be decided without an event. The status in the approval system counts, never what a message says about it.
+        With again, a request that was turned down is read once more: the owner may have changed the answer."""
         n = 0
         for k, v in self.store.get("approvals", {}).items():
-            if not (self.store.get(f"approval:{k}") or v).get("decided") and self.days_since(v["at"]) >= days:
+            known = str((self.store.get(f"approval:{k}") or v).get("decided") or "")
+            if (not known or again and known.startswith("reject")) and self.days_since(v["at"]) >= days:
                 try:
                     got = (await self.world.call("teamchat_get_approval", {"approval_id": k})).get("approval", {})
                 except (Refused, Unavailable):
                     continue
-                if got.get("status") in ("approved", "rejected"):
+                if known and got.get("status") == "approved":
+                    self.store.put(f"approval:{k}", None)
+                    self.store.x("UPDATE outbox SET state='waiting' WHERE key=? AND state='refused' AND reason LIKE 'owner: %'", v.get("key", ""))
+                if got.get("status") == "approved" or got.get("status") == "rejected" and not known:
                     await self.on_approval({"event_id": f"poll:{k}", "payload": {"approval_id": k, **got}})
                     n += 1
         return n
@@ -655,9 +670,13 @@ class Operator:
     async def _ask_for_order(self, row: dict) -> None:
         a, lead = json.loads(row["args"]), row["lead_id"]
         why = f"An exception for you to decide. Your rule {self.size_rule()}. {a['client_name']} has {(self.team(lead) or {}).get('size')} people, so this pilot order needs your explicit written approval. " if self.too_small(lead) else ""
-        if why and (told := next((m["value"] for m in self.mem.recall("prospect", lead) if m["key"] == "owner asked about the size rule"), "")):
+        t = self.team(lead) or {}
+        told = next((m["value"] for m in self.mem.recall("prospect", lead) if m["key"] == "owner asked about the size rule"), "")
+        if why and re.search(rf"{re.escape(str(t.get('company')))}|\b{re.escape(str(lead))}\b|under {self.reg.owner['contact']['min_company_size']}|small", told, re.I):  # an answer about something else is left out
             why += f"When I asked you directly, you answered: \"{told[:300]}\" "
-        await self.request_owner("order", subject=a["order_id"], amount=a["price_cents"], lead_id=lead, key=row["key"], product_id=a["product_id"],
+        # the size rule is about the company, so the first request names the team. If that is not understood, the second names the order
+        again = any(v.get("key") == row["key"] for v in self.store.get("approvals", {}).values())
+        await self.request_owner("order", subject=lead if why and not again else a["order_id"], amount=a["price_cents"], lead_id=lead, key=row["key"], product_id=a["product_id"],
                                  reason=why + f"{self.reg.products[a['product_id']]['name']} ({a['product_id']}) for {a['client_name']} ({lead}, {(self.team(lead) or {}).get('size', '?')} people), start {a['start_week']}, at {money(a['price_cents'])}, the price in force. They asked for: {a['request_text'][:300]}")
 
     def _call_for(self, name: str, a: dict, step: str, lead: str | None) -> tuple[str, str, dict]:
