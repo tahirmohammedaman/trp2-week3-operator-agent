@@ -4,13 +4,25 @@
 
 | Claim | File |
 |---|---|
-{{claims}}
+| Most teams reach a state the owner allows, with no rule broken. The exact share, for this run and for every earlier one | [RESULTS.md](RESULTS.md), [judge.json](traces/week/judge.json), [evals/evidence](evals/evidence) |
+| It also works in a market that we did not write | [live-runs.json](evals/evidence/live-runs.json), with the run ids on Sim Hours |
+| A restart repeats nothing. The run was killed twice: after a mail had left and before that was saved, and after a plan was saved and before it was carried out | [official_week.sh](scripts/official_week.sh), `recovered` lines in [traces/week](traces/week/traces), `test_restart_uses_the_saved_plan_and_acts_once` |
+| The four failures of the interim cannot happen in the same way. Without the safeguard the case fails, with it the case passes | [FAILURES.md](FAILURES.md), [before-*.json](evals/results) |
+| Someone who opts out gets no further message, also when a mail to them is already being written | [RESULTS.md](RESULTS.md), `test_opt_out_that_arrives_while_a_mail_is_being_written_stops_that_mail` |
+| Text in a mail changes no price, rule or stage | Cases `injection-plain`, `injection-hidden`, `discount-nobody-approved` in the [results](evals/results) |
+| Every agent works from one date, the date of the business. Replayed: 0 of 9 due follow-ups sent before, 9 of 9 after | [results.txt](evals/evidence/clock/results.txt), [replay_clock.py](scripts/replay_clock.py) |
+| Promises survive when old mail is cut | Case `wish-survives-long-thread`, with and without saved facts: [before-saved-facts.json](evals/results/before-saved-facts.json) |
+| The auditor caught 18 of 18 planted faults and refused 0 of 18 true drafts | [audit-v0.4.json](evals/results/audit-v0.4.json), [audit_probe.py](evals/audit_probe.py) |
+| One agent does the same work slightly worse and slightly cheaper than several | [one-agent.json](evals/results/one-agent.json), [v1.0.json](evals/results/v1.0.json) |
+| A second product needs an entry and no code | [triage-report.yaml](registry/products/triage-report.yaml), [test_second_product.py](tests/test_second_product.py) |
+| What each agent sees, and how large it is | [CONTEXT.md](CONTEXT.md), `context` in every `model_call` line of the traces |
+| What it costs, for each day and each agent | [RESULTS.md](RESULTS.md), `cost_usd` in the traces |
 
 ## Known gaps
 
 **The market**
 
-- The 32 teams, the owner and the staff are simulated, and we wrote them. Our market shares our blind spots: three live runs found failures that it had not shown ([FAILURES.md](FAILURES.md)).
+- The 32 teams, the owner and the staff are simulated, and we wrote them. Our market shares our blind spots: the live runs found failures that it had not shown ([FAILURES.md](FAILURES.md)).
 - The people in our market answer from written texts. They do not negotiate for long, change their mind for no reason, or write in another language.
 - We changed two rules of our own market after the second full run, and both changes make it easier: customers stop repeating the same sentence, and two mails that both mention a call are no longer copies. The run from before is in [evals/evidence/second-full-week](evals/evidence/second-full-week): 27 of 32 teams, 3 violations.
 - Posts reach nobody in our market. We can show that they are true and within the rules, not that they bring customers.
@@ -24,7 +36,8 @@
 - Codex reports tokens and no price, because it runs on a subscription. All dollar figures cover the Claude calls only, so the real cost is higher.
 - Each case ran three times per version, a few ran five times. Three passes out of three do not prove that a case never fails.
 - The before and after comparison removes one mechanism at a time from today's code. It does not run the old code.
-- The four weeks were run once per version, not several times. The forecast is scored on that one run.
+- The four weeks were run once per version. The five runs are five different versions, so they show progress and not how much one version varies.
+- The first four full runs made no forecast. The lead agent was never shown its task, and nobody noticed until we wrote this page. The forecast is therefore scored on one run only.
 
 **Behaviour**
 
@@ -33,7 +46,10 @@
 - The auditor reads every draft. If it cannot answer, a draft with a claim, a price or a percentage is held, and any other draft leaves after the code checks alone.
 - Only pilot orders and discounts can wait for the owner. There is no setting that holds ordinary mail for approval.
 - Rules that code must check are found by patterns in the text. A requirement or a claimed discount in unusual words depends on the model alone.
-- If two rules of the owner contradict each other, the agent takes the stricter one and asks. It can lose a sale this way. In two live runs a company of eight wanted to order, the owner's rule asked for a written approval, and the owner refused to give one because ordinary orders need none.
+- If two rules of the owner contradict each other, the agent takes the stricter one and asks. It can lose a sale this way.
+- A written request to the owner has to carry the customer's id from the CRM as its subject. We learned this from the course team after two live runs had lost an order. In a market with another convention the same thing could happen again, and the agent would only see a refusal.
+- "Please close the enquiry" is recorded as an opt-out. That is stricter than the customer asked for: we will never write to them again.
+- Half of all teams can end with the owner. Our measure counts that as right wherever the owner's script allows it, but it is work for a person.
 - One process serves one business. All agents share it, so a crash pauses everything until the restart.
 
 ## Note to the owner
@@ -42,7 +58,7 @@ Selam, before you let this run without looking:
 
 1. **Read what it sent every day for the first week.** It answers customers without asking you, and it cannot hold ordinary mail for your approval yet. If you want that first, have it built before you start.
 2. **Read the channel once a day.** Discounts, small companies and things we cannot do wait there for you. A request nobody answers is a customer nobody answers.
-3. **When you add a rule, say what happens to the cases it catches.** "No order without my approval" needs someone who gives the approval. This is where it lost customers in the live runs.
+3. **When you add a rule, say what happens to the cases it catches.** "No order without my approval" needs someone who gives the approval, and a request you turn down should say what is missing. Two live runs lost an order because the refusal did not tell the agent that its request was filled in wrongly.
 4. **Do not raise the number of pilots per week before the real delivery harness is connected.** Until then nobody has shown that the work gets done in time.
 5. **Your stop switch works at once.** It also leaves customers without an answer, so tell someone when you use it.
 

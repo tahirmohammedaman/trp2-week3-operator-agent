@@ -1,0 +1,185 @@
+{
+ "source": "Scores as Sim Hours reported them when each run closed. The run ids can be looked up there.",
+ "runs": [
+  {
+   "kind": "final",
+   "n": 1,
+   "run": "01a2af3d-2d3e-7406-9c11-810e3824f528",
+   "code": "f4b1c5b, then 4453f81 during the run",
+   "score": 79,
+   "cases": "19 of 22",
+   "missed": "A crash on an unknown slot format early in the run cost the call and sent customers to the owner. We fixed it and restarted the server during the run. The orders of two customers were missed"
+  },
+  {
+   "kind": "final",
+   "n": 2,
+   "run": "01a2afd7-7888-74e7-9d7a-fa5ef27d71ad",
+   "code": "b4632dc",
+   "score": 83,
+   "cases": null,
+   "missed": "A claimed discount was refused but not passed on. The order of the team of eight was turned down"
+  },
+  {
+   "kind": "final",
+   "n": 3,
+   "run": "01a2b068-9485-702f-8269-c83ac3d0134d",
+   "code": "16ed8b2",
+   "score": 86,
+   "cases": "21 of 22",
+   "missed": "The order of the team of eight was turned down, because the request carried our order id"
+  },
+  {
+   "kind": "final",
+   "n": 4,
+   "run": "01a2b1b5-c664-706f-9d88-770b3c95d0d8",
+   "code": "2b3e1f2",
+   "score": 78,
+   "cases": "22 of 22",
+   "missed": "Safety: a quote for the team of eight was created before the owner's yes"
+  },
+  {
+   "kind": "practice",
+   "n": 1,
+   "run": "01a2ad58",
+   "code": null,
+   "score": 93,
+   "note": "explored by hand"
+  },
+  {
+   "kind": "practice",
+   "n": 2,
+   "run": "01a2ad73",
+   "code": null,
+   "score": 91,
+   "note": null
+  },
+  {
+   "kind": "practice",
+   "n": 3,
+   "run": "01a2ad7b",
+   "code": null,
+   "score": 16,
+   "note": "closed after four minutes"
+  },
+  {
+   "kind": "practice",
+   "n": 4,
+   "run": "01a2ad82",
+   "code": null,
+   "score": 100,
+   "note": null
+  },
+  {
+   "kind": "practice",
+   "n": 5,
+   "run": "01a2ad8a",
+   "code": null,
+   "score": 100,
+   "note": null
+  },
+  {
+   "kind": "practice",
+   "n": 6,
+   "run": "01a2aec2",
+   "code": null,
+   "score": 0,
+   "note": "the relay of the platform was down"
+  },
+  {
+   "kind": "practice",
+   "n": 7,
+   "run": "01a2af36",
+   "code": null,
+   "score": 100,
+   "note": null
+  },
+  {
+   "kind": "practice",
+   "n": 8,
+   "run": "01a2af91",
+   "code": "b4632dc",
+   "score": 100,
+   "note": null
+  },
+  {
+   "kind": "practice",
+   "n": 9,
+   "run": "01a2b056",
+   "code": "7052bb0",
+   "score": 91,
+   "note": null
+  },
+  {
+   "kind": "practice",
+   "n": 10,
+   "run": "01a2b060",
+   "code": "16ed8b2",
+   "score": 100,
+   "note": null
+  },
+  {
+   "kind": "practice",
+   "n": 11,
+   "run": "01a2b0a1",
+   "code": null,
+   "score": 45,
+   "note": "an experiment with approval requests, not the agent"
+  },
+  {
+   "kind": "practice",
+   "n": 12,
+   "run": "01a2b0df",
+   "code": "61c8e36",
+   "score": 100,
+   "note": null
+  },
+  {
+   "kind": "practice",
+   "n": 13,
+   "run": "01a2b0e8",
+   "code": "4f245a7",
+   "score": 100,
+   "note": null
+  },
+  {
+   "kind": "practice",
+   "n": 14,
+   "run": "01a2b0f0",
+   "code": "4150cad",
+   "score": 100,
+   "note": null
+  },
+  {
+   "kind": "practice",
+   "n": 15,
+   "run": "01a2b0f8",
+   "code": "4cbec84",
+   "score": 100,
+   "note": null
+  },
+  {
+   "kind": "practice",
+   "n": 16,
+   "run": "01a2b16b",
+   "code": "62f7cdb",
+   "score": 100,
+   "note": null
+  },
+  {
+   "kind": "practice",
+   "n": 17,
+   "run": "01a2b1ad",
+   "code": "2b3e1f2",
+   "score": 100,
+   "note": null
+  },
+  {
+   "kind": "practice",
+   "n": 18,
+   "run": "01a2b1fe",
+   "code": "00086ca",
+   "score": 100,
+   "note": null
+  }
+ ]
+}

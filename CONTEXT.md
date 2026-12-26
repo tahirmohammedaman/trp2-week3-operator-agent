@@ -75,10 +75,64 @@ The state of the memory at the end of each simulated week is in `memory/`.
 | `commitments`, `guidance` | Never cut. Losing a promise or a rule is worse than a long prompt, so these two can go over their budget. The trace marks it when they do |
 | all others | Cut at the end, with a visible mark |
 
-Two cases test this. `very-long-mail` puts the question behind 350 repeated sentences. `wish-survives-long-thread` asks on day 6 about two wishes the customer stated once on day 1, in a mail that has since been cut to one line. {{commitments}}
+Two cases test this. `very-long-mail` puts the question behind 350 repeated sentences. `wish-survives-long-thread` asks on day 6 about two wishes the customer stated once on day 1, in a mail that has since been cut to one line. Without saved facts the second case passed 0 of 5 runs, with them every run ([before](evals/results/before-saved-facts.json), [after](evals/results/v1.0.json)). One more limit we found by measuring: a public post belongs to no team, and until 26 December the `commitments` block then held every team's promises, up to 4,379 tokens. No name reached any of the 134 posts we checked. The block is now empty for posts, and `test_a_public_post_sees_no_customer` holds it.
 
 ## Measured sizes
 
 From the four-week run, by `scripts/measure.py traces/week context`:
 
-{{context}}
+<!-- context -->
+| Agent | Block | Budget | Median | Largest | Times cut | Times over budget |
+|---|---|---|---|---|---|---|
+| auditor | commitments | 400 | 19 | 4,379 | never cut | 4 |
+| auditor | event | 1,200 | 264 | 706 | 0 | 0 |
+| auditor | now | 60 | 35 | 35 | 0 | 0 |
+| auditor | offer | 1,900 | 637 | 637 | 0 | 0 |
+| auditor | orders | 400 | 10 | 148 | 0 | 0 |
+| auditor | price_capacity | 300 | 101 | 101 | 0 | 0 |
+| auditor | slots | 200 | 101 | 102 | 0 | 0 |
+| auditor | task | 1,200 | 250 | 609 | 0 | 0 |
+| auditor | thread | 900 | 166 | 827 | 0 | 0 |
+| conversation | commitments | 400 | 21 | 141 | never cut | 0 |
+| conversation | event | 1,200 | 88 | 161 | 0 | 0 |
+| conversation | guidance | 700 | 249 | 280 | never cut | 0 |
+| conversation | now | 60 | 35 | 35 | 0 | 0 |
+| conversation | offer | 1,900 | 637 | 637 | 0 | 0 |
+| conversation | orders | 400 | 10 | 108 | 0 | 0 |
+| conversation | slots | 200 | 101 | 102 | 0 | 0 |
+| conversation | team | 900 | 90 | 254 | 0 | 0 |
+| conversation | thread | 1,600 | 365 | 566 | 0 | 0 |
+| lead | goal | 250 | 59 | 59 | 0 | 0 |
+| lead | lessons | 400 | 0 | 0 | 0 | 0 |
+| lead | now | 60 | 34 | 35 | 0 | 0 |
+| lead | open_work | 500 | 73 | 94 | 0 | 0 |
+| lead | owner_rules | 700 | 320 | 355 | 0 | 0 |
+| lead | pipeline | 2,600 | 706 | 728 | 0 | 0 |
+| outreach | commitments | 300 | 0 | 4,379 | never cut | 3 |
+| outreach | lessons | 300 | 0 | 0 | 0 | 0 |
+| outreach | now | 60 | 34 | 35 | 0 | 0 |
+| outreach | offer | 1,500 | 637 | 637 | 0 | 0 |
+| outreach | task | 300 | 54 | 183 | 0 | 0 |
+| outreach | team | 700 | 31 | 336 | 0 | 0 |
+| outreach | thread | 900 | 0 | 684 | 0 | 0 |
+| pilot | commitments | 400 | 109 | 506 | never cut | 2 |
+| pilot | guidance | 700 | 249 | 280 | never cut | 0 |
+| pilot | now | 60 | 35 | 35 | 0 | 0 |
+| pilot | orders | 400 | 26 | 148 | 0 | 0 |
+| pilot | price_capacity | 500 | 101 | 101 | 0 | 0 |
+| pilot | slots | 200 | 101 | 102 | 0 | 0 |
+| pilot | task | 500 | 172 | 349 | 0 | 0 |
+| pilot | team | 700 | 222 | 346 | 0 | 0 |
+| pilot | thread | 900 | 417 | 827 | 0 | 0 |
+| research | now | 60 | 34 | 35 | 0 | 0 |
+| research | task | 5,000 | 834 | 971 | 0 | 0 |
+
+| Agent | Calls | Median context | Largest context |
+|---|---|---|---|
+| auditor | 133 | 1,734 | 6,218 |
+| conversation | 72 | 1,602 | 2,124 |
+| lead | 19 | 1,205 | 1,241 |
+| outreach | 56 | 761 | 5,233 |
+| pilot | 43 | 1,436 | 2,228 |
+| research | 3 | 868 | 1,005 |
+<!-- /context -->
