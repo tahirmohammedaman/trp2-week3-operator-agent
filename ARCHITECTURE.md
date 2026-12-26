@@ -1,5 +1,7 @@
 # Architecture
 
+Shown in [evidence/1-architecture.md](evidence/1-architecture.md): every comparison case by case, and both products traced step by step through the same agents.
+
 One lead agent and five specialists share one loop, one memory and one outbox. Models read and write text. Code decides what may happen, and does it.
 
 ```text

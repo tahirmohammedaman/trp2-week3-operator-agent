@@ -1,5 +1,7 @@
 # Results
 
+The records behind it as text: [each team and each version](evidence/5-evals.md), [both restarts](evidence/4-restarts.md), [one line for each model call with its cost](evidence/7-costs.md), [each claim to a customer with its evidence](evidence/8-claims-to-prospects.md), [each action and refusal](evidence/6-control.md).
+
 One run of four simulated weeks against the 32 teams in `market/`. The run was killed twice on purpose and resumed. Every figure is written into this page by `scripts/fill_docs.py`, from the traces and from the market's own records, not from what the agent says about itself.
 
 ## The owner's goal

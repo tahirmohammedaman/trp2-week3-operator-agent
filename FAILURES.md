@@ -1,5 +1,7 @@
 # Failures
 
+All result files as tables: [evidence/5-evals.md](evidence/5-evals.md).
+
 Every failure below became an eval case, and the fix is code that the case checks. "Before" is not a memory: it is the same operator with that one mechanism taken out (`src/operator_agent/variants.py`), run on the same case. pass^3 is the chance that three runs in a row all pass, estimated as the pass rate to the power of three.
 
 ## The four interim failures

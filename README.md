@@ -38,6 +38,7 @@ uv run operator-agent serve                             # live runs on Sim Hours
 | What went wrong, and what fixed it? | [FAILURES.md](FAILURES.md) |
 | What may it do without asking? | [AUTONOMY.md](AUTONOMY.md) |
 | Which claims are proven, and what is missing? | [CLAIMS.md](CLAIMS.md) |
+| Where can I read the traces, results and memory without opening JSON? | [evidence/](evidence): eight pages, one for each question a reviewer asks |
 
 | Folder | What is in it |
 |---|---|
@@ -45,6 +46,7 @@ uv run operator-agent serve                             # live runs on Sim Hours
 | `src/operator_agent/` | The agents' shared loop, memory, context, gate, outbox and front door |
 | `src/operator_agent/sim/`, `market/` | The simulated market: 32 prospects, the owner's script, faults, and a judge |
 | `evals/` | Cases with their origin, and results for each version |
+| `evidence/` | The traces, results, memory and costs as readable pages, written from the raw files |
 | `memory/`, `traces/` | Memory at the end of each simulated week, and every step of the run. A trace names the exact text an agent saw by its id; that text is in the `blocks.json` beside it |
 
 ## Models and frameworks

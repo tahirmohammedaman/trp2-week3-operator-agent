@@ -1,5 +1,7 @@
 # Context and memory
 
+Shown in [evidence/2-context.md](evidence/2-context.md): recipe against trace for every model call, and one real context of each agent in full. Memory after each week is in [evidence/3-memory.md](evidence/3-memory.md).
+
 ## What each agent sees
 
 Every agent has a recipe in its record: which blocks, in which order, at what size. Code builds it (`src/operator_agent/context.py`) and writes the size of each block into the trace. This table is written from the records by `scripts/render_docs.py`.

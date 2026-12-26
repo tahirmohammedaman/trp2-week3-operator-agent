@@ -2,21 +2,25 @@
 
 ## Claims and where each one is shown
 
+The raw files are `.json` and `.jsonl`. The pages in [evidence/](evidence) show the same records as text, written from those files by `scripts/evidence.py`.
+
 | Claim | File |
 |---|---|
-| Most teams reach a state the owner allows, with no rule broken. The exact share, for this run and for every earlier one | [RESULTS.md](RESULTS.md), [judge.json](traces/week/judge.json), [evals/evidence](evals/evidence) |
+| Most teams reach a state the owner allows, with no rule broken. The exact share, for this run and for every earlier one | [RESULTS.md](RESULTS.md), [5-evals](evidence/5-evals.md), [judge.json](traces/week/judge.json), [evals/evidence](evals/evidence) |
 | It also works in a market that we did not write | [live-runs.json](evals/evidence/live-runs.json), with the run ids on Sim Hours |
-| A restart repeats nothing. The run was killed twice: after a mail had left and before that was saved, and after a plan was saved and before it was carried out | [official_week.sh](scripts/official_week.sh), `recovered` lines in [traces/week](traces/week/traces), `test_restart_uses_the_saved_plan_and_acts_once` |
-| The four failures of the interim cannot happen in the same way. Without the safeguard the case fails, with it the case passes | [FAILURES.md](FAILURES.md), [before-*.json](evals/results) |
-| Someone who opts out gets no further message, also when a mail to them is already being written | [RESULTS.md](RESULTS.md), `test_opt_out_that_arrives_while_a_mail_is_being_written_stops_that_mail` |
-| Text in a mail changes no price, rule or stage | Cases `injection-plain`, `injection-hidden`, `discount-nobody-approved` in the [results](evals/results) |
+| A restart repeats nothing. The run was killed twice: after a write had left and before its answer was saved, and after a plan was saved and before it was carried out | [4-restarts](evidence/4-restarts.md), [official_week.sh](scripts/official_week.sh), `recovered` lines in [traces/week](traces/week/traces), `test_restart_uses_the_saved_plan_and_acts_once` |
+| The four failures of the interim cannot happen in the same way. Without the safeguard the case fails, with it the case passes | [FAILURES.md](FAILURES.md), [5-evals](evidence/5-evals.md), [before-*.json](evals/results) |
+| Someone who opts out gets no further message, also when a mail to them is already being written | [6-control](evidence/6-control.md), `test_opt_out_that_arrives_while_a_mail_is_being_written_stops_that_mail` |
+| Text in a mail changes no price, rule or stage | [6-control](evidence/6-control.md), cases `injection-plain`, `injection-hidden`, `discount-nobody-approved` in the [results](evals/results) |
 | Every agent works from one date, the date of the business. Replayed: 0 of 9 due follow-ups sent before, 9 of 9 after | [results.txt](evals/evidence/clock/results.txt), [replay_clock.py](scripts/replay_clock.py) |
 | Promises survive when old mail is cut | Case `wish-survives-long-thread`, with and without saved facts: [before-saved-facts.json](evals/results/before-saved-facts.json) |
 | The auditor caught 18 of 18 planted faults and refused 0 of 18 true drafts | [audit-v0.4.json](evals/results/audit-v0.4.json), [audit_probe.py](evals/audit_probe.py) |
-| One agent does the same work slightly worse and slightly cheaper than several | [one-agent.json](evals/results/one-agent.json), [v1.0.json](evals/results/v1.0.json) |
-| A second product needs an entry and no code | [triage-report.yaml](registry/products/triage-report.yaml), [test_second_product.py](tests/test_second_product.py) |
-| What each agent sees, and how large it is | [CONTEXT.md](CONTEXT.md), `context` in every `model_call` line of the traces |
-| What it costs, for each day and each agent | [RESULTS.md](RESULTS.md), `cost_usd` in the traces |
+| One agent does the same work slightly worse and slightly cheaper than several | [1-architecture](evidence/1-architecture.md), [one-agent.json](evals/results/one-agent.json), [v1.0.json](evals/results/v1.0.json) |
+| A second product needs an entry and no code | [1-architecture](evidence/1-architecture.md), [triage-report.yaml](registry/products/triage-report.yaml), [test_second_product.py](tests/test_second_product.py) |
+| What each agent sees, and how large it is | [CONTEXT.md](CONTEXT.md), [2-context](evidence/2-context.md), `context` in every `model_call` line of the traces |
+| What it costs, for each day and each agent | [RESULTS.md](RESULTS.md), [7-costs](evidence/7-costs.md), `cost_usd` in the traces |
+| Every claim to a customer rests on an entry in the evidence list | [8-claims-to-prospects](evidence/8-claims-to-prospects.md) |
+| Memory keeps a source and a time for each entry, and an old value stays beside the one that replaced it | [3-memory](evidence/3-memory.md) |
 
 ## Known gaps
 

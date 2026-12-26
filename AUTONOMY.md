@@ -1,5 +1,7 @@
 # Autonomy
 
+Shown in [evidence/6-control.md](evidence/6-control.md): each tier with its trace, every refusal, every approval from question to order, the opt-outs, and both injected instructions with our answers.
+
 What the operator may do alone, and what it may not. The tiers are data in `registry/policy.yaml`. The gate in `src/operator_agent/policy.py` enforces them, and no agent can talk its way past it. The examples are steps from the four-week run: open the trace file in `traces/week/` and search for the step.
 
 <!-- autonomy-rows -->
