@@ -21,6 +21,7 @@ def main() -> None:
     w.add_argument("--until-day", type=int, default=28)
     w.add_argument("--seed", type=int, default=7)
     w.add_argument("--no-audit", action="store_true")
+    w.add_argument("--no-lead", action="store_true", help="a comparison: code gives every team that is due to outreach, without a task")
     e = sub.add_parser("evals", help="run the eval cases and save the table under evals/results")
     e.add_argument("--name", required=True, help="version name for the result file")
     e.add_argument("-k", type=int, default=3)
@@ -39,7 +40,7 @@ def main() -> None:
         asyncio.run(serve())
     elif a.cmd == "week":
         from .week import run_week
-        out = asyncio.run(run_week(Path(a.home), prospects=a.prospects.split(",") if a.prospects else None, seed=a.seed, audit=not a.no_audit, until_day=a.until_day))
+        out = asyncio.run(run_week(Path(a.home), prospects=a.prospects.split(",") if a.prospects else None, seed=a.seed, audit=not a.no_audit, lead=not a.no_lead, until_day=a.until_day))
         print(json.dumps({k: out[k] for k in ("right", "teams", "violations", "wrong", "counts", "wall_minutes")}, indent=1))
         print(json.dumps(out["costs"]["total"]), json.dumps(out["costs"]["per_agent"], indent=1))
     elif a.cmd == "evals":

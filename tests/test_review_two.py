@@ -555,6 +555,7 @@ async def test_a_mail_over_the_daily_limit_goes_out_the_next_day(tmp_path):
 
 async def test_a_held_mail_is_dropped_when_it_no_longer_fits(tmp_path):
     op, _ = await make(tmp_path, Script(), leads=("larkmere",))
+    wrote(op, "larkmere", "larkmere_ruth")
     row = {"created": 1.0, "key": "k"}
     say = lambda text: {"to": "larkmere_ruth", "payload": {"text": text}}
     assert op._overtaken(row, say("Your call is tomorrow at 10:00.")) and not op._overtaken(row, say("Your call is on Thursday at 10:00."))

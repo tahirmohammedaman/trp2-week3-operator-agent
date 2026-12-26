@@ -47,11 +47,12 @@ def next_batch(m: SimMarket) -> list[dict]:
     return out
 
 
-async def run_week(home: Path, *, prospects: list[str] | None = None, seed: int = 7, audit: bool = True, until_day: int = 28, registry: Path = ROOT / "registry",
+async def run_week(home: Path, *, prospects: list[str] | None = None, seed: int = 7, audit: bool = True, lead: bool = True, until_day: int = 28, registry: Path = ROOT / "registry",
                    market_dir: Path = ROOT / "market", faults: bool = True, quiet: bool = False) -> dict:
     home.mkdir(parents=True, exist_ok=True)
     m = SimMarket(market_dir, home / "market.db", seed=seed, prospects=prospects, faults=faults)
     op = Operator(home, SimTransport(m), registry, audit=audit)
+    op.lead_on = lead
     pending = home / "pending.json"
     resumed = bool(op.store.get("start"))
     await op.start(m.session())

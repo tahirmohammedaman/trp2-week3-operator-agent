@@ -453,7 +453,7 @@ async def assign(op, step: str, new: list[str], due: set[str]) -> list[str]:
         return ["no room for new mail today, answers come first"]
     todo = (sorted(due) + new)[:room]
     task = f"Plan today. New teams: {', '.join(new) or 'none'}. Follow-ups due: {', '.join(sorted(due)) or 'none'}. Assign at most {room} teams. Earlier notes and lessons apply."
-    plan = await op.exec.run("lead", step_id=f"{step}:lead", trigger=step, task=task)
+    plan = await op.exec.run("lead", step_id=f"{step}:lead", trigger=step, task=task) if op.lead_on else {}
     picked = {a["lead_id"]: a for a in plan.get("assignments") or [] if isinstance(a, dict) and a.get("lead_id") in due | set(new)}
     if not picked:
         picked = {k: {"lead_id": k, "agent": "outreach", "task": ""} for k in todo}
