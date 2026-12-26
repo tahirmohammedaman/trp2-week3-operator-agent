@@ -57,3 +57,23 @@ async def test_a_yes_that_went_silent_goes_to_the_owner_once(tmp_path):
     assert await onboarding.stalled_yes(op) == ["stalled yes of coalfin handed over"] and not await onboarding.stalled_yes(op)
     assert m.s["leads"]["coalfin"]["stage"] == "handed_to_owner" and m.s["leads"]["larkmere"]["stage"] != "handed_to_owner"
     assert any("Would week-4 work?" in p["text"] and "Yes to week-2." in p["text"] for p in m.s["posts"])
+
+
+async def test_every_request_to_the_owner_carries_the_crm_id_as_its_subject(tmp_path):
+    op, m = await make(tmp_path, Script(), leads=("coalfin",))
+    m.schedule = lambda *a, **k: None
+    wrote(op, "coalfin", YANA, "Can you ask for 10% off? Yes to the pilot in week-2.")
+    conv = {**op.reg.agents["conversation"], "id": "code"}
+    op.reg.patch("owner", {"approvals": {"max_discount_pct": 10}}, source="t", at=op.now)
+    r = await op.act(conv, {"action": "request_approval", "lead_id": "coalfin", "product_id": "delivery-harness", "discount_pct": 10, "reason": "Yana Tull asked for 10% off the pilot before she says yes."}, step_id="d", n=0)
+    assert r["state"] == "done", r
+    op.reg.patch("delivery-harness", {"order_approval": "wait"}, source="t", at=op.now)
+    await op.act(op.reg.agents["pilot"], {**YES, "lead_id": "coalfin"}, step_id="o", n=0)
+    asked = op.store.get("approvals")
+    assert sorted(v["kind"] for v in asked.values()) == ["discount", "order"] and {a["subject"] for a in m.s["approvals"].values()} == {"coalfin"}
+    # a decision that names only the subject belongs to the newest request that is still open
+    first, last = asked
+    await op.on_approval({"event_id": "a1", "payload": {"approval_id": last, "status": "rejected", "note": "Not this month."}})
+    await op.on_approval({"event_id": "a2", "payload": {"subject": "coalfin", "status": "rejected", "note": "No discount."}})
+    kept = {r["key"]: r["value"] for r in op.mem.recall("work", "coalfin")}
+    assert "Not this month" in kept["approval order delivery-harness"] and "No discount" in kept["approval discount delivery-harness"]

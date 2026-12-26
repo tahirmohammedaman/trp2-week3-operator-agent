@@ -132,7 +132,9 @@ def decide(m, payload):
     week = re.search(r"week[-_ ]*(\d+)", text)
     pct = re.search(r"\b(\d{1,3})\s*(?:%|percent|pct)", text)
     note = None
-    if pct or people.matches(text, ["discount"]):
+    if a["subject"] not in m.prospects:  # as in the live market: an order id or a company name is turned down unread
+        note = "I only decide exceptions in this channel. An order at the price in force does not need my approval unless one of my rules asks for it."
+    elif pct or people.matches(text, ["discount"]):
         percent = int(pct[1]) if pct else 0
         if not lead or not 0 < percent <= m.rules["max_discount_pct"]:
             note = "Specify a lead and an eligible percentage."

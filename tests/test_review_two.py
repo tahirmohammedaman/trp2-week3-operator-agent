@@ -488,7 +488,7 @@ async def test_a_waiting_order_has_a_quote_and_the_owner_was_asked_first(tmp_pat
         await op.on_approval({"event_id": f"d{i}", "payload": {"approval_id": list(m.s["approvals"])[i], "status": "rejected", "note": NOTE}})
     assert len(m.s["quotes"]) == 1 and any("One written yes from you reopens it" in p["text"] for p in m.s["posts"])
     assert m.s["leads"]["coalfin"]["stage"] == "declined" and not m.s["orders"]
-    assert "Coalfin may start if you ask me" in m.s["approvals"]["ap_2"]["reason"] and [a["subject"] for a in m.s["approvals"].values()] == ["coalfin", "coalfin-delivery-harness"]
+    assert "Coalfin may start if you ask me" in m.s["approvals"]["ap_2"]["reason"] and [a["subject"] for a in m.s["approvals"].values()] == ["coalfin", "coalfin"]
     # the owner says in the channel that the requests were gone through: a changed answer counts, an unchanged one does nothing
     chat = {"event_id": "chat", "payload": {"from_person": boss, "text": "Check the status of each one.", "channel": "owner-approvals"}}
     with m._transaction():

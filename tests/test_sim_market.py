@@ -49,7 +49,7 @@ async def send(m, pid, text="Can we help?", key=None, **fields):
 
 
 def approval(key, amount=120000, reason="Pilot starting week-2", lead="heathmill"):
-    return dict(channel="p_owner", subject=f"{lead}-{key}", amount=amount,
+    return dict(channel="p_owner", subject=lead, amount=amount,
                 idempotency_key=key, reason=reason)
 
 
