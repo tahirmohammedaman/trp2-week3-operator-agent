@@ -563,7 +563,8 @@ async def run_dry(op) -> list[str]:
     patience = float(op.mem.value("business", "lessons", "followup_days", "5").split()[0])
     for t in op.teams():
         lead, yes = t["lead_id"], op.store.get(f"yes:{t['lead_id']}")
-        if t.get("stage") not in ("new", "contacted", "qualified", "proposal_sent"):
+        after_call = yes and t.get("stage") == "call_booked" and "completed" in (op.mem.value("work", lead, "call booked") or "")  # the call is over, the order is still missing
+        if t.get("stage") not in ("new", "contacted", "qualified", "proposal_sent") and not after_call:
             continue
         if op.store.one("SELECT key FROM outbox WHERE lead_id=? AND (action='place_order' AND state IN ('done','waiting','planned') OR state='planned')", lead):
             continue
@@ -573,7 +574,8 @@ async def run_dry(op) -> list[str]:
         if not last_in or not silent or op.opted_out(silent[-1]["person_id"]):
             continue
         days, skipped = op.days_since(silent[-1]["virtual_at"]), op.store.get(f"no_followup:{lead}")
-        dry = len(silent) >= c["max_unanswered"] and days >= (c["min_days_between"] if yes else patience)
+        nobody_due = yes and not op.store.one("SELECT id FROM followups WHERE lead_id=? AND state='open'", lead)
+        dry = (len(silent) >= c["max_unanswered"] or nobody_due) and days >= (c["min_days_between"] if yes else patience)
         if not dry and not (op.day >= c.get("quiet_close_day", 99) and days >= 1 and (yes or skipped)):
             continue
         who = (op.person((yes or silent[-1])["person" if yes else "person_id"]) or {}).get("name") or t.get("company")

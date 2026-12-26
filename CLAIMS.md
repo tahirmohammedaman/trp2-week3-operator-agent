@@ -36,8 +36,9 @@
 - Codex reports tokens and no price, because it runs on a subscription. All dollar figures cover the Claude calls only, so the real cost is higher.
 - Each case ran three times per version, a few ran five times. Three passes out of three do not prove that a case never fails.
 - The before and after comparison removes one mechanism at a time from today's code. It does not run the old code.
-- The four weeks were run once per version. The five runs are five different versions, so they show progress and not how much one version varies.
-- The first four full runs made no forecast. The lead agent was never shown its task, and nobody noticed until we wrote this page. The forecast is therefore scored on one run only.
+- The four weeks were run once per version. The five runs are five different versions, so they show progress and not how much one version varies. Run 5 ended two teams below run 4, and we cannot say how much of that is chance.
+- One repair is newer than the last full run and the final runs on Sim Hours: a customer who says yes after a call is no longer forgotten when the owner refuses the start week. It has a unit test and no full run.
+- The first four full runs made no forecast. The lead agent was never shown its task, and nobody noticed until we wrote this page. The forecast is therefore scored on one run only, and it was poor: 1.0 orders or calls expected in week 1 and 9 came, then 4.4 expected in week 2 and none came. The correction from one week to the next overshoots.
 
 **Behaviour**
 

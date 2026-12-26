@@ -157,3 +157,19 @@ async def test_a_week_is_forecast_scored_and_learned_from(tmp_path):
     assert score["got"] == 1 and score["expected"] == 1.6 and score["brier"] == 0.25 and score["bias_after"] > 0
     assert op.store.get("forecast:week-2")["used"]["larkmere"] < 0.4  # it was too hopeful, so the next forecast is taken down
     assert "expected 1.6" in op.mem.value("business", "lessons", "forecast")
+
+
+async def test_a_yes_after_the_call_is_not_forgotten_when_the_owner_says_no(tmp_path):
+    op, m = await make(tmp_path, Script(), leads=("coalfin", "larkmere"))
+    m.schedule = lambda *a, **k: None
+    for lead, pid in (("coalfin", YANA), ("larkmere", "larkmere_ruth")):
+        wrote(op, lead, pid, "Yes to a pilot.")
+        op.store.put(f"yes:{lead}", {"person": pid, "product_id": "delivery-harness", "start_week": "", "body": "Yes to a pilot."})
+        op.store.x("INSERT INTO messages(lead_id,person_id,direction,subject,body,ref,virtual_at) VALUES(?,?,'out','Would week-2 work?','b',?,?)", lead, pid, f"out:{lead}", op.now)
+        op.set_stage(lead, "call_booked")
+    op.mem.remember("work", "coalfin", "call booked", "Friday at 10:00. It is completed.", source="c1", at=op.now)
+    op.mem.remember("work", "larkmere", "call booked", "Friday at 10:00", source="c2", at=op.now)
+    assert not await onboarding.run_dry(op)  # both have time to answer
+    next_day(op, m, 4)
+    assert await onboarding.run_dry(op) == ["stalled yes of coalfin handed over"]  # larkmere's call is still to come
+    assert m.s["leads"]["coalfin"]["stage"] == "handed_to_owner"

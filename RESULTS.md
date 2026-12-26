@@ -38,6 +38,11 @@ Each run is a different version of the code. After the second run we also change
 | 5 | `8387d4c` | 29 of 32 | 0 | 7 | $5.11 | [files](traces/week) |
 <!-- /versions -->
 
+Run 5 is the one this page describes. Its operator code is the same as in the last two final runs on Sim Hours. It did two teams worse than run 4, and we kept it, because choosing the best of several runs would not be a measurement. What went wrong with its three teams:
+
+- **`rilltower` was forgotten, and that is our fault.** Ada had a call and then said yes to a pilot. The owner refused the start week. We offered another one, got no answer, and never wrote again. The operator still counted the finished call as a success, so its check for silent conversations skipped the team. This is repaired after the run and covered by a test (`test_a_yes_after_the_call_is_not_forgotten_when_the_owner_says_no`), but **no full run has been made with the repair**.
+- **`waxriver` and `baystitch` were still being followed up** when the four weeks ended. Both had answered late, so their three unanswered mails were not used up yet.
+
 ## What went out and what did not
 
 <!-- actions -->
