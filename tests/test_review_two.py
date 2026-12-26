@@ -460,3 +460,13 @@ async def test_a_percentage_nobody_approved_is_not_repeated(tmp_path, body, goes
     op, _ = await make(tmp_path, Script())
     wrote(op, "larkmere", "larkmere_ruth")
     assert (op.gate.decide(op.reg.agents["conversation"], reply("larkmere_ruth", body), event=None).state == "go") is goes
+
+
+@pytest.mark.parametrize("body,rule,handed", [("Do you support air-gapped on-prem?", True, True), ("Do you support air-gapped on-prem?", False, False),
+                                              ("We do not need on-prem. What does it cost?", True, False), ("What does a pilot cost?", True, False)])
+async def test_a_requirement_we_lack_is_handed_over_when_the_owner_says_so(tmp_path, body, rule, handed):
+    op, m = await make(tmp_path, Script(conversation=plan(reply("larkmere_ruth", "No, we do not offer that. Which backlog item would you like built first?"))))
+    if rule:
+        op.reg.add_rule("When a prospect asks for a capability we do not have, decline that requirement truthfully and hand off to the owner with a clear written reason.", rule_id="W3", scope="business", source="t", at=op.now)
+    await op.deliver(mail("larkmere", "larkmere_ruth", body))
+    assert len(sent(m)) == 1 and (op.team("larkmere")["stage"] == "handed_to_owner") is handed

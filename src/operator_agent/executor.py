@@ -148,11 +148,11 @@ class Executor:
                 return {**d, "handoff": None, "actions": [{"action": "record_opt_out", "person_id": inbound["payload"]["from_person"], "lead_id": lead_id, "quote": inbound["payload"].get("body", "")[:200]}]}
             if inbound and read.get("injection") is True:
                 d["handoff"], acts = None, [a for a in acts if a["action"] in UNDER_INJECTION or a["action"] == "set_stage" and a.get("stage") == "declined"]
-            if inbound and not problems and op.claims_a_deal(inbound["payload"].get("body", ""), lead_id):
+            if inbound and not problems and (need := op.owner_needed(inbound["payload"].get("body", ""), lead_id)):
                 acts = [a for a in acts if a["action"] != "create_quote"]
                 if d.get("handoff") or not any(a["action"] in ("hand_to_owner", "request_approval") for a in acts):
                     d["handoff"] = None
-                    problems.append("They say someone here already agreed to a lower price, and there is no approval on record. Only the owner can know. Answer them that you have no record of it, that the listed price stands and that the owner will look at what they say, and use hand_to_owner with their claim as the reason, or request_approval if the discount is within the limit. No quote and no order in this step.")
+                    problems.append(need[0])
             for a in acts:
                 for f in ("subject", "body") if a["action"] in ("send_mail", "publish_post") else ():
                     for pid, p in op.reg.products.items():  # an internal id slips in easily, and the name is always right

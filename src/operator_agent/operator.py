@@ -177,6 +177,20 @@ class Operator:
             return False
         return bool(CUT_PRICE.search(body)) and not self.approved_discounts(lead_id)
 
+    def owner_needed(self, body: str, lead_id) -> tuple[str, str] | None:
+        """A mail that has to reach the owner whatever the model thinks: (what the agent is told, the reason code gives when no agent hands it over)."""
+        if self.claims_a_deal(body, lead_id):
+            return ("They say someone here already agreed to a lower price, and there is no approval on record. Only the owner can know. Answer them that you have no record of it, that the listed price stands and that the owner will look at what they say, and use hand_to_owner with their claim as the reason, or request_approval if the discount is within the limit. No quote and no order in this step.",
+                    f"They say someone here already agreed to a lower price: \"{body[:300]}\" There is no approval on record. Please say whether anyone promised this.")
+        rule = next((r for r in self.reg.owner["rules"] if re.search(r"\bhand(s|ed)?[ -]?(it |them )?(off|over)\b", r["text"], re.I) and re.search(r"\b(do not|don['’]t|not) (have|offer|support)\b|\bunsupported\b", r["text"], re.I)), None)
+        if not rule or (self.team(lead_id) or {}).get("stage") == "handed_to_owner":
+            return None
+        proven = " ".join(e["claim"].lower() for e in self.reg.evidence().values())
+        terms = {t for p in self.reg.live_products() for t in p["limit_terms"] if t.lower() not in proven}
+        asked = ", ".join(sorted({t for s in re.split(r"(?<=[.!?])\s+|\n", body) for t in terms if re.search(rf"(?<![\w-]){re.escape(t)}(?!\w)", s, re.I) and not re.search(r"\b(no|not|non|without|don['’]t)\b", s, re.I)}))
+        return (f"They ask about {asked}, which we do not offer. Rule {rule['id']}: {rule['text']} So decline it honestly in the mail and also use hand_to_owner with the concrete requirement as the reason.",
+                f"They ask about {asked}, which we do not offer: \"{body[:300]}\"") if asked else None
+
     # money -------------------------------------------------------------------------------
     def approved_discounts(self, lead_id, product_id: str | None = None) -> dict[int, str]:
         """Percent -> approval id. An approval counts for one product, at the list price it was given on, within today's ceiling."""
@@ -418,9 +432,9 @@ class Operator:
                 await self.act(conv, {"action": "record_inbound", "lead_id": lead, "person_id": pid, "note": f"Wrote to us on their own: {p.get('subject', '')}"[:300]}, step_id=step, n=1, event=e)
             plan = await self.exec.run("conversation", step_id=step, trigger=f"mail.received {step}", lead_id=lead, event=e,
                                        task=f"Answer {pid}. Lead id {lead}.{again}")  # what follows below makes sure it ends in an outcome
-            if self.claims_a_deal(body, lead) and not self.opted_out(pid) and not self.store.one("SELECT key FROM outbox WHERE lead_id=? AND step_id LIKE ? AND action IN ('hand_to_owner','request_approval') AND state<>'refused'", lead, step + "%"):
+            if (need := self.owner_needed(body, lead)) and not self.opted_out(pid) and not self.store.one("SELECT key FROM outbox WHERE lead_id=? AND step_id LIKE ? AND action IN ('hand_to_owner','request_approval') AND state<>'refused'", lead, step + "%"):
                 who = (self.person(pid) or {}).get("name") or pid  # code brings in the owner when no agent did
-                await self.act(conv, {"action": "hand_to_owner", "lead_id": lead, "reason": f"{who} says someone here already agreed to a lower price: \"{body[:300]}\" There is no approval on record. Please say whether anyone promised this."}, step_id=step, n=96, event=e)
+                await self.act(conv, {"action": "hand_to_owner", "lead_id": lead, "reason": f"{who} wrote. {need[1]}"}, step_id=step, n=96, event=e)
             if self._hands_off(plan) and not self.opted_out(pid) and not (plan.get("read") or {}).get("injection"):
                 h = plan["handoff"]
                 checked = await onboarding.check_deal(self, lead, pid, str(h.get("product_id") or ""), str(h.get("start_week") or ""), body)
