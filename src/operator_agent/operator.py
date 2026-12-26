@@ -508,6 +508,9 @@ class Operator:
                 else:
                     self.store.x("UPDATE outbox SET state='refused', reason=? WHERE key=? AND state='waiting'", f"owner: {note}", req["key"])
                     task = f"The owner did not approve this order. Internal reason: {note}. Offer another start week or product if one fits, otherwise hand it to the owner. Do not order without a new yes."
+                    if self.too_small(lead) and NOT_NEEDED.search(note):  # the owner has just said no: handing them the customer settles nothing
+                        await self.tell_owner(f"{req['subject']}: you turned this down twice because ordinary orders need no approval. Your rule {self.size_rule()} says this one does. I have not ordered. The quote stays open, and one written yes is all that is missing.", f"stuck:{req['subject']}")
+                        task = "The owner has not approved this order, so it is not placed. Write the customer one short mail: the quote stands until its date, the start is not confirmed, and you will write when there is news. Do not say why, offer nothing else and do not hand the team over."
                 await self.run_pilot(lead, e["event_id"], f"approval.decided {aid}", None, task.replace("Selam", self.reg.owner["name"].split()[0]), must=True)
             elif req["kind"] == "discount":
                 granted = yes and await self._discount_granted(lead, req["product_id"], req["pct"], e["event_id"])
@@ -643,12 +646,17 @@ class Operator:
         row = self.store.one("SELECT * FROM outbox WHERE key=?", key)
         if state == "waiting":
             await self._ask_for_order(row)
+            if not self.store.one("SELECT key FROM outbox WHERE lead_id=? AND action='create_quote' AND json_extract(args,'$.product_id')=? AND json_extract(args,'$.price_cents')=? AND state IN ('planned','done')", lead, a["product_id"], args["price_cents"]):
+                # while the owner decides, the customer has the price in writing
+                await self.act(self.reg.agents["conversation"], {"action": "create_quote", "lead_id": lead, "product_id": a["product_id"], "discount_pct": 0}, step_id=step_id, n=90, event=event)
             return {"action": name, "state": "waiting", "reason": "asked the owner"}
         return await self._push(row)
 
     async def _ask_for_order(self, row: dict) -> None:
         a, lead = json.loads(row["args"]), row["lead_id"]
         why = f"An exception for you to decide. Your rule {self.size_rule()}. {a['client_name']} has {(self.team(lead) or {}).get('size')} people, so this pilot order needs your explicit written approval. " if self.too_small(lead) else ""
+        if why and (told := next((m["value"] for m in self.mem.recall("prospect", lead) if m["key"] == "owner asked about the size rule"), "")):
+            why += f"When I asked you directly, you answered: \"{told[:300]}\" "
         await self.request_owner("order", subject=a["order_id"], amount=a["price_cents"], lead_id=lead, key=row["key"], product_id=a["product_id"],
                                  reason=why + f"{self.reg.products[a['product_id']]['name']} ({a['product_id']}) for {a['client_name']} ({lead}, {(self.team(lead) or {}).get('size', '?')} people), start {a['start_week']}, at {money(a['price_cents'])}, the price in force. They asked for: {a['request_text'][:300]}")
 
@@ -791,7 +799,7 @@ class Operator:
         elif name == "create_quote":
             self.mem.remember("work", lead, f"quote {args['product_id']}", f"{money(args['price_cents'])}, sent {self.now[:10]}, stands until {self._stands_until(args['product_id'])}", source=src, at=self.now, pinned=True)
             if (self.team(lead) or {}).get("stage") in ("new", "contacted", "qualified"):
-                self.set_stage(lead, "proposal_sent")
+                await self._side(row, "crm_upsert_lead", {"lead_id": lead, "stage": "proposal_sent", "reason": f"Quote for {self.reg.products[args['product_id']]['name']} at {money(args['price_cents'])}."}, "proposal_sent")
         elif name == "place_order":
             self.set_stage(lead, "pilot_ordered")
             self.mem.remember("work", lead, f"ordered {args['product_id']}", f"{args['order_id']} at {money(args['price_cents'])}, start {args['start_week']}", source=src, at=self.now, pinned=True)

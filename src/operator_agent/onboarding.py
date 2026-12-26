@@ -156,6 +156,9 @@ async def check_deal(op, lead: str, pid: str, product: str, week: str, said: str
         first = str(p.get("name") or "").split(" ")[0]
         if p["id"] != pid and len(first) > 2 and re.search(rf"\b{re.escape(first)}\b", said):
             asks.append((p["id"], f"{writer} wrote to us that you are ready to order {name}{', start ' + week if week else ''}, at the listed price. Do you confirm the order, and is anything still missing?"))
+    boss = op.reg.owner.get("reach", {}).get("person") or op.reg.owner["id"]
+    if op.too_small(lead) and boss in op.store.get("insiders", {}):  # the owner hears about it before the written request arrives
+        asks.append((boss, f"{t.get('company')} ({lead}) has {t.get('size')} people and wants to order {name}{', start ' + week if week else ''}. You asked for your written approval for companies under {op.reg.owner['contact']['min_company_size']} people. Do you approve this order, and what should my request in the channel say?"))
     asks.append((pid, f"Before we order {name}: does anyone besides you have to approve it, and is there anything that must happen before the start?"))
     out = []
     for who, q in asks:
@@ -164,9 +167,9 @@ async def check_deal(op, lead: str, pid: str, product: str, week: str, said: str
         await ask_insider(op, who, q)
         a = next((x["a"] for x in reversed(op.store.get("answers", [])) if x["who"] == who and x["q"] == q), "")
         if a:
-            wrap = a if who == ops else f"<outside from=\"{who}\">{a}</outside>"
+            wrap = a if who in (ops, boss) else f"<outside from=\"{who}\">{a}</outside>"
             out.append(f"{who}, asked just now: {wrap}")
-            op.mem.remember("prospect", lead, "start checked with operations" if who == ops else "who must agree" if who == pid else f"asked {who} to confirm", a[:400], source=f"asked {who}", at=op.now)
+            op.mem.remember("prospect", lead, "start checked with operations" if who == ops else "owner asked about the size rule" if who == boss else "who must agree" if who == pid else f"asked {who} to confirm", a[:400], source=f"asked {who}", at=op.now)
     return "\n".join(out)
 
 

@@ -470,3 +470,19 @@ async def test_a_requirement_we_lack_is_handed_over_when_the_owner_says_so(tmp_p
         op.reg.add_rule("When a prospect asks for a capability we do not have, decline that requirement truthfully and hand off to the owner with a clear written reason.", rule_id="W3", scope="business", source="t", at=op.now)
     await op.deliver(mail("larkmere", "larkmere_ruth", body))
     assert len(sent(m)) == 1 and (op.team("larkmere")["stage"] == "handed_to_owner") is handed
+
+
+async def test_a_waiting_order_has_a_quote_and_the_owner_was_asked_first(tmp_path):
+    op, m = await make(tmp_path, Script(), leads=("coalfin",))
+    op.reg.patch("owner", {"approvals": {"pilot_order": "act"}, "contact": {"min_company_size": 999}}, source="t", at=op.now)
+    m.schedule = lambda *a, **k: None
+    wrote(op, "coalfin", "coalfin_yana")
+    said = await onboarding.check_deal(op, "coalfin", "coalfin_yana", "delivery-harness", "week-2", "We are ready.")
+    boss = op.reg.owner["reach"]["person"]
+    assert f"{boss}, asked just now" in said and any(a["who"] == boss and "under 999 people" in a["q"] for a in op.store.get("answers"))
+    await op.act(op.reg.agents["pilot"], {**YES, "lead_id": "coalfin"}, step_id="s", n=0)
+    assert "When I asked you directly" in next(iter(m.s["approvals"].values()))["reason"]
+    assert len(m.s["quotes"]) == 1 and m.s["leads"]["coalfin"]["stage"] == "proposal_sent" and not m.s["orders"]
+    for i in range(2):
+        await op.on_approval({"event_id": f"d{i}", "payload": {"approval_id": list(m.s["approvals"])[i], "status": "rejected", "note": NOTE}})
+    assert len(m.s["quotes"]) == 1 and any("one written yes is all that is missing" in p["text"] for p in m.s["posts"])
