@@ -593,12 +593,20 @@ async def turn_week(op, old: str | None, new: str) -> list[str]:
         op.mem.export(op.home / "memory" / old)
     plan = await op.exec.run("lead", step_id=f"forecast:{new}", trigger=f"start of {new}",
                              task=f"Start of {new}. Give the forecast for every open team: the chance it books a call or orders by the end of this week. {lesson} Then write the report for the owner. Assign nobody in this step.")
-    f = {k: min(1.0, max(0.0, float(v))) for k, v in (plan.get("forecast") or {}).items() if op.team(k) and isinstance(v, (int, float))}
+    f = usable_forecast(op, plan)
+    if not f and any(t.get("stage") not in ("opted_out", "declined", "closed_lost", "handed_to_owner", *WON) for t in op.teams()):
+        again = await op.exec.run("lead", step_id=f"forecast:{new}:again", trigger=f"start of {new}", task='Your last answer had no usable forecast. Give "forecast": {"lead_id": chance from 0 to 1} for every open team. Assign nobody.')
+        f = usable_forecast(op, again)
     bias = op.store.get("forecast_bias", 0.0)
     op.store.put(f"forecast:{new}", {"at": op.now, "raw": f, "used": {k: round(min(1, max(0, v - bias)), 2) for k, v in f.items()}, "already": [t["lead_id"] for t in op.teams() if t.get("stage") in WON]})
     if plan.get("report"):
         await op.tell_owner(f"{new}: {plan['report']}", f"report:{new}")
     return [f"forecast for {new}"]
+
+
+def usable_forecast(op, plan: dict) -> dict:
+    f = plan.get("forecast")
+    return {k: min(1.0, max(0.0, float(v))) for k, v in f.items() if op.team(k) and isinstance(v, (int, float)) and not isinstance(v, bool)} if isinstance(f, dict) else {}
 
 
 def score_week(op, week: str) -> str:

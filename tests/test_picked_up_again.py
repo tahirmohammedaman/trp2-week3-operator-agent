@@ -125,3 +125,35 @@ async def test_every_agent_is_told_the_one_date_that_counts(tmp_path):
     for agent in op.reg.agents.values():
         text, _ = op.context.build(agent, lead_id="coalfin", task="t", event=None)
         assert text.startswith("## now\n") and op.now[:4] in text[:80] and "only clock" in text[:200]
+
+
+async def test_a_public_post_sees_no_customer(tmp_path):
+    op, _ = await make(tmp_path, Script(), leads=("coalfin", "larkmere"))
+    wrote(op, "coalfin", YANA, "Our budget is $6,000.")
+    op.mem.remember("prospect", "coalfin", "budget", "Coalfin Dredging has $6,000.", source="mail", at=op.now, pinned=True)
+    op.mem.remember("prospect", YANA, "signer", "Yana Tull signs for Coalfin.", source="mail", at=op.now, pinned=True)
+    for agent in ("outreach", "auditor"):
+        text, _ = op.context.build(op.reg.agents[agent], lead_id=None, task="Write one public post.", event=None)
+        assert not any(w in text for w in ("Coalfin", "Yana", "6,000", "Larkmere", "Ruth"))
+        assert "6,000" in op.context.build(op.reg.agents[agent], lead_id="coalfin", task="t", event=None)[0]
+
+
+async def test_every_agent_sees_what_it_was_asked(tmp_path):
+    op, _ = await make(tmp_path, Script(), leads=("coalfin",))
+    for agent in op.reg.agents.values():
+        event = mail("coalfin", YANA, "Hello") if any(c["source"] == "event" for c in agent["context"]) and agent["id"] != "auditor" else None
+        assert "a very particular task" in op.context.build(agent, lead_id="coalfin", task="a very particular task", event=event)[0], agent["id"]
+
+
+async def test_a_week_is_forecast_scored_and_learned_from(tmp_path):
+    lead = [plan(), {**plan(), "forecast": {"coalfin": 0.9, "larkmere": 0.7, "nobody": 1}}, {**plan(), "forecast": {"larkmere": 0.4}}]
+    op, m = await make(tmp_path, Script(lead=lead), leads=("coalfin", "larkmere"))
+    m.schedule = lambda *a, **k: None
+    await onboarding.turn_week(op, None, "week-1")
+    assert op.store.get("forecast:week-1")["used"] == {"coalfin": 0.9, "larkmere": 0.7}  # the first answer had none, so it was asked again
+    op.set_stage("coalfin", "pilot_ordered")
+    await onboarding.turn_week(op, "week-1", "week-2")
+    score = op.store.get("score:week-1")
+    assert score["got"] == 1 and score["expected"] == 1.6 and score["brier"] == 0.25 and score["bias_after"] > 0
+    assert op.store.get("forecast:week-2")["used"]["larkmere"] < 0.4  # it was too hopeful, so the next forecast is taken down
+    assert "expected 1.6" in op.mem.value("business", "lessons", "forecast")

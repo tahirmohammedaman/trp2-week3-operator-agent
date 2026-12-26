@@ -102,6 +102,8 @@ class ContextBuilder:
         return f"{t['company']}, {t.get('size', '?')} people, lead {lead_id}, stage {t.get('stage', 'new')}{size}\nPeople:\n{people}\nWhat we know:\n" + "\n".join(f"- {m['key']}: {m['value']} ({m['source']}, {m['virtual_at'][:10]})" for m in facts)
 
     def b_commitments(self, lead_id, *_):
+        if not lead_id:  # a public post belongs to no team, so it gets nobody's promises, names or budgets
+            return ""
         t = self.op.team(lead_id)
         ids = [lead_id] + [p["id"] for p in (t or {}).get("people", [])]
         rows = [m for i in ids for scope in ("prospect", "work") for m in self.op.mem.recall(scope, i, pinned=True)]
