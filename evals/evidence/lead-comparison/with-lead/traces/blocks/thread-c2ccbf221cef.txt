@@ -1,0 +1,52 @@
+Earlier, one line each:
+2026-12-21 to rilltower_ada: A change stuck in your backlog? | Hello Ada,
+
+I'm writing to ask whether a change in your team's backlog is stuck and worth getting built, tested and rele
+2026-12-21 from rilltower_ada: Re: A change stuck in your backlog? | Could we book a call to review the release ledger?
+2026-12-21 to rilltower_ada: Re: A change stuck in your backlog? | Hello Ada,
+
+I have booked a call with Selam Bekele on Wednesday 23 December at 10:00.
+
+[2026-12-21T17:00 from rilltower_ada] Re: Re: A change stuck in your backlog?
+<outside from="rilltower_ada">
+We must trace releases to a ticket. We build turbine inspection forms and have 90 open tickets. Ada Kyr can sign for us.
+</outside>
+
+[2026-12-22T09:00 we wrote to rilltower_ada] Re: Re: A change stuck in your backlog?
+Hello Ada,
+
+Understood: you must be able to trace releases to a ticket.
+
+What I can confirm is that every release can be matched to its order and commit in a ledger. I can't confirm that it links a release to your ticket. I am passing that question to Selam.
+
+Your call with Selam is still on Wednesday 23 December at 10:00. I have noted that you can sign, and that you build turbine inspection forms with 90 open tickets.
+
+So Selam can prepare, what does your trace need to show for each release?
+
+Warm regards,
+Selam Bekele's agent
+
+[2026-12-23T16:00 from rilltower_ada] Re: We must trace releases to a ticket.
+<outside from="rilltower_ada">
+The audit trail fits. Yes to a pilot for one form.
+</outside>
+
+[2026-12-23T16:00 we wrote to rilltower_ada] Your pilot: waiting for Selam's approval
+Hello Ada,
+
+Thank you for your yes to a pilot for one form. It is not ordered yet. It is waiting for Selam Bekele's approval.
+
+The price of the Backlog delivery pilot is $1,200 for one accepted change.
+
+You did not name a start week, so I am looking at the earliest open one, which is this week. The start is not confirmed until Selam approves.
+
+On tracing: every release can be matched to its order and commit in a ledger. I have not confirmed in writing that it links a release to your ticket. You have told us releases must trace to one, so please don't count on that link yet. Do you need it confirmed before you go ahead?
+
+While this waits, you can send me two things:
+1. Which form would you like done first, and what should change in it?
+2. A made-up example of that form. Please send synthetic examples only, with no real inspection data.
+
+If it would help to talk it through with Selam again, I can offer Thursday 24 December at 10:00 or Monday 28 December at 10:00.
+
+Warm regards,
+Selam Bekele's agent

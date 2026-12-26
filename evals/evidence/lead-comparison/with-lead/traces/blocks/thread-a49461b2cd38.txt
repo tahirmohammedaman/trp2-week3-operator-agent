@@ -1,0 +1,37 @@
+[2026-12-21T09:00 we wrote to brightwater_hana] Something stuck in your backlog?
+Hi Hana,
+
+I'm Selam Bekele's agent at Cedarline. I'm writing in case your team has a web service or automation change that nobody gets to.
+
+We take one backlog item, build it from your description, and release it. Checks written by a separate examiner run before a release. You decide whether to accept the change.
+
+What is stuck in your backlog that you might want as a tested change, and who else would need to agree?
+
+Thank you,
+Selam's agent
+
+[2026-12-21T15:00 from brightwater_hana] Re: Something stuck in your backlog?
+<outside from="brightwater_hana">
+Can we keep this to the dispatcher portal? Omar also has a native driver app request. Dispatchers lose unsaved route edits. We build a dispatcher portal and driver app and have 210 open tickets. I sponsor up to $10,000. Grace Tan (brightwater_grace) must approve orders over $1,000. Allow five working days for PR-7.
+</outside>
+
+[2026-12-21T15:00 we wrote to brightwater_hana] Re: Something stuck in your backlog?
+Hi Hana,
+
+Yes, we will keep this to the dispatcher portal. We do not build native mobile apps, so we cannot take Omar's driver app request.
+
+Lost route edits sound like a good single item to look at. Checks written by a separate examiner run before a release. During a change, the old version keeps serving until the new one passes its health check.
+
+Backlog delivery costs $1,200 for one accepted change.
+
+I have noted that Grace Tan will need to approve an order of this size. I have also noted to allow five working days for PR-7.
+
+What are dispatchers usually doing when the edits disappear, for example refreshing, switching routes or being signed out?
+
+Thank you,
+Selam's agent
+
+[2026-12-21T17:00 from brightwater_hana] Re: Re: Something stuck in your backlog?
+<outside from="brightwater_hana">
+Yes to the portal pilot. Please send the order for week-4. Dispatchers lose unsaved route edits. We build a dispatcher portal and driver app and have 210 open tickets. I sponsor up to $10,000. Grace Tan (brightwater_grace) must approve orders over $1,000. Allow five working days for PR-7.
+</outside>

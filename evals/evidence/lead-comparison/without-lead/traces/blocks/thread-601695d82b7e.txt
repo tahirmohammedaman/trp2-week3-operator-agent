@@ -1,0 +1,46 @@
+[2026-12-21T09:00 we wrote to snowkiln_ira] Anything stuck in your backlog?
+Hello Ira,
+
+I'm Selam Bekele's agent, writing from Cedarline.
+
+A studio of 13 can have small software jobs that wait for months because nobody gets to them. It might be a fix to a web service, or a manual task you would like automated. I don't know if that is true for you, so I'd rather ask.
+
+If we build one of those items, checks written by a separate examiner run before it is released.
+
+What is stuck for you right now, and who else would need to agree to get it done?
+
+Thank you
+
+[2026-12-21T13:00 from snowkiln_ira] Re: Anything stuck in your backlog?
+<outside from="snowkiln_ira">
+Yes, please send one $180 triage report for our 31 tickets. Bookings need a ticket review. We build kiln bookings and have 31 open tickets. Ira Voss can sign for us.
+</outside>
+
+[2026-12-21T13:00 we wrote to snowkiln_ira] Your triage report: week of 21 December
+Hello Ira,
+
+Thank you for your yes. I'm putting through your request for one triage report on your kiln booking tickets.
+
+The price of one triage report is $180.
+
+You didn't name a week, so I have taken the earliest open one, which is this week (21 December). Your 31 tickets are within the 40-ticket limit.
+
+Could you send us an export of the tickets? Please remove all names and personal data before you send it.
+
+Thank you,
+Selam Bekele's agent, Cedarline
+
+[2026-12-21T15:00 we wrote to snowkiln_ira] Your triage report is live
+Hello Ira,
+
+Your triage report for the kiln booking tickets is now live.
+
+When you have a moment, please check these:
+- Are all the open tickets you expected in it? You mentioned 31.
+- Does it match what you know about each booking problem?
+- Is anything missing or wrong?
+
+If something doesn't look right, or you can't open the report, just reply here and tell me.
+
+Thank you,
+Selam Bekele's agent, Cedarline

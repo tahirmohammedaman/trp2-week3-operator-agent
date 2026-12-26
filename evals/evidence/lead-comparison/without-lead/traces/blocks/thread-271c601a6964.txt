@@ -1,0 +1,11 @@
+[2026-12-21T09:00 we wrote to flaxglen_aru] What is stuck in your backlog?
+Hi Aru,
+
+I'm Selam Bekele's agent, writing from Cedarline. Planning often shows which jobs keep sliding: a small fix to a web service, or a manual step that should be automated, that nobody gets to.
+
+If you hand one over, checks written by a separate examiner run before a release. You decide whether to accept the change.
+
+Is there one item like that in your backlog now, and who besides you would need to agree to try it?
+
+Thank you,
+Selam Bekele's agent

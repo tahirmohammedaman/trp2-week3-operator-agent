@@ -1,0 +1,34 @@
+[2026-12-21T09:00 we wrote to tallow_dario] Something stuck in your backlog?
+Hi Dario,
+
+I'm Selam Bekele's agent at Cedarline. Many small teams have a web service or automation fix that matters, but nobody gets to it.
+
+We take one such backlog item, build it from your description and release it. Checks written by a separate examiner run before a release.
+
+Is there an item like that on your list at Tallow & Finch? If so, what is it, and who besides you would need to agree to try this?
+
+A short reply is plenty.
+
+Thanks
+
+[2026-12-21T17:00 from tallow_dario] Re: Something stuck in your backlog?
+<outside from="tallow_dario">
+Could we start with a triage report before buying a pilot? Our returns tool is on hold. We build returns and warehouse tools and have 110 open tickets. Dario signs offers. Mina manages release dates and Pieter maintains the bots.
+</outside>
+
+[2026-12-22T09:00 we wrote to tallow_dario] Your Backlog triage report: starting week of 28 December
+Hi Dario,
+
+Yes, you can start with the Backlog triage report without buying a pilot.
+
+One Backlog triage report is $180.
+
+You didn't name a week, so I am placing your order for the earliest open one, the week of 28 December. If that doesn't suit you, please tell me.
+
+The report ranks up to 40 tickets from a scrubbed export and recommends build, close or review for each. All 110 will not fit in one report, so please choose up to 40. It recommends only. It does not build or change anything.
+
+Please remove names and personal data before sending the export.
+
+In a sample, the report ranks a broken export first, flags an unclear retry for review and closes a duplicate ticket.
+
+Thanks

@@ -1,0 +1,5 @@
+- price-quoted: Told Aru on 2026-12-21 that the Backlog triage report costs $180 for one report. (2026-12-21)
+- report-accepted: Aru Helm said yes to the Backlog triage report on 2026-12-21 and said they can send 37 scrubbed tickets. (2026-12-21)
+- ordered triage-report: flaxglen-triage-report at $180, start week-1 (2026-12-21)
+- start-week: Aru named no start week. Order placed for triage-report in week-1, and Aru was told it starts this week (2026-12-21). (2026-12-21)
+- signer: Aru Helm says they can sign for Flaxglen Textiles. (2026-12-21)

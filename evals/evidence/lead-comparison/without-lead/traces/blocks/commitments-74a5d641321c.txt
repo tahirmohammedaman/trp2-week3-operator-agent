@@ -1,0 +1,6 @@
+- pilot-yes: On 2026-12-22 Sena Purl said yes to a list-price pilot in week-4. (2026-12-22)
+- price-quoted: Backlog delivery was quoted at $1,200 for one accepted change (mail of 2026-12-22). (2026-12-22)
+- quote delivery-harness: $1,200, sent 2026-12-22, stands until 2026-12-29 (2026-12-22)
+- order-status: delivery-harness order for week-4 is waiting for Selam's approval and is not placed (2026-12-22). (2026-12-22)
+- pilot-start: Sena Purl agreed to a week-4 start for a daily digest of calibration errors; order submitted on 2026-12-22. (2026-12-22)
+- ordered delivery-harness: wispbar-delivery-harness at $1,200, start week-4 (2026-12-23)

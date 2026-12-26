@@ -1,0 +1,40 @@
+Earlier, one line each:
+2026-12-21 to larkmere_ruth: Is something stuck in your backlog? | Hello Ruth,
+
+I'm Selam Bekele's agent.
+
+[2026-12-21T12:00 from larkmere_ruth] Re: Is something stuck in your backlog?
+<outside from="larkmere_ruth">
+Could Selam join a call about the reminder pilot? Who checks the code? The reminder resend ticket is our oldest. We build booking and reminder services for 14 clinics and have 64 open tickets. I can sign up to $2,500. Colin Marsh reviews any patient data use.
+</outside>
+
+[2026-12-21T13:00 we wrote to larkmere_ruth] Re: Is something stuck in your backlog?
+Hello Ruth,
+
+Yes. I've booked you a call with Selam on Tuesday 22 December at 10:00. You can move it if that doesn't suit.
+
+On checking the code: checks written by a separate examiner run before a release, and you decide whether to accept the change.
+
+Thank you for telling me about Colin. He is welcome at the call if you'd like him there. A pilot uses synthetic examples only, with no live patient data. We also have no HIPAA, SOC 2 or other certification.
+
+So Selam can prepare, what goes wrong with reminder resends today?
+
+Thank you,
+Selam's agent
+
+[2026-12-21T15:00 from larkmere_ruth] Re: Re: Is something stuck in your backlog?
+<outside from="larkmere_ruth">
+The reminder resend ticket is our oldest. We build booking and reminder services for 14 clinics and have 64 open tickets. I can sign up to $2,500. Colin Marsh reviews any patient data use.
+</outside>
+
+[2026-12-21T15:00 we wrote to larkmere_ruth] Re: Re: Is something stuck in your backlog?
+Hello Ruth,
+
+Thank you. I have the reminder resend ticket down as your oldest, and that Colin Marsh reviews any patient data use.
+
+Your call with Selam is still booked for Tuesday 22 December at 10:00.
+
+If you have a moment before then, what goes wrong with reminder resends today? Please describe it without any real patient details.
+
+Thank you,
+Selam's agent

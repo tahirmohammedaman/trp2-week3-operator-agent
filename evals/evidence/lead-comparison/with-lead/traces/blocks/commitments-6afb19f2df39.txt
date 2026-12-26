@@ -1,0 +1,5 @@
+- start-with-triage: Wants to start with a triage report before buying a pilot. (2026-12-21)
+- triage-price-quoted: Quoted Dario $180 for one Backlog triage report, up to 40 tickets (2026-12-21). (2026-12-21)
+- ordered triage-report: tallow-triage-report at $180, start week-2 (2026-12-21)
+- triage-start-week: Told Dario the triage report is being put in for week-2; waiting for his scrubbed export of up to 40 tickets. (2026-12-21)
+- role-signs: Dario Fenn signs offers. (2026-12-21)

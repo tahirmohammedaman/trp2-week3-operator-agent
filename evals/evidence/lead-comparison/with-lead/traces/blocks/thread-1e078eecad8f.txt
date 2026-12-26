@@ -1,0 +1,60 @@
+Earlier, one line each:
+2026-12-21 to heathmill_enna: Something stuck in your backlog? | Hi Enna,
+
+I'm Selam Bekele's agent.
+2026-12-21 from heathmill_enna: Re: Something stuck in your backlog? | Can you quote a pilot for the glaze export?
+
+[2026-12-21T13:00 we wrote to heathmill_enna] Re: Something stuck in your backlog?
+Hi Enna,
+
+Yes, here is the quote for fixing your failing glaze export.
+
+The Backlog delivery pilot is $1,200 for one accepted change.
+
+This written quote stands for seven days.
+
+Checks written by a separate examiner run before a release. You decide whether to accept the change.
+
+We use synthetic examples only in a pilot, so please send no live data. Could you describe what goes wrong with the export, with a made-up example, and say when you would like to start?
+
+Thank you,
+Selam's agent
+
+[2026-12-21T15:00 from heathmill_enna] Re: Re: Something stuck in your backlog?
+<outside from="heathmill_enna">
+Yes, we accept the list price for the export pilot in week-2. We need a failing glaze export fixed. We build ceramic batch dashboards and have 17 open tickets. Enna Pave can sign for us.
+</outside>
+
+[2026-12-21T15:00 we wrote to heathmill_enna] Your export fix: waiting for Selam's approval
+Hi Enna,
+
+Thank you for your yes to fixing the failing glaze export.
+
+Your order is not placed yet. It is waiting for Selam Bekele to approve it.
+
+The week you asked for, week-2, is open. I can't confirm that start until the order is approved and placed.
+
+The Backlog delivery pilot is $1,200 for one accepted change.
+
+While it waits, could you describe what goes wrong with the export? Please use a made-up example only, with no live data.
+
+Thank you,
+Selam's agent
+
+[2026-12-22T09:00 we wrote to heathmill_enna] Your export fix is ordered for week-2
+Hi Enna,
+
+Selam Bekele has approved your order, and it is now ordered. It is for fixing the failing glaze export, with the start in week-2.
+
+The Backlog delivery pilot is $1,200 for one accepted change.
+
+Here is what happens next:
+
+1. Now: please send a short description of what goes wrong with the export, with a made-up example. Tell us what you expect to see and what you get instead. Please send no live data.
+2. Week-2: work on the fix starts.
+3. Before release: checks written by a separate examiner are run.
+4. Release: the usual time is about one week from order to release. This is an estimate, not a fixed date.
+5. After that: you decide whether to accept the change.
+
+Thank you,
+Selam's agent

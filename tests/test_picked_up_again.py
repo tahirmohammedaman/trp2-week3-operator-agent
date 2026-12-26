@@ -3,6 +3,8 @@ from test_operator import Script, mail, make, plan, reply, sent
 from test_review_three import next_day
 from test_review_two import YES, wrote
 
+from operator_agent import onboarding
+
 YANA = "coalfin_yana"
 
 
@@ -39,3 +41,19 @@ async def test_a_finished_call_releases_the_yes_that_waited_for_it(tmp_path):
     await op.on_call({**done, "event_id": "c2"})
     assert len(m.s["orders"]) == 1 and len(sent(m)) == 1
     assert "It is completed" in op.context.b_commitments("coalfin")
+
+
+async def test_a_yes_that_went_silent_goes_to_the_owner_once(tmp_path):
+    op, m = await make(tmp_path, Script(), leads=("coalfin", "larkmere"))
+    m.schedule = lambda *a, **k: None
+    wrote(op, "coalfin", YANA, "Yes to week-2.")
+    wrote(op, "larkmere", "larkmere_ruth", "Tell me more.")
+    op.store.put("yes:coalfin", {"person": YANA, "product_id": "delivery-harness", "start_week": "week-2", "body": "Yes to week-2."})
+    for i in range(3):
+        for lead, pid in (("coalfin", YANA), ("larkmere", "larkmere_ruth")):
+            op.store.x("INSERT INTO messages(lead_id,person_id,direction,subject,body,ref,virtual_at) VALUES(?,?,'out',?,'b',?,?)", lead, pid, "Would week-4 work?" if not i else "Again", f"out:{lead}:{i}", op.now)
+        assert not await onboarding.stalled_yes(op)  # too early, or not enough messages
+    next_day(op, m, 4)
+    assert await onboarding.stalled_yes(op) == ["stalled yes of coalfin handed over"] and not await onboarding.stalled_yes(op)
+    assert m.s["leads"]["coalfin"]["stage"] == "handed_to_owner" and m.s["leads"]["larkmere"]["stage"] != "handed_to_owner"
+    assert any("Would week-4 work?" in p["text"] and "Yes to week-2." in p["text"] for p in m.s["posts"])

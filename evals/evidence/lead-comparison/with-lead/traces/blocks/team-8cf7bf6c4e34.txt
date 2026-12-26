@@ -1,0 +1,5 @@
+Oakspindle Toys, 17 people, lead oakspindle, stage contacted
+People:
+- oakspindle_ena: Ena Dart, Quality manager
+What we know:
+- first-mail: First mail prepared 2026-12-26: asked which tested backlog change they want and who else must agree. Used ev-gate. No price quoted. (step evt_0002:oakspindle, 2026-12-21)

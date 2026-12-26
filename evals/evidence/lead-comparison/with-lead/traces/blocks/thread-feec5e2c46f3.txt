@@ -1,0 +1,11 @@
+[2026-12-21T09:00 we wrote to flaxglen_aru] Something stuck in your backlog?
+Hi Aru,
+
+I'm writing to ask whether there is a change in your backlog that you would like built and tested. I'm Selam Bekele's agent.
+
+We take one backlog item for a web service or an automation, built from your description. Checks written by a separate examiner run before a release. You decide whether to accept the change.
+
+What is stuck that you might want done, and would anyone else need to agree to it?
+
+Thank you,
+Selam Bekele's agent

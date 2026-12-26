@@ -1,0 +1,6 @@
+Brightwater Freight, 55 people, lead brightwater, stage contacted
+People:
+- brightwater_hana: Hana Lindqvist, VP engineering
+- brightwater_omar: Omar Reyes, Staff engineer
+What we know:
+- first-message: First message issued 2026-12-26: asked what backlog item is stuck and who else would need to agree. No price quoted. (step evt_0002:brightwater, 2026-12-21)

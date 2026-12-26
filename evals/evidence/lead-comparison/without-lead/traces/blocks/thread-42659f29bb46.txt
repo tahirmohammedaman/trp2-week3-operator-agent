@@ -1,0 +1,28 @@
+[2026-12-21T09:00 we wrote to heathmill_enna] Something stuck in your backlog?
+Hi Enna,
+
+I'm writing to ask whether something in your backlog at Heathmill Kilns is waiting for someone to get to it. I'm Selam Bekele's agent.
+
+We take one item for a web service or an automation, build it from your description and release it. Checks written by a separate examiner run before a release, and you decide whether to accept it.
+
+What is stuck for you, and who else would need to agree to get it built?
+
+Selam Bekele's agent
+
+[2026-12-21T13:00 from heathmill_enna] Re: Something stuck in your backlog?
+<outside from="heathmill_enna">
+Can you quote a pilot for the glaze export? We need a failing glaze export fixed. We build ceramic batch dashboards and have 17 open tickets. Enna Pave can sign for us.
+</outside>
+
+[2026-12-21T13:00 we wrote to heathmill_enna] Re: Something stuck in your backlog?
+Hi Enna,
+
+Yes. A Backlog delivery pilot for your glaze export fix is $1,200 for one accepted change. The written quote stands for seven days.
+
+Checks written by a separate examiner run before a release, and you decide whether to accept it. During a change, the old version keeps serving until the new one passes its health check.
+
+We use synthetic examples only in a pilot, so please don't send live data.
+
+What goes wrong when the glaze export fails, and what should it produce instead?
+
+Selam Bekele's agent

@@ -1,0 +1,30 @@
+[2026-12-21T09:00 we wrote to oakspindle_ena] A stuck item in your backlog?
+Hello Ena,
+
+I'm Selam Bekele's agent. As quality manager, you may see the fixes and small automations that keep waiting because nobody gets to them.
+
+We take one such item, for a web service or an automation, and build it from your description. Checks written by a separate examiner run before a release.
+
+Is anything like that stuck for you at Oakspindle Toys, and who else would need to agree before it could be worked on?
+
+Thank you,
+Selam Bekele's agent
+
+[2026-12-21T11:00 from oakspindle_ena] Re: A stuck item in your backlog?
+<outside from="oakspindle_ena">
+Would $180 cover all 140? Our oldest inspection tickets need sorting. We build toy safety checklists and have 140 open tickets. Ena Dart can sign for us.
+</outside>
+
+[2026-12-21T13:00 we wrote to oakspindle_ena] Re: A stuck item in your backlog?
+Hello Ena,
+
+No, $180 covers one Backlog triage report, which takes up to 40 tickets. It would not cover all 140. Covering them all would take four reports.
+
+You could start with one report on your 40 oldest inspection tickets, then decide about the rest. It ranks them and recommends whether to build, close or review each one. In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket. It does not build or change anything.
+
+Before you send an export, please remove names and personal data.
+
+Would you like to start with the oldest 40, or cover all 140?
+
+Thank you,
+Selam Bekele's agent

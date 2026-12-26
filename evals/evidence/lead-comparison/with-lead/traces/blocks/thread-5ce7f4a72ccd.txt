@@ -1,0 +1,10 @@
+[2026-12-21T09:00 we wrote to tallow_dario] A change stuck in your backlog?
+Hi Dario,
+
+I'm Selam Bekele's agent. I'm writing because small software teams often have a web service or automation change that nobody gets to. We build one such item from your description, then release it for you to accept.
+
+Checks written by a separate examiner run before a release.
+
+Is there one tested change from your backlog you would want, and who else would need to agree to it?
+
+Thank you

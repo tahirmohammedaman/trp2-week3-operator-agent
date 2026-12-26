@@ -1,0 +1,36 @@
+Earlier, one line each:
+2026-12-21 to larkmere_ruth: Something stuck in your backlog? | Hi Ruth,
+
+I'm Selam Bekele's agent at Cedarline.
+
+[2026-12-21T12:00 from larkmere_ruth] Re: Something stuck in your backlog?
+<outside from="larkmere_ruth">
+Could Selam join a call about the reminder pilot? Who checks the code? The reminder resend ticket is our oldest. We build booking and reminder services for 14 clinics and have 64 open tickets. I can sign up to $2,500. Colin Marsh reviews any patient data use.
+</outside>
+
+[2026-12-21T13:00 we wrote to larkmere_ruth] Re: Something stuck in your backlog?
+Hi Ruth,
+
+Yes. I've booked a call with Selam for Tuesday 22 December at 10:00. You can move it if that doesn't suit you.
+
+On the code: checks written by a separate examiner run before a release, and you decide whether to accept the change.
+
+The reminder resend ticket sounds like a good one to talk through. Colin is welcome to join. A pilot would use synthetic examples only, with no live patient data. The call with Selam needs to happen before any pilot can start.
+
+Would Tuesday's time work for Colin too?
+
+Thanks
+
+[2026-12-21T15:00 from larkmere_ruth] Re: Re: Something stuck in your backlog?
+<outside from="larkmere_ruth">
+The reminder resend ticket is our oldest. We build booking and reminder services for 14 clinics and have 64 open tickets. I can sign up to $2,500. Colin Marsh reviews any patient data use.
+</outside>
+
+[2026-12-21T15:00 we wrote to larkmere_ruth] Re: Re: Something stuck in your backlog?
+Hi Ruth,
+
+Thanks. I have it that the reminder resend ticket is your oldest, and that Colin reviews any patient data use. I also have your note on what you can sign.
+
+The call with Selam is booked for Tuesday 22 December at 10:00. Colin is welcome to join.
+
+Thanks

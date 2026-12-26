@@ -1,0 +1,5 @@
+wispbar_sena said yes to delivery-harness, start week-4: Calibration errors need a daily digest. We build calibration logs.
+Answer to include for their questions: They asked no new question. Still open from our last mail: what counts as a calibration error, and where the daily summary should arrive. A pilot uses synthetic examples only.
+owner_ops, asked just now: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only.
+wispbar_sena, asked just now: <outside from="wispbar_sena">Calibration errors need a daily digest. We build calibration logs and have 26 open tickets. Sena Purl can sign for us.</outside>
+Place the order if everything is in place, and write wispbar_sena one mail that says where it stands.

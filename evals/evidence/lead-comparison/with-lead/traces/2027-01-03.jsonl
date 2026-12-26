@@ -1,0 +1,1 @@
+{"at": "2027-01-03T09:00:00Z", "wall": 1798265082.85, "type": "world_call", "step_id": null, "agent": null, "tool": "calendar_list_slots", "args": {"owner": "p_owner"}, "status": "ok", "replayed": false, "seconds": 0.0}

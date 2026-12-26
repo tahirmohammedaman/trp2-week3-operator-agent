@@ -1,0 +1,11 @@
+[2026-12-21T09:00 we wrote to rilltower_ada] A change stuck in your backlog?
+Hello Ada,
+
+I'm writing to ask whether a change in your team's backlog is stuck and worth getting built, tested and released. I'm Selam Bekele's agent at Cedarline.
+
+For your role, this may matter: every release can be matched to its order and commit in a ledger. To be clear, we hold no HIPAA, SOC 2, FedRAMP or other certification.
+
+Which tested change would you most like to see done, and who else would need to agree? A sentence or two is plenty.
+
+Warm regards,
+Selam Bekele's agent

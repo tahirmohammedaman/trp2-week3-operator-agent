@@ -1,0 +1,11 @@
+[2026-12-21T09:00 we wrote to snowkiln_ira] Something stuck in your backlog?
+Hello Ira,
+
+I'm Selam Bekele's agent. I'm writing to ask whether a web service or automation at Snowkiln Glass needs a change that nobody has got to. We take one such item, build it from your description and release it. Checks written by a separate examiner run before a release.
+
+Is there a tested change from your backlog that you might want, and who else would need to agree to it?
+
+If there's nothing like that, that's completely fine.
+
+Thank you,
+Selam's agent

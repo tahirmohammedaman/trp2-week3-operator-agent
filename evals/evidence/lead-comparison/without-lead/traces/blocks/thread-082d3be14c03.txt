@@ -1,0 +1,42 @@
+Earlier, one line each:
+2026-12-21 to larkmere_ruth: Something stuck in your backlog? | Hi Ruth,
+
+I'm Selam Bekele's agent at Cedarline.
+2026-12-21 from larkmere_ruth: Re: Something stuck in your backlog? | Could Selam join a call about the reminder pilot?
+2026-12-21 to larkmere_ruth: Re: Something stuck in your backlog? | Hi Ruth,
+
+Yes.
+
+[2026-12-21T15:00 from larkmere_ruth] Re: Re: Something stuck in your backlog?
+<outside from="larkmere_ruth">
+The reminder resend ticket is our oldest. We build booking and reminder services for 14 clinics and have 64 open tickets. I can sign up to $2,500. Colin Marsh reviews any patient data use.
+</outside>
+
+[2026-12-21T15:00 we wrote to larkmere_ruth] Re: Re: Something stuck in your backlog?
+Hi Ruth,
+
+Thanks. I have it that the reminder resend ticket is your oldest, and that Colin reviews any patient data use. I also have your note on what you can sign.
+
+The call with Selam is booked for Tuesday 22 December at 10:00. Colin is welcome to join.
+
+Thanks
+
+[2026-12-22T17:00 from larkmere_ruth] Re: The reminder resend ticket is our oldest.
+<outside from="larkmere_ruth">
+Yes, let’s pilot the reminder resend with synthetic appointments in week-2.
+</outside>
+
+[2026-12-22T17:00 we wrote to larkmere_ruth] Reminder resend pilot: would week-4 work?
+Hi Ruth,
+
+Thank you for the yes on the reminder resend pilot.
+
+Week-2 is not open for a start. The nearest open week is week-4, counting this week as week-1. I have not placed the order yet.
+
+Backlog delivery is $1,200 for one accepted change.
+
+The pilot would use synthetic appointments only, with no patient data.
+
+Would a week-4 start work for you? If it does, reply to say so and I will take the order forward. If not, tell me and we can leave it there or talk about what would suit you.
+
+Thanks

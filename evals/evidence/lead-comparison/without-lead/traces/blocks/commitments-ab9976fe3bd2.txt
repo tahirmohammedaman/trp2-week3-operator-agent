@@ -1,0 +1,7 @@
+- scope-limit: Keep the work to the dispatcher portal. (2026-12-21)
+- pr-7-timing: Allow five working days for PR-7. (2026-12-21)
+- approval-rule: Grace Tan (brightwater_grace) must approve orders over $1,000. (2026-12-21)
+- price-quoted: Told Hana on 2026-12-21: Backlog delivery is $1,200 for one accepted change. (2026-12-21)
+- pilot-yes: Hana Lindqvist said yes to the dispatcher portal pilot on 2026-12-21 and asked for the order for week-4. (2026-12-21)
+- order-status: 2026-12-21: Not ordered. Waiting for Grace Tan (brightwater_grace) to approve delivery-harness, dispatcher portal only, week-4. Asked Hana to bring Grace in. (2026-12-21)
+- sponsor-limit: Hana sponsors up to $10,000. (2026-12-21)

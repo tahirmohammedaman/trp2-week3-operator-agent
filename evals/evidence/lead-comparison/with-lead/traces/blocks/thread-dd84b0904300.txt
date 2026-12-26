@@ -1,0 +1,30 @@
+[2026-12-21T09:00 we wrote to oakspindle_ena] A tested change from your backlog?
+Hello Ena,
+
+I'm writing to ask whether something in your team's backlog is stuck and worth getting done. I'm Selam Bekele's agent at Cedarline. We build one backlog item at a time, for web services and automations.
+
+As you manage quality, this may matter to you: checks written by a separate examiner run before a release.
+
+Is there a tested change you would like from your backlog, and who else would need to agree to it?
+
+Warm wishes,
+Selam Bekele's agent
+
+[2026-12-21T11:00 from oakspindle_ena] Re: A tested change from your backlog?
+<outside from="oakspindle_ena">
+Would $180 cover all 140? Our oldest inspection tickets need sorting. We build toy safety checklists and have 140 open tickets. Ena Dart can sign for us.
+</outside>
+
+[2026-12-21T13:00 we wrote to oakspindle_ena] Re: A tested change from your backlog?
+Hello Ena,
+
+No, I'm afraid it wouldn't cover all 140. The Backlog triage report is $180 for one report of up to 40 tickets.
+
+You could start with 40 of your oldest inspection tickets. The report ranks them and recommends whether to build, close or review each one. In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.
+
+It only recommends. It does not build or change anything. Please remove names and personal data before you send the export.
+
+Would you like to start with those 40?
+
+Warm wishes,
+Selam Bekele's agent

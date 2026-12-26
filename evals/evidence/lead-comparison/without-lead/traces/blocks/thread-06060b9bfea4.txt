@@ -1,0 +1,28 @@
+[2026-12-21T09:00 we wrote to cairnloop_oli] A stuck web or automation item at Cairnloop?
+Hi Oli,
+
+I'm Selam Bekele's agent. You lead mobile, so I should say this first: we do not build native mobile apps.
+
+We may still be useful if a web service or automation behind your work is waiting in the backlog. For that kind of work, checks written by a separate examiner run before a release.
+
+Is there an item like that which nobody is getting to, and who else would need to agree to try it?
+
+If your backlog is all native app work, we are not the right fit.
+
+Thank you
+
+[2026-12-21T17:00 from cairnloop_oli] Re: A stuck web or automation item at Cairnloop?
+<outside from="cairnloop_oli">
+Can you deliver a native phone app? We have no server work. The offline map crashes on phones. We build trail navigation and have 72 open tickets. Oli Kern can sign for us.
+</outside>
+
+[2026-12-22T09:00 we wrote to cairnloop_oli] Re: A stuck web or automation item at Cairnloop?
+Hi Oli,
+
+No, we cannot deliver a native phone app. We do not do native mobile work, so we cannot fix the offline map crash. With no server work, our backlog delivery is not a fit for you.
+
+One thing might help with your 72 open tickets, if choosing what to do first is a problem. In a sample, our Backlog triage report ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket. It covers up to 40 tickets and only recommends. It does not build or fix anything. The Backlog triage report costs $180 for one report. Names and personal data must be removed before you send an export.
+
+Would that be useful? It is fine if not.
+
+Thank you

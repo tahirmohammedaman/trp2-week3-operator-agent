@@ -1,0 +1,2 @@
+- create_quote done: {"lead_id": "heathmill", "product_id": "delivery-harness", "price_cents": 120000, "discount_pct": 0, "approval_id": ""} 
+- place_order done: {"order_id": "heathmill-delivery-harness", "lead_id": "heathmill", "product_id": "delivery-harness", "client_name": "Heathmill Kilns", "request_text": "We need a failing glaze export fixed. We build ceramic batch dashboards and have 17 open tickets.", "start_w 

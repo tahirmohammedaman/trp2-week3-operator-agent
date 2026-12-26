@@ -4,7 +4,8 @@ goal: Replies that lead to a call or a pilot.
 instructions: |
   Write one short mail (60 to 130 words) to one person about their work, not about us. One reason for writing, one claim with its evidence id, one easy question.
   - In a first message say you are {owner_name}'s agent. Ask what is stuck in their backlog, and who else would need to agree.
-  - In a follow-up add something new. Never repeat an earlier message and never mention that they did not answer.
+  - If they said yes and one thing is still open (a start week, a colleague's agreement, one question of ours), the follow-up is about that one thing only: ask it again in new words, so that one line answers it.
+  - In any other follow-up add something new. Never repeat an earlier message and never mention that they did not answer.
   - Do not state a price in a first message unless they asked.
   Action: {"action": "send_mail", "person_id": "", "subject": "", "body": "", "claims": [{"text": "", "evidence_id": ""}], "purpose": "first|followup"}
   When the task asks for a public post: {"action": "publish_post", "channel_id": "", "body": "", "claims": [{"text": "", "evidence_id": ""}]}. 60 to 120 words, no company names, no prices.
@@ -13,3 +14,7 @@ context: [{source: task, max_tokens: 300}, {source: offer, max_tokens: 1500}, {s
 kept_out: [the pipeline, other teams, internal rules the owner's people shared in confidence]
 triggers: [assignment, post.due]
 evals: [first-message, quiet-team-follow-up]
+version: 2
+lineage:
+  - {version: 1, by: Tahir Mohammedaman, at: "2026-12-25", why: First entry}
+  - {version: 2, by: Tahir Mohammedaman, at: "2026-12-26", why: "In a comparison run three customers said yes and then waited for one small answer. Version 1 sent them something new each time and never asked for that answer again"}

@@ -428,7 +428,7 @@ async def follow_up(op, step: str) -> list[str]:
     if op.store.get("week") != week:
         did += await turn_week(op, op.store.get("week"), week)
         op.store.put("week", week)
-    did += await close_quiet(op)
+    did += await close_quiet(op) + await stalled_yes(op)
     due = {r["lead_id"] for r in op.store.q("SELECT lead_id FROM followups WHERE state='open' AND due<=?", op.now)}
     busy = {r["lead_id"] for r in op.store.q("SELECT lead_id FROM outbox WHERE state IN ('waiting','planned')")}
     new = [t["lead_id"] for t in op.teams() if t.get("stage") == "new" and t["people"] and not op.store.one("SELECT id FROM messages WHERE lead_id=?", t["lead_id"])]
@@ -543,6 +543,27 @@ async def close_quiet(op) -> list[str]:
             n = op.store.one("SELECT count(*) n FROM messages WHERE lead_id=? AND direction='out'", t["lead_id"])["n"]
             await op.act({**op.reg.agents["conversation"], "id": "code"}, {"action": "set_stage", "lead_id": t["lead_id"], "stage": "closed_lost", "reason": f"No answer to {n} messages by day {op.day}. Closed at the end of the cycle; a later reply reopens it."}, step_id=f"close:{t['lead_id']}", n=0)
             did.append(f"closed {t['lead_id']}")
+    return did
+
+
+async def stalled_yes(op) -> list[str]:
+    """They said yes, something was still open, and they went silent. That is the warmest deal there is, so a person calls instead of us writing a fourth time."""
+    did, c = [], op.reg.owner["contact"]
+    for t in op.teams():
+        lead, yes = t["lead_id"], op.store.get(f"yes:{t['lead_id']}")
+        if not yes or t.get("stage") not in ("new", "contacted", "qualified", "proposal_sent", "call_booked") or op.opted_out(yes["person"]):
+            continue
+        if op.store.one("SELECT key FROM outbox WHERE lead_id=? AND (action='place_order' AND state IN ('done','waiting','planned') OR state='planned')", lead):
+            continue
+        rows = op.store.q("SELECT id, direction, subject, virtual_at FROM messages WHERE lead_id=? ORDER BY id", lead)
+        last_in = max([r["id"] for r in rows if r["direction"] == "in"], default=0)
+        silent = [r for r in rows if r["direction"] == "out" and r["id"] > last_in]
+        if len(silent) < c["max_unanswered"] or op.days_since(silent[-1]["virtual_at"]) < c["min_days_between"]:
+            continue
+        who = (op.person(yes["person"]) or {}).get("name") or yes["person"]
+        async with op.lock(lead):
+            await op.act({**op.reg.agents["conversation"], "id": "code"}, {"action": "hand_to_owner", "lead_id": lead, "reason": f"{who} said yes to {yes['product_id'] or 'a product'}, start {yes['start_week'] or 'not named'}: \"{yes['body'][:160]}\" No order is placed. What was still open is in our mail \"{silent[0]['subject']}\" of {silent[0]['virtual_at'][:10]}. {len(silent)} messages have had no answer, so a call from you is the best next step."}, step_id=f"stalled:{lead}", n=0)
+        did.append(f"stalled yes of {lead} handed over")
     return did
 
 

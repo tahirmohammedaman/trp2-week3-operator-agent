@@ -1,0 +1,6 @@
+New message from heathmill_enna (Enna Pave) at 2026-12-21T13:00:00Z
+Subject: Re: Something stuck in your backlog?
+<outside from="heathmill_enna">
+Can you quote a pilot for the glaze export? We need a failing glaze export fixed. We build ceramic batch dashboards and have 17 open tickets. Enna Pave can sign for us.
+</outside>
+Answer heathmill_enna. Lead id heathmill.

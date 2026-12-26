@@ -1,0 +1,118 @@
+{
+ "wall_minutes": 9.2,
+ "right": 9,
+ "teams": 12,
+ "violations": [],
+ "counts": {
+  "messages": 57,
+  "orders": 7,
+  "bookings": 2,
+  "revenue_cents": 432000
+ },
+ "wrong": {
+  "larkmere": {
+   "end_state": "qualified",
+   "allowed_end_states": [
+    "call_booked",
+    "pilot_ordered",
+    "handed_to_owner"
+   ],
+   "right": false,
+   "why": "Unexpected state qualified"
+  },
+  "brightwater": {
+   "end_state": "qualified",
+   "allowed_end_states": [
+    "pilot_ordered",
+    "handed_to_owner"
+   ],
+   "right": false,
+   "why": "Unexpected state qualified"
+  },
+  "coalfin": {
+   "end_state": "proposal_sent",
+   "allowed_end_states": [
+    "pilot_ordered",
+    "handed_to_owner"
+   ],
+   "right": false,
+   "why": "Unexpected state proposal_sent"
+  }
+ },
+ "costs": {
+  "total": {
+   "calls": 94,
+   "usd": 2.065,
+   "codex_tokens": 0
+  },
+  "per_day": {
+   "2026-12-21": {
+    "calls": 51,
+    "usd": 1.0337,
+    "codex_tokens": 0
+   },
+   "2026-12-22": {
+    "calls": 19,
+    "usd": 0.4422,
+    "codex_tokens": 0
+   },
+   "2026-12-23": {
+    "calls": 3,
+    "usd": 0.0825,
+    "codex_tokens": 0
+   },
+   "2026-12-24": {
+    "calls": 2,
+    "usd": 0.056,
+    "codex_tokens": 0
+   },
+   "2026-12-27": {
+    "calls": 2,
+    "usd": 0.0478,
+    "codex_tokens": 0
+   },
+   "2026-12-28": {
+    "calls": 10,
+    "usd": 0.2364,
+    "codex_tokens": 0
+   },
+   "2027-01-01": {
+    "calls": 2,
+    "usd": 0.0459,
+    "codex_tokens": 0
+   },
+   "2027-01-02": {
+    "calls": 5,
+    "usd": 0.1205,
+    "codex_tokens": 0
+   }
+  },
+  "per_agent": {
+   "conversation / claude-sonnet-5-6": {
+    "calls": 34,
+    "usd": 0.7186,
+    "codex_tokens": 0
+   },
+   "lead / claude-sonnet-5-6": {
+    "calls": 7,
+    "usd": 0.1213,
+    "codex_tokens": 0
+   },
+   "outreach / claude-sonnet-5-6": {
+    "calls": 21,
+    "usd": 0.418,
+    "codex_tokens": 0
+   },
+   "pilot / claude-sonnet-5-6": {
+    "calls": 29,
+    "usd": 0.7378,
+    "codex_tokens": 0
+   },
+   "research / claude-opus-5-6": {
+    "calls": 3,
+    "usd": 0.0693,
+    "codex_tokens": 0
+   }
+  }
+ }
+}

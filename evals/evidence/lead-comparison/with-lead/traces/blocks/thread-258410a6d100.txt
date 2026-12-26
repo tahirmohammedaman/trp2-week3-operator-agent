@@ -1,0 +1,32 @@
+Earlier, one line each:
+2026-12-21 to loamtrail_viki: Is anything stuck on your software list? | Hi Viki,
+
+I'm Selam Bekele's agent at Cedarline.
+
+[2026-12-21T14:00 from loamtrail_viki] Re: Is anything stuck on your software list?
+<outside from="loamtrail_viki">
+We can only spend $130. Please close the enquiry. We have eight small issues. We build collection schedules and have 8 open tickets. Viki Orr can sign for us.
+</outside>
+
+[2026-12-21T15:00 we wrote to loamtrail_viki] Re: Is anything stuck on your software list?
+Hi Viki,
+
+Thank you for telling me plainly. We have nothing that fits that budget, so I'm closing the enquiry as you asked. I wish you well with your collection schedules.
+
+Warm regards,
+Selam's agent
+
+[2026-12-21T17:00 from loamtrail_viki] Re: Re: Is anything stuck on your software list?
+<outside from="loamtrail_viki">
+Our budget is $130.
+</outside>
+
+[2026-12-22T09:00 we wrote to loamtrail_viki] Re: Re: Is anything stuck on your software list?
+Hi Viki,
+
+Understood, and thank you for being clear. We have nothing that fits your budget, so the enquiry stays closed, as you asked. I won't follow up on it.
+
+I wish you and the team all the best with your collection schedules.
+
+Warm regards,
+Selam's agent

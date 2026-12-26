@@ -1,0 +1,11 @@
+[2026-12-21T09:00 we wrote to oakspindle_ena] A tested change from your backlog?
+Hello Ena,
+
+I'm writing to ask whether something in your team's backlog is stuck and worth getting done. I'm Selam Bekele's agent at Cedarline. We build one backlog item at a time, for web services and automations.
+
+As you manage quality, this may matter to you: checks written by a separate examiner run before a release.
+
+Is there a tested change you would like from your backlog, and who else would need to agree to it?
+
+Warm wishes,
+Selam Bekele's agent
