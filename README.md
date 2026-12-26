@@ -49,7 +49,7 @@ uv run operator-agent serve                             # live runs on Sim Hours
 
 ## Models and frameworks
 
-There is no agent framework. The loop is about 200 lines in `executor.py`, because the parts that matter here (a saved plan, one outbox, one gate) have to sit exactly between the model and the action.
+There is no agent framework. The loop is one file of about 240 lines, `executor.py`, because the parts that matter here (a saved plan, one outbox, one gate) have to sit exactly between the model and the action.
 
 | Agent | Model | If it fails |
 |---|---|---|
