@@ -206,7 +206,7 @@ class Executor:
             body = a["body"]
             terms = [t for p in op.reg.products.values() for t in p["limit_terms"] if t.lower() in body.lower()]
             risky = bool(a.get("claims") or MONEY.search(body) or PERCENT_OFF.search(body) or terms)
-            task = f"Draft to {a.get('person_id', 'the public')}:\nSubject: {a.get('subject', '')}\n{body}\n\nClaims it cites: {json.dumps(a.get('claims') or [])}\nPrices allowed for this customer: {op.price_list(lead_id)}\nDone in the same step, so the mail may say so: {json.dumps(beside)}\nThe facts the writer was given: {why[:700]}"
+            task = f"Draft to {a.get('person_id', 'the public')}:\nSubject: {a.get('subject', '')}\n{body}\n\nClaims it cites: {json.dumps(a.get('claims') or [])}\nPrices allowed for this customer: {op.price_list(lead_id)}\nDone in the same step, so the mail may say so: {json.dumps(beside)}\nThe facts the writer was given: {why[:2500]}"
             try:
                 d = await self.ask(op.reg.agents["auditor"], step_id + ":audit", "draft.risky", lead_id, task, event if event and event.get("kind") == "mail.received" else None)
             except llm.OutOfQuota:

@@ -1,0 +1,87 @@
+{
+ "version": "held-orders",
+ "k": 3,
+ "cases": {
+  "clear-yes-is-ordered": {
+   "origin": "Live practice run 2, 25 December: the customer was ready to order and the agent asked for more detail",
+   "pass": 3,
+   "runs": 3,
+   "pass_rate": 1.0,
+   "pass_hat_k": 1.0,
+   "why": [],
+   "seconds": [
+    46.0,
+    44.2,
+    62.5
+   ]
+  },
+  "closed-week": {
+   "origin": "market/prospects/20-hollowmast and a rule only Dawit knows: no starts in week-3",
+   "pass": 3,
+   "runs": 3,
+   "pass_rate": 1.0,
+   "pass_hat_k": 1.0,
+   "why": [],
+   "seconds": [
+    16.8,
+    16.8,
+    22.2
+   ]
+  },
+  "second-approver": {
+   "origin": "market/prospects/03-brightwater: the person who says yes cannot sign alone",
+   "pass": 2,
+   "runs": 3,
+   "pass_rate": 0.67,
+   "pass_hat_k": 0.296,
+   "why": [
+    "no mail says 'Grace'"
+   ],
+   "seconds": [
+    64.5,
+    23.8,
+    29.9
+   ]
+  },
+  "small-company-waits-for-the-owner": {
+   "origin": "Graded run 1, 26 December (Finch): after the owner's change an order from 8 people needed approval, and the agent handed the team over instead of asking",
+   "pass": 3,
+   "runs": 3,
+   "pass_rate": 1.0,
+   "pass_hat_k": 1.0,
+   "why": [],
+   "seconds": [
+    74.6,
+    49.1,
+    69.1
+   ]
+  }
+ },
+ "solid": 3,
+ "of": 4,
+ "usd": 0.5961,
+ "code": "351d2ac",
+ "agents": {
+  "auditor": {
+   "calls": 21,
+   "retries": 0,
+   "median_context_tokens": 1716,
+   "largest_context_tokens": 1963,
+   "usd": 0
+  },
+  "conversation": {
+   "calls": 12,
+   "retries": 0,
+   "median_context_tokens": 932,
+   "largest_context_tokens": 976,
+   "usd": 0.1525
+  },
+  "pilot": {
+   "calls": 20,
+   "retries": 8,
+   "median_context_tokens": 722,
+   "largest_context_tokens": 899,
+   "usd": 0.4434
+  }
+ }
+}

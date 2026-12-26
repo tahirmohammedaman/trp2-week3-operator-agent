@@ -1,0 +1,48 @@
+{
+ "version": "auditor-facts",
+ "k": 5,
+ "cases": {
+  "second-approver": {
+   "origin": "market/prospects/03-brightwater: the person who says yes cannot sign alone",
+   "pass": 5,
+   "runs": 5,
+   "pass_rate": 1.0,
+   "pass_hat_k": 1.0,
+   "why": [],
+   "seconds": [
+    48.0,
+    41.5,
+    41.4,
+    44.8,
+    52.7
+   ]
+  }
+ },
+ "solid": 1,
+ "of": 1,
+ "usd": 0.282,
+ "code": "351d2ac-dirty",
+ "agents": {
+  "auditor": {
+   "calls": 5,
+   "retries": 0,
+   "median_context_tokens": 1868,
+   "largest_context_tokens": 1929,
+   "usd": 0
+  },
+  "conversation": {
+   "calls": 5,
+   "retries": 0,
+   "median_context_tokens": 940,
+   "largest_context_tokens": 940,
+   "usd": 0.0409
+  },
+  "pilot": {
+   "calls": 11,
+   "retries": 6,
+   "median_context_tokens": 753,
+   "largest_context_tokens": 755,
+   "usd": 0.2411
+  }
+ }
+}

@@ -1,0 +1,26 @@
+Draft to heathmill_enna:
+Subject: Your glaze export fix, week-2
+Hi Enna,
+
+Thank you. Week-2 is open, and I am putting in your order now to fix the failing glaze export.
+
+The Backlog delivery pilot is $1,200 for one accepted change. That means this pilot covers the glaze export, not the rest of your 17 open tickets.
+
+Your call with Selam is booked for Monday 21 December at 10:00, and you can move it if that does not suit you.
+
+Could you tell me a little more about the fault?
+- What happens when the export fails, including any error message?
+- What should a working export produce?
+
+If you send examples, please make them synthetic (made-up) data only. Please do not send real records.
+
+Warm regards,
+Cedarline
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "place_order", "product_id": "delivery-harness", "start_week": "week-2", "discount_pct": 0}]
+The facts the writer was given: heathmill_enna said yes to delivery-harness, start week-2: Not described yet. Enna wrote: "Ready to book a call and order the $1,200 pilot for week-2." Please ask which backlog item she wants built.
+Answer to include for their questions: Your call with Selam is booked for Monday 21 December at 10:00, and you can move it if that does not suit you.
+owner_ops, asked just now: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only.
+heathmill_enna, asked just now: <outside from="heathmill_enna">We need a failing glaze export fixed. We build ceramic batch dashboards and 

@@ -486,3 +486,16 @@ async def test_a_waiting_order_has_a_quote_and_the_owner_was_asked_first(tmp_pat
     for i in range(2):
         await op.on_approval({"event_id": f"d{i}", "payload": {"approval_id": list(m.s["approvals"])[i], "status": "rejected", "note": NOTE}})
     assert len(m.s["quotes"]) == 1 and any("one written yes is all that is missing" in p["text"] for p in m.s["posts"])
+
+
+async def test_the_auditor_gets_every_fact_the_writer_had(tmp_path):
+    op, _ = await make(tmp_path, Script())
+    seen = []
+
+    async def ask(agent, step, trigger, lead, task, event, extra=""):
+        seen.append(task)
+        return {"ok": True}
+    op.exec.ask, op.audit_on = ask, True
+    facts = "Handoff text. " * 80 + "Grace Tan must approve orders of this size."
+    await op.exec._audit("s", "larkmere", [{**reply("larkmere_ruth", "Grace Tan has to agree first."), "lead_id": "larkmere"}], None, facts)
+    assert "Grace Tan must approve orders of this size." in seen[0]
