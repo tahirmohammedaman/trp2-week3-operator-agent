@@ -1,4 +1,4 @@
-"""Figures for the docs, counted from traces and the market's records. Usage: measure.py <run folder> [context|results|autonomy], or measure.py evals <version>, or measure.py splits <version>...
+"""Figures for the docs, counted from traces and the market's records. Usage: measure.py <run folder> [context|results|autonomy|choices], or measure.py evals <version>, or measure.py splits <version>...
 
 RESULTS.md, CONTEXT.md and AUTONOMY.md quote this output, so every number can be produced again.
 """
@@ -88,6 +88,22 @@ def autonomy(folder: Path) -> str:
             n[k] += 1
             seen.setdefault(k, f"`{r['at'][:10]}.jsonl`, `{r['step_id']}`")
     return "\n".join(out + [f"| {a} | {t} | {v}{' by ' + c if c else ''} | {n[(a, t, v, c)]} | {seen[(a, t, v, c)]} |" for a, t, v, c in sorted(seen)])
+
+
+def choices(folder: Path) -> str:
+    """What research, and the work done by code alone, saved in this run."""
+    every = list(rows(folder / "traces"))
+    calls = [r for r in every if r["type"] == "model_call" and r.get("model")]
+    read = [r for r in calls if r["agent"] == "research"]
+    block = [b["tokens"] for r in calls for b in r["context"] if b["block"] == "offer"]
+    pages = sum(r["context_tokens"] for r in read)
+    asked = {str(r.get("step_id") or "").split(":")[0] for r in calls}
+    events = [r for r in every if r["type"] == "event"]
+    alone = Counter(r["kind"] for r in events if r["trigger"] not in asked)
+    stopped = Counter(r["check"] for r in every if r["type"] == "gate" and r["verdict"] == "blocked")
+    return (f"research: {len(read)} calls, ${sum(r.get('cost_usd') or 0 for r in read):.2f}, read {pages:,} tokens of pages and answers. The offer block made from them is {st.mean(block):.0f} tokens and went into {len(block)} calls. "
+            f"With the pages instead of the block, those calls would have read {(pages - st.mean(block)) * len(block):,.0f} tokens more (a calculation, not a run).\n"
+            f"code alone: {sum(alone.values())} of {len(events)} events needed no model {dict(alone)}. The gate stopped {sum(stopped.values())} actions {dict(stopped)}")
 
 
 if __name__ == "__main__":
