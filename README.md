@@ -4,6 +4,19 @@ A small team of AI agents that runs the sales side of a software business for it
 
 It was built for TRP2 week 3. The business is Cedarline, an invented company. Every prospect is invented too, and every address ends in `.example`. Nothing here can reach a real person.
 
+## Evidence, readable without opening JSON
+
+The raw traces, results and memory snapshots are in `traces/`, `evals/` and `memory/`. Every figure in the documents can also be checked on these pages, which `scripts/evidence.py` writes from the raw files:
+
+1. [Architecture](evidence/1-architecture.md): one agent against several, case by case, and both products step by step through the same agents
+2. [Context](evidence/2-context.md): what each agent really saw, compared with its recipe
+3. [Memory](evidence/3-memory.md): the snapshot at the end of each week, with replaced entries
+4. [Restarts](evidence/4-restarts.md): both kills and the action that was in flight
+5. [Evals](evidence/5-evals.md): every version, before and after each fix, and all full runs, also the ones that went wrong
+6. [Control](evidence/6-control.md): each tier, every refusal and approval, the injected instructions, the stop
+7. [Costs](evidence/7-costs.md): one line for each model call
+8. [Claims to prospects](evidence/8-claims-to-prospects.md): each claim with its evidence id
+
 ## Start
 
 You need Python 3.12, [uv](https://docs.astral.sh/uv/), and the `claude` and `codex` command lines, both signed in.

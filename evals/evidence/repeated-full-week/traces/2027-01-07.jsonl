@@ -1,0 +1,2 @@
+{"at": "2027-01-07T09:00:00Z", "wall": 1798312810.12, "type": "world_call", "step_id": null, "agent": null, "tool": "calendar_list_slots", "args": {"owner": "p_owner"}, "status": "ok", "replayed": false, "seconds": 0.0}
+{"at": "2027-01-07T09:00:00Z", "wall": 1798312810.13, "type": "event", "trigger": "evt_0020", "kind": "tick", "payload": {}, "virtual_now": "2027-01-08T09:00:00Z"}

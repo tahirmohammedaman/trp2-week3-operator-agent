@@ -119,7 +119,7 @@ async def _codex(model: str, effort: str | None, system: str, user: str, timeout
     return Answer(parse_json(text), "codex-cli", model, int(usage.get("input_tokens") or 0), int(usage.get("output_tokens") or 0), None)
 
 
-OUT_OF_QUOTA = re.compile(r"usage limit|limit reached|rate limit|quota", re.I)
+OUT_OF_QUOTA = re.compile(r"usage limit|hour limit|weekly limit|limit reached|rate limit|quota", re.I)
 _out_until: dict[str, float] = {}
 last_out = 0.0  # when all models were last out of quota together
 

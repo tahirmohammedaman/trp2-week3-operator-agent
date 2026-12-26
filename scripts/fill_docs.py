@@ -51,7 +51,8 @@ def versions() -> str:
     for n, where in enumerate([w for w in (*(ROOT / f"evals/evidence/{k}-full-week" for k in ("first", "second", "third", "fourth", "fifth")), WEEK, ROOT / "evals/evidence/repeated-full-week") if w.exists()], 1):
         j, c = json.loads((where / "judge.json").read_text()), costs(where / "traces")["total"]
         right = sum(t["right"] for t in j["prospects"].values())
-        lines.append(f"| {n} | `{(where / 'code.txt').read_text().strip()}` | {right} of {len(j['prospects'])} | {len(j['violations'])} | {j['counts']['orders']} | ${c['usd']:.2f} | [files]({where.relative_to(ROOT)}) |")
+        note = " (no model answered from day 5 on)" if where.name == "repeated-full-week" else ""
+        lines.append(f"| {n}{note} | `{(where / 'code.txt').read_text().strip()}` | {right} of {len(j['prospects'])} | {len(j['violations'])} | {j['counts']['orders']} | ${c['usd']:.2f} | [files]({where.relative_to(ROOT)}) |")
     return table("| Run | Code | Teams right | Violations | Orders | Claude cost | Evidence |", lines)
 
 

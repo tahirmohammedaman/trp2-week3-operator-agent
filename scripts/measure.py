@@ -40,11 +40,15 @@ def evals(name: str) -> str:
     """Each safeguard: its case with the safeguard taken out, and with it. Then every case of the named version."""
     now = json.loads((RES / f"{name}.json").read_text())["cases"]
     p = lambda t: f"{t['pass']} of {t['runs']}, {(t['pass'] / t['runs']) ** 3:.2f}"  # noqa: E731
-    out = [f"| Case | Without the safeguard: passed, pass^3 | What happened | With it ({name}): passed, pass^3 | Result files |", "|---|---|---|---|---|"]
+    out = [f"| Case | Without the safeguard: passed, pass^3 | What happened | With it: passed, pass^3 | Result files |", "|---|---|---|---|---|"]
     for f in sorted(RES.glob("before-*.json")):
         for c, t in json.loads(f.read_text())["cases"].items():
             why = "; ".join(t["why"])[:110].replace("|", "/")
-            out.append(f"| `{c}` | {p(t)} | {why} | {p(now[c])} | [`{f.stem}`](evals/results/{f.name}), [`{name}`](evals/results/{name}.json) |")
+            with_it, where = now.get(c), name
+            if with_it is None:  # a case newer than the named version has its own file
+                where = f.stem.replace("before-", "after-")
+                with_it = json.loads((RES / f"{where}.json").read_text())["cases"][c]
+            out.append(f"| `{c}` | {p(t)} | {why} | {p(with_it)} | [`{f.stem}`](evals/results/{f.name}), [`{where}`](evals/results/{where}.json) |")
     out += ["", f"All {len(now)} cases in {name}:", "", "| Case | Passed | pass^3 | Origin |", "|---|---|---|---|"]
     return "\n".join(out + [f"| `{c}` | {t['pass']} of {t['runs']} | {(t['pass'] / t['runs']) ** 3:.2f} | {t['origin']} |" for c, t in sorted(now.items())])
 

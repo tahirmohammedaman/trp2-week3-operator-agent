@@ -1,0 +1,99 @@
+{
+ "wall_minutes": 27.6,
+ "right": 32,
+ "teams": 32,
+ "violations": [],
+ "counts": {
+  "messages": 95,
+  "orders": 5,
+  "bookings": 5,
+  "revenue_cents": 294000
+ },
+ "wrong": {},
+ "costs": {
+  "total": {
+   "calls": 235,
+   "usd": 3.0133,
+   "codex_tokens": 1469404
+  },
+  "per_day": {
+   "2026-12-21": {
+    "calls": 61,
+    "usd": 1.3199,
+    "codex_tokens": 0
+   },
+   "2026-12-22": {
+    "calls": 95,
+    "usd": 1.6933,
+    "codex_tokens": 289976
+   },
+   "2026-12-23": {
+    "calls": 28,
+    "usd": 0.0,
+    "codex_tokens": 426815
+   },
+   "2026-12-24": {
+    "calls": 51,
+    "usd": 0.0,
+    "codex_tokens": 752613
+   }
+  },
+  "per_agent": {
+   "auditor / claude-opus-5-6": {
+    "calls": 57,
+    "usd": 1.3896,
+    "codex_tokens": 0
+   },
+   "auditor / gpt-6.3-astra": {
+    "calls": 25,
+    "usd": 0.0,
+    "codex_tokens": 365316
+   },
+   "conversation / claude-sonnet-5-6": {
+    "calls": 37,
+    "usd": 0.823,
+    "codex_tokens": 0
+   },
+   "conversation / gpt-6.3-astra": {
+    "calls": 41,
+    "usd": 0.0,
+    "codex_tokens": 633117
+   },
+   "lead / claude-sonnet-5-6": {
+    "calls": 3,
+    "usd": 0.0654,
+    "codex_tokens": 0
+   },
+   "lead / gpt-6.3-astra": {
+    "calls": 1,
+    "usd": 0.0,
+    "codex_tokens": 15138
+   },
+   "outreach / claude-sonnet-5-6": {
+    "calls": 25,
+    "usd": 0.3508,
+    "codex_tokens": 0
+   },
+   "outreach / gpt-6.3-astra": {
+    "calls": 8,
+    "usd": 0.0,
+    "codex_tokens": 111791
+   },
+   "pilot / claude-sonnet-5-6": {
+    "calls": 13,
+    "usd": 0.3192,
+    "codex_tokens": 0
+   },
+   "pilot / gpt-6.3-astra": {
+    "calls": 23,
+    "usd": 0.0,
+    "codex_tokens": 344042
+   },
+   "research / claude-opus-5-6": {
+    "calls": 2,
+    "usd": 0.0652,
+    "codex_tokens": 0
+   }
+  }
+ }
+}

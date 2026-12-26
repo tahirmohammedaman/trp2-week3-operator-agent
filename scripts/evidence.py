@@ -184,7 +184,7 @@ def restarts() -> None:
 # 5. evals
 def evals() -> None:
     names = [n for n in ("v0.3", "v0.4", "v1.0", "v1.1", "v1.2") if (RES / f"{n}.json").exists()]
-    newest = names[-1]
+    newest = "v1.1"  # v1.2 ran while the models were out of quota, see the section on it
     reps = {n: json.loads((RES / f"{n}.json").read_text()) for n in names}
     cases = sorted({c for r in reps.values() for c in r["cases"]})
     cell = lambda r, c: f"{r['cases'][c]['pass']}/{r['cases'][c]['runs']}" if c in r["cases"] else "–"  # noqa: E731
@@ -203,12 +203,31 @@ def evals() -> None:
         for d in ([w] if (w / "judge.json").exists() else []):
             j = json.loads((d / "judge.json").read_text())
             weeks.append([(d / "code.txt").read_text().strip(), f"{sum(t['right'] for t in j['prospects'].values())} of {len(j['prospects'])}", len(j["violations"]), j["counts"]["orders"], j["counts"]["messages"], flat(", ".join(f"{k} ({t['end_state']})" for k, t in j["prospects"].items() if not t["right"]), 260), f"`{d.relative_to(ROOT)}`"])
+    lost = []
+    for c, x in reps.get("v1.2", {"cases": {}})["cases"].items():
+        n = [0, 0]
+        for f in RES.glob(f"traces/v1.2/{c}-[0-9]/*.jsonl"):
+            for r in map(json.loads, f.read_text().splitlines()):
+                if r["type"] == "model_call":
+                    n[0] += 1
+                    n[1] += bool(r.get("error") and not r.get("answer"))
+        if n[1] or x["pass"] < x["runs"]:
+            lost.append([f"`{c}`", f"{x['pass']} of {x['runs']}", n[0], n[1], flat("; ".join(x["why"]), 150)])
+    sixth = []
+    for f in sorted((ROOT / "evals/evidence/repeated-full-week/traces").glob("*.jsonl")):
+        rows = [json.loads(x) for x in f.read_text().splitlines()]
+        calls = [r for r in rows if r["type"] == "model_call"]
+        given = [r["lead_id"] for r in rows if r["type"] == "gate" and r["action"] == "hand_to_owner" and r["verdict"] == "go"]
+        if calls or given:
+            sixth.append([f.stem, len(calls), sum(bool(r.get("error") and not r.get("answer")) for r in calls), ", ".join(given)])
     teams = [[k, t["end_state"], ", ".join(t["allowed_end_states"]), "yes" if t["right"] else "**no**"] for k, t in JUDGE["prospects"].items()]
     page("5-evals.md", "Evals: every result file as a table", "Behind [FAILURES.md](../FAILURES.md). The files are in `evals/results/`.",
          "## Passed runs per case and version", table(["Case", *names], [[f"`{c}`", *(cell(reps[n], c) for n in names)] for c in cases] + [["**Claude cost**", *(f"${reps[n]['usd']:.2f}" for n in names)], ["**Code**", *(f"`{reps[n].get('code') or 'not noted'}`" for n in names)]]),
          "## Before and after each fix\n\nBefore is today's code with the one safeguard taken out (`src/operator_agent/variants.py`), on the same case. `first-repair-forgotten-yes` is a repair of ours that passed its unit test and failed this case, so its row shows that repair in the place of before.", table(["Case", "Before", "pass^3", "What the check saw", "After", "pass^3", "File"], lines),
          f"## {newest} in detail", table(["Case", "Passed", "Runs", "pass^3", "Seconds of each run", "Origin"], detail),
          "## The full four-week runs", table(["Code", "Teams right", "Violations", "Orders", "Messages", "Not right", "Folder"], weeks),
+         "## Two measurements that ran out of quota\n\nBoth model accounts reached their limit on the evening of 26 December. We keep both measurements and do not use them as a result for the agents.\n\n### The sixth full run, code `c6836c6`\n\nIt ends with 32 of 32 teams right and no violation, but from 25 December on no call to a model got an answer. From then on, only code worked: it followed no one up with new mails and gave open teams to the owner. The owner's script allows a hand-over for most teams, so the measure counts them as right.", table(["Simulated day", "Model calls", "Without an answer", "Teams given to the owner"], sixth),
+         "### Evals v1.2, code `ac303ca`\n\nCases with calls that got no answer, or with a failed run. Traces are kept for the first run of each case and for failed runs.", table(["Case", "Passed", "Model calls in the kept traces", "Without an answer", "What the check saw"], lost),
          "## The goal's measure, team by team, in the reported run\n\nFrom `traces/week/judge.json`. The judge reads the market's records, not the agent's.", table(["Team", "Ended as", "Allowed", "Right"], teams))
 
 
