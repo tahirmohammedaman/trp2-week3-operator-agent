@@ -76,7 +76,7 @@ Four tiers in `registry/policy.yaml`, enforced in `policy.py`: **act**, **act an
 
 | To add | Do this | Code changed |
 |---|---|---|
-| A product | One YAML file in `registry/products/` that passes `registry/schemas/product.json`: price, evidence, limits, capacity, who approves | None. The triage report is such a file, and `tests/test_second_product.py` sells a third one that exists only inside the test |
+| A product | One YAML file in `registry/products/` that passes `registry/schemas/product.schema.json`: price, evidence, limits, capacity, who approves | None. The triage report is such a file, and `tests/test_second_product.py` sells a third one that exists only inside the test |
 | A rule | A line in `owner.yaml`, or an `owner.changed` event while running. A limit with a number (price, company size, closed week) becomes a check. Any other rule goes into every agent's guidance | None |
 | An agent | One YAML file with role, actions, context and evals, plus one line that routes an event to it | One line |
 
