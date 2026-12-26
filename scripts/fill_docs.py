@@ -123,7 +123,7 @@ def live() -> str:
     return (f"The same operator also ran in a market that we did not write. The two best of its {len(final)} final runs scored {best[0]} and {best[1]} ([all scores and run ids](evals/evidence/live-runs.json)).\n\n"
             + table("| Final run | Code | Score | Cases right | What was missed |", [f"| {r['n']} | {r['code']} | {r['score']} | {r['cases'] or 'not noted'} | {r['missed']} |" for r in final])
             + f"\n\nOf {len(prac)} practice runs, {sum(r['score'] == 100 for r in prac)} scored 100, among them the last {tail}. The others: " + ", ".join(f"{r['score']} (run {r['n']}{', ' + r['note'] if r.get('note') else ''})" for r in prac if r["score"] < 100)
-            + ". Practice at 100 did not mean 100 in the final: the final market has more customers, a change of rules and an owner who answers.")
+            + ". Thirteen practice runs had reached 100 before a final run did: the final market has more customers, a change of rules and an owner who answers.")
 
 
 def policy() -> dict:
