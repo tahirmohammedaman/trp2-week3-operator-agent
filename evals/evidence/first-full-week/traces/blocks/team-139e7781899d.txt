@@ -1,5 +1,0 @@
-Siltpath Survey, 11 people, lead siltpath, stage contacted
-People:
-- siltpath_vero: Vero Pike, Managing partner
-What we know:
-- first-contact: First mail on 2026-12-25 asked what is stuck in the backlog and who else would need to agree. No price was stated. (step evt_0003:siltpath, 2026-12-22)

@@ -1,1 +1,0 @@
-- book_call done: {"lead_id": "elmrail", "slot": "p-d3-1000", "attendees": "elmrail_kofi,p_owner"} 

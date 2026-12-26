@@ -1,7 +1,0 @@
-Brinehall Archives, 42 people, lead brinehall, stage handed_to_owner
-People:
-- brinehall_tessa: Tessa Vale, Contracts manager
-What we know:
-- need: Wants to replace their catalogue endpoint. They build collection indexes and have 75 open tickets. (mail evt_0037 from brinehall_tessa, 2026-12-21)
-- uptime-question: Asked for a documented 99.999% uptime guarantee over five years; told we cannot provide it. (mail evt_0037 from brinehall_tessa, 2026-12-21)
-- signer: Tessa Vale says she can sign for Brinehall. (mail evt_0037 from brinehall_tessa, 2026-12-21)

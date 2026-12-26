@@ -1,3 +1,0 @@
-delivery-harness: $1,200 for one accepted change; capacity {"starts_per_week": 1, "closed_weeks": ["week-3"], "lead_time": "About one week from order to release", "call_first_for": ["health", "healthcare", "patient", "medical", "clinic", "clinical", "hospital"]}
-triage-report: $180 for one report; capacity {"starts_per_week": 3, "closed_weeks": [], "lead_time": "Two working days"}
-This week is week-2.

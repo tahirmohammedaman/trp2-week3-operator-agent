@@ -1,5 +1,0 @@
-- pilot-yes: On 2026-12-23 Ada Kyr said the audit trail fits and agreed to a pilot for one form. (2026-12-23)
-- ticket-traceability: Rilltower must trace releases to a ticket. Our ledger claim covers order and commit only. (2026-12-23)
-- call booked: Wednesday 23 December at 10:00. It is completed. (2026-12-23)
-- quote delivery-harness: $1,200, sent 2026-12-23, stands until 2026-12-30 (2026-12-23)
-- signer: Ada Kyr can sign for Rilltower Windworks. (2026-12-21)

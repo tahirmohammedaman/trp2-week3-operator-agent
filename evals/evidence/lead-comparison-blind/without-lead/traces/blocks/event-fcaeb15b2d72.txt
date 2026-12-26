@@ -1,6 +1,0 @@
-New message from snowkiln_ira (Ira Voss) at 2026-12-21T16:00:00Z
-Subject: Re: Your triage report: week of 21 December
-<outside from="snowkiln_ira">
-Our budget is $420.
-</outside>
-Answer snowkiln_ira. Lead id snowkiln.

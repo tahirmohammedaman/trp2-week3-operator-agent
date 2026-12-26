@@ -1,5 +1,0 @@
-Oakspindle Toys, 17 people, lead oakspindle, stage contacted
-People:
-- oakspindle_ena: Ena Dart, Quality manager
-What we know:
-- first-mail: First mail dated 21 December 2026 asked what is stuck in their backlog and who else would need to agree. No price was quoted. (step evt_0002:oakspindle, 2026-12-21)

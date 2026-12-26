@@ -1,5 +1,0 @@
-Baystitch Uniforms, 5 people, lead baystitch, stage contacted
-People:
-- baystitch_tola: Tola Wen, Proprietor
-What we know:
-- first-message: First message asked what web service or automation item is stuck and who else would need to agree. No price was stated. (step evt_0004:baystitch, 2026-12-23)

@@ -1,1 +1,0 @@
-- limits-stated: First mail (2026-12-25) told Miri: no pilots with live patient data (synthetic only), no HIPAA, SOC 2 or other certification, no on-prem installation. (2026-12-21)

@@ -1,6 +1,0 @@
-Brinehall Archives, 42 people, lead brinehall, stage handed_to_owner
-People:
-- brinehall_tessa: Tessa Vale, Contracts manager
-What we know:
-- backlog-size: Has 75 open tickets. (mail evt_0038 from brinehall_tessa, 2026-12-21)
-- business-activity: Builds collection indexes. (mail evt_0038 from brinehall_tessa, 2026-12-21)

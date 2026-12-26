@@ -1,5 +1,0 @@
-Oakspindle Toys, 17 people, lead oakspindle, stage qualified
-People:
-- oakspindle_ena: Ena Dart, Quality manager
-What we know:
-- need: Builds toy safety checklists; has 140 open tickets and wants the oldest inspection tickets sorted. (mail evt_0097 from oakspindle_ena, 2026-12-23)

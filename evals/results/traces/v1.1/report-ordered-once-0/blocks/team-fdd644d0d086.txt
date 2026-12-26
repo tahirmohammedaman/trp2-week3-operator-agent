@@ -1,6 +1,0 @@
-Snowkiln Glass, 13 people, lead snowkiln, stage new
-People:
-- snowkiln_ira: Ira Voss, Studio head
-What we know:
-- who must agree: Bookings need a ticket review. We build kiln bookings and have 31 open tickets. Ira Voss can sign for us. (asked snowkiln_ira, 2026-12-21)
-- can-sign: Ira Voss (Studio head) says they can sign for the triage report. (mail ira-1 from snowkiln_ira, 2026-12-21)

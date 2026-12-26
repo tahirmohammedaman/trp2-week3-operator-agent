@@ -1,5 +1,0 @@
-Amberdock Rentals, 14 people, lead amberdock, stage contacted
-People:
-- amberdock_iva: Iva Penn, Office lead
-What we know:
-- first-mail: First message on 2026-12-25 (day 1 of 28) asked what backlog item they want done and who else must agree. It used ev-gate and quoted no price. (step evt_0002:amberdock, 2026-12-21)

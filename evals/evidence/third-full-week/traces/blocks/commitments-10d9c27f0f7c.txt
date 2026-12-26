@@ -1,4 +1,0 @@
-- pilot-yes: On 2026-12-25 Ada Kyr said the audit trail fits and said yes to a pilot for one form. (2026-12-25)
-- traceability-rule: Rilltower must trace releases to a ticket. Our ledger matches releases to order and commit; we have no confirmation in writing here that it records their ticket number. (2026-12-25)
-- call booked: Friday 25 December at 10:00. It is completed. (2026-12-25)
-- signer: Ada Kyr says she can sign for Rilltower. (2026-12-24)

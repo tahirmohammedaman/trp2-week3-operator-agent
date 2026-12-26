@@ -1,5 +1,0 @@
-foxtrellis_mela said yes to delivery-harness, start week-4: "We need tray-level inventory. We build seedling orders and have 47 open tickets." Mela calls it the inventory pilot.
-Answer to include for their questions: none asked
-owner_ops, asked just now: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only.
-foxtrellis_mela, asked just now: <outside from="foxtrellis_mela">We need tray-level inventory. We build seedling orders and have 47 open tickets. Mela Garn can sign for us.</outside>
-Place the order if everything is in place, and write foxtrellis_mela one mail that says where it stands.

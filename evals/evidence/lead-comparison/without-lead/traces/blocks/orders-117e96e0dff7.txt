@@ -1,3 +1,0 @@
-- book_call done: {"lead_id": "rilltower", "slot": "p-d3-1000", "attendees": "rilltower_ada,p_owner"} 
-- place_order done: {"order_id": "rilltower-delivery-harness", "lead_id": "rilltower", "product_id": "delivery-harness", "client_name": "Rilltower Windworks", "request_text": "A pilot for one form. Releases must trace to a ticket. Form and ticket number to be confirmed by Ada Kyr 
-- create_quote done: {"lead_id": "rilltower", "product_id": "delivery-harness", "price_cents": 120000, "discount_pct": 0, "approval_id": ""} 

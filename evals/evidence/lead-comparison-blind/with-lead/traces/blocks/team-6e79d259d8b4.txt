@@ -1,5 +1,0 @@
-Heathmill Kilns, 8 people, lead heathmill, stage contacted
-People:
-- heathmill_enna: Enna Pave, Founder
-What we know:
-- first-mail: First mail on 2026-12-26 asked which stuck backlog item Enna wants and who else must agree. Used ev-gate. No price quoted. (step evt_0002:heathmill, 2026-12-21)

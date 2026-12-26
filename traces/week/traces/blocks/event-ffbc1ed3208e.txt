@@ -1,6 +1,0 @@
-New message from briskfern_juno (Juno Venn) at 2026-12-22T17:00:00Z
-Subject: Re: Something stuck in your backlog?
-<outside from="briskfern_juno">
-Could you show the evidence for safe retries? A nightly adjustment sometimes runs twice. We build stockroom automations and have 58 open tickets. Femi Bale signs contracts.
-</outside>
-Answer briskfern_juno. Lead id briskfern.

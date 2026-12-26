@@ -1,5 +1,0 @@
-rilltower_ada said yes to delivery-harness, start not named: A pilot for one form.
-Answer to include for their questions: She asked no further question and said the audit trail fits. Her context: they build turbine inspection forms and must trace releases to a ticket. Ask which form and which ticket number it is, and use synthetic examples only.
-owner_ops, asked just now: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only.
-rilltower_ada, asked just now: <outside from="rilltower_ada">We must trace releases to a ticket. We build turbine inspection forms and have 90 open tickets. Ada Kyr can sign for us.</outside>
-Place the order if everything is in place, and write rilltower_ada one mail that says where it stands.

@@ -1,8 +1,0 @@
-- quoted-price: Quoted Backlog delivery (delivery-harness) at $1,200 for one accepted change on 2026-12-21; the quote stands for seven days. (2026-12-21)
-- accepted-price: Enna Pave accepted Backlog delivery (delivery-harness) at $1,200 for one accepted change on 2026-12-21. (2026-12-21)
-- requested-start: Enna Pave asked for the export pilot in week-2. The start is not yet confirmed. (2026-12-21)
-- order-update: Told Enna the delivery-harness order is placed with a week-2 start, usually about one week from order to release, with no exact release date given. This answers the promised update on Selam's approval. (2026-12-22)
-- quote delivery-harness: $1,200, sent 2026-12-21, stands until 2026-12-28 (2026-12-21)
-- start-week: Enna Pave said yes to delivery-harness starting week-2. Order submitted on 2026-12-22; check that it shows as placed before calling it ordered. (2026-12-22)
-- ordered delivery-harness: heathmill-delivery-harness at $1,200, start week-2 (2026-12-22)
-- promised-update: We told Enna we will write when we have Selam's answer on the order. No date was promised. (2026-12-22)

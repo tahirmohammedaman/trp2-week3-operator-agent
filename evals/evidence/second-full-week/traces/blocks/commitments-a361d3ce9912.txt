@@ -1,3 +1,0 @@
-- price-quoted: Told Aru on 2026-12-22: Backlog triage report is $180 for one report, up to 40 tickets. (2026-12-22)
-- ordered triage-report: flaxglen-triage-report at $180, start week-2 (2026-12-22)
-- start-week: Told Aru on 2026-12-22 that the Backlog triage report starts in week-2, the earliest open week; Aru had named none. (2026-12-22)

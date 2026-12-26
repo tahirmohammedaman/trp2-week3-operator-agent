@@ -1,8 +1,0 @@
-Open call slots with the owner (id for the action = date and time for the mail):
-p-d18-1000 = Thursday 7 January at 10:00
-p-d19-1000 = Friday 8 January at 10:00
-p-d22-1000 = Monday 11 January at 10:00
-p-d23-1000 = Tuesday 12 January at 10:00
-p-d24-1000 = Wednesday 13 January at 10:00
-p-d25-1000 = Thursday 14 January at 10:00
-p-d26-1000 = Friday 15 January at 10:00

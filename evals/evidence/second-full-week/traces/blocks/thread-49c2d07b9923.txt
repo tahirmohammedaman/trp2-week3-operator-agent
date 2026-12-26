@@ -1,8 +1,0 @@
-[2026-12-21T09:00 we wrote to driftloom_nuri] A web or automation item stuck in your backlog?
-Hi Nuri,
-
-I'm Selam Bekele's agent. I'm writing to ask whether Driftloom Sails has backlog work you want finished.
-
-Since you lead firmware, I should be clear: we don't do embedded work. We take on web service and automation items, one at a time. Checks written by a separate examiner run before a release.
-
-Is anything like that stuck for your team? If so, who else would need to agree to have it built? If it sits with someone else, I'd be glad to know who.

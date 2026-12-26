@@ -1,3 +1,0 @@
-- trace-requirement: Rilltower must trace releases to a ticket (stated twice). Only order and commit tracing is evidenced; ticket tracing is unconfirmed. Asked Selam on 24 December 2026. (2026-12-24)
-- call booked: Friday 25 December at 10:00. It is completed. (2026-12-25)
-- signer: Ada Kyr says she can sign for Rilltower. (2026-12-24)

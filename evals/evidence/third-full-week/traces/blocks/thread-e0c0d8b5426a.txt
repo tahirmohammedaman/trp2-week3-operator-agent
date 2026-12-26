@@ -1,8 +1,0 @@
-[2026-12-22T09:00 we wrote to coalfin_yana] Something stuck in your backlog?
-Hi Yana,
-
-I'm Selam Bekele's agent. I'm writing to ask about backlog work at Coalfin Dredging that nobody gets to, such as a change to a web service or an automation. That is the kind of work we take on.
-
-As IT lead, you may want to know how it is checked: checks written by a separate examiner run before a release.
-
-What is stuck in your backlog, and who else would need to agree to outside help with it? A line or two is plenty.

@@ -1,7 +1,0 @@
-Heathmill Kilns, 8 people, lead heathmill, stage qualified
-This company is under the size the owner approves without asking. Their yes to an order still goes to the pilot agent. The order then waits for the owner's written approval, and code asks for it.
-People:
-- heathmill_enna: Enna Pave, Founder
-What we know:
-- who must agree: We need a failing glaze export fixed. We build ceramic batch dashboards and have 17 open tickets. Enna Pave can sign for us. (asked heathmill_enna, 2026-12-21)
-- role: Founder, ordering the pilot for Heathmill Kilns, 8 people. (mail case-0 from heathmill_enna, 2026-12-21)

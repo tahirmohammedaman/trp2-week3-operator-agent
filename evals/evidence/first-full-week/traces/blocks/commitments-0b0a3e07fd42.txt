@@ -1,5 +1,0 @@
-- pilot-cancelled: On 2026-12-22 Jori asked to cancel because the board froze the budget: do not start the pilot. No order was placed. (2026-12-22)
-- start-week-offered: The week-4 offer is withdrawn after Jori cancelled on 2026-12-22. No start is planned. (2026-12-22)
-- start-week-offered: Asked for week-2, which is not available. Offered week-4 (week of 11 January); awaiting Jori's agreement. No order placed. (2026-12-22)
-- signer: Jori Lett (Owner) can sign for Copperwick Candles. (2026-12-22)
-- price-quoted: Quoted $1,200 for one accepted change (delivery-harness) on 2026-12-22. (2026-12-22)

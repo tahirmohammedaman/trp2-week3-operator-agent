@@ -1,2 +1,0 @@
-- place_order waiting: {"order_id": "briskfern-delivery-harness", "lead_id": "briskfern", "product_id": "delivery-harness", "client_name": "Briskfern Gardenware", "request_text": "The nightly stock adjustment, so that it runs once. A nightly adjustment sometimes runs twice. Explicit 
-- create_quote done: {"lead_id": "briskfern", "product_id": "delivery-harness", "price_cents": 120000, "discount_pct": 0, "approval_id": ""} 

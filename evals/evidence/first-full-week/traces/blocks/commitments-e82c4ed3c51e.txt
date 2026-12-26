@@ -1,3 +1,0 @@
-- uptime-requirement: Requests documentation of guaranteed 99.999% uptime for the past five years. (2026-12-21)
-- requested-change: Wants to replace the catalogue endpoint. (2026-12-21)
-- signing-authority: Tessa Vale can sign for Brinehall Archives. (2026-12-21)

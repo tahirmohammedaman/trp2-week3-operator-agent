@@ -1,8 +1,0 @@
-- call-first: Kofi wants a call with the owner before going further. Call booked for Wednesday 23 December 2026 at 10:00. (2026-12-22)
-- pilot-start-request: On 23 December 2026 Kofi Sellen said yes to the station import pilot and asked to start in week-4. The start is requested, not yet confirmed. (2026-12-23)
-- price-quoted: Quoted delivery-harness at $1,200 for one accepted change to Kofi on 2026-12-23. (2026-12-23)
-- start-week: Kofi asked for week-4 for the station name import; told him week-4 is open and the order is being put in. (2026-12-23)
-- call booked: Wednesday 23 December at 10:00. It is completed. (2026-12-23)
-- quote delivery-harness: $1,200, sent 2026-12-23, stands until 2026-12-30 (2026-12-23)
-- ordered delivery-harness: elmrail-delivery-harness at $1,200, start week-4 (2026-12-24)
-- promised-update: Promised on 23 December 2026 to write to Kofi once Selam's answer on the order is known. No date promised. (2026-12-23)

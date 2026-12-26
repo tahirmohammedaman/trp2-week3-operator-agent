@@ -1,1 +1,0 @@
-- place_order waiting: {"order_id": "briskfern-delivery-harness", "lead_id": "briskfern", "product_id": "delivery-harness", "client_name": "Briskfern Gardenware", "request_text": "The nightly stock adjustment, so that it runs once.", "start_week": "week-2", "price_cents": 120000, "a 

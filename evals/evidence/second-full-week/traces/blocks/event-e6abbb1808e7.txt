@@ -1,6 +1,0 @@
-New message from elmrail_kofi (Kofi Sellen) at 2026-12-22T14:00:00Z
-Subject: Re: Re: Is there backlog work you want finished?
-<outside from="elmrail_kofi">
-We need to import revised station names. We build route planners and have 30 open tickets. Kofi Sellen can sign for us.
-</outside>
-Answer elmrail_kofi. Lead id elmrail.

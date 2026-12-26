@@ -1,5 +1,0 @@
-- call-booked: Call with Selam booked for Friday 25 December 2026 at 10:00, movable. Topics: the export and available weeks. No start week promised. (2026-12-23)
-- requested-start-week: Tari Bell wants the pilot in week-4 and asked for a proposal (2026-12-25). The week is requested, not yet confirmed. (2026-12-25)
-- price-quoted: Quoted $1,200 for one accepted change (delivery-harness), fixing the mixed-units fault in the cut list export. (2026-12-25)
-- call booked: Friday 25 December at 10:00 (2026-12-23)
-- start-week: Order submitted for a week-4 start. Asked Tari for a made-up mixed-units example and the expected output. (2026-12-25)

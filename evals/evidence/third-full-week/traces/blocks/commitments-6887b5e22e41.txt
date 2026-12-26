@@ -1,1 +1,0 @@
-- followup-angle-uptime: Follow-up after 2026-12-28 asked whether there are times the print queue cannot be interrupted. It is the third unanswered message, so send no further follow-up unless Nilo replies. (2027-01-02)

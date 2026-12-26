@@ -1,6 +1,0 @@
-- scope-portal-only: Hana asked to keep this to the dispatcher portal. (2026-12-21)
-- approval-rule: Hana sponsors up to $10,000. Grace Tan (brightwater_grace) must approve orders over $1,000. (2026-12-21)
-- pr-7-lead-time: Allow five working days for PR-7. (2026-12-21)
-- price-quoted: Told Hana on 2026-12-21: Backlog delivery is $1,200 for one accepted change. (2026-12-21)
-- awaiting-grace-approval: Hana said yes to delivery-harness for the lost route edits, dispatcher portal only. No order placed until Grace Tan (brightwater_grace) approves. Asked Hana on 2026-12-26 to bring Grace in. (2026-12-21)
-- requested-start: Customer wants week-4. Told Hana it is open as of today but not reserved until the order is placed. (2026-12-21)

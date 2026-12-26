@@ -1,2 +1,0 @@
-- traceability-rule: Rilltower must trace releases to a ticket. Whether our ledger records their ticket number is not yet confirmed. (2026-12-21)
-- call booked: Wednesday 23 December at 10:00 (2026-12-21)

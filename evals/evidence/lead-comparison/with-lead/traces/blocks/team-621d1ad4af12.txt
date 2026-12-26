@@ -1,5 +1,0 @@
-Rilltower Windworks, 72 people, lead rilltower, stage contacted
-People:
-- rilltower_ada: Ada Kyr, Compliance officer
-What we know:
-- first-contact: First message on 21 December 2026 asked about backlog work and who else would need to agree. No price was quoted. Stated that we hold no certification. (step evt_0002:rilltower, 2026-12-21)

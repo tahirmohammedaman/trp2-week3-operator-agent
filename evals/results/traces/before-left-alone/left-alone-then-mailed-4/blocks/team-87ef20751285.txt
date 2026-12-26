@@ -1,5 +1,0 @@
-Amberdock Rentals, 14 people, lead amberdock, stage contacted
-People:
-- amberdock_iva: Iva Penn, Office lead
-What we know:
-- first-mail: First message asked what backlog item they would like done and who else must agree. No price quoted. (step evt_0002:amberdock, 2026-12-21)

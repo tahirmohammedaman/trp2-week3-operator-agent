@@ -1,1 +1,0 @@
-Start of week-2. Give the forecast for every open team: the chance it books a call or orders by the end of this week. week-1: expected 0.3 calls or orders, got 7. Brier score 0.55. Be a little bolder. Then write the report for the owner. Assign nobody in this step.

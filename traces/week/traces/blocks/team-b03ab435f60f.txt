@@ -1,6 +1,0 @@
-Mossyard Co-op, 3 people, lead mossyard, stage contacted
-People:
-- mossyard_zemi: Zemi Tern, Treasurer
-What we know:
-- need: Wants volunteer tickets sorted. Builds garden rosters and has 9 open tickets. (mail evt_0036 from mossyard_zemi, 2026-12-21)
-- first-mail: First mail on 21 December 2026 asked which backlog change they want finished and who else would need to agree. No price quoted. (step evt_0002:mossyard, 2026-12-21)

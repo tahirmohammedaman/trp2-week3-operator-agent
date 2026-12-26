@@ -1,4 +1,0 @@
-- price-quoted: On 22 December 2026 we told Aru the Backlog triage report is $180 for one report. (2026-12-22)
-- ordered triage-report: flaxglen-triage-report at $180, start week-2 (2026-12-22)
-- triage-start-week: Backlog triage report order for Flaxglen submitted on 22 December 2026 for week-2 (week of 28 December); Aru was told this. (2026-12-22)
-- decision-maker: Aru Helm says they can sign for Flaxglen Textiles. (2026-12-22)

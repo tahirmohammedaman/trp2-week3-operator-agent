@@ -1,5 +1,0 @@
-Hollowmast Yards, 46 people, lead hollowmast, stage handed_to_owner
-People:
-- hollowmast_rani: Rani Well, Delivery lead
-What we know:
-- need: Berth calendar needs a conflict check. They build yard planning systems and have 68 open tickets. (mail evt_0061 from hollowmast_rani, 2026-12-22)

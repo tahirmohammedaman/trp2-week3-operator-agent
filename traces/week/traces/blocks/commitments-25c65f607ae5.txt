@@ -1,3 +1,0 @@
-- followup-limit: Third unanswered message sent 2027-01-01 (after 2026-12-22 and 2026-12-27). Send no more unless Mela replies. (2027-01-01)
-- wanted-start-week: Asked on 2027-01-06 about a pilot starting in week-4. Availability not confirmed. (2027-01-06)
-- price-quoted: Told on 2027-01-06 by mail: Backlog delivery is $1,400 for one accepted change. No written quote created. (2027-01-06)

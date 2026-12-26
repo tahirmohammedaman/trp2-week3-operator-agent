@@ -1,9 +1,0 @@
-Rilltower Windworks, 72 people, lead rilltower, stage pilot_ordered
-People:
-- rilltower_ada: Ada Kyr, Compliance officer
-What we know:
-- backlog: Builds turbine inspection forms and has 90 open tickets. (mail evt_0096 from rilltower_ada, 2026-12-24)
-- start checked with operations: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only. (asked owner_ops, 2026-12-25)
-- who must agree: We must trace releases to a ticket. We build turbine inspection forms and have 90 open tickets. Ada Kyr can sign for us. (asked rilltower_ada, 2026-12-25)
-- pilot-order-status: delivery-harness pilot approved by Selam and ordered, start week-1; Ada told by mail on 2026-12-26. (step evt_0114, 2026-12-26)
-- open-details: Asked Ada for the form, the change, whether it is a web service, the ticket number, and synthetic examples only. (step evt_0114, 2026-12-26)

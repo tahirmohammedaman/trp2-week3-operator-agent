@@ -1,6 +1,0 @@
-New message from dunehinge_tari (Tari Bell) at 2026-12-28T14:00:00Z
-Subject: Re: Re: Your cut list export: proposal for week 4
-<outside from="dunehinge_tari">
-Orders with mixed units break the export. We build cut list exports and have 53 open tickets.
-</outside>
-Answer dunehinge_tari. Lead id dunehinge.

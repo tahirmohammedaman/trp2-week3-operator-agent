@@ -1,6 +1,0 @@
-New message from brinehall_tessa (Tessa Vale) at 2026-12-21T17:00:00Z
-Subject: Re: Re: Unfinished backlog work at Brinehall?
-<outside from="brinehall_tessa">
-We want to replace our catalogue endpoint. We build collection indexes and have 75 open tickets.
-</outside>
-Answer brinehall_tessa. Lead id brinehall.

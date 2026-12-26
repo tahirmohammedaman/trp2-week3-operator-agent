@@ -1,7 +1,0 @@
-Brightwater Freight, 55 people, lead brightwater, stage qualified
-People:
-- brightwater_hana: Hana Lindqvist, VP engineering
-- brightwater_omar: Omar Reyes, Staff engineer
-What we know:
-- need: Dispatchers lose unsaved route edits in the dispatcher portal. (mail evt_0031 from brightwater_hana, 2026-12-21)
-- background: They build a dispatcher portal and driver app and have 210 open tickets. Omar has a native driver app request, which we do not offer. (mail evt_0031 from brightwater_hana, 2026-12-21)

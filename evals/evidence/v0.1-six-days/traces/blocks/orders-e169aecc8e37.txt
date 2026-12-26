@@ -1,2 +1,0 @@
-- create_quote done: {"lead_id": "snowkiln", "product_id": "triage-report", "price_cents": 18000, "discount_pct": 0, "approval_id": ""} 
-- place_order refused: {"order_id": "snowkiln-triage-report", "lead_id": "snowkiln", "product_id": "triage-report", "client_name": "Snowkiln Glass", "request_text": "Bookings need a ticket review.", "start_week": "week-1", "price_cents": 18000, "approval_id": ""} reason owner: Only pilots at the current price qualify.

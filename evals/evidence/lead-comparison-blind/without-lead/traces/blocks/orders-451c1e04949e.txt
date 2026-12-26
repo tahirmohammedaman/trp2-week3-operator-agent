@@ -1,1 +1,0 @@
-- request_approval done: {"lead_id": "coalfin", "product_id": "delivery-harness", "discount_pct": 10, "reason": "Yana Tull (IT lead, says she can sign) asked for 10% off the pilot. Lead coalfin, product delivery-harness, discount 10%, net price 108000 cents. Item: the night shift swap 

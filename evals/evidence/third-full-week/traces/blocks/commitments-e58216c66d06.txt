@@ -1,2 +1,0 @@
-- start-condition: Rani says they can buy the pilot only if it starts in week-3. We told them week-3 is closed to pilot starts. (2026-12-22)
-- followup-limit: Start-week follow-up issued as the third unanswered message. Send no further follow-ups unless Rani replies. The team stays open. (2027-01-03)

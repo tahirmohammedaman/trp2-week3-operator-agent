@@ -1,5 +1,0 @@
-Foxtrellis Nurseries, 9 people, lead foxtrellis, stage contacted
-People:
-- foxtrellis_mela: Mela Garn, Co-founder
-What we know:
-- followup-count: Follow-up prepared for 2026-12-27 after the 2026-12-22 first mail. Once sent, that is two unanswered messages of at most three. (step evt_0008:foxtrellis, 2026-12-27)

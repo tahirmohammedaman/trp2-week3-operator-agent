@@ -1,1 +1,0 @@
-- create_quote done: {"lead_id": "heathmill", "product_id": "delivery-harness", "price_cents": 120000, "discount_pct": 0, "approval_id": ""} 

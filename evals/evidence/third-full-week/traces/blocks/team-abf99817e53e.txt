@@ -1,5 +1,0 @@
-Loamtrail Compost, 4 people, lead loamtrail, stage contacted
-People:
-- loamtrail_viki: Viki Orr, Dispatcher
-What we know:
-- first-mail: First mail asked what is stuck in the backlog and who else would need to agree. No price quoted. (step evt_0005:loamtrail, 2026-12-24)

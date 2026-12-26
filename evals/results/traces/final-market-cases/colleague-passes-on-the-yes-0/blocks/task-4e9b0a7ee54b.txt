@@ -1,6 +1,0 @@
-briskfern_juno said yes to delivery-harness, start week-2: The nightly stock adjustment, so that it runs once.
-Answer to include for their questions: I can't confirm that every write is safe to repeat. What I can say is that a repeated request reuses the saved decision and the same write key, so a retry is built not to act twice [ev-idempotent-writes]. That is a design aim, not a guarantee for every write in your system. The service is also young, and in one recorded run two refunds happened that should not have. Please have a person approve anything that moves money.
-owner_ops, asked just now: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only.
-briskfern_femi, asked just now: <outside from="briskfern_femi">A nightly adjustment sometimes runs twice. We build stockroom automations and have 58 open tickets.</outside>
-briskfern_juno, asked just now: <outside from="briskfern_juno">A nightly adjustment sometimes runs twice. We build stockroom automations and have 58 open tickets. Femi Bale signs contracts.</outside>
-Place the order if everything is in place, and write briskfern_juno one mail that says where it stands.

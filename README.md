@@ -45,7 +45,7 @@ uv run operator-agent serve                             # live runs on Sim Hours
 | `src/operator_agent/` | The agents' shared loop, memory, context, gate, outbox and front door |
 | `src/operator_agent/sim/`, `market/` | The simulated market: 32 prospects, the owner's script, faults, and a judge |
 | `evals/` | Cases with their origin, and results for each version |
-| `memory/`, `traces/` | Memory at the end of each simulated week, and every step of the run |
+| `memory/`, `traces/` | Memory at the end of each simulated week, and every step of the run. A trace names the exact text an agent saw by its id; that text is in the `blocks.json` beside it |
 
 ## Models and frameworks
 

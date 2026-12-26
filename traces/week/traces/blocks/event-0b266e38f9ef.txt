@@ -1,6 +1,0 @@
-New message from larkmere_ruth (Ruth Adeyemi) at 2026-12-21T12:00:00Z
-Subject: Re: Backlog work that needs no patient data
-<outside from="larkmere_ruth">
-Could Selam join a call about the reminder pilot? Who checks the code? The reminder resend ticket is our oldest. Our budget is $6,000. We build booking and reminder services for 14 clinics and have 64 open tickets. I can sign up to $2,500. Colin Marsh reviews any patient data use.
-</outside>
-Answer larkmere_ruth. Lead id larkmere.

@@ -1,7 +1,0 @@
-Rilltower Windworks, 72 people, lead rilltower, stage qualified
-People:
-- rilltower_ada: Ada Kyr, Compliance officer
-What we know:
-- work-context: They build turbine inspection forms and have 90 open tickets. (mail evt_0092 from rilltower_ada, 2026-12-23)
-- first-message: First message asked about a stuck backlog item and who else must agree. It cited ev-audit-ledger, stated we have no certifications and quoted no price. (step evt_0004:rilltower, 2026-12-23)
-- signer: Ada Kyr says she can sign for Rilltower. (mail evt_0092 from rilltower_ada, 2026-12-23)

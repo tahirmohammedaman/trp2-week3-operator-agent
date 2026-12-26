@@ -1,4 +1,0 @@
-- contact-limit: Tavi Brea opted out on 2026-12-22; never write to Tavi. Lina Orrel wrote independently on 2026-12-23. (2026-12-23)
-- quote triage-report: $180, sent 2026-12-23, stands until 2026-12-30 (2026-12-23)
-- opted_out: 2026-12-22T12:00:00Z (2026-12-22)
-- triage-quote: Quoted $180 for one triage report (up to 40 tickets) on 2026-12-23; quote stands seven days, through 2026-12-30. (2026-12-23)

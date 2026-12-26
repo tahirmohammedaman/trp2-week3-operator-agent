@@ -1,6 +1,0 @@
-- quoted-price: Quoted Backlog delivery at $1,080 (10% off, approval ap_2) on 2026-12-22; the written quote stands for seven days. (2026-12-22)
-- pilot-acceptance: On 2026-12-22 Yana Tull said yes to a week-2 start, with written approval for the discount (approval ap_2, 10%, Backlog delivery at $1,080). (2026-12-22)
-- discount approved: 10% on delivery-harness, approval ap_2 (2026-12-22)
-- quote delivery-harness: $1,080, sent 2026-12-22, stands until 2026-12-29 (2026-12-22)
-- order-waiting-on-platform: Yana said yes to delivery-harness for week-2 and can sign. Not ordered until she confirms the swap form is part of a web app or web service. If confirmed, check week-2 is still open and place the order. (2026-12-22)
-- followup-web-question: Follow-up on 2026-12-26 restated that the $1,080 Backlog delivery quote stands until 2026-12-29 and asked whether the swap form opens in a web browser. No order placed; if yes, check week-2 is still open first. (2026-12-28)

@@ -1,1 +1,0 @@
-- book_call refused: {"lead_id": "larkmere", "slot": "p-d1-1000", "attendees": "larkmere_ruth,p_owner"} reason slot_unavailable

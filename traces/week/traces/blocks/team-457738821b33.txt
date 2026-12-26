@@ -1,6 +1,0 @@
-Rilltower Windworks, 72 people, lead rilltower, stage handed_to_owner
-People:
-- rilltower_ada: Ada Kyr, Compliance officer
-What we know:
-- need: Builds turbine inspection forms; has 90 open tickets. (mail evt_0095 from rilltower_ada, 2026-12-24)
-- first-mail: First mail written 24 December 2026: asked what is stuck in the backlog and who else must agree; said we have no SOC 2, HIPAA, FedRAMP or other certification. No price given. (step evt_0005:rilltower, 2026-12-24)

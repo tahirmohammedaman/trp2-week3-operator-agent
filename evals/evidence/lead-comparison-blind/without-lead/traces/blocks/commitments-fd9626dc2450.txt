@@ -1,3 +1,0 @@
-- role-signs: Dario Fenn signs offers. (2026-12-21)
-- role-release-dates: Mina Okoro manages release dates. (2026-12-21)
-- role-bots: Pieter Vos maintains the bots. (2026-12-21)

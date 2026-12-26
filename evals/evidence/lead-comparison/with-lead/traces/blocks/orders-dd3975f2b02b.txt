@@ -1,2 +1,0 @@
-- place_order waiting: {"order_id": "wispbar-delivery-harness", "lead_id": "wispbar", "product_id": "delivery-harness", "client_name": "Wispbar Instruments", "request_text": "Calibration errors need a daily digest. We build calibration logs and have 26 open tickets.", "start_week":  
-- create_quote done: {"lead_id": "wispbar", "product_id": "delivery-harness", "price_cents": 120000, "discount_pct": 0, "approval_id": ""} 

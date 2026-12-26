@@ -1,2 +1,0 @@
-- limits-stated: First mail told Ruth: no live patient or payment data in pilots (synthetic only), no on-prem, no HIPAA, SOC 2, FedRAMP or other certification. (2026-12-21)
-- price-quoted: Told Ruth $1,200 for one accepted change (2026-12-21). (2026-12-21)

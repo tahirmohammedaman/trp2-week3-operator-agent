@@ -1,6 +1,0 @@
-Coalfin Dredging, 61 people, lead coalfin, stage proposal_sent
-People:
-- coalfin_yana: Yana Tull, IT lead
-What we know:
-- need: Night shift swap form loses edits. They build marine shift rosters and have 114 open tickets. (step evt_0082, 2026-12-23)
-- signer: Yana Tull says she can sign for Coalfin. (mail evt_0070 from coalfin_yana, 2026-12-22)

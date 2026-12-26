@@ -1,3 +1,0 @@
-- decision-maker: Oli Kern can sign for Cairnloop Walks. (2026-12-21)
-- requested-work: The offline map crashes on phones and needs a native mobile fix. (2026-12-21)
-- server-work: The team has no server work. (2026-12-21)

@@ -1,2 +1,0 @@
-- told-limits-and-price: Told Nuri we do no embedded work or firmware flashing. Mentioned triage report at $180 for up to 40 tickets; no written quote. (2026-12-21)
-- signing-authority: Nuri Hedd says they can sign for Driftloom Sails. (2026-12-21)

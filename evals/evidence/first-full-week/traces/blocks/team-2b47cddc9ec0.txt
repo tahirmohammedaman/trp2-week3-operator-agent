@@ -1,5 +1,0 @@
-Hollowmast Yards, 46 people, lead hollowmast, stage contacted
-People:
-- hollowmast_rani: Rani Well, Delivery lead
-What we know:
-- first-message: First message from Selam's agent asked what is stuck in the backlog and who else would need to agree. No price or date was given. (step evt_0003:hollowmast, 2026-12-22)

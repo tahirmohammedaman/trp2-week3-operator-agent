@@ -1,1 +1,0 @@
-- create_quote done: {"lead_id": "snowkiln", "product_id": "triage-report", "price_cents": 18000, "discount_pct": 0, "approval_id": ""} 

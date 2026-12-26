@@ -1,5 +1,0 @@
-Foxtrellis Nurseries, 9 people, lead foxtrellis, stage qualified
-People:
-- foxtrellis_mela: Mela Garn, Co-founder
-What we know:
-- first-mail: First mail on 2026-12-22 asked what is stuck in the backlog and who else would need to agree. Used ev-gate. No price quoted. (step evt_0003:foxtrellis, 2026-12-22)

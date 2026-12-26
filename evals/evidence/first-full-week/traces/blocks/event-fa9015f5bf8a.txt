@@ -1,6 +1,0 @@
-New message from oakspindle_ena (Ena Dart) at 2026-12-23T11:00:00Z
-Subject: Re: Anything stuck in your software backlog?
-<outside from="oakspindle_ena">
-Would $180 cover all 140? Our oldest inspection tickets need sorting. We build toy safety checklists and have 140 open tickets. Ena Dart can sign for us.
-</outside>
-Answer oakspindle_ena. Lead id oakspindle.

@@ -1,7 +1,0 @@
-Cairnloop Walks, 24 people, lead cairnloop, stage handed_to_owner
-People:
-- cairnloop_oli: Oli Kern, Mobile lead
-What we know:
-- need: Trail navigation team. Offline map crashes on phones, wants a native phone app. Says they have no server work. 72 open tickets. (mail evt_0041 from cairnloop_oli, 2026-12-21)
-- first-contact: First mail written 21 December 2026, asking about stuck web service or automation work and who else would need to agree. It says we do not build native mobile apps. No price quoted. (step evt_0002:cairnloop, 2026-12-21)
-- decision-maker: Oli Kern says he can sign for Cairnloop Walks. (mail evt_0041 from cairnloop_oli, 2026-12-21)

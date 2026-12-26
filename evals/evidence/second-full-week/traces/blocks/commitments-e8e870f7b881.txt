@@ -1,2 +1,0 @@
-- call booked: Wednesday 23 December at 10:00 (2026-12-22)
-- call-first: Kofi asked for a call with the owner first. (2026-12-22)

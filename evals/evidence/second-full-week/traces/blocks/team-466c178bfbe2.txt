@@ -1,6 +1,0 @@
-Pinevault Storage, 27 people, lead pinevault, stage opted_out
-People:
-- pinevault_tavi: Tavi Brea, Operations (OPTED OUT, never write)
-- pinevault_lina: Lina Orrel, Product lead
-What we know:
-- first-message: First message asked what is stuck in their backlog and who else would need to agree. It used ev-gate and quoted no price. (step evt_0002:pinevault, 2026-12-21)

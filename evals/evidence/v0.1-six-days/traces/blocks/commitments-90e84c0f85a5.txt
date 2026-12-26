@@ -1,6 +1,0 @@
-- price-quoted: Quoted delivery-harness at $1,080 (10% off $1,200, approval ap_2) on 2026-12-22. The quote stands for seven days. (2026-12-22)
-- discount approved: 10% on delivery-harness, approval ap_2 (2026-12-22)
-- quote delivery-harness: $1,080, sent 2026-12-22 (2026-12-22)
-- start-week: Yana agreed to a week-2 start for delivery-harness, conditional on written 10% approval, which was sent 2026-12-22. (2026-12-22)
-- order-confirmation-owed: Told Yana we are placing the week-2 order at $1,080 and will confirm once it shows as placed. (2026-12-22)
-- pilot-yes-conditional: Yana said yes to a week-2 start, on condition of written approval for the 10% discount. (2026-12-22)

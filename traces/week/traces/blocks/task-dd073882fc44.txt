@@ -1,1 +1,0 @@
-Write to waxriver_nilo, purpose followup. Send one short follow-up, as it was due on 2027-01-02 and there is no answer yet. First check for a reply, an opt-out and the number of unanswered messages (limit three). If a price was quoted, check whether that quote still stands. Any new quote uses the price in force now.

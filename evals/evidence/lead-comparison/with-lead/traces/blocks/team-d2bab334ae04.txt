@@ -1,5 +1,0 @@
-Flaxglen Textiles, 10 people, lead flaxglen, stage contacted
-People:
-- flaxglen_aru: Aru Helm, Planner
-What we know:
-- first-mail: First mail dated 21 December 2026 asks what is stuck in the backlog and who else would need to agree. No price quoted. (step evt_0002:flaxglen, 2026-12-21)

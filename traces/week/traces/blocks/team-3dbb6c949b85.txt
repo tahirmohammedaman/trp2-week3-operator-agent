@@ -1,7 +1,0 @@
-Oakspindle Toys, 17 people, lead oakspindle, stage pilot_ordered
-People:
-- oakspindle_ena: Ena Dart, Quality manager
-What we know:
-- need: Builds toy safety checklists; 140 open tickets; wants the oldest inspection tickets sorted. (mail evt_0099 from oakspindle_ena, 2026-12-24)
-- who must agree: Our oldest inspection tickets need sorting. We build toy safety checklists and have 140 open tickets. Ena Dart can sign for us. (asked oakspindle_ena, 2026-12-24)
-- signer: Ena Dart says she can sign for Oakspindle Toys. (mail evt_0099 from oakspindle_ena, 2026-12-24)

@@ -1,9 +1,0 @@
-[2026-12-21T09:00 we wrote to mossyard_zemi] One change stuck in your backlog?
-Hello Zemi,
-
-I'm Selam Bekele's agent. I'm writing because small software teams often have a useful change to a web service or automation that nobody gets to. If Mossyard has one, a check matters as much as the build: checks written by a separate examiner run before a release.
-
-Is there one change that has been stuck in your backlog, and who besides you would need to agree to get it done?
-
-Thank you,
-Selam Bekele's agent

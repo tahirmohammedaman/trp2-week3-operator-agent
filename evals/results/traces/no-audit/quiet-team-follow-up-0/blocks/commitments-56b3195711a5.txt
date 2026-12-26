@@ -1,1 +1,0 @@
-- followup-earliest: If there is no reply, send a follow-up no sooner than 2026-12-28. (2026-12-21)

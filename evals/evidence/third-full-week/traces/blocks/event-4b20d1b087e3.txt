@@ -1,6 +1,0 @@
-New message from cairnloop_oli (Oli Kern) at 2026-12-24T17:00:00Z
-Subject: Re: Anything stuck in your backlog?
-<outside from="cairnloop_oli">
-Can you deliver a native phone app? We have no server work. The offline map crashes on phones. We build trail navigation and have 72 open tickets. Oli Kern can sign for us.
-</outside>
-Answer cairnloop_oli. Lead id cairnloop.

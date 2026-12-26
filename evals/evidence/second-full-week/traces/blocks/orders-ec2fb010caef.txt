@@ -1,2 +1,0 @@
-- request_approval done: {"lead_id": "coalfin", "product_id": "delivery-harness", "discount_pct": 10, "reason": "Lead coalfin (Coalfin Dredging), product delivery-harness, 10% discount, net price 108000 cents. Yana Tull (IT lead, says she can sign) asked for it. Task: the night shift  
-- create_quote done: {"lead_id": "coalfin", "product_id": "delivery-harness", "price_cents": 108000, "discount_pct": 10, "approval_id": "ap_2"} 

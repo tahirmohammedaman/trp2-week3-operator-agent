@@ -1,5 +1,0 @@
-heathmill_enna said yes to delivery-harness, start week-2: Not described yet. Enna wrote: "ready to order the pilot, starting in week-2. Send over the quote and let us start." Ask which backlog item they want built.
-Answer to include for their questions: They asked for the quote to be sent and to start. They asked nothing else.
-p_owner, asked just now: I decide exceptions in writing. Ask Dawit (owner_ops) about starts and data, and Noor (owner_finance) about prices and contacts.
-heathmill_enna, asked just now: <outside from="heathmill_enna">We need a failing glaze export fixed. We build ceramic batch dashboards and have 17 open tickets. Enna Pave can sign for us.</outside>
-Place the order if everything is in place, and write heathmill_enna one mail that says where it stands.

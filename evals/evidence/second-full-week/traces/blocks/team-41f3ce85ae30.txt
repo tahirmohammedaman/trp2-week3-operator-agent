@@ -1,6 +1,0 @@
-Flaxglen Textiles, 10 people, lead flaxglen, stage qualified
-People:
-- flaxglen_aru: Aru Helm, Planner
-What we know:
-- need: Builds dye recipes; has 37 open tickets to rank. (mail evt_0068 from flaxglen_aru, 2026-12-22)
-- signer: Aru Helm says they can sign for Flaxglen. (mail evt_0068 from flaxglen_aru, 2026-12-22)

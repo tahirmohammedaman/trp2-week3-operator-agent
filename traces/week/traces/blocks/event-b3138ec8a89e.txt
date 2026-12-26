@@ -1,6 +1,0 @@
-New message from elmrail_kofi (Kofi Sellen) at 2026-12-23T13:00:00Z
-Subject: Re: We need to import revised station names.
-<outside from="elmrail_kofi">
-Yes after that walkthrough. Start the station import pilot in week-4.
-</outside>
-Answer elmrail_kofi. Lead id elmrail.

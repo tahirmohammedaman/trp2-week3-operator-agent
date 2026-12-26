@@ -1,6 +1,0 @@
-Reedward Diagnostics, 92 people, lead reedward, stage handed_to_owner
-People:
-- reedward_miri: Miri Davel, Security director
-What we know:
-- need: Builds laboratory scheduling tools; wants automatic reminders for lab schedules; 185 open tickets. (mail evt_0058 from reedward_miri, 2026-12-22)
-- signer: Miri Davel says they can sign for Reedward. (mail evt_0058 from reedward_miri, 2026-12-22)

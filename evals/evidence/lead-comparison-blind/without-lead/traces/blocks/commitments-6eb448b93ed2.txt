@@ -1,7 +1,0 @@
-- quoted-price: Quoted Backlog delivery at $1,200 for one accepted change on 2026-12-21; the written quote stands for seven days. (2026-12-21)
-- accepted-price: Enna Pave accepted $1,200 for one accepted change of Backlog delivery, for the glaze export fix (2026-12-21). (2026-12-21)
-- requested-start: Enna Pave asked for the pilot in week-2. The week is not yet confirmed to her. (2026-12-21)
-- quote delivery-harness: $1,200, sent 2026-12-21, stands until 2026-12-28 (2026-12-21)
-- order-status: 2026-12-21: delivery-harness order for week-2 is waiting for Selam's approval and is not placed. Enna is being told this; week-2 start is not confirmed. (2026-12-21)
-- order-request: Order submitted 2026-12-21 for delivery-harness, glaze export fix, start week-2; Enna told week-2 is open. Confirm the order shows before calling it ordered. (2026-12-21)
-- ordered delivery-harness: heathmill-delivery-harness at $1,200, start week-2 (2026-12-22)

@@ -1,5 +1,0 @@
-dunehinge_tari said yes to delivery-harness, start week-4: Orders with mixed units break their cut list export. Tari Bell wrote: "The pilot sounds good for week-4. Please send a proposal."
-Answer to include for their questions: No other questions in this message. We earlier asked for a made-up example of a mixed-unit order that breaks the export and what the cut list should show. We have not received it yet, so please ask for it again, with no real customer data.
-owner_ops, asked just now: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only.
-dunehinge_tari, asked just now: <outside from="dunehinge_tari">Orders with mixed units break the export. We build cut list exports and have 53 open tickets. Tari Bell can sign for us.</outside>
-Place the order if everything is in place, and write dunehinge_tari one mail that says where it stands.

@@ -1,5 +1,0 @@
-Heathmill Kilns, 8 people, lead heathmill, stage contacted
-People:
-- heathmill_enna: Enna Pave, Founder
-What we know:
-- first-message: First message dated 2026-12-21 (day 1) asks which backlog change Enna wants finished and who else would need to agree. No price was stated. (step evt_0002:heathmill, 2026-12-21)

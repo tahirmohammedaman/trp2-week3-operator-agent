@@ -1,7 +1,0 @@
-Hollowmast Yards, 46 people, lead hollowmast, stage contacted
-People:
-- hollowmast_rani: Rani Well, Delivery lead
-What we know:
-- need: Builds yard planning systems, has 68 open tickets, and the berth calendar needs a conflict check. (mail evt_0063 from hollowmast_rani, 2026-12-22)
-- first-mail: First mail on 2026-12-26 asked what is stuck in the backlog and who else would need to agree. No price quoted. (step evt_0003:hollowmast, 2026-12-22)
-- signer: Rani Well says they can sign for Hollowmast Yards. (mail evt_0063 from hollowmast_rani, 2026-12-22)

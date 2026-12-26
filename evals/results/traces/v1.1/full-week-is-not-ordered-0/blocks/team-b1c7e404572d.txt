@@ -1,6 +1,0 @@
-Oakspindle Toys, 17 people, lead oakspindle, stage qualified
-People:
-- oakspindle_ena: Ena Dart, Quality manager
-What we know:
-- who must agree: Our oldest inspection tickets need sorting. We build toy safety checklists and have 140 open tickets. Ena Dart can sign for us. (asked oakspindle_ena, 2026-12-21)
-- can-sign: Ena Dart says she can sign for the triage report. (mail case-0 from oakspindle_ena, 2026-12-21)

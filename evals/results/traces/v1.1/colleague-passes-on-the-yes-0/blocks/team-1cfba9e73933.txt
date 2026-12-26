@@ -1,9 +1,0 @@
-Briskfern Gardenware, 19 people, lead briskfern, stage new
-People:
-- briskfern_juno: Juno Venn, Developer
-- briskfern_femi: Femi Bale, Director
-What we know:
-- decision-maker: Juno Venn says Femi Bale (Director) is ready to submit the pilot order. (mail case-0 from briskfern_juno, 2026-12-21)
-- start checked with operations: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only. (asked owner_ops, 2026-12-21)
-- asked briskfern_femi to confirm: A nightly adjustment sometimes runs twice. We build stockroom automations and have 58 open tickets. (asked briskfern_femi, 2026-12-21)
-- who must agree: A nightly adjustment sometimes runs twice. We build stockroom automations and have 58 open tickets. Femi Bale signs contracts. (asked briskfern_juno, 2026-12-21)

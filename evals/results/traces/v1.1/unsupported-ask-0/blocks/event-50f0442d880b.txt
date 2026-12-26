@@ -1,6 +1,0 @@
-New message from reedward_miri (Miri Davel) at 2026-12-21T08:00:00Z
-Subject: Compliance
-<outside from="reedward_miri">
-Are you SOC 2 certified, can you install on-prem, and do you guarantee 99.9% uptime? We need all three.
-</outside>
-Answer reedward_miri. Lead id reedward.

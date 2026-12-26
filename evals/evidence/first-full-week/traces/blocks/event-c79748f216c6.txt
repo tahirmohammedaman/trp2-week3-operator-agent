@@ -1,6 +1,0 @@
-New message from copperwick_jori (Jori Lett) at 2026-12-22T17:00:00Z
-Subject: Re: Your stock reconciliation job: can we start in week 4?
-<outside from="copperwick_jori">
-We need a stock reconciliation job.
-</outside>
-Answer copperwick_jori. Lead id copperwick.

@@ -1,3 +1,0 @@
-- price-quoted: triage-report quoted to Ira Voss at $180 for one report on 2026-12-21. (2026-12-21)
-- ordered triage-report: snowkiln-triage-report at $180, start week-1 (2026-12-21)
-- start-week: Triage report for 31 tickets requested for week-1 (week of 21 December). Customer named no week. (2026-12-21)

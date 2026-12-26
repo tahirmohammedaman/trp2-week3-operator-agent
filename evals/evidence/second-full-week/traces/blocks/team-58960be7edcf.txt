@@ -1,5 +1,0 @@
-Snowkiln Glass, 13 people, lead snowkiln, stage contacted
-People:
-- snowkiln_ira: Ira Voss, Studio head
-What we know:
-- first-mail: First mail asked what web service or automation work is stuck and who else would need to agree. It used ev-gate and quoted no price. (step evt_0003:snowkiln, 2026-12-22)

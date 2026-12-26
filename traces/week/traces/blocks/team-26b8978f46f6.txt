@@ -1,5 +1,0 @@
-Rilltower Windworks, 72 people, lead rilltower, stage contacted
-People:
-- rilltower_ada: Ada Kyr, Compliance officer
-What we know:
-- first-mail: First mail written 24 December 2026: asked what is stuck in the backlog and who else must agree; said we have no SOC 2, HIPAA, FedRAMP or other certification. No price given. (step evt_0005:rilltower, 2026-12-24)
