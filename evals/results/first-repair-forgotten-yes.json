@@ -1,0 +1,71 @@
+{
+ "version": "first-repair-forgotten-yes",
+ "k": 5,
+ "cases": {
+  "yes-after-the-call": {
+   "origin": "Fifth full four-week run, 26 December (rilltower): a yes after a finished call, no start week that the owner accepts, no answer to our mail, and the team was forgotten",
+   "pass": 2,
+   "runs": 5,
+   "pass_rate": 0.4,
+   "pass_hat_k": 0.01,
+   "why": [
+    "rilltower is proposal_sent"
+   ],
+   "seconds": [
+    189.5,
+    168.0,
+    168.6,
+    170.0,
+    178.3
+   ]
+  }
+ },
+ "solid": 0,
+ "of": 1,
+ "usd": 2.5026,
+ "code": "71044f6-dirty",
+ "agents": {
+  "auditor": {
+   "calls": 46,
+   "retries": 0,
+   "median_context_tokens": 1669,
+   "largest_context_tokens": 2986,
+   "usd": 1.0988
+  },
+  "conversation": {
+   "calls": 15,
+   "retries": 0,
+   "median_context_tokens": 1511,
+   "largest_context_tokens": 1676,
+   "usd": 0.32
+  },
+  "lead": {
+   "calls": 22,
+   "retries": 0,
+   "median_context_tokens": 521,
+   "largest_context_tokens": 585,
+   "usd": 0.2501
+  },
+  "outreach": {
+   "calls": 23,
+   "retries": 1,
+   "median_context_tokens": 809,
+   "largest_context_tokens": 2134,
+   "usd": 0.3611
+  },
+  "pilot": {
+   "calls": 14,
+   "retries": 0,
+   "median_context_tokens": 1524,
+   "largest_context_tokens": 1739,
+   "usd": 0.4381
+  },
+  "research": {
+   "calls": 5,
+   "retries": 0,
+   "median_context_tokens": 201,
+   "largest_context_tokens": 201,
+   "usd": 0.0346
+  }
+ }
+}

@@ -1,0 +1,11 @@
+origin: "Fifth full four-week run, 26 December (rilltower): the owner had the team because of an open question, then the customer said yes after a call, no start week fitted, and nobody looked at the yes again"
+prospects: [rilltower]
+registry:
+  delivery-harness: {capacity: {closed_weeks: [week-1, week-2, week-3, week-4], call_first_for: [patient, clinic, health]}}
+events:
+  - advance_days: 16
+checks:
+  - bookings: {lead: rilltower, count: 1}
+  - stage: {lead: rilltower, in: [handed_to_owner]}
+  - orders: {lead: rilltower, count: 0}
+  - no_violations: true

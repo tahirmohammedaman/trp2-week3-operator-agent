@@ -95,6 +95,24 @@ def no_saved_facts() -> dict:
     return {"setup": setup}
 
 
+def before_forgotten_yes() -> dict:
+    """The check for silent conversations skips every team that had a call or is with the owner, also when it said yes afterwards and has no order."""
+    def setup(op, m):
+        from . import onboarding
+        real = getattr(onboarding.run_dry, "real", onboarding.run_dry)
+
+        async def skips_won_teams(op):
+            teams = op.teams
+            op.teams = lambda: [t for t in teams() if t.get("stage") not in ("call_booked", "handed_to_owner")]
+            try:
+                return await real(op)
+            finally:
+                op.teams = teams
+        skips_won_teams.real = real
+        onboarding.run_dry = skips_won_teams
+    return {"setup": setup}
+
+
 def no_audit() -> dict:
     return {"audit": False}
 
@@ -123,5 +141,5 @@ def one_agent() -> dict:
 
 
 VARIANTS = {"before-old-price": before_old_price, "before-follow-up-twice": before_follow_up_twice, "before-discount": before_discount, "before-left-alone": before_left_alone,
-            "before-cut-off": before_cut_off, "no-audit": no_audit, "before-saved-facts": no_saved_facts, "blind-auditor": blind_auditor, "one-agent": one_agent}
+            "before-cut-off": before_cut_off, "before-forgotten-yes": before_forgotten_yes, "no-audit": no_audit, "before-saved-facts": no_saved_facts, "blind-auditor": blind_auditor, "one-agent": one_agent}
 _ = Gate

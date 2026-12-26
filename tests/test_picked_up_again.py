@@ -173,3 +173,18 @@ async def test_a_yes_after_the_call_is_not_forgotten_when_the_owner_says_no(tmp_
     next_day(op, m, 4)
     assert await onboarding.run_dry(op) == ["stalled yes of coalfin handed over"]  # larkmere's call is still to come
     assert m.s["leads"]["coalfin"]["stage"] == "handed_to_owner"
+
+
+async def test_a_yes_that_comes_after_the_hand_over_is_not_forgotten(tmp_path):
+    op, m = await make(tmp_path, Script(), leads=("coalfin", "larkmere"))
+    m.schedule = lambda *a, **k: None
+    for lead in ("coalfin", "larkmere"):  # both are with the owner because of an open question
+        await op.act({**op.reg.agents["conversation"], "id": "code"}, {"action": "hand_to_owner", "lead_id": lead, "reason": "An open question about the ledger."}, step_id=f"q:{lead}", n=0)
+    next_day(op, m, 1)
+    wrote(op, "coalfin", YANA, "Yes to a pilot.")
+    op.store.put("yes:coalfin", {"person": YANA, "product_id": "delivery-harness", "start_week": "", "body": "Yes to a pilot."})
+    op.store.x("INSERT INTO messages(lead_id,person_id,direction,subject,body,ref,virtual_at) VALUES('coalfin',?,'out','Would week-2 work?','b','out:coalfin',?)", YANA, op.now)
+    next_day(op, m, 4)
+    assert await onboarding.run_dry(op) == ["stalled yes of coalfin handed over"]  # the owner never heard of the yes; larkmere has said nothing new
+    next_day(op, m, 4)
+    assert not await onboarding.run_dry(op)  # once is enough

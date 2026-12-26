@@ -564,14 +564,15 @@ async def run_dry(op) -> list[str]:
     for t in op.teams():
         lead, yes = t["lead_id"], op.store.get(f"yes:{t['lead_id']}")
         after_call = yes and t.get("stage") == "call_booked" and "completed" in (op.mem.value("work", lead, "call booked") or "")  # the call is over, the order is still missing
-        if t.get("stage") not in ("new", "contacted", "qualified", "proposal_sent") and not after_call:
+        given = yes and t.get("stage") == "handed_to_owner" and op.store.one("SELECT max(virtual_at) at FROM outbox WHERE lead_id=? AND action='hand_to_owner'", lead)["at"]  # the owner got them with a question, and then they said yes
+        if t.get("stage") not in ("new", "contacted", "qualified", "proposal_sent") and not after_call and not given:
             continue
         if op.store.one("SELECT key FROM outbox WHERE lead_id=? AND (action='place_order' AND state IN ('done','waiting','planned') OR state='planned')", lead):
             continue
         rows = op.store.q("SELECT id, direction, person_id, subject, virtual_at FROM messages WHERE lead_id=? ORDER BY id", lead)
         last_in = max([r["id"] for r in rows if r["direction"] == "in"], default=0)
         silent = [r for r in rows if r["direction"] == "out" and r["id"] > last_in]
-        if not last_in or not silent or op.opted_out(silent[-1]["person_id"]):
+        if not last_in or not silent or op.opted_out(silent[-1]["person_id"]) or (given and given >= silent[-1]["virtual_at"]):
             continue
         days, skipped = op.days_since(silent[-1]["virtual_at"]), op.store.get(f"no_followup:{lead}")
         nobody_due = yes and not op.store.one("SELECT id FROM followups WHERE lead_id=? AND state='open'", lead)
