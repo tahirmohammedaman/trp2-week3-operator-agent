@@ -1,0 +1,69 @@
+{
+ "version": "after-forgotten-yes",
+ "k": 5,
+ "cases": {
+  "yes-after-the-call": {
+   "origin": "Fifth full four-week run, 26 December (rilltower): the owner had the team because of an open question, then the customer said yes after a call, no start week fitted, and nobody looked at the yes again",
+   "pass": 5,
+   "runs": 5,
+   "pass_rate": 1.0,
+   "pass_hat_k": 1.0,
+   "why": [],
+   "seconds": [
+    175.0,
+    161.1,
+    155.9,
+    155.5,
+    180.5
+   ]
+  }
+ },
+ "solid": 1,
+ "of": 1,
+ "usd": 2.6971,
+ "code": "c6836c6-dirty",
+ "agents": {
+  "auditor": {
+   "calls": 47,
+   "retries": 0,
+   "median_context_tokens": 1667,
+   "largest_context_tokens": 2898,
+   "usd": 1.3486
+  },
+  "conversation": {
+   "calls": 15,
+   "retries": 0,
+   "median_context_tokens": 1483,
+   "largest_context_tokens": 1685,
+   "usd": 0.3256
+  },
+  "lead": {
+   "calls": 22,
+   "retries": 0,
+   "median_context_tokens": 521,
+   "largest_context_tokens": 585,
+   "usd": 0.1925
+  },
+  "outreach": {
+   "calls": 22,
+   "retries": 0,
+   "median_context_tokens": 809,
+   "largest_context_tokens": 2093,
+   "usd": 0.3563
+  },
+  "pilot": {
+   "calls": 15,
+   "retries": 0,
+   "median_context_tokens": 1531,
+   "largest_context_tokens": 1710,
+   "usd": 0.4411
+  },
+  "research": {
+   "calls": 5,
+   "retries": 0,
+   "median_context_tokens": 201,
+   "largest_context_tokens": 201,
+   "usd": 0.0331
+  }
+ }
+}

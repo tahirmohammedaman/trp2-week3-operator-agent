@@ -48,7 +48,7 @@ def goal() -> str:
 
 def versions() -> str:
     lines = []
-    for n, where in enumerate([*(ROOT / f"evals/evidence/{k}-full-week" for k in ("first", "second", "third", "fourth", "fifth") if (ROOT / f"evals/evidence/{k}-full-week").exists()), WEEK], 1):
+    for n, where in enumerate([w for w in (*(ROOT / f"evals/evidence/{k}-full-week" for k in ("first", "second", "third", "fourth", "fifth")), WEEK, ROOT / "evals/evidence/repeated-full-week") if w.exists()], 1):
         j, c = json.loads((where / "judge.json").read_text()), costs(where / "traces")["total"]
         right = sum(t["right"] for t in j["prospects"].values())
         lines.append(f"| {n} | `{(where / 'code.txt').read_text().strip()}` | {right} of {len(j['prospects'])} | {len(j['violations'])} | {j['counts']['orders']} | ${c['usd']:.2f} | [files]({where.relative_to(ROOT)}) |")
@@ -160,7 +160,7 @@ def code() -> str:
 
 
 def evals() -> str:
-    return measure.evals(VERSION) + "\n\n" + measure.splits(*[v for v in ("v0.3", "v0.4", "v1.0", VERSION) if (measure.RES / f"{v}.json").exists()][:4])
+    return measure.evals(VERSION) + "\n\n" + measure.splits(*[v for v in dict.fromkeys(("v0.3", "v0.4", "v1.0", "v1.1", VERSION)) if (measure.RES / f"{v}.json").exists()])
 
 
 if __name__ == "__main__":

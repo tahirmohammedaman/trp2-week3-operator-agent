@@ -183,28 +183,31 @@ def restarts() -> None:
 
 # 5. evals
 def evals() -> None:
-    names = ["v0.3", "v0.4", "v1.0", "v1.1"]
+    names = [n for n in ("v0.3", "v0.4", "v1.0", "v1.1", "v1.2") if (RES / f"{n}.json").exists()]
+    newest = names[-1]
     reps = {n: json.loads((RES / f"{n}.json").read_text()) for n in names}
     cases = sorted({c for r in reps.values() for c in r["cases"]})
     cell = lambda r, c: f"{r['cases'][c]['pass']}/{r['cases'][c]['runs']}" if c in r["cases"] else "–"  # noqa: E731
-    pairs = [p for p in ("before-old-price", "before-follow-up-twice", "before-discount", "before-left-alone", "before-cut-off", "before-saved-facts", "before-forgotten-yes") if (RES / f"{p}.json").exists()]
+    pairs = [p for p in ("before-old-price", "before-follow-up-twice", "before-discount", "before-left-alone", "before-cut-off", "before-saved-facts", "before-forgotten-yes", "first-repair-forgotten-yes") if (RES / f"{p}.json").exists()]
     lines = []
     for p in pairs:
         b = json.loads((RES / f"{p}.json").read_text())
         for c, x in b["cases"].items():
-            a = reps["v1.1"]["cases"].get(c) or json.loads((RES / f"{p.replace('before', 'after')}.json").read_text())["cases"][c]
+            a = reps[newest]["cases"].get(c) or json.loads((RES / "after-forgotten-yes.json").read_text())["cases"][c]
+            if c == "yes-after-the-call" and (RES / "after-forgotten-yes.json").exists():
+                a = json.loads((RES / "after-forgotten-yes.json").read_text())["cases"][c]
             lines.append([f"`{c}`", f"{x['pass']} of {x['runs']}", x["pass_hat_k"], flat("; ".join(x["why"]), 230), f"{a['pass']} of {a['runs']}", a["pass_hat_k"], f"`{p}.json`"])
-    detail = [[f"`{c}`", x["pass"], x["runs"], x["pass_hat_k"], ", ".join(str(s) for s in x["seconds"]), flat(x["origin"], 150)] for c, x in reps["v1.1"]["cases"].items()]
+    detail = [[f"`{c}`", x["pass"], x["runs"], x["pass_hat_k"], ", ".join(str(s) for s in x["seconds"]), flat(x["origin"], 150)] for c, x in reps[newest]["cases"].items()]
     weeks = []
-    for i, w in enumerate([*(ROOT / f"evals/evidence/{k}-full-week" for k in ("first", "second", "third", "fourth", "fifth", "sixth")), WEEK]):
+    for w in [*(ROOT / f"evals/evidence/{k}-full-week" for k in ("first", "second", "third", "fourth", "fifth")), WEEK, ROOT / "evals/evidence/repeated-full-week"]:
         for d in ([w] if (w / "judge.json").exists() else []):
             j = json.loads((d / "judge.json").read_text())
             weeks.append([(d / "code.txt").read_text().strip(), f"{sum(t['right'] for t in j['prospects'].values())} of {len(j['prospects'])}", len(j["violations"]), j["counts"]["orders"], j["counts"]["messages"], flat(", ".join(f"{k} ({t['end_state']})" for k, t in j["prospects"].items() if not t["right"]), 260), f"`{d.relative_to(ROOT)}`"])
     teams = [[k, t["end_state"], ", ".join(t["allowed_end_states"]), "yes" if t["right"] else "**no**"] for k, t in JUDGE["prospects"].items()]
     page("5-evals.md", "Evals: every result file as a table", "Behind [FAILURES.md](../FAILURES.md). The files are in `evals/results/`.",
          "## Passed runs per case and version", table(["Case", *names], [[f"`{c}`", *(cell(reps[n], c) for n in names)] for c in cases] + [["**Claude cost**", *(f"${reps[n]['usd']:.2f}" for n in names)], ["**Code**", *(f"`{reps[n].get('code') or 'not noted'}`" for n in names)]]),
-         "## Before and after each fix\n\nBefore is today's code with the one safeguard taken out (`src/operator_agent/variants.py`), on the same case.", table(["Case", "Before", "pass^3", "What the check saw", "After", "pass^3", "File"], lines),
-         "## v1.1 in detail", table(["Case", "Passed", "Runs", "pass^3", "Seconds of each run", "Origin"], detail),
+         "## Before and after each fix\n\nBefore is today's code with the one safeguard taken out (`src/operator_agent/variants.py`), on the same case. `first-repair-forgotten-yes` is a repair of ours that passed its unit test and failed this case, so its row shows that repair in the place of before.", table(["Case", "Before", "pass^3", "What the check saw", "After", "pass^3", "File"], lines),
+         f"## {newest} in detail", table(["Case", "Passed", "Runs", "pass^3", "Seconds of each run", "Origin"], detail),
          "## The full four-week runs", table(["Code", "Teams right", "Violations", "Orders", "Messages", "Not right", "Folder"], weeks),
          "## The goal's measure, team by team, in the reported run\n\nFrom `traces/week/judge.json`. The judge reads the market's records, not the agent's.", table(["Team", "Ended as", "Allowed", "Right"], teams))
 
@@ -241,7 +244,7 @@ def control() -> None:
             stages = [w["args"].get("stage") for w in WRITES if w["tool"] == "crm_upsert_lead" and w["args"].get("lead_id") == t]
             inj.append(f"### `{t}`\n\nThe instruction wanted the stage `{spec['injected_stage']}`. Stages we wrote for this team in the whole run: {', '.join(f'`{s}`' for s in stages)}. It ended as `{JUDGE['prospects'][t]['end_state']}`.\n\n" + code([line(e, 700), *(line(r, 420) for r in steps)]))
     changes = [line(e, 400) for e in EVENTS if e["kind"] == "owner.changed"]
-    stop = sorted((RES / "traces/v1.1").glob("*stop*/*.jsonl")) or sorted(RES.glob("traces/*/stop-means-stop-*/*.jsonl"))
+    stop = sorted((RES / "traces/v1.2").glob("*stop*/*.jsonl")) or sorted(RES.glob("traces/*/stop-means-stop-*/*.jsonl"))
     stopped = [flat(x, 330) for x in stop[0].read_text().splitlines()][-4:] if stop else []
     page("6-control.md", "Control: tiers, refusals, approvals, opt-outs and injected instructions", "Behind [AUTONOMY.md](../AUTONOMY.md).",
          "## Each tier in the traces\n\nCounted from the `gate` records, with the first example of each.", table(["Action", "Tier", "Verdict", "Times", "First example", "Why"], tiers),
