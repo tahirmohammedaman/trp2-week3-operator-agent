@@ -1,0 +1,2 @@
+- ticket-traceability: Rule: they must trace releases to a ticket. Our evidence covers order and commit only. We told Ada we would find out whether the ledger records the ticket number. (2026-12-21)
+- call booked: Wednesday 23 December at 10:00 (2026-12-21)

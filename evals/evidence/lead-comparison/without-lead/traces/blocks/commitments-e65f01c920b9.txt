@@ -1,0 +1,7 @@
+- pilot-yes: On 22 December 2026 Sena Purl said yes to a list-price Backlog delivery pilot in week-4. (2026-12-22)
+- order-requested: On 22 December 2026 an order request was made for delivery-harness, start week-4, at the list price of $1,200 for one accepted change. Check the order record before calling it ordered. (2026-12-22)
+- quote delivery-harness: $1,200, sent 2026-12-22, stands until 2026-12-29 (2026-12-22)
+- order-waiting-approval: On 22 December 2026 the delivery-harness order for week-4 is waiting for Selam Bekele's approval and is not placed. We told Sena we will write once we have Selam's answer. (2026-12-22)
+- ordered delivery-harness: wispbar-delivery-harness at $1,200, start week-4 (2026-12-22)
+- price-mentioned: On 21 December 2026 we told Sena: Backlog delivery is $1,200 for one accepted change. (2026-12-21)
+- report-price-mentioned: On 21 December 2026 we told Sena: the Backlog triage report is $180 for one report. (2026-12-21)

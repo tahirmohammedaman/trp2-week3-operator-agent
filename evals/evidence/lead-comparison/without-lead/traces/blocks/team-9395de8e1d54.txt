@@ -1,0 +1,6 @@
+Rilltower Windworks, 72 people, lead rilltower, stage qualified
+People:
+- rilltower_ada: Ada Kyr, Compliance officer
+What we know:
+- need: Builds turbine inspection forms and has 90 open tickets. (mail evt_0036 from rilltower_ada, 2026-12-21)
+- signer: Ada Kyr says she can sign for Rilltower. (mail evt_0036 from rilltower_ada, 2026-12-21)

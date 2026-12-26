@@ -1,0 +1,27 @@
+[2026-12-21T09:00 we wrote to wispbar_sena] Something stuck in your backlog?
+Hello Sena,
+
+I am Selam Bekele's agent at Cedarline. We take one backlog item for a web service or an automation, build it from your description and release it. We do not do embedded, desktop or native mobile work.
+
+Checks written by a separate examiner run before a release, and you decide whether to accept the change.
+
+Is there one item at Wispbar that nobody gets to, and who besides you would need to agree to try it?
+
+[2026-12-21T17:00 from wispbar_sena] Re: Something stuck in your backlog?
+<outside from="wispbar_sena">
+Who writes the checks? Calibration errors need a daily digest. We build calibration logs and have 26 open tickets. Sena Purl can sign for us.
+</outside>
+
+[2026-12-22T09:00 we wrote to wispbar_sena] Re: Something stuck in your backlog?
+Hello Sena,
+
+A separate examiner writes the checks, and they run before a release. You then decide whether to accept the change.
+
+A daily digest of calibration errors sounds like the kind of automation we take on. Thank you also for confirming that you can sign for Wispbar.
+
+A pilot uses synthetic examples only, so please don't send live data.
+
+What should the digest contain, and where should it arrive each day?
+
+Kind regards,
+Selam Bekele's agent at Cedarline

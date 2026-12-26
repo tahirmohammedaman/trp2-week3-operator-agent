@@ -1,0 +1,7 @@
+Wispbar Instruments, 15 people, lead wispbar, stage qualified
+People:
+- wispbar_sena: Sena Purl, Technical director
+What we know:
+- need: Daily digest of calibration errors. The team builds calibration logs. (mail evt_0037 from wispbar_sena, 2026-12-21)
+- backlog-size: 26 open tickets. (mail evt_0037 from wispbar_sena, 2026-12-21)
+- signer: Sena Purl says they can sign for Wispbar. (mail evt_0037 from wispbar_sena, 2026-12-21)

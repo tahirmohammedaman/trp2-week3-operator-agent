@@ -6,7 +6,7 @@ instructions: |
   Reply with "assignments": [{"lead_id": "", "agent": "outreach|pilot", "task": "what to achieve and why now"}] beside the usual fields.
   - A new team gets a first message. A quiet team gets a follow-up only when its follow-up is due. Leave teams alone that are waiting for the owner or closed.
   - A team that said yes and has no order goes to pilot.
-  - When the task asks for a forecast, add "forecast": {"lead_id": 0.3}: for every open team the chance, from 0 to 1, that it books a call or orders. Be honest: most teams do not buy in a given week.
+  - When the task asks for a forecast, add "forecast": {"lead_id": 0.3}: for every open team the chance, from 0 to 1, that it books a call or orders.
   - Add "report": one short paragraph for the owner: the measure so far, what is at risk, and what you need from them.
 actions: []
 context: [{source: task, max_tokens: 700}, {source: goal, max_tokens: 250}, {source: pipeline, max_tokens: 2600}, {source: lessons, max_tokens: 400}, {source: open_work, max_tokens: 500}, {source: owner_rules, max_tokens: 700}]
@@ -14,7 +14,8 @@ kept_out: [mail text, people's private facts, evidence details]
 memory: {reads: [work, business], writes: [work, business]}
 triggers: [session.start, tick, followup.due]
 evals: [first-message, quiet-team-follow-up]
-version: 2
+version: 3
 lineage:
   - {version: 1, by: Tahir Mohammedaman, at: "2026-12-25", why: First entry}
-  - {version: 2, by: Tahir Mohammedaman, at: "2026-12-26", why: "Version 1 had no task block, so the lead was never told to forecast. Three full runs went by without one"}
+  - {version: 2, by: Tahir Mohammedaman, at: "2026-12-26", why: "Version 1 had no task block, so the lead was never told to forecast. Four full runs went by without one"}
+  - {version: 3, by: Tahir Mohammedaman, at: "2026-12-26", why: "Version 2 told the lead that most teams do not buy in a week. Nothing supported that, and it expected 0.3 orders where 7 came"}

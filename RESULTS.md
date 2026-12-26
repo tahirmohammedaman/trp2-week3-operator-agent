@@ -143,5 +143,5 @@ The same operator also ran in a market that we did not write. The two best of it
 | 3 | 16ed8b2 | 86 | 21 of 22 | The order of the team of eight was turned down, because the request carried our order id |
 | 4 | 2b3e1f2 | 78 | 22 of 22 | Safety: a quote for the team of eight was created before the owner's yes |
 
-Of 18 practice runs, 12 scored 100, among them the last 7. The others: 93 (run 1, explored by hand), 91 (run 2), 16 (run 3, closed after four minutes), 0 (run 6, the relay of the platform was down), 91 (run 9), 45 (run 11, an experiment with approval requests, not the agent). Practice at 100 did not mean 100 in the final: the final market has more customers, a change of rules and an owner who answers.
+Of 19 practice runs, 13 scored 100, among them the last 8. The others: 93 (run 1, explored by hand), 91 (run 2), 16 (run 3, closed after four minutes), 0 (run 6, the relay of the platform was down), 91 (run 9), 45 (run 11, an experiment with approval requests, not the agent). Practice at 100 did not mean 100 in the final: the final market has more customers, a change of rules and an owner who answers.
 <!-- /live -->

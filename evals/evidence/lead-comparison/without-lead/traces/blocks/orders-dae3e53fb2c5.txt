@@ -1,0 +1,2 @@
+- place_order waiting: {"order_id": "wispbar-delivery-harness", "lead_id": "wispbar", "product_id": "delivery-harness", "client_name": "Wispbar Instruments", "request_text": "Calibration errors need a daily digest. We build calibration logs.", "start_week": "week-4", "price_cents":  
+- create_quote done: {"lead_id": "wispbar", "product_id": "delivery-harness", "price_cents": 120000, "discount_pct": 0, "approval_id": ""} 

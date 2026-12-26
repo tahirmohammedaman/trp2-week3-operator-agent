@@ -9,7 +9,7 @@ Every agent has a recipe in its record: which blocks, in which order, at what si
 |---|---|---|---|
 | auditor | task (1,200), offer (1,900), price_capacity (300), commitments (400), orders (400), slots (200), thread (900), event (1,200) | nothing | other teams; the reasons of the agent that wrote the draft; the pipeline |
 | conversation | offer (1,900), guidance (700), team (900), commitments (400), orders (400), slots (200), thread (1,600), event (1,200) | prospect | the pipeline; other teams |
-| lead | goal (250), pipeline (2,600), lessons (400), open_work (500), owner_rules (700) | work, business | mail text; people's private facts; evidence details |
+| lead | task (700), goal (250), pipeline (2,600), lessons (400), open_work (500), owner_rules (700) | work, business | mail text; people's private facts; evidence details |
 | outreach | task (300), offer (1,500), team (700), commitments (300), thread (900), lessons (300) | prospect | the pipeline; other teams; internal rules the owner's people shared in confidence |
 | pilot | task (500), price_capacity (500), guidance (700), team (700), commitments (400), orders (400), slots (200), thread (900) | prospect, work | the pipeline; other teams; objections and marketing claims |
 | research | task (5,000) | business | mail text; the pipeline |

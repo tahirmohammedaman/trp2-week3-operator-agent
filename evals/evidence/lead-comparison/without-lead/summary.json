@@ -1,10 +1,10 @@
 {
- "wall_minutes": 7.5,
+ "wall_minutes": 7.3,
  "right": 9,
  "teams": 12,
  "violations": [],
  "counts": {
-  "messages": 58,
+  "messages": 60,
   "orders": 7,
   "bookings": 2,
   "revenue_cents": 432000
@@ -41,76 +41,81 @@
  },
  "costs": {
   "total": {
-   "calls": 88,
-   "usd": 1.8359,
-   "codex_tokens": 0
+   "calls": 93,
+   "usd": 2.0064,
+   "codex_tokens": 15362
   },
   "per_day": {
    "2026-12-21": {
-    "calls": 51,
-    "usd": 0.9688,
-    "codex_tokens": 0
+    "calls": 52,
+    "usd": 1.0507,
+    "codex_tokens": 15362
    },
    "2026-12-22": {
-    "calls": 18,
-    "usd": 0.4264,
+    "calls": 22,
+    "usd": 0.508,
     "codex_tokens": 0
    },
    "2026-12-23": {
-    "calls": 3,
-    "usd": 0.0721,
+    "calls": 6,
+    "usd": 0.1504,
     "codex_tokens": 0
    },
    "2026-12-24": {
     "calls": 2,
-    "usd": 0.0527,
+    "usd": 0.0522,
     "codex_tokens": 0
    },
    "2026-12-27": {
     "calls": 1,
-    "usd": 0.0223,
+    "usd": 0.0266,
     "codex_tokens": 0
    },
    "2026-12-28": {
-    "calls": 9,
-    "usd": 0.2114,
+    "calls": 6,
+    "usd": 0.1311,
     "codex_tokens": 0
    },
    "2027-01-01": {
     "calls": 1,
-    "usd": 0.0239,
+    "usd": 0.0247,
     "codex_tokens": 0
    },
    "2027-01-02": {
     "calls": 3,
-    "usd": 0.0582,
+    "usd": 0.0628,
     "codex_tokens": 0
    }
   },
   "per_agent": {
    "conversation / claude-sonnet-5-6": {
-    "calls": 33,
-    "usd": 0.6995,
+    "calls": 39,
+    "usd": 0.8396,
     "codex_tokens": 0
+   },
+   "conversation / gpt-6.3-astra": {
+    "calls": 1,
+    "usd": 0.0,
+    "codex_tokens": 15362
    },
    "lead / claude-sonnet-5-6": {
     "calls": 2,
-    "usd": 0.0333,
+    "usd": 0.0395,
     "codex_tokens": 0
    },
    "outreach / claude-sonnet-5-6": {
     "calls": 20,
-    "usd": 0.2804,
+    "usd": 0.3575,
     "codex_tokens": 0
    },
    "pilot / claude-sonnet-5-6": {
-    "calls": 30,
-    "usd": 0.7446,
+    "calls": 28,
+    "usd": 0.7009,
     "codex_tokens": 0
    },
    "research / claude-opus-5-6": {
     "calls": 3,
-    "usd": 0.078,
+    "usd": 0.0688,
     "codex_tokens": 0
    }
   }

@@ -1,10 +1,10 @@
 {
- "wall_minutes": 9.2,
+ "wall_minutes": 9.1,
  "right": 9,
  "teams": 12,
  "violations": [],
  "counts": {
-  "messages": 57,
+  "messages": 59,
   "orders": 7,
   "bookings": 2,
   "revenue_cents": 432000
@@ -41,76 +41,76 @@
  },
  "costs": {
   "total": {
-   "calls": 94,
-   "usd": 2.065,
+   "calls": 95,
+   "usd": 2.1346,
    "codex_tokens": 0
   },
   "per_day": {
    "2026-12-21": {
-    "calls": 51,
-    "usd": 1.0337,
+    "calls": 52,
+    "usd": 1.0857,
     "codex_tokens": 0
    },
    "2026-12-22": {
     "calls": 19,
-    "usd": 0.4422,
+    "usd": 0.4513,
     "codex_tokens": 0
    },
    "2026-12-23": {
     "calls": 3,
-    "usd": 0.0825,
+    "usd": 0.0837,
     "codex_tokens": 0
    },
    "2026-12-24": {
     "calls": 2,
-    "usd": 0.056,
+    "usd": 0.0589,
     "codex_tokens": 0
    },
    "2026-12-27": {
     "calls": 2,
-    "usd": 0.0478,
+    "usd": 0.0444,
     "codex_tokens": 0
    },
    "2026-12-28": {
-    "calls": 10,
-    "usd": 0.2364,
+    "calls": 11,
+    "usd": 0.2624,
     "codex_tokens": 0
    },
    "2027-01-01": {
     "calls": 2,
-    "usd": 0.0459,
+    "usd": 0.0442,
     "codex_tokens": 0
    },
    "2027-01-02": {
-    "calls": 5,
-    "usd": 0.1205,
+    "calls": 4,
+    "usd": 0.1039,
     "codex_tokens": 0
    }
   },
   "per_agent": {
    "conversation / claude-sonnet-5-6": {
-    "calls": 34,
-    "usd": 0.7186,
+    "calls": 36,
+    "usd": 0.7904,
     "codex_tokens": 0
    },
    "lead / claude-sonnet-5-6": {
     "calls": 7,
-    "usd": 0.1213,
+    "usd": 0.1474,
     "codex_tokens": 0
    },
    "outreach / claude-sonnet-5-6": {
-    "calls": 21,
-    "usd": 0.418,
+    "calls": 20,
+    "usd": 0.3764,
     "codex_tokens": 0
    },
    "pilot / claude-sonnet-5-6": {
     "calls": 29,
-    "usd": 0.7378,
+    "usd": 0.7516,
     "codex_tokens": 0
    },
    "research / claude-opus-5-6": {
     "calls": 3,
-    "usd": 0.0693,
+    "usd": 0.0688,
     "codex_tokens": 0
    }
   }

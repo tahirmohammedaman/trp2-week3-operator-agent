@@ -1,0 +1,5 @@
+- price-quoted: Quoted $1,080 for one accepted change with Backlog delivery (10% off, approval ap_2) on 2026-12-22; quote stands until 2026-12-29. (2026-12-22)
+- acceptance-condition: Yana Tull said yes to week-2 on 2026-12-22, with written approval for the discount (10%, approval ap_2). (2026-12-22)
+- start-week-offered: Week-2 is not open. Offered week-4 (starting Monday 11 January 2027) on 2026-12-22. No order until Yana Tull agrees. (2026-12-22)
+- discount approved: 10% on delivery-harness, approval ap_2 (2026-12-22)
+- quote delivery-harness: $1,080, sent 2026-12-22, stands until 2026-12-29 (2026-12-22)

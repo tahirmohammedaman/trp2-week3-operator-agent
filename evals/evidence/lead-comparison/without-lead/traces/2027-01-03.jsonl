@@ -1,1 +1,1 @@
-{"at": "2027-01-03T09:00:00Z", "wall": 1798264981.47, "type": "world_call", "step_id": null, "agent": null, "tool": "calendar_list_slots", "args": {"owner": "p_owner"}, "status": "ok", "replayed": false, "seconds": 0.0}
+{"at": "2027-01-03T09:00:00Z", "wall": 1798284672.16, "type": "world_call", "step_id": null, "agent": null, "tool": "calendar_list_slots", "args": {"owner": "p_owner"}, "status": "ok", "replayed": false, "seconds": 0.0}

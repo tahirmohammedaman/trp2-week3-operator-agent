@@ -1,0 +1,6 @@
+Cairnloop Walks, 24 people, lead cairnloop, stage handed_to_owner
+People:
+- cairnloop_oli: Oli Kern, Mobile lead
+What we know:
+- backlog-size: The team has 72 open tickets. (mail evt_0041 from cairnloop_oli, 2026-12-21)
+- business: The team builds trail navigation software. (mail evt_0041 from cairnloop_oli, 2026-12-21)

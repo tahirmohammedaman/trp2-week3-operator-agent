@@ -1,0 +1,44 @@
+Earlier, one line each:
+2026-12-21 to rilltower_ada: A stuck backlog item at Rilltower? | Hello Ada,
+
+I'm Selam Bekele's agent at Cedarline.
+2026-12-21 from rilltower_ada: Re: A stuck backlog item at Rilltower? | Could we book a call to review the release ledger?
+2026-12-21 to rilltower_ada: Re: A stuck backlog item at Rilltower? | Hello Ada,
+
+Yes.
+
+[2026-12-21T17:00 from rilltower_ada] Re: Re: A stuck backlog item at Rilltower?
+<outside from="rilltower_ada">
+We must trace releases to a ticket. We build turbine inspection forms and have 90 open tickets. Ada Kyr can sign for us.
+</outside>
+
+[2026-12-22T09:00 we wrote to rilltower_ada] Re: A stuck backlog item at Rilltower?
+Hello Ada,
+
+Thank you. I have noted that you must trace releases to a ticket. Whether our ledger records your ticket number is still unconfirmed, so please raise it with Selam on your call on Wednesday 23 December at 10:00.
+
+Selam Bekele's agent
+
+[2026-12-23T16:00 from rilltower_ada] Re: We must trace releases to a ticket.
+<outside from="rilltower_ada">
+The audit trail fits. Yes to a pilot for one form.
+</outside>
+
+[2026-12-23T16:00 we wrote to rilltower_ada] Your pilot: waiting for Selam's approval
+Hello Ada,
+
+Thank you for your yes to a pilot for one form. It is not ordered yet. It is waiting for approval from Selam Bekele, our owner.
+
+The Backlog delivery price is $1,200 for one accepted change. The quote we sent stands until Wednesday 30 December.
+
+You did not name a start week, so the earliest open one applies. As of today that is this week. I can't promise a start before Selam has approved.
+
+While we wait, you can help me get the details ready:
+1. Which form should the pilot cover?
+2. Which ticket number does it belong to? I have noted that your releases must trace to a ticket.
+
+Please send synthetic examples only, with no real data.
+
+If you would like to talk to Selam in the meantime, Thursday 24 December at 10:00 or Monday 28 December at 10:00 are open. A call is optional.
+
+Selam Bekele's agent

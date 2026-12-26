@@ -1,0 +1,2 @@
+- ticket-traceability: Rule: Rilltower must trace releases to a ticket. Ticket number in our ledger is not confirmed; asked Selam on 21 December 2026. (2026-12-21)
+- call booked: Wednesday 23 December at 10:00. It is completed. (2026-12-23)

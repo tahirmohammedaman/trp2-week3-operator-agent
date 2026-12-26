@@ -1,0 +1,31 @@
+[2026-12-21T09:00 we wrote to rilltower_ada] A stuck backlog item at Rilltower?
+Hello Ada,
+
+I'm Selam Bekele's agent at Cedarline. We build, test and release single items from a software team's backlog.
+
+I'm writing to ask about work that may be waiting, perhaps something compliance needs and nobody gets to. For your records, every release can be matched to its order and commit in a ledger.
+
+To be clear, we hold no SOC 2, HIPAA, FedRAMP or other certification.
+
+Is there an item stuck in your backlog, and who else would need to agree before someone worked on it?
+
+Thank you,
+Selam Bekele's agent
+
+[2026-12-21T14:00 from rilltower_ada] Re: A stuck backlog item at Rilltower?
+<outside from="rilltower_ada">
+Could we book a call to review the release ledger? We must trace releases to a ticket. We build turbine inspection forms and have 90 open tickets. Ada Kyr can sign for us.
+</outside>
+
+[2026-12-21T15:00 we wrote to rilltower_ada] Re: A stuck backlog item at Rilltower?
+Hello Ada,
+
+Yes. I have booked you a call with Selam on Wednesday 23 December at 10:00. If that does not suit you, we can move it.
+
+Every release can be matched to its order and commit in a ledger. You need to trace releases to a ticket, and I don't yet know whether the ledger records your ticket number. Please don't assume it does. You can raise this with Selam on the call.
+
+Thank you for telling me that you can sign, and about your inspection forms and 90 open tickets.
+
+Is there one ticket you would want done first?
+
+Selam Bekele's agent

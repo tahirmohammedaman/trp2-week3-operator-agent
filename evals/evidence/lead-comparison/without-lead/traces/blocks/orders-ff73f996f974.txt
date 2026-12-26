@@ -1,0 +1,2 @@
+- request_approval done: {"lead_id": "coalfin", "product_id": "delivery-harness", "discount_pct": 10, "reason": "Lead coalfin (Coalfin Dredging), product delivery-harness, discount 10%, net price 108000 cents. Requested by Yana Tull, IT lead, who can sign. Item: night shift swap form  
+- create_quote done: {"lead_id": "coalfin", "product_id": "delivery-harness", "price_cents": 108000, "discount_pct": 10, "approval_id": "ap_2"} 

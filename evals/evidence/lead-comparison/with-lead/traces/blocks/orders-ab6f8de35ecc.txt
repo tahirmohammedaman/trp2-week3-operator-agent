@@ -1,0 +1,2 @@
+- place_order done: {"order_id": "oakspindle-triage-report", "lead_id": "oakspindle", "product_id": "triage-report", "client_name": "Oakspindle Toys", "request_text": "Please rank just the first 40. Our oldest inspection tickets need sorting. We build toy safety checklists and ha 
+- delivery of oakspindle-triage-report: live since 2026-12-21 

@@ -1,0 +1,2 @@
+- place_order done: {"order_id": "snowkiln-triage-report", "lead_id": "snowkiln", "product_id": "triage-report", "client_name": "Snowkiln Glass", "request_text": "Bookings need a ticket review. We build kiln bookings and have 31 open tickets.", "start_week": "week-1", "price_cent 
+- delivery of snowkiln-triage-report: live since 2026-12-21 

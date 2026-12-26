@@ -1,0 +1,7 @@
+- quoted-price: Quoted Backlog delivery at $1,080 for one accepted change (10% off, approval ap_2) on 22 December 2026; the quote stands until 29 December 2026. (2026-12-22)
+- accepted-pilot: On 22 December 2026 Yana Tull said yes to a week-2 start for Backlog delivery, with written approval for the discount (approval ap_2, quoted at $1,080 for one accepted change, stands until 29 December 2026). (2026-12-22)
+- discount approved: 10% on delivery-harness, approval ap_2 (2026-12-22)
+- quote delivery-harness: $1,080, sent 2026-12-22, stands until 2026-12-29 (2026-12-22)
+- order-waiting-on-web: As of 22 December 2026, the delivery-harness order for week-2 is not placed. It waits only for Yana to confirm the night shift swap form is part of a web service. If confirmed, check week-2 is still open and place the order. (2026-12-22)
+- told-week-2-open: On 22 December 2026 told Yana that week-2 is open and the order is not yet placed. Quote of $1,080 for Backlog delivery (ap_2) stands until 29 December 2026. (2026-12-22)
+- signer: Yana Tull, IT lead, says they can sign for Coalfin. (2026-12-21)

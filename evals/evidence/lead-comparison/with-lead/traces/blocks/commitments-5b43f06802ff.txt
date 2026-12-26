@@ -1,0 +1,4 @@
+- patient-data-reviewer: Colin Marsh reviews any patient data use. (2026-12-21)
+- price-quoted: Told Ruth on 21 December 2026 that Backlog delivery is $1,200 for one accepted change. (2026-12-21)
+- call booked: Tuesday 22 December at 10:00 (2026-12-21)
+- signing-limit: Ruth says she can sign up to $2,500. (2026-12-21)

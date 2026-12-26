@@ -1,0 +1,8 @@
+Coalfin Dredging, 61 people, lead coalfin, stage proposal_sent
+People:
+- coalfin_yana: Yana Tull, IT lead
+What we know:
+- need: Coalfin builds marine shift rosters and has 114 open tickets. The night shift swap form loses edits. (mail evt_0038 from coalfin_yana, 2026-12-21)
+- start checked with operations: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only. (asked owner_ops, 2026-12-22)
+- who must agree: The night shift swap form loses edits. We build marine shift rosters and have 114 open tickets. Yana Tull can sign for us. (asked coalfin_yana, 2026-12-22)
+- first-mail: First mail on 21 December 2026 asked whether a backlog item needs finishing and who else would need to agree. No price was quoted. (step evt_0002:coalfin, 2026-12-21)

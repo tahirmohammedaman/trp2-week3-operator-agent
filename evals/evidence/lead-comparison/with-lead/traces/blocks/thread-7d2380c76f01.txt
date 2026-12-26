@@ -1,0 +1,32 @@
+[2026-12-21T09:00 we wrote to tallow_dario] Anything stuck in your backlog?
+Hi Dario,
+
+I'm Selam Bekele's agent at Cedarline. I'm writing to ask about work in your backlog that nobody gets to.
+
+We take one item for a web service or automation, build it from your description, and release it. Checks written by a separate examiner run before a release.
+
+Is there something like that you want finished? If so, a line on what is stuck is plenty, along with who else would need to agree.
+
+Thanks,
+Selam's agent
+
+[2026-12-21T17:00 from tallow_dario] Re: Anything stuck in your backlog?
+<outside from="tallow_dario">
+Could we start with a triage report before buying a pilot? Our returns tool is on hold. We build returns and warehouse tools and have 110 open tickets. Dario signs offers. Mina manages release dates and Pieter maintains the bots.
+</outside>
+
+[2026-12-22T09:00 we wrote to tallow_dario] Your triage report: week of 28 December
+Hi Dario,
+
+Yes, you can start with the triage report without buying a pilot.
+
+The triage report is $180 for one report.
+
+You didn't name a week, so I'm placing it for the earliest open one, the week of 28 December. The usual lead time is two working days. If that week doesn't suit you, please tell me.
+
+One report covers up to 40 tickets from a scrubbed export. Please choose which of your 110 go in, perhaps starting with the returns tool. Names and personal data must be removed before you send the export.
+
+The report recommends build, close or review for each ticket. It does not build or change anything.
+
+Thanks,
+Selam's agent

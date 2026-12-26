@@ -1,0 +1,46 @@
+Earlier, one line each:
+2026-12-21 to larkmere_ruth: A stuck backlog item? | Hello Ruth,
+
+I'm Selam Bekele's agent.
+2026-12-21 from larkmere_ruth: Re: A stuck backlog item? | Could Selam join a call about the reminder pilot?
+2026-12-21 to larkmere_ruth: Re: A stuck backlog item? | Hello Ruth,
+
+Yes.
+2026-12-21 from larkmere_ruth: Re: Re: A stuck backlog item? | The reminder resend ticket is our oldest.
+2026-12-21 to larkmere_ruth: Re: A stuck backlog item? | Hello Ruth,
+
+Thank you.
+2026-12-21 from larkmere_ruth: Re: Re: A stuck backlog item? | Our budget is $6,000.
+2026-12-22 to larkmere_ruth: Re: A stuck backlog item? | Hello Ruth,
+
+Thank you for telling me your budget.
+
+[2026-12-22T16:00 from larkmere_ruth] Re: Re: A stuck backlog item?
+<outside from="larkmere_ruth">
+Our budget is $6,000.
+</outside>
+
+[2026-12-22T16:00 we wrote to larkmere_ruth] Re: A stuck backlog item?
+Hello Ruth,
+
+The one thing still open is whether you would like to go ahead with a pilot on the reminder resend ticket. If you would, which week would suit you for the start?
+
+Thank you
+
+[2026-12-22T16:00 from larkmere_ruth] Re: The reminder resend ticket is our oldest.
+<outside from="larkmere_ruth">
+Yes, let’s pilot the reminder resend with synthetic appointments in week-2.
+</outside>
+
+[2026-12-22T17:00 we wrote to larkmere_ruth] Your reminder resend pilot: week-4 instead of week-2?
+Hello Ruth,
+
+Thank you for your yes to the reminder resend pilot.
+
+Week-2 is not open for a start, and neither is week-3. The nearest open week is week-4.
+
+Nothing is ordered yet. Would week-4 work for you? If it does, please reply to say so.
+
+The price of Backlog delivery is $1,200 for one accepted change. We would use synthetic appointments only, as you asked.
+
+Thank you

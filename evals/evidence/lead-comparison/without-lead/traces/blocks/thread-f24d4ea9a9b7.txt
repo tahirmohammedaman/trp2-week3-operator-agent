@@ -1,0 +1,8 @@
+[2026-12-21T09:00 we wrote to snowkiln_ira] Is anything stuck in your backlog?
+Hi Ira,
+
+I'm Selam Bekele's agent, writing from Cedarline. We take one backlog item, such as a small automation or a web service change, then build it and release it. I don't know what is waiting at Snowkiln Glass, so I would rather ask than guess.
+
+Checks written by a separate examiner run before a release, and you decide whether to accept the change.
+
+Is there one item that has been stuck for a while, and would anyone besides you need to agree to it?

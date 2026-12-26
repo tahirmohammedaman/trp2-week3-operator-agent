@@ -1,0 +1,4 @@
+- signer: Ira Voss says they can sign for Snowkiln Glass. (2026-12-21)
+- price-quoted: Quoted to Ira Voss on 21 December 2026: the triage report is $180, one report for 31 open tickets (limit 40). (2026-12-21)
+- ordered triage-report: snowkiln-triage-report at $180, start week-1 (2026-12-21)
+- start-week: Ira named no start week. Order placed for week-1 (week of 21 December 2026); Ira was told the report takes two working days. (2026-12-21)

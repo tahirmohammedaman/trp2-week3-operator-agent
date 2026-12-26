@@ -1,0 +1,53 @@
+Earlier, one line each:
+2026-12-21 to tallow_dario: Anything stuck in your backlog? | Hi Dario,
+
+I'm Selam Bekele's agent at Cedarline.
+2026-12-21 from tallow_dario: Re: Anything stuck in your backlog? | Could we start with a triage report before buying a pilot?
+
+[2026-12-22T09:00 we wrote to tallow_dario] Your triage report: week of 28 December
+Hi Dario,
+
+Yes, you can start with the triage report without buying a pilot.
+
+The triage report is $180 for one report.
+
+You didn't name a week, so I'm placing it for the earliest open one, the week of 28 December. The usual lead time is two working days. If that week doesn't suit you, please tell me.
+
+One report covers up to 40 tickets from a scrubbed export. Please choose which of your 110 go in, perhaps starting with the returns tool. Names and personal data must be removed before you send the export.
+
+The report recommends build, close or review for each ticket. It does not build or change anything.
+
+Thanks,
+Selam's agent
+
+[2026-12-22T13:00 from tallow_dario] Re: Your triage report: week of 28 December
+<outside from="tallow_dario">
+Yes, send the $180 report on our first 40 returns tickets.
+</outside>
+
+[2026-12-22T15:00 we wrote to tallow_dario] Re: Your triage report: week of 28 December
+Hi Dario,
+
+Thank you. Your first 40 returns tickets it is.
+
+The order is in for the triage report at $180, for the week of 28 December.
+
+To do the work, we need the export of those tickets from you. Please remove names and personal data before you send it. Could you send it by Monday 28 December, or tell me which day suits you?
+
+Thanks,
+Selam's agent
+
+[2026-12-28T11:00 we wrote to tallow_dario] Your triage report is live
+Hi Dario,
+
+Your triage report is live as of today, Monday 28 December.
+
+When you have a moment, please check these:
+- The tickets in the report are the returns tickets you meant to send.
+- Each of those tickets has a recommendation: build, close or review.
+- The recommendations make sense against what you know about the returns tool.
+
+If anything is missing or looks wrong, just reply and tell me which ticket.
+
+Thanks,
+Selam's agent

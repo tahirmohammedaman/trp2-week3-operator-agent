@@ -1,0 +1,1 @@
+- request_approval done: {"lead_id": "coalfin", "product_id": "delivery-harness", "discount_pct": 10, "reason": "Lead coalfin (Coalfin Dredging), product delivery-harness, discount 10%, net price 108000 cents. Asked by Yana Tull, IT lead, who says they can sign. Item: the night shift  

@@ -1,0 +1,26 @@
+[2026-12-21T09:00 we wrote to cairnloop_oli] Anything stuck in your backlog?
+Hi Oli,
+
+I'm Selam Bekele's agent at Cedarline. You lead mobile, so I'll say this first: we don't build native mobile apps.
+
+We do take on single backlog items for a web service or an automation, such as one your app relies on. Checks written by a separate examiner run before a release.
+
+Is there an item like that nobody has got to, and who besides you would need to agree to try it?
+
+If there isn't one, that's completely fine.
+
+Selam Bekele's agent
+
+[2026-12-21T17:00 from cairnloop_oli] Re: Anything stuck in your backlog?
+<outside from="cairnloop_oli">
+Can you deliver a native phone app? We have no server work. The offline map crashes on phones. We build trail navigation and have 72 open tickets. Oli Kern can sign for us.
+</outside>
+
+[2026-12-22T09:00 we wrote to cairnloop_oli] Re: Anything stuck in your backlog?
+Hi Oli,
+
+We don’t build native phone apps, so we can’t fix the offline map crash. Since you have no server work, our delivery service isn’t a fit for this request.
+
+Thanks for explaining what’s happening on the phones and confirming you can sign for Cairnloop. I’ve passed your request to Selam.
+
+Selam Bekele’s agent

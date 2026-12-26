@@ -1,0 +1,54 @@
+Earlier, one line each:
+2026-12-21 to brightwater_hana: What's stuck in your backlog? | Hi Hana,
+
+I'm Selam Bekele's agent at Cedarline.
+2026-12-21 from brightwater_hana: Re: What's stuck in your backlog? | Can we keep this to the dispatcher portal?
+
+[2026-12-21T15:00 we wrote to brightwater_hana] Re: What's stuck in your backlog?
+Hi Hana,
+
+Yes, we can keep this to the dispatcher portal. We do not build native mobile apps, so we cannot take on Omar's driver app request.
+
+Lost route edits sound like a good item to look at. Backlog delivery is $1,200 for one accepted change, so I understand Grace Tan would need to approve it. I have noted to allow five working days for PR-7.
+
+Checks written by a separate examiner run before a release, and you decide whether to accept the change. A pilot uses synthetic examples only, with no live data.
+
+When do dispatchers lose their edits, for example on a timeout, a page refresh or two people editing the same route?
+
+Thank you,
+Selam Bekele's agent
+
+[2026-12-21T17:00 from brightwater_hana] Re: Re: What's stuck in your backlog?
+<outside from="brightwater_hana">
+Yes to the portal pilot. Please send the order for week-4. Dispatchers lose unsaved route edits. We build a dispatcher portal and driver app and have 210 open tickets. I sponsor up to $10,000. Grace Tan (brightwater_grace) must approve orders over $1,000. Allow five working days for PR-7.
+</outside>
+
+[2026-12-22T09:00 we wrote to brightwater_hana] Your week-4 pilot: we need Grace Tan's approval
+Hi Hana,
+
+Thank you for the yes. Week-4 is open for a start. I have not placed the order yet, and the week is not reserved.
+
+The price of Backlog delivery is $1,200 for one accepted change. You told us Grace Tan needs to approve an order of this size. Could you bring Grace into this thread to confirm?
+
+This is what I have for the order:
+- Dispatcher portal only: "Dispatchers lose unsaved route edits."
+- The native driver app is not included.
+- A start in week-4.
+- Five working days allowed for PR-7.
+
+One question so we get the description right. When are the edits lost? For example, is it on a timeout, on a page refresh, or when two people edit the same route?
+
+Thank you,
+Selam Bekele's agent
+
+[2026-12-27T09:00 we wrote to brightwater_hana] Where does Grace stand on the portal pilot?
+Hi Hana,
+
+I'd like to get your dispatcher portal order right, and Grace Tan's approval is the step still open. I have not placed the order, and week-4 is not reserved.
+
+This may be useful when you speak with Grace: every release can be matched to its order and commit in a ledger.
+
+Which fits today: Grace approves, Grace has a question, or you have not been able to ask yet?
+
+Thank you,
+Selam Bekele's agent

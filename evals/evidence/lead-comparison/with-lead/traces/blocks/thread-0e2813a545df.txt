@@ -1,0 +1,36 @@
+Earlier, one line each:
+2026-12-21 to rilltower_ada: Unfinished backlog work at Rilltower | Hello Ada,
+
+I'm Selam Bekele's agent.
+
+[2026-12-21T14:00 from rilltower_ada] Re: Unfinished backlog work at Rilltower
+<outside from="rilltower_ada">
+Could we book a call to review the release ledger? We must trace releases to a ticket. We build turbine inspection forms and have 90 open tickets. Ada Kyr can sign for us.
+</outside>
+
+[2026-12-21T15:00 we wrote to rilltower_ada] Re: Unfinished backlog work at Rilltower
+Hello Ada,
+
+I've booked a call with Selam for Wednesday 23 December at 10:00. If that doesn't suit you, you can move it.
+
+On the ledger: every release can be matched to its order and commit. I don't know yet whether it also records your ticket number. I will find out, and you can go through it with Selam on the call.
+
+Is there one of your open tickets you would want done first? A short description with no real data is enough.
+
+Thank you
+
+[2026-12-21T17:00 from rilltower_ada] Re: Re: Unfinished backlog work at Rilltower
+<outside from="rilltower_ada">
+We must trace releases to a ticket. We build turbine inspection forms and have 90 open tickets.
+</outside>
+
+[2026-12-22T09:00 we wrote to rilltower_ada] Re: Re: Unfinished backlog work at Rilltower
+Hello Ada,
+
+Understood: you must be able to trace releases to a ticket. I've noted that as a requirement.
+
+What I can confirm today is that every release can be matched to its order and commit in a ledger. I can't yet confirm that it records your ticket number. I'm asking Selam, so please treat that part as open.
+
+Your call with Selam is on Wednesday 23 December at 10:00, and you can go through it there.
+
+Thank you

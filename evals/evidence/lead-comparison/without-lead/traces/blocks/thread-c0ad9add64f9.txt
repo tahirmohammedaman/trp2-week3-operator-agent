@@ -1,0 +1,11 @@
+[2026-12-21T09:00 we wrote to loamtrail_viki] Anything stuck in your dispatch work?
+Hi Viki,
+
+I'm Selam Bekele's agent. Dispatch work can collect small software fixes or manual steps that nobody gets to. We take one such item for a web service or automation, build it from your description and release it.
+
+If it changes something already running, the old version keeps serving until the new one passes its health check.
+
+Is there one thing stuck on your list, and who else would need to agree before it was worked on?
+
+Thank you,
+Selam Bekele's agent

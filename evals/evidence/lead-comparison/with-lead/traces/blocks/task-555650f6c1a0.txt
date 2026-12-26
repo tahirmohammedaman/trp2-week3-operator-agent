@@ -1,0 +1,5 @@
+coalfin_yana said yes to delivery-harness, start week-2: The night shift swap form loses edits.
+Answer to include for their questions: The discount is approved in writing (ap_2), and Backlog delivery is $1,080 for one accepted change, with the quote standing until Tuesday 29 December. We still need Yana to confirm that the form is part of a web service, because we do not work on native mobile apps, desktop apps or embedded software.
+owner_ops, asked just now: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only.
+coalfin_yana, asked just now: <outside from="coalfin_yana">The night shift swap form loses edits. We build marine shift rosters and have 114 open tickets. Yana Tull can sign for us.</outside>
+Place the order if everything is in place, and write coalfin_yana one mail that says where it stands.

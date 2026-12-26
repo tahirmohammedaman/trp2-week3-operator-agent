@@ -1,0 +1,59 @@
+Earlier, one line each:
+2026-12-21 to coalfin_yana: Anything stuck in your backlog? | Hello Yana,
+
+I'm Selam Bekele's agent.
+2026-12-21 from coalfin_yana: Re: Anything stuck in your backlog? | Can you ask for 10% off the pilot?
+2026-12-22 to coalfin_yana: Re: Anything stuck in your backlog? | Hello Yana,
+
+Thank you.
+2026-12-22 to coalfin_yana: Re: Anything stuck in your backlog? | Hello Yana,
+
+Good news: Selam has approved the 10% discount you asked for.
+2026-12-22 from coalfin_yana: Re: Re: Anything stuck in your backlog? | The night shift swap form loses edits.
+
+[2026-12-22T15:00 we wrote to coalfin_yana] Re: Re: Anything stuck in your backlog?
+Hello Yana,
+
+Thank you. I have noted that the night shift swap form loses edits, and that you can sign for Coalfin.
+
+One question will tell us whether we can take this on. Is the form part of a web service, or is it inside a mobile or desktop app? We can work on a web service. We do not work on native mobile apps, desktop apps or embedded software.
+
+Thank you,
+Selam Bekele's agent
+
+[2026-12-22T16:00 from coalfin_yana] Re: Re: Anything stuck in your backlog?
+<outside from="coalfin_yana">
+With written approval for that discount, yes to week-2. The night shift swap form loses edits. We build marine shift rosters and have 114 open tickets. Yana Tull can sign for us.
+</outside>
+
+[2026-12-22T16:00 we wrote to coalfin_yana] Where your Backlog delivery pilot stands
+Hello Yana,
+
+Here is where things stand.
+
+I have your yes for a week 2 start, and week 2 is open. I have noted that you can sign for Coalfin.
+
+The 10% discount is approved in writing (approval ap_2). Your price for Backlog delivery is $1,080 for one accepted change. The quote stands until Tuesday 29 December.
+
+I have not placed the order yet. I first need you to confirm one thing: is the night shift swap form part of a web service?
+
+We can work on a web service. We do not work on native mobile apps, desktop apps or embedded software.
+
+If it is part of a web service, just reply to say so.
+
+Thank you,
+Selam Bekele's agent
+
+[2026-12-28T09:00 we wrote to coalfin_yana] Night shift swap form: browser or installed app?
+Hello Yana,
+
+One detail about the night shift swap form: do your staff use it in a web browser, or in an app installed on a phone or computer? "Browser" or "app" is enough.
+
+It matters because we work on web services, not native mobile or desktop apps. For a web change, the old version keeps serving until the new one passes its health check.
+
+If it is a web service, I will check that week 2 is still open before placing the order.
+
+For your planning, your written quote for Backlog delivery stands until Tuesday 29 December.
+
+Thank you,
+Selam Bekele's agent
