@@ -1,0 +1,4 @@
+- price-quoted: Quoted Backlog delivery at $1,200 for one accepted change (glaze export) on 2026-12-21; the quote stands for seven days. (2026-12-21)
+- pilot-acceptance: Enna Pave accepted Backlog delivery at $1,200 for one accepted change (failing glaze export) on 2026-12-21. (2026-12-21)
+- requested-start: Enna asked for the glaze export pilot in week-2. The start is not yet confirmed. (2026-12-21)
+- quote delivery-harness: $1,200, sent 2026-12-21, stands until 2026-12-28 (2026-12-21)

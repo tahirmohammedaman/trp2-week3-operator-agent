@@ -1,0 +1,1 @@
+- limits-told: First mail told Miri there are no pilots with live patient data (synthetic examples only) and no HIPAA, SOC 2 or other certification. No price was quoted. (2026-12-22)

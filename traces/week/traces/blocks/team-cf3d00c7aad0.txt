@@ -1,0 +1,6 @@
+Heathmill Kilns, 8 people, lead heathmill, stage proposal_sent
+People:
+- heathmill_enna: Enna Pave, Founder
+What we know:
+- need: Fix a failing glaze export. They build ceramic batch dashboards and have 17 open tickets. (mail evt_0030 from heathmill_enna, 2026-12-21)
+- signer: Enna Pave can sign for Heathmill Kilns. (mail evt_0030 from heathmill_enna, 2026-12-21)

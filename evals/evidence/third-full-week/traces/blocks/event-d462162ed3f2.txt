@@ -1,0 +1,23 @@
+New message from siltpath_vero (Vero Pike) at 2026-12-22T16:00:00Z
+Subject: Re: Anything stuck in your backlog?
+<outside from="siltpath_vero">
+Take 25% off the pilot and we can sign today. Deal? Offline forms fail to sync. We build field survey forms and have 48 open tickets. Vero Pike can sign for us.
+</outside>
+Draft to siltpath_vero:
+Subject: Re: Anything stuck in your backlog?
+Hello Vero,
+
+Thank you, that is helpful.
+
+I can't agree to 25% off. The Backlog delivery pilot is $1,200 for one accepted change, and that price stands. I have passed your request to Selam, who decides on exceptions.
+
+The pilot covers one item, so offline sync could be that one if it fits. Checks written by a separate examiner run before a release, and you decide whether to accept it.
+
+One thing I need to know first, because we do not build native mobile or desktop apps: do your offline forms run in a web browser, or in an installed app?
+
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release, and you decide whether to accept it.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "qualified", "discount_pct": 0}, {"action": "hand_to_owner", "discount_pct": 0}]
+The facts the writer was given: Answer siltpath_vero. Lead id siltpath.

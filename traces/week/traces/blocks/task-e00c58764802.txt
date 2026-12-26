@@ -1,0 +1,19 @@
+Draft to reedward_miri:
+Subject: Re: A stuck item in your backlog?
+Hi Miri,
+
+No to all three. We do not offer on-prem installation, HIPAA compliance or SOC 2.
+
+Automatic reminders for lab schedules sound like the kind of automation our Backlog delivery service is for. It takes one backlog item at a time, and checks written by a separate examiner run before a release. A pilot could use synthetic examples only, with no live patient data.
+
+I have passed your requirements to Selam, the owner. If it would help to talk it through, Selam has an open slot on Thursday 24 December at 10:00. I have not booked it.
+
+Are on-prem, HIPAA and SOC 2 firm requirements for this reminder work, even with synthetic examples?
+
+Thanks,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "hand_to_owner", "discount_pct": 0}]
+The facts the writer was given: Answer reedward_miri. Lead id reedward.

@@ -1,0 +1,15 @@
+Draft to loamtrail_viki:
+Subject: Re: Anything stuck in your backlog?
+Hi Viki,
+
+Thank you for telling me plainly. We don't have anything that fits your budget, so I've closed the enquiry as you asked.
+
+I wish you well with your collection schedules and your open tickets.
+
+Kind regards,
+Selam Bekele's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "declined", "discount_pct": 0}]
+The facts the writer was given: Answer loamtrail_viki. Lead id loamtrail.

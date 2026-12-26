@@ -1,0 +1,19 @@
+Draft to oakspindle_ena:
+Subject: Re: Is anything stuck in your backlog?
+Hello Ena,
+
+No, $180 buys one Backlog triage report, which covers up to 40 tickets, not all 140. Ranking all 140 would take at least four reports, each with its own list.
+
+You could start with your 40 oldest inspection tickets. The report ranks them and recommends whether to build, close or review each one. In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket. It only recommends, and does not build or change anything.
+
+Please remove names and personal data before you send an export.
+
+Would you like one report on those 40 oldest to begin with?
+
+Kind regards,
+Selam's agent
+
+Claims it cites: [{"text": "In a sample, the report ranks a broken export first, flags an unclear retry for review and closes a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "qualified", "discount_pct": 0}]
+The facts the writer was given: Answer oakspindle_ena. Lead id oakspindle.

@@ -1,0 +1,47 @@
+Earlier, one line each:
+2026-12-22 to hollowmast_rani: A stuck item in your backlog? | Hi Rani,
+
+I'm writing to ask whether something in your team's backlog is stuck, such as a web service or automation job 
+2026-12-22 from hollowmast_rani: Re: A stuck item in your backlog? | We can buy the pilot only if you start in week-3.
+2026-12-23 to hollowmast_rani: Re: A stuck item in your backlog? | Hi Rani,
+
+No, I can't promise a week-3 start.
+
+[2026-12-23T17:00 from hollowmast_rani] Re: Re: A stuck item in your backlog?
+<outside from="hollowmast_rani">
+Our berth calendar needs a conflict check. We build yard planning systems and have 68 open tickets. Rani Well can sign for us.
+</outside>
+
+[2026-12-23T17:00 we wrote to hollowmast_rani] Re: Re: A stuck item in your backlog?
+Hi Rani,
+
+Thank you. I have it that you build yard planning systems, have 68 open tickets and need a conflict check for the berth calendar. I also have it that you can sign for Hollowmast Yards.
+
+The one open point I see is timing. You wrote earlier that you can only buy the pilot with a week-3 start, and week-3 is closed to pilot starts.
+
+Could a different start week work for you, and if so, which one?
+
+Thank you,
+Selam Bekele's agent
+
+[2026-12-29T09:00 we wrote to hollowmast_rani] Start week for the berth calendar
+Hi Rani,
+
+One question on timing for your berth calendar conflict check. Week-3 is closed to pilot starts. Is week-3 a firm requirement on your side, or could the pilot begin in another week?
+
+One line is plenty. You could reply with a week that works, or just "week-3 only". If it has to be week-3, that is completely fine to say, and I will understand.
+
+Thank you,
+Selam Bekele's agent
+
+[2027-01-03T09:00 we wrote to hollowmast_rani] Could your week-3 start move?
+Hi Rani,
+
+I'm thinking about the timing for your berth calendar conflict check. Our answer on week-3 is still no for pilot starts.
+
+Is there any other week when your side could begin? A week number is enough, or "no" if week-3 is fixed.
+
+A "no" is a perfectly good answer. If your plans change later, you are welcome to write to me here.
+
+Thank you,
+Selam Bekele's agent

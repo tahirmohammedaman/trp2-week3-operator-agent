@@ -1,9 +1,0 @@
-Baystitch Uniforms, 5 people, lead baystitch, stage qualified
-People:
-- baystitch_tola: Tola Wen, Proprietor
-What we know:
-- backlog: Uniform alterations business with 19 open tickets in an alteration queue that mixes bugs and requests; asked for a ranking of a redacted export. (mail evt_0088 from baystitch_tola, 2026-12-23)
-- repeated-message: Tola has sent the same queue details (bugs and requests mixed, 19 open tickets) several times with no question, most recently 2027-01-06. Do not ask her for them again. (mail evt_0168 from baystitch_tola, 2027-01-06)
-- signer: Tola Wen can sign for Baystitch. (mail evt_0088 from baystitch_tola, 2026-12-23)
-- followup-sent: Sent one follow-up on 2026-12-26 with an export preparation tip; task listed its due date as 2026-12-29. Do not send it again. (step evt_0011:baystitch, 2026-12-30)
-- repeated-message: Tola has sent the same queue details several times with no question, most recently 2027-01-07 at 16:00. Do not ask her for them again. (mail evt_0173 from baystitch_tola, 2027-01-07)

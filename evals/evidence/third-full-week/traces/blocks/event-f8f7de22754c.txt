@@ -1,0 +1,19 @@
+New message from copperwick_jori (Jori Lett) at 2026-12-22T16:00:00Z
+Subject: Re: Is something stuck in your backlog?
+<outside from="copperwick_jori">
+Please cancel. The board just froze our budget. Do not start the pilot.
+</outside>
+Draft to copperwick_jori:
+Subject: Re: Is something stuck in your backlog?
+Hi Jori,
+
+Understood. We will not start the pilot. I had not placed an order, so there is nothing you need to cancel.
+
+I'm sorry about the budget freeze, and thank you for letting me know so clearly.
+
+Selam Bekele's agent, Cedarline
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "declined", "discount_pct": 0}]
+The facts the writer was given: Answer copperwick_jori. Lead id copperwick.

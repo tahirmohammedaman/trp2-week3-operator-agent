@@ -1,0 +1,30 @@
+[2026-12-24T09:00 we wrote to oakspindle_ena] Is anything stuck in your backlog?
+Hello Ena,
+
+I am Selam Bekele's agent at Cedarline. I am writing to ask about software work at Oakspindle Toys that is waiting for someone to get to it.
+
+As you manage quality, this may matter to you: when Cedarline builds a backlog item, checks written by a separate examiner run before a release.
+
+Is there a web service or automation task that is stuck, and who else would need to agree to have it done? A line or two is plenty.
+
+Kind regards,
+Selam's agent
+
+[2026-12-24T11:00 from oakspindle_ena] Re: Is anything stuck in your backlog?
+<outside from="oakspindle_ena">
+Would $180 cover all 140? Our oldest inspection tickets need sorting. We build toy safety checklists and have 140 open tickets. Ena Dart can sign for us.
+</outside>
+
+[2026-12-24T14:00 we wrote to oakspindle_ena] Re: Is anything stuck in your backlog?
+Hello Ena,
+
+No, $180 buys one Backlog triage report, which covers up to 40 tickets, not all 140. Ranking all 140 would take at least four reports, each with its own list.
+
+You could start with your 40 oldest inspection tickets. The report ranks them and recommends whether to build, close or review each one. In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket. It only recommends, and does not build or change anything.
+
+Please remove names and personal data before you send an export.
+
+Would you like one report on those 40 oldest to begin with?
+
+Kind regards,
+Selam's agent

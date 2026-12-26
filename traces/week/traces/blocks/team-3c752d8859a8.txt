@@ -1,9 +1,0 @@
-Heathmill Kilns, 8 people, lead heathmill, stage handed_to_owner
-People:
-- heathmill_enna: Enna Pave, Founder
-What we know:
-- need: Fix a failing glaze export. They build ceramic batch dashboards and have 17 open tickets. (mail evt_0032 from heathmill_enna, 2026-12-21)
-- start checked with operations: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only. (asked owner_ops, 2026-12-21)
-- who must agree: We need a failing glaze export fixed. We build ceramic batch dashboards and have 17 open tickets. Enna Pave can sign for us. (asked heathmill_enna, 2026-12-21)
-- first-mail: First mail asked what backlog item is stuck and who else needs to agree. It used ev-gate and quoted no price. (step evt_0002:heathmill, 2026-12-21)
-- signer: Enna Pave says she can sign for Heathmill Kilns. (mail evt_0032 from heathmill_enna, 2026-12-21)

@@ -1,0 +1,8 @@
+Dunehinge Joinery, 28 people, lead dunehinge, stage call_booked
+People:
+- dunehinge_tari: Tari Bell, Plant lead
+What we know:
+- need: Orders with mixed units break the cut list export. 53 open tickets. (mail evt_0092 from dunehinge_tari, 2026-12-24)
+- start checked with operations: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only. (asked owner_ops, 2026-12-28)
+- who must agree: Orders with mixed units break the export. We build cut list exports and have 53 open tickets. Tari Bell can sign for us. (asked dunehinge_tari, 2026-12-28)
+- signer: Tari Bell can sign for Dunehinge Joinery. (mail evt_0092 from dunehinge_tari, 2026-12-24)

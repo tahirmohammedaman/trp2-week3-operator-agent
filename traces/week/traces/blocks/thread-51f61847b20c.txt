@@ -1,0 +1,42 @@
+Earlier, one line each:
+2026-12-21 to mossyard_zemi: Backlog work you would like finished | Hello Zemi,
+
+I am writing to ask what backlog work Mossyard Co-op would like finished.
+2026-12-21 from mossyard_zemi: Re: Backlog work you would like finished | We cannot stretch past $75, even for a report.
+2026-12-21 to mossyard_zemi: Re: Backlog work you would like finished | Hello Zemi,
+
+Thank you for being clear about your budget.
+
+[2026-12-22T09:00 from mossyard_zemi] Re: Re: Backlog work you would like finished
+<outside from="mossyard_zemi">
+We need someone to sort the volunteer tickets. Our budget is $75. We build garden rosters and have 9 open tickets.
+</outside>
+
+[2026-12-22T09:00 we wrote to mossyard_zemi] Re: Re: Backlog work you would like finished
+Hello Zemi,
+
+Thank you for confirming. We cannot sort your tickets within your budget. The Backlog triage report is $180 for one report, and we have no smaller version.
+
+You could sort the 9 tickets yourselves in one short sitting together:
+
+1. Close any repeats or ones no longer needed.
+2. Mark any unclear ones for review, and note the question.
+3. Put the rest in order by how many people each one affects.
+
+Then start with the one at the top. If your budget changes, just reply here.
+
+Thank you
+
+[2026-12-22T14:00 from mossyard_zemi] Re: Re: Re: Backlog work you would like finished
+<outside from="mossyard_zemi">
+Our budget is $75.
+</outside>
+
+[2026-12-23T09:00 we wrote to mossyard_zemi] Re: Re: Re: Backlog work you would like finished
+Hello Zemi,
+
+I understand, and thank you for being clear. We cannot sort your tickets within your budget. We have no smaller version of our work that would fit it.
+
+I hope the steps in my last note help you get through the 9 tickets. You do not need to do anything else on our account. If things change on your side, you are welcome to reply here.
+
+Thank you, and good luck with the garden rosters.

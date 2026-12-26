@@ -1,0 +1,3 @@
+- book_call done: {"lead_id": "elmrail", "slot": "p-d3-1000", "attendees": "elmrail_kofi,p_owner"} 
+- place_order waiting: {"order_id": "elmrail-delivery-harness", "lead_id": "elmrail", "product_id": "delivery-harness", "client_name": "Elmrail Maps", "request_text": "Import revised station names. \"We need to import revised station names. We build route planners and have 30 open t 
+- create_quote done: {"lead_id": "elmrail", "product_id": "delivery-harness", "price_cents": 120000, "discount_pct": 0, "approval_id": ""} 

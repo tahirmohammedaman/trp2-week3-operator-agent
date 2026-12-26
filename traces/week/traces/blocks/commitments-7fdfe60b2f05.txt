@@ -1,4 +1,0 @@
-- followup-count: This follow-up is the third message with no reply in the thread. Send no further follow-up unless Mela replies. (2027-01-01)
-- followup-stop: Three messages unanswered (2026-12-22, 2026-12-27, 2027-01-01). Send no further follow-up unless Mela replies. This is not an opt-out. (2027-01-06)
-- price-told: Told on 2027-01-06: Backlog delivery pilot is $1,400 for one accepted change. No written quote issued. (2027-01-06)
-- signer: Mela Garn says she can sign for Foxtrellis Nurseries (2027-01-06). (2027-01-06)

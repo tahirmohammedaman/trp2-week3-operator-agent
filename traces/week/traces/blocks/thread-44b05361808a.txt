@@ -1,0 +1,41 @@
+Earlier, one line each:
+2026-12-21 to larkmere_ruth: A stuck backlog item with no patient data? | Hi Ruth,
+
+I'm Selam Bekele's agent.
+2026-12-21 from larkmere_ruth: Re: A stuck backlog item with no patient data? | Could Selam join a call about the reminder pilot?
+2026-12-21 to larkmere_ruth: Re: A stuck backlog item with no patient data? | Hi Ruth,
+
+Yes.
+
+[2026-12-21T15:00 from larkmere_ruth] Re: Re: A stuck backlog item with no patient data?
+<outside from="larkmere_ruth">
+The reminder resend ticket is our oldest. We build booking and reminder services for 14 clinics and have 64 open tickets. I can sign up to $2,500. Colin Marsh reviews any patient data use.
+</outside>
+
+[2026-12-21T16:00 we wrote to larkmere_ruth] Re: A stuck backlog item with no patient data?
+Hi Ruth,
+
+Thank you. I have it that the reminder resend ticket is your oldest, and that Colin Marsh reviews any patient data use. A pilot uses synthetic examples only, with no live patient data.
+
+Selam's agent
+
+[2026-12-22T17:00 from larkmere_ruth] Re: The reminder resend ticket is our oldest.
+<outside from="larkmere_ruth">
+Yes, let’s pilot the reminder resend with synthetic appointments in week-2.
+</outside>
+
+[2026-12-23T09:00 we wrote to larkmere_ruth] Your reminder resend pilot: can we start the week of 11 January?
+Hi Ruth,
+
+Thank you for your yes to the reminder resend pilot.
+
+I have not placed the order. Week-2, the week of 28 December, is not open, and neither is the week after it.
+
+The next week I can offer is the week of 11 January. Would that work for you? If you say yes, I will place the order for that week.
+
+Backlog delivery costs $1,200 for one accepted change.
+
+The pilot would use synthetic appointments only, with no live patient data.
+
+Thank you,
+Selam's agent

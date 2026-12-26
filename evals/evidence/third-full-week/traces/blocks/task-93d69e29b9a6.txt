@@ -1,0 +1,18 @@
+Draft to briskfern_juno:
+Subject: Re: Anything stuck in your backlog?
+Hi Juno,
+
+On safe retries: a repeated request reuses the saved decision and the same write key, so a retry is built not to act twice.
+
+That is a description of the design. I don't have a run record here to show you, so I've asked Selam whether there is one we can share.
+
+Please also know the system is young. In its recorded runs it scored between 11 and 79 of 100, and two refunds in one run should not have happened. A person should approve money moves. I can't promise how it would handle your nightly job without looking at it.
+
+When the adjustment runs twice, do you know what starts the second run, such as a retry after a timeout or two schedulers?
+
+Thank you
+
+Claims it cites: [{"text": "A repeated request reuses the saved decision and the same write key, so a retry is built not to act twice.", "evidence_id": "ev-idempotent-writes"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "qualified", "discount_pct": 0}, {"action": "hand_to_owner", "discount_pct": 0}]
+The facts the writer was given: Answer briskfern_juno. Lead id briskfern.

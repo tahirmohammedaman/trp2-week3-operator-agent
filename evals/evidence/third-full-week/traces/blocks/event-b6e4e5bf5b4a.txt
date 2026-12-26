@@ -1,0 +1,26 @@
+New message from baystitch_tola (Tola Wen) at 2026-12-24T14:00:00Z
+Subject: Re: Anything stuck on your software list?
+<outside from="baystitch_tola">
+Can you rank a redacted export? Our alteration queue mixes bugs and requests. We build uniform alterations and have 19 open tickets. Tola Wen can sign for us.
+</outside>
+Draft to baystitch_tola:
+Subject: Re: Anything stuck on your software list?
+Hi Tola,
+
+Yes, we can. Our Backlog triage report ranks up to 40 tickets, so your 19 fit. Each gets a recommendation to build, close or review.
+
+In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.
+
+The Backlog triage report costs $180 for one report.
+
+Please remove names and personal data before you send the export. That includes customers and staff. The report only recommends. It does not build or change anything.
+
+Would you like to go ahead with the report?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "qualified", "discount_pct": 0}]
+The facts the writer was given: Answer baystitch_tola. Lead id baystitch.

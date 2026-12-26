@@ -1,0 +1,7 @@
+Greymarrow Produce, 33 people, lead greymarrow, stage declined
+People:
+- greymarrow_rin: Rin Elver, Auction lead
+What we know:
+- need: They build produce auctions and need fewer incomplete lots. (mail evt_0093 from greymarrow_rin, 2026-12-24)
+- backlog: 122 open tickets as of 2026-12-24. They said they just shipped a fix. (mail evt_0093 from greymarrow_rin, 2026-12-24)
+- signer: Rin Elver can sign for Greymarrow Produce. (mail evt_0093 from greymarrow_rin, 2026-12-24)

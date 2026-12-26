@@ -1,0 +1,21 @@
+Draft to brinehall_tessa:
+Subject: Re: Which backlog item would you like finished?
+Hello Tessa,
+
+No, we cannot document that. We have no five-year record of 99.999% uptime, and we make no uptime promise.
+
+What I can say is that during a change, the old version keeps serving until the new one passes its health check. That is not an uptime guarantee.
+
+Replacing your catalogue endpoint could be one backlog item. Our Backlog delivery is $1,200 for one accepted change.
+
+For your 75 open tickets, our Backlog triage report is $180 for one report on up to 40 tickets. It recommends what to build, close or review. Names and personal data must be removed first.
+
+Is an uptime guarantee a must for you? If not, what should the new endpoint do that the current one does not?
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "During a change the old version keeps serving until the new one passes its health check.", "evidence_id": "ev-change-live"}, {"text": "The triage report ranks tickets with a recommendation to build, close or review.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "qualified", "discount_pct": 0}, {"action": "hand_to_owner", "discount_pct": 0}]
+The facts the writer was given: Answer brinehall_tessa. Lead id brinehall.

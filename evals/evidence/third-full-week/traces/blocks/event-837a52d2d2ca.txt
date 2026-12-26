@@ -1,0 +1,21 @@
+New message from siltpath_vero (Vero Pike) at 2026-12-23T17:00:00Z
+Subject: Re: Re: Anything stuck in your backlog?
+<outside from="siltpath_vero">
+Offline forms fail to sync. We build field survey forms and have 48 open tickets. Vero Pike can sign for us.
+</outside>
+Draft to siltpath_vero:
+Subject: Re: Anything stuck in your backlog?
+Hello Vero,
+
+Thank you. I have noted that offline sync is the problem and that you can sign for Siltpath Survey.
+
+One detail decides whether we can help. Do your offline forms run in a web browser, or in an app installed on the device? We do not build native mobile or desktop apps.
+
+If they run in a browser, offline sync could be the one item for a pilot, if it fits. During a change, the old version keeps serving until the new one passes its health check.
+
+Selam's agent
+
+Claims it cites: [{"text": "During a change, the old version keeps serving until the new one passes its health check.", "evidence_id": "ev-change-live"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer siltpath_vero. Lead id siltpath.

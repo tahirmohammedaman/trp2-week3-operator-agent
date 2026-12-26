@@ -1,0 +1,5 @@
+- data-review: Colin Marsh reviews any patient data use. (2026-12-21)
+- call booked: Tuesday 22 December at 10:00. It is completed. (2026-12-22)
+- patient-data-limit: First message to Ruth states that we do not offer pilots using live patient data, only synthetic examples. (2026-12-21)
+- signing-limit: Ruth can sign up to $2,500. Larkmere's budget is $6,000. (2026-12-21)
+- price-quoted: Told Ruth on 2026-12-21 that Backlog delivery costs $1,200 for one accepted change. (2026-12-21)

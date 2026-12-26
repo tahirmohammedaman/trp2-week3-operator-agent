@@ -1,0 +1,7 @@
+Wispbar Instruments, 15 people, lead wispbar, stage qualified
+People:
+- wispbar_sena: Sena Purl, Technical director
+What we know:
+- context: The team builds calibration logs and has 26 open tickets. (mail evt_0097 from wispbar_sena, 2026-12-24)
+- first-mail: First mail asked what is stuck in the backlog and who else would need to agree. No price was quoted. (step evt_0005:wispbar, 2026-12-24)
+- signer: Sena Purl says they can sign for Wispbar Instruments. (mail evt_0097 from wispbar_sena, 2026-12-24)

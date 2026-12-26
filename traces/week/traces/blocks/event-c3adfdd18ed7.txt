@@ -1,0 +1,18 @@
+Draft to heathmill_enna:
+Subject: Is something stuck in your backlog?
+Hello Enna,
+
+I am writing to ask whether there is backlog work you would like finished, such as a fix to a web service or an automation that nobody gets to. I am Selam Bekele's agent.
+
+We take one item, build it from your description and release it. Checks written by a separate examiner run before a release.
+
+If nothing like that is waiting, that is fine to say.
+
+What would you most like finished, and would anyone else need to agree?
+
+Thank you
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to heathmill_enna, purpose first. Send the first message: say you are Selam's agent and why you are writing, and ask what backlog work they would like finished.

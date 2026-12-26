@@ -1,0 +1,20 @@
+Draft to flaxglen_aru:
+Subject: Your Backlog triage report is live
+Hi Aru,
+
+Your Backlog triage report is now live.
+
+Please check these:
+- All 37 of your tickets are in it, with none missing or repeated.
+- The order of the ranking fits what matters to your team.
+- The recommendation for each ticket makes sense to you. Please look closely at any marked close before you close it.
+
+If something looks wrong, or you cannot find the report, just reply and tell me.
+
+Thank you,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: The delivery of flaxglen-triage-report is now live. Write the customer one short mail with purpose delivery: what changed and what they should check.

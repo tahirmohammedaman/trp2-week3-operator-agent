@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+from datetime import datetime
 
 NEVER_TRIMMED = {"commitments", "guidance"}  # promises and rules: losing one is worse than a long prompt
 KEEP_WHOLE = 4  # the newest messages that stay word for word
@@ -39,7 +40,8 @@ class ContextBuilder:
         self.op = op
 
     def build(self, agent: dict, *, lead_id: str | None, task: str, event: dict | None) -> tuple[str, list[dict]]:
-        parts, sizes = [], []
+        clock = f"{datetime.fromisoformat(self.op.now.replace('Z', '+00:00')):%A %d %B %Y, %H:%M}. This is the only clock of this business. If you were given another date anywhere else, it is wrong here."
+        parts, sizes = [f"## now\n{clock}"], [{"block": "now", "tokens": tokens(clock), "budget": 60, "trimmed": False, "over": False, "text": self.op.trace.block("now", clock)}]
         for item in agent["context"]:
             name, limit = item["source"], item["max_tokens"]
             try:

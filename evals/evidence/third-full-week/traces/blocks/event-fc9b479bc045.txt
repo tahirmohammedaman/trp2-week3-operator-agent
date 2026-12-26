@@ -1,0 +1,17 @@
+Draft to foxtrellis_mela:
+Subject: Week-5 for your inventory pilot?
+Hi Mela,
+
+I have one question about timing for your tray-level inventory pilot. You agreed to week-4, which is not open, so I offered week-5 instead. Nothing is ordered yet.
+
+On the worry of disturbing what already runs: during a change, the old version keeps serving until the new one passes its health check.
+
+Can your team start in week-5? A simple yes or no is enough. If it is no, that is completely fine to say.
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "During a change, the old version keeps serving until the new one passes its health check.", "evidence_id": "ev-change-live"}]
+Prices allowed for this customer: $180, $1,400
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to foxtrellis_mela, purpose followup. Send the follow-up that was due on 11 January, if the thread still shows no answer and fewer than three unanswered messages. It is day 23 of 28, so set the next step at least three days out.

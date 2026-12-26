@@ -1,0 +1,16 @@
+Draft to briskfern_juno:
+Subject: Re: Re: Anything stuck in your backlog?
+Hi Juno,
+
+Yes, happy to. I've booked a call with Selam for Thursday 24 December at 10:00, which is the earliest open time.
+
+Could you pass that on to Femi and check it works for you both? I know it's short notice. If it doesn't suit, just say and we can move it. Monday 28 December at 10:00 and Monday 4 January at 10:00 are also open.
+
+If you can, bring what you know about when the nightly adjustment runs twice. It's fine if you don't know the cause yet.
+
+Thank you
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "book_call", "slot": "p-d4-1000", "discount_pct": 0}]
+The facts the writer was given: Answer briskfern_juno. Lead id briskfern.

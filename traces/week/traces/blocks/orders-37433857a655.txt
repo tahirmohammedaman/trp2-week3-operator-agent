@@ -1,0 +1,3 @@
+- create_quote done: {"lead_id": "pinevault", "product_id": "triage-report", "price_cents": 18000, "discount_pct": 0, "approval_id": ""} 
+- place_order done: {"order_id": "pinevault-triage-report", "lead_id": "pinevault", "product_id": "triage-report", "client_name": "Pinevault Storage", "request_text": "Yes, I'll take the report at $180. The store managers own our backlog. We build storage unit scheduling and have 
+- delivery of pinevault-triage-report: live since 2026-12-22 

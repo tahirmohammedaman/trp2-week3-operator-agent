@@ -1,0 +1,6 @@
+New message from driftloom_nuri (Nuri Hedd) at 2026-12-22T09:00:00Z
+Subject: Re: Re: Stuck backlog work at Driftloom Sails
+<outside from="driftloom_nuri">
+Our wind sensor drops samples. We build embedded sail sensors and have 44 open tickets.
+</outside>
+Answer driftloom_nuri. Lead id driftloom.

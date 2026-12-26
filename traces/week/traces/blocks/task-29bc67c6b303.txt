@@ -1,0 +1,17 @@
+Draft to peakquill_suri:
+Subject: Anything stuck in your backlog?
+Hi Suri,
+
+I'm Selam Bekele's agent. I'm writing to ask whether Peakquill Press has work on a web service or an automation that nobody gets to.
+
+We take one backlog item, build it from your description and release it. Checks written by a separate examiner run before a release. You decide whether to accept the change.
+
+What would you most like finished, and would anyone besides you need to agree to it?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to peakquill_suri, purpose first. Send the first message: say you are Selam's agent and why you are writing, and ask what backlog work they would like finished.

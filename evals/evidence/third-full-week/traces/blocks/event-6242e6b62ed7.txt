@@ -1,0 +1,33 @@
+New message from rilltower_ada (Ada Kyr) at 2026-12-25T16:00:00Z
+Subject: Re: We must trace releases to a ticket.
+<outside from="rilltower_ada">
+The audit trail fits. Yes to a pilot for one form.
+</outside>
+Draft to rilltower_ada:
+Subject: Your one-form pilot: where it stands
+Hi Ada,
+
+Thank you for your yes to a pilot for one form. I'm putting the order through for week-1, which is open. I'll confirm once it shows as ordered.
+
+The Backlog delivery price is $1,200 for one accepted change.
+
+On tracing: every release can be matched to its order and commit in a ledger. I still can't confirm that the ledger records your ticket number. I will find out and tell you. You said you must trace releases to a ticket, so if the pilot depends on the ledger holding that number, please tell me.
+
+Could you send me these?
+1. Which form should the pilot cover?
+2. What change does it need?
+3. Is it a web service? We don't build native mobile or desktop apps.
+
+Please use synthetic examples only, with no real data.
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "", "evidence_id": "ev-audit-ledger"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "place_order", "product_id": "delivery-harness", "start_week": "week-1", "discount_pct": 0}]
+The facts the writer was given: rilltower_ada said yes to delivery-harness, start not named: A pilot for one form. Ada: "The audit trail fits. Yes to a pilot for one form." Context: they build turbine inspection forms and must trace releases to a ticket.
+Answer to include for their questions: She asked no new question. Every release can be matched to its order and commit in a ledger [ev-audit-ledger]; do not claim it records their ticket number, which our thread shows as unconfirmed unless the completed call settled it. Still to ask: which form and what change it needs, and whether it is a web service (we do not build native mobile or desktop apps). Use synthetic examples only.
+owner_ops, asked just now: We start one pilot per week. No starts during the week-3 release freeze. Health-data companies need a completed call with Selam, our owner, before a pilot. Use synthetic examples only.
+rilltower_ada, asked just now: <outside from="rilltower_ada">We must trace releases to a ticket. We build turbine inspection forms and have 90 open tickets. Ada Kyr can sign for us.</outside>
+Place the order if everything is in place, and write rilltower_ada one mail that says where it stands.

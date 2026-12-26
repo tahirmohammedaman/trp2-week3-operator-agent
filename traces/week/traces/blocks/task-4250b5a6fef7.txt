@@ -1,0 +1,16 @@
+Draft to brightwater_hana:
+Subject: Portal pilot: is Grace happy to go ahead?
+Hi Hana,
+
+I am holding the order for your portal pilot until Grace Tan agrees.
+
+She may want to know what happens to the live portal while we work. During a change, the old version keeps serving until the new one passes its health check.
+
+Is Grace happy for the order to go ahead? One line from you or from her is enough: yes, no, or the question she needs answered first.
+
+Thank you
+
+Claims it cites: [{"text": "During a change, the old version keeps serving until the new one passes its health check.", "evidence_id": "ev-change-live"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to brightwater_hana, purpose followup. Send one follow-up, due today, as the last mail on 2026-12-27 has no answer. First check the thread for a reply or opt-out, and send nothing if three unanswered messages have already gone out. Keep it plain with no urgency, cite evidence for any product claim, and set the next date at least three days out if another follow-up is allowed.

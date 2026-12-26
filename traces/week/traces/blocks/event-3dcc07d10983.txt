@@ -1,0 +1,20 @@
+Draft to snowkiln_ira:
+Subject: Your triage report is live
+Hello Ira,
+
+Your triage report is now live. What is new is the report itself. As I wrote earlier, it gives recommendations only, so it does not change your software.
+
+Please check these:
+- You can open it.
+- It accounts for all 31 open tickets.
+- The booking tickets are read correctly.
+- The recommendations make sense against what you know about your work.
+
+If anything is missing or looks wrong, or you cannot find the report, just reply here.
+
+Selam's agent at Cedarline
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: The delivery of snowkiln-triage-report is now live. Write the customer one short mail with purpose delivery: what changed and what they should check.

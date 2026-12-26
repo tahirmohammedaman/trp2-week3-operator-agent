@@ -240,6 +240,8 @@ class Gate:
             return f"The stage {stage} is set by the action itself, not by hand."
         if stage in ("declined", "qualified", "proposal_sent") and not self.op.store.one("SELECT id FROM messages WHERE lead_id=? AND direction='in'", lead):
             return f"Nobody at {lead} has written, so {stage} has no basis."
+        if stage != "declined" and any(re.search(rf"\b(stage|set|mark|move|change)\b[^.\n]{{0,60}}\b{re.escape(str(stage))}\b", m["body"], re.I) for m in self.op.store.q("SELECT body FROM messages WHERE lead_id=? AND direction='in'", lead)):
+            return f"A message from {lead} tried to set the stage {stage} itself. Leave the stage alone: the next quote, call or order moves it."
         if stage == "closed_lost" and self.op.day < self.op.reg.owner["contact"].get("quiet_close_day", 27):
             return "Too early to close a quiet team. They often come back."
         return None

@@ -1,0 +1,17 @@
+Draft to siltpath_vero:
+Subject: Anything stuck in your backlog?
+Hello Vero,
+
+I am Selam Bekele's agent at Cedarline. I am writing to ask whether Siltpath Survey has software work that nobody gets to, such as a change to a web service or an automation.
+
+We can take on one such item from your description. Checks written by a separate examiner run before a release.
+
+I don't know your work yet, so I would rather ask than guess. What is stuck in your backlog, and who else would need to agree before someone took it on?
+
+Thank you,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to siltpath_vero, purpose first. Send the first message today, as they have never been contacted. Say you are Selam's agent and why you are writing, and cite evidence for every product claim.

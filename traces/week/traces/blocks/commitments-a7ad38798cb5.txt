@@ -1,0 +1,7 @@
+- start-preference: Wants to start with a triage report before buying a pilot. (2026-12-21)
+- price-quoted: Backlog triage report quoted to Dario at $180 for one report (2026-12-21). (2026-12-21)
+- ordered triage-report: tallow-triage-report at $180, start week-1 (2026-12-21)
+- triage-start: Triage report order submitted for week-1; awaiting a scrubbed export of up to 40 tickets with names and personal data removed. (2026-12-21)
+- signs-offers: Dario Fenn (CTO) signs offers. (2026-12-21)
+- release-dates: Mina Okoro manages release dates. (2026-12-21)
+- maintains-bots: Pieter Vos maintains the bots. (2026-12-21)

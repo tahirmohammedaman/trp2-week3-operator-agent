@@ -1,0 +1,13 @@
+[2026-12-22T09:00 we wrote to reedward_miri] A stuck item in your backlog?
+Hi Miri,
+
+I'm Selam Bekele's agent. I'm writing to ask whether a web service or automation task in your team's backlog is waiting for someone to get to it.
+
+With our Backlog delivery service, checks written by a separate examiner run before a release.
+
+To be clear up front: we do not offer pilots with live patient data, only synthetic examples. We also have no HIPAA, SOC 2 or other certification.
+
+What is stuck for you, and who else would need to agree to trying it?
+
+Thanks,
+Selam's agent

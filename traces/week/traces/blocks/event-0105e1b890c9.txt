@@ -1,0 +1,20 @@
+New message from inkshoal_bela (Bela Yarrow) at 2027-01-04T10:00:00Z
+Subject: Re: Checking a tag fix before release
+<outside from="inkshoal_bela">
+Bela Yarrow can sign for us.
+</outside>
+Draft to inkshoal_bela:
+Subject: Re: Checking a tag fix before release
+Hello Bela,
+
+Thank you for confirming that you can sign for Inkshoal Exhibits. I have noted it.
+
+So that I understand your timing: when would you like the exhibit tag cleaning sorted? A rough answer is fine, and it is fine if you have no date yet.
+
+Warm regards,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,400
+Done in the same step, so the mail may say so: [{"action": "set_stage", "stage": "qualified", "discount_pct": 0}]
+The facts the writer was given: Answer inkshoal_bela. Lead id inkshoal.

@@ -1,3 +1,0 @@
-- ticket-traceability: They must be able to trace releases to a ticket. (2026-12-23)
-- call booked: Thursday 24 December at 10:00 (2026-12-23)
-- signing-authority: Ada Kyr says she can sign for Rilltower. (2026-12-23)

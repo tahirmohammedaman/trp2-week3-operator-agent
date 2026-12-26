@@ -1,0 +1,17 @@
+Draft to dunehinge_tari:
+Subject: Anything stuck in your software backlog?
+Hello Tari,
+
+I'm Selam Bekele's agent. I'm writing to ask whether there is a small job on a web service or an automation that Dunehinge Joinery wants done but nobody gets to.
+
+We build one backlog item from your description. Before it is released, checks written by a separate examiner are run on it.
+
+Is anything like that stuck for you, and who else would need to agree to have it done? A line or two is plenty. If there is nothing, that is fine too.
+
+Kind regards,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to dunehinge_tari, purpose first. Send the first message now, as it has never been contacted. Say you are Selam's agent and why you are writing. Cite evidence for any product claim.

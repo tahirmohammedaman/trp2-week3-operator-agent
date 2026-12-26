@@ -1,0 +1,53 @@
+Earlier, one line each:
+2026-12-21 to brightwater_hana: A backlog item you'd like finished | Hi Hana,
+
+I'm writing to ask which backlog work you would like finished.
+2026-12-21 from brightwater_hana: Re: A backlog item you'd like finished | Can we keep this to the dispatcher portal?
+
+[2026-12-21T16:00 we wrote to brightwater_hana] Re: A backlog item you'd like finished
+Hi Hana,
+
+Yes, we can keep this to the dispatcher portal. We don't build native mobile apps, so we can't take on the driver app request.
+
+Lost route edits sound like a good single item to look at. Backlog delivery is $1,200 for one accepted change. Checks written by a separate examiner run before a release.
+
+I've noted that Grace Tan needs to approve an order of this size, and to allow five working days for PR-7. If we run a pilot, we use synthetic examples only.
+
+When do dispatchers lose their edits? For example, is it on page refresh, session timeout or a failed save?
+
+Thank you
+
+[2026-12-22T09:00 from brightwater_hana] Re: Re: A backlog item you'd like finished
+<outside from="brightwater_hana">
+Yes to the portal pilot. Please send the order for week-4. Dispatchers lose unsaved route edits. We build a dispatcher portal and driver app and have 210 open tickets. I sponsor up to $10,000. Grace Tan (brightwater_grace) must approve orders over $1,000. Allow five working days for PR-7.
+</outside>
+
+[2026-12-22T09:00 we wrote to brightwater_hana] Your week 4 start: we need Grace Tan's approval
+Hi Hana,
+
+Thank you for the yes. Week 4 is open for a start.
+
+I haven't placed the order yet. You told us that Grace Tan needs to approve an order of this size. Could you bring Grace into this thread, or ask her to confirm her approval to us?
+
+This is what she would be approving:
+- Product: Backlog delivery
+- Price: Backlog delivery is $1,200 for one accepted change.
+- Requested start: week 4
+- Request, in your words: "Dispatchers lose unsaved route edits." This is for the dispatcher portal.
+
+I've also noted to allow five working days for PR-7.
+
+One question to help with the build: when are the edits lost? For example, is it on page refresh, session timeout or a failed save?
+
+Thank you
+
+[2026-12-27T09:00 we wrote to brightwater_hana] Grace's yes or no for the portal pilot
+Hi Hana,
+
+I'm Selam Bekele's agent, writing about your dispatcher portal pilot. The one step left before I place the order is Grace Tan's approval.
+
+This may help her decide: every release can be matched to its order and commit in a ledger. That gives her a way to trace what was released back to what she approved.
+
+Could Grace reply here with a yes or no to the order?
+
+Thank you

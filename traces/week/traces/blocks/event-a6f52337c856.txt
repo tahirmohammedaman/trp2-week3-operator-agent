@@ -1,0 +1,24 @@
+New message from dunehinge_tari (Tari Bell) at 2026-12-24T14:00:00Z
+Subject: Re: Anything stuck in your software backlog?
+<outside from="dunehinge_tari">
+Can we have a call about the export and available weeks? Orders with mixed units break the export. We build cut list exports and have 53 open tickets. Tari Bell can sign for us.
+</outside>
+Draft to dunehinge_tari:
+Subject: Re: Anything stuck in your software backlog?
+Hello Tari,
+
+Thank you. I've booked a call with Selam on Friday 25 December at 10:00. That is Christmas Day, so please tell me if you'd like to move it. Monday 28 December at 10:00 is also open.
+
+On weeks: we can't start a pilot from 4 to 8 January. We can go through other weeks on the call, and I can't promise one yet.
+
+For the mixed-units problem, checks written by a separate examiner run before a release. Please use made-up examples only, not real order data.
+
+Is the export part of a web service or an automation? We don't work on desktop apps.
+
+Kind regards,
+Selam's agent
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "book_call", "slot": "p-d5-1000", "discount_pct": 0}, {"action": "set_stage", "stage": "qualified", "discount_pct": 0}]
+The facts the writer was given: Answer dunehinge_tari. Lead id dunehinge.

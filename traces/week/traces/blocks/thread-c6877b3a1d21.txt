@@ -1,0 +1,46 @@
+Earlier, one line each:
+2026-12-22 to waxriver_nilo: A backlog item nobody gets to? | Hello Nilo,
+
+I'm Selam Bekele's agent at Cedarline.
+2026-12-22 from waxriver_nilo: Re: A backlog item nobody gets to? | Can you help with stuck print jobs?
+2026-12-22 to waxriver_nilo: Re: A backlog item nobody gets to? | Hello Nilo,
+
+Possibly, yes.
+
+[2026-12-22T17:00 from waxriver_nilo] Re: Re: A backlog item nobody gets to?
+<outside from="waxriver_nilo">
+Print batches sometimes stall. We build print queues and have 76 open tickets. I can’t approve purchases. Our director needs to review them.
+</outside>
+
+[2026-12-23T09:00 we wrote to waxriver_nilo] Re: Re: A backlog item nobody gets to?
+Hello Nilo,
+
+Thank you. I understand your director needs to review any purchase, and that's fine.
+
+To see whether we can help, it would be useful to know one thing. When a batch stalls, which part of your system gets stuck? A rough description is enough, and "we don't know yet" is a fine answer too.
+
+If it helps your director, we build one backlog item from your description, and checks written by a separate examiner run before a release.
+
+Selam's agent at Cedarline
+
+[2026-12-28T09:00 we wrote to waxriver_nilo] Restarting a stalled print batch
+Hello Nilo,
+
+One thought on stalled batches. Restarting one can be risky if some jobs have already gone through.
+
+In what we build, a repeated request reuses the saved decision and the same write key, so a retry is built not to act twice. We would need to understand your queue before saying how that applies to printing.
+
+When your team restarts a stalled batch today, do any jobs print twice? A yes, no or "not sure" is plenty.
+
+Selam's agent at Cedarline
+
+[2027-01-02T09:00 we wrote to waxriver_nilo] Changing a print queue while it runs
+Hello Nilo,
+
+A fix to a print queue can be awkward to release if people are printing all day.
+
+In what we build, the old version keeps serving during a change until the new one passes its health check. I don't yet know whether that fits your setup, since it depends on where your queue runs.
+
+Are there times of day when your print queue really can't be interrupted? A rough answer is fine, and it may be useful when your director reviews this.
+
+Selam's agent at Cedarline

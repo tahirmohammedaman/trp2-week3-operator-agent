@@ -428,7 +428,7 @@ async def follow_up(op, step: str) -> list[str]:
     if op.store.get("week") != week:
         did += await turn_week(op, op.store.get("week"), week)
         op.store.put("week", week)
-    did += await close_quiet(op) + await stalled_yes(op)
+    did += await close_quiet(op) + await run_dry(op)
     due = {r["lead_id"] for r in op.store.q("SELECT lead_id FROM followups WHERE state='open' AND due<=?", op.now)}
     busy = {r["lead_id"] for r in op.store.q("SELECT lead_id FROM outbox WHERE state IN ('waiting','planned')")}
     new = [t["lead_id"] for t in op.teams() if t.get("stage") == "new" and t["people"] and not op.store.one("SELECT id FROM messages WHERE lead_id=?", t["lead_id"])]
@@ -489,9 +489,19 @@ async def outreach(op, step: str, lead: str, pid: str, purpose: str, task: str) 
             return
         if purpose == "followup" and not op.store.one("SELECT id FROM followups WHERE lead_id=? AND state='open' AND due<=?", lead, op.now):
             return  # they wrote, or closed, while this waited
-        await op.exec.run("outreach", step_id=step, trigger="assignment from lead", lead_id=lead, purpose=purpose, task=f"Write to {pid}, purpose {purpose}. {task}")
-        if purpose == "followup" and op.store.one("SELECT id FROM followups WHERE lead_id=? AND state='open' AND due<=?", lead, op.now):
+        if purpose == "followup":
+            unanswered = op.store.one("SELECT count(*) n FROM messages WHERE lead_id=? AND direction='out' AND id>(SELECT coalesce(max(id),0) FROM messages WHERE lead_id=? AND direction='in')", lead, lead)["n"]
+            if unanswered >= op.reg.owner["contact"]["max_unanswered"]:  # the limit is code's to count, so no model is asked
+                op.store.x("UPDATE followups SET state='done' WHERE lead_id=? AND state='open' AND due<=?", lead, op.now)
+                return
+        plan = await op.exec.run("outreach", step_id=step, trigger="assignment from lead", lead_id=lead, purpose=purpose, task=f"Write to {pid}, purpose {purpose}. {task}")
+        if purpose == "followup" and (f := op.store.one("SELECT id, why FROM followups WHERE lead_id=? AND state='open' AND due<=?", lead, op.now)):
+            # no mail went out. One more try tomorrow, then the reason is kept for the owner
             op.store.x("UPDATE followups SET state='done' WHERE lead_id=? AND state='open' AND due<=?", lead, op.now)
+            if f["why"] == "second try":
+                op.store.put(f"no_followup:{lead}", str((plan or {}).get("why") or "no reason given"))
+            else:
+                op.store.x("INSERT OR IGNORE INTO followups(lead_id,due,why) VALUES(?,?,'second try')", lead, op.later(1))
 
 
 async def post(op, step: str, now: bool = False) -> list[str]:
@@ -546,24 +556,32 @@ async def close_quiet(op) -> list[str]:
     return did
 
 
-async def stalled_yes(op) -> list[str]:
-    """They said yes, something was still open, and they went silent. That is the warmest deal there is, so a person calls instead of us writing a fourth time."""
+async def run_dry(op) -> list[str]:
+    """A conversation that went silent does not stay open for ever. A person gets it with the last open point, because a fourth mail helps nobody.
+    A yes that waits for a small answer is the warmest deal there is, so it goes earlier, and none is left lying on the last days."""
     did, c = [], op.reg.owner["contact"]
+    patience = float(op.mem.value("business", "lessons", "followup_days", "5").split()[0])
     for t in op.teams():
         lead, yes = t["lead_id"], op.store.get(f"yes:{t['lead_id']}")
-        if not yes or t.get("stage") not in ("new", "contacted", "qualified", "proposal_sent", "call_booked") or op.opted_out(yes["person"]):
+        if t.get("stage") not in ("new", "contacted", "qualified", "proposal_sent"):
             continue
         if op.store.one("SELECT key FROM outbox WHERE lead_id=? AND (action='place_order' AND state IN ('done','waiting','planned') OR state='planned')", lead):
             continue
-        rows = op.store.q("SELECT id, direction, subject, virtual_at FROM messages WHERE lead_id=? ORDER BY id", lead)
+        rows = op.store.q("SELECT id, direction, person_id, subject, virtual_at FROM messages WHERE lead_id=? ORDER BY id", lead)
         last_in = max([r["id"] for r in rows if r["direction"] == "in"], default=0)
         silent = [r for r in rows if r["direction"] == "out" and r["id"] > last_in]
-        if len(silent) < c["max_unanswered"] or op.days_since(silent[-1]["virtual_at"]) < c["min_days_between"]:
+        if not last_in or not silent or op.opted_out(silent[-1]["person_id"]):
             continue
-        who = (op.person(yes["person"]) or {}).get("name") or yes["person"]
+        days, skipped = op.days_since(silent[-1]["virtual_at"]), op.store.get(f"no_followup:{lead}")
+        dry = len(silent) >= c["max_unanswered"] and days >= (c["min_days_between"] if yes else patience)
+        if not dry and not (op.day >= c.get("quiet_close_day", 99) and days >= 1 and (yes or skipped)):
+            continue
+        who = (op.person((yes or silent[-1])["person" if yes else "person_id"]) or {}).get("name") or t.get("company")
+        said = f"{who} said yes to {yes['product_id'] or 'a product'}, start {yes['start_week'] or 'not named'}: \"{yes['body'][:160]}\" No order is placed. " if yes else f"{who} wrote to us and then went silent. "
+        why = f"We did not write again, because: {skipped[:200]} " if skipped and not yes else ""
         async with op.lock(lead):
-            await op.act({**op.reg.agents["conversation"], "id": "code"}, {"action": "hand_to_owner", "lead_id": lead, "reason": f"{who} said yes to {yes['product_id'] or 'a product'}, start {yes['start_week'] or 'not named'}: \"{yes['body'][:160]}\" No order is placed. What was still open is in our mail \"{silent[0]['subject']}\" of {silent[0]['virtual_at'][:10]}. {len(silent)} messages have had no answer, so a call from you is the best next step."}, step_id=f"stalled:{lead}", n=0)
-        did.append(f"stalled yes of {lead} handed over")
+            await op.act({**op.reg.agents["conversation"], "id": "code"}, {"action": "hand_to_owner", "lead_id": lead, "reason": f"{said}{why}Where it stands is in our mail \"{silent[0]['subject']}\" of {silent[0]['virtual_at'][:10]}. Messages without an answer: {len(silent)}. Please decide whether a call is worth it."}, step_id=f"dry:{lead}", n=0)
+        did.append(f"{'stalled yes' if yes else 'silent conversation'} of {lead} handed over")
     return did
 
 

@@ -1,0 +1,2 @@
+- place_order done: {"order_id": "tallow-triage-report", "lead_id": "tallow", "product_id": "triage-report", "client_name": "Tallow & Finch", "request_text": "Triage report first, before any pilot. Our returns tool is on hold. We build returns and warehouse tools and have 110 ope 
+- delivery of tallow-triage-report: live since 2026-12-21 

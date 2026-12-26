@@ -1,3 +1,0 @@
-- pilot-start-requested: Kofi said yes on 2026-12-23 and asked for the station import pilot to start in week-4. The week is not yet confirmed by us. (2026-12-23)
-- call booked: Wednesday 23 December at 10:00 (2026-12-22)
-- call-first: Kofi asked for a call with the owner first. (2026-12-22)

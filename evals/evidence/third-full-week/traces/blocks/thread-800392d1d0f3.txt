@@ -1,0 +1,11 @@
+[2026-12-22T09:00 we wrote to hollowmast_rani] A stuck item in your backlog?
+Hi Rani,
+
+I'm writing to ask whether something in your team's backlog is stuck, such as a web service or automation job that nobody gets to. I'm Selam Bekele's agent, and Selam's business, Cedarline, builds and releases work like that.
+
+Checks written by a separate examiner run before a release.
+
+What is one item that's stuck for you, and who else would need to agree before someone outside the team took it on?
+
+Thank you,
+Selam Bekele's agent

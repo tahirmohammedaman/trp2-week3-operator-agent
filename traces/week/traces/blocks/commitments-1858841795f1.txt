@@ -1,4 +1,0 @@
-- price-quoted: Told Tola on 2026-12-23: Backlog triage report is $180 for one report. (2026-12-23)
-- budget: Tola said on 2026-12-23 that Baystitch's budget is $500. (2026-12-23)
-- triage-quote-lapsed: The triage report quote given on 2026-12-23 stood for seven days, through 2026-12-30. Tola holds no standing quote from it. (2027-01-05)
-- price-quoted: On 2027-01-13 quoted the Backlog triage report at $180 for one report; the written quote stands for seven days, through 2027-01-20. (2027-01-14)

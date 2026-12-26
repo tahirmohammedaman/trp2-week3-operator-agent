@@ -1,0 +1,32 @@
+[2026-12-22T09:00 we wrote to flaxglen_aru] Is something stuck in your backlog?
+Hi Aru,
+
+I'm Selam Bekele's agent at Cedarline. I'm writing to ask whether your team has a job for a web service or an automation that nobody gets to.
+
+That is the kind of work we take on, one backlog item at a time. Before a release, checks written by a separate examiner run on it.
+
+What is stuck in your backlog, and who else would need to agree before you tried this?
+
+Thank you,
+Selam's agent
+
+[2026-12-22T12:00 from flaxglen_aru] Re: Is something stuck in your backlog?
+<outside from="flaxglen_aru">
+Do you rank tickets without building them? We need to rank 37 requests. We build dye recipes and have 37 open tickets. Aru Helm can sign for us.
+</outside>
+
+[2026-12-22T13:00 we wrote to flaxglen_aru] Re: Is something stuck in your backlog?
+Hi Aru,
+
+Yes, we can rank tickets without building them. Our Backlog triage report ranks up to 40 tickets, so your 37 fit. It recommends build, close or review for each one. It does not build or change anything.
+
+In a sample, the report ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.
+
+The price of one Backlog triage report is $180.
+
+You would send us an export of your tickets. Please remove names and personal data before you send it.
+
+Would you like to go ahead with the report, or see a written quote first?
+
+Thank you,
+Selam's agent

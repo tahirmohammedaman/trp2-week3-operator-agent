@@ -1,0 +1,1 @@
+- start-condition: Rani says they can buy the pilot only if it starts in week-3. We told them week-3 is closed to pilot starts. (2026-12-22)

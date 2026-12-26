@@ -1,0 +1,12 @@
+Draft to the public:
+Subject: 
+In a small software team, the person who writes a fix is often the only one who can check it. So a job in your web service or automation can sit for weeks, waiting for a second pair of eyes.
+
+We build one backlog item from your description. Checks written by a separate examiner run before a release. Every release can be matched to its order and commit in a ledger. You decide whether to accept the change.
+
+What is waiting on a reviewer in your team? Reply with one line about it.
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}, {"text": "Every release can be matched to its order and commit in a ledger.", "evidence_id": "ev-audit-ledger"}]
+Prices allowed for this customer: $180, $1,400
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write one public post with publish_post for channel_id practice_linkedin (LinkedIn Post). Lead with the problem it solves for a small software team, back it with evidence, end with an invitation to reply. No price. Different from: ["Some backlog items wait because nobody wants to risk breaking what already works. A small fix to a web service or automation looks simple, until someone asks wh", "Small team, with a web service fix or an automation that nobody gets to? Urgent work wins every week, and it keeps waiting.\n\nWe take one item like that, build i"]

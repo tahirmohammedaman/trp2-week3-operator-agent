@@ -1,0 +1,38 @@
+Earlier, one line each:
+2026-12-24 to dunehinge_tari: Anything stuck in your software backlog? | Hello Tari,
+
+I'm Selam Bekele's agent.
+
+[2026-12-24T14:00 from dunehinge_tari] Re: Anything stuck in your software backlog?
+<outside from="dunehinge_tari">
+Can we have a call about the export and available weeks? Orders with mixed units break the export. We build cut list exports and have 53 open tickets. Tari Bell can sign for us.
+</outside>
+
+[2026-12-24T14:00 we wrote to dunehinge_tari] Re: Anything stuck in your software backlog?
+Hello Tari,
+
+Thank you. I've put the call with Selam on Monday 28 December at 10:00. If that doesn't suit you, I can offer Friday 1 January or Monday 4 January, both at 10:00.
+
+The mixed units export sounds like a clear single item for Backlog delivery. Checks written by a separate examiner run before a release.
+
+On weeks: we can't start a pilot in week 3. I can't promise another week yet, as it has to be checked first. Which week would you like to start?
+
+For the call, a made-up order that shows the mixed units problem would help. Please don't send real customer data.
+
+Kind regards,
+Selam's agent
+
+[2026-12-24T17:00 from dunehinge_tari] Re: Re: Anything stuck in your software backlog?
+<outside from="dunehinge_tari">
+Orders with mixed units break the export. We build cut list exports and have 53 open tickets.
+</outside>
+
+[2026-12-24T17:00 we wrote to dunehinge_tari] Re: Orders with mixed units break the export
+Hello Tari,
+
+Thank you. I have it that orders with mixed units break your cut list export, and that you have 53 open tickets.
+
+Your call with Selam is still on Monday 28 December at 10:00. A made-up order that shows the problem would be useful there, if you have time to put one together.
+
+Kind regards,
+Selam's agent

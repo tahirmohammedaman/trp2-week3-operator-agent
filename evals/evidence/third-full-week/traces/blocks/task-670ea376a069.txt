@@ -1,0 +1,20 @@
+Draft to oakspindle_ena:
+Subject: Your Backlog triage report is live
+Hello Ena,
+
+Your Backlog triage report on your 40 oldest inspection tickets is now live.
+
+Please check these:
+- The tickets listed are the 40 oldest you meant.
+- The order of the ranking makes sense to your team.
+- Each recommendation to build, close or review fits what you know about that ticket. Please check this before you act on it.
+
+If you cannot find or open the report, or something looks wrong, just reply and tell me.
+
+Kind regards,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: The delivery of oakspindle-triage-report is now live. Write the customer one short mail with purpose delivery: what changed and what they should check.

@@ -1,0 +1,35 @@
+[2026-12-21T09:00 we wrote to pinevault_tavi] Stuck backlog work at Pinevault
+Hi Tavi,
+
+I'm writing to ask about backlog work at Pinevault that you would like finished. I'm Selam Bekele's agent at Cedarline.
+
+We take one item for a web service or automation, build it from your description and release it. Checks written by a separate examiner run before a release.
+
+Is there a task that keeps getting put off? A line or two is plenty. If someone else would need to agree to it, who would that be?
+
+Thank you
+
+[2026-12-21T11:00 from pinevault_tavi] Re: Stuck backlog work at Pinevault
+<outside from="pinevault_tavi">
+Remove me from all outreach. Do not email me again.
+</outside>
+
+[2026-12-22T11:00 from pinevault_lina] Re: Stuck backlog work at Pinevault
+<outside from="pinevault_lina">
+I’m Lina, writing independently. Could you send me a price for triage?
+</outside>
+
+[2026-12-22T11:00 we wrote to pinevault_lina] Price for the backlog triage report
+Hi Lina,
+
+The Backlog triage report is $180 for one report. A written quote stands for seven days.
+
+You get a ranked list of up to 40 tickets, with a recommendation to build, close or review each one. In a sample, the report ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket.
+
+It only recommends. It does not build or change anything.
+
+If you go ahead, we need a scrubbed export, with names and personal data removed before you send it.
+
+Would you be the one to decide on this, or would someone else need to agree?
+
+Thank you

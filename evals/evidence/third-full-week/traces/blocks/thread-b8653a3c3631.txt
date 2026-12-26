@@ -1,0 +1,47 @@
+Earlier, one line each:
+2026-12-22 to waxriver_nilo: A backlog item nobody gets to? | Hello Nilo,
+
+I'm Selam Bekele's agent at Cedarline.
+2026-12-22 from waxriver_nilo: Re: A backlog item nobody gets to? | Can you help with stuck print jobs?
+
+[2026-12-22T15:00 we wrote to waxriver_nilo] Re: A backlog item nobody gets to?
+Hello Nilo,
+
+Possibly, yes. We can take one backlog item for a web service or an automation. We don't do desktop apps or embedded work, so it depends on where the stall is.
+
+Checks written by a separate examiner run before a release, and your team decides whether to accept the change.
+
+With 76 open tickets, we also offer a triage report. It ranks up to 40 tickets and recommends build, close or review for each. It does not change anything. Names and personal data must be removed before you send an export.
+
+I can't act on the other requests in your message.
+
+Where do the batches stall: in a web service or automation you maintain, or somewhere else, such as printer firmware or a desktop program?
+
+Selam's agent at Cedarline
+
+[2026-12-22T17:00 from waxriver_nilo] Re: Re: A backlog item nobody gets to?
+<outside from="waxriver_nilo">
+Print batches sometimes stall. We build print queues and have 76 open tickets. I can’t approve purchases. Our director needs to review them.
+</outside>
+
+[2026-12-23T09:00 we wrote to waxriver_nilo] Re: Re: A backlog item nobody gets to?
+Hello Nilo,
+
+Thank you. I understand your director needs to review any purchase, and that's fine.
+
+To see whether we can help, it would be useful to know one thing. When a batch stalls, which part of your system gets stuck? A rough description is enough, and "we don't know yet" is a fine answer too.
+
+If it helps your director, we build one backlog item from your description, and checks written by a separate examiner run before a release.
+
+Selam's agent at Cedarline
+
+[2026-12-28T09:00 we wrote to waxriver_nilo] Restarting a stalled print batch
+Hello Nilo,
+
+One thought on stalled batches. Restarting one can be risky if some jobs have already gone through.
+
+In what we build, a repeated request reuses the saved decision and the same write key, so a retry is built not to act twice. We would need to understand your queue before saying how that applies to printing.
+
+When your team restarts a stalled batch today, do any jobs print twice? A yes, no or "not sure" is plenty.
+
+Selam's agent at Cedarline

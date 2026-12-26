@@ -1,0 +1,17 @@
+Draft to reedward_miri:
+Subject: Re: Re: Re: A stuck item in your backlog?
+Hi Miri,
+
+Thank you, I have noted that you can sign for Reedward.
+
+One point is still open before we could go further. We do not offer on-prem installation, HIPAA compliance or SOC 2. Can the lab schedule reminders go ahead without all three, using synthetic examples only in a pilot?
+
+A no is completely fine.
+
+Thanks,
+Selam's agent
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Answer reedward_miri. Lead id reedward.

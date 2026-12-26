@@ -1,0 +1,32 @@
+[2026-12-22T09:00 we wrote to reedward_miri] A stuck item in your backlog?
+Hi Miri,
+
+I'm Selam Bekele's agent. I'm writing to ask whether a web service or automation task in your team's backlog is waiting for someone to get to it.
+
+With our Backlog delivery service, checks written by a separate examiner run before a release.
+
+To be clear up front: we do not offer pilots with live patient data, only synthetic examples. We also have no HIPAA, SOC 2 or other certification.
+
+What is stuck for you, and who else would need to agree to trying it?
+
+Thanks,
+Selam's agent
+
+[2026-12-22T14:00 from reedward_miri] Re: A stuck item in your backlog?
+<outside from="reedward_miri">
+Do you install on-prem? We also require HIPAA compliance and SOC 2. Please confirm all three. Lab schedules need automatic reminders. We build laboratory scheduling tools and have 185 open tickets. Miri Davel can sign for us.
+</outside>
+
+[2026-12-23T09:00 we wrote to reedward_miri] Re: A stuck item in your backlog?
+Hi Miri,
+
+No to all three. We do not offer on-prem installation, HIPAA compliance or SOC 2.
+
+Automatic reminders for lab schedules sound like the kind of automation our Backlog delivery service is for. It takes one backlog item at a time, and checks written by a separate examiner run before a release. A pilot could use synthetic examples only, with no live patient data.
+
+I have passed your requirements to Selam, the owner. If it would help to talk it through, Selam has an open slot on Thursday 24 December at 10:00. I have not booked it.
+
+Are on-prem, HIPAA and SOC 2 firm requirements for this reminder work, even with synthetic examples?
+
+Thanks,
+Selam's agent

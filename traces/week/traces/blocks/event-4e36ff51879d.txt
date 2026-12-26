@@ -1,0 +1,6 @@
+New message from rilltower_ada (Ada Kyr) at 2026-12-24T16:00:00Z
+Subject: Re: Re: A backlog item your compliance work is waiting on?
+<outside from="rilltower_ada">
+We must trace releases to a ticket. We build turbine inspection forms and have 90 open tickets.
+</outside>
+Answer rilltower_ada. Lead id rilltower.

@@ -1,8 +1,0 @@
-- patient-data-reviewer: Colin Marsh reviews any patient data use. (2026-12-21)
-- price-quoted: Told Ruth on 2026-12-21 that Backlog delivery costs $1,200 for one accepted change. No written quote yet. (2026-12-21)
-- budget: Ruth says their budget is $6,000 (2026-12-22). Her own signing limit is still $2,500. (2026-12-22)
-- pilot-request: On 2026-12-22 Ruth agreed to pilot the reminder resend in week-2. (2026-12-22)
-- pilot-data-limit: Pilot uses synthetic appointments only, as Ruth stated on 2026-12-22. Colin Marsh reviews any patient data use. (2026-12-22)
-- call booked: Tuesday 22 December at 10:00 (2026-12-21)
-- limits-stated-first-mail: First mail on 2026-12-26 said: no pilots with patient data, synthetic examples only, no HIPAA, SOC 2 or other certification. No price quoted. (2026-12-21)
-- signing-limit: Ruth says she can sign up to $2,500. (2026-12-21)

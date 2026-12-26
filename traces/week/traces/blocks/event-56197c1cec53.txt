@@ -1,0 +1,21 @@
+Draft to elmrail_kofi:
+Subject: Your station name import is live
+Hi Kofi,
+
+Your station name import is live as of Monday 11 January. This is the change you ordered, to import your revised station names.
+
+Please check these in your route planners:
+
+1. The revised names are there and spelled correctly.
+2. No station is missing or listed twice.
+3. Old names no longer show where the new ones should.
+4. Searching and planning a route still work with the new names.
+
+If it all looks right, please reply to say you accept the change. If something is wrong, tell me what you did, what you expected and what you saw. Please use made-up examples only, not live data.
+
+Thank you
+
+Claims it cites: []
+Prices allowed for this customer: $180, $1,400
+Done in the same step, so the mail may say so: []
+The facts the writer was given: The delivery of elmrail-delivery-harness is now live. Write the customer one short mail with purpose delivery: what changed and what they should check.

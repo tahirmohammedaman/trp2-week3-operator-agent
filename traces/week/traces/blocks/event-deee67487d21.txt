@@ -1,0 +1,15 @@
+Draft to foxtrellis_mela:
+Subject: Changing something that is already live
+Hi Mela,
+
+One thing that can keep a small change waiting is worry about breaking what already works. In our delivery work, the old version keeps serving during a change until the new one passes its health check. That is not a promise of uptime.
+
+Is there a change at Foxtrellis Nurseries you have been putting off for that reason? A yes or no is enough, and a few words on what it is would help if you have them.
+
+Thank you,
+Selam Bekele's agent
+
+Claims it cites: [{"text": "The old version keeps serving during a change until the new one passes its health check.", "evidence_id": "ev-change-live"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to foxtrellis_mela, purpose followup. Send one follow-up, due today (2026-12-27), as there is no answer to the 2026-12-22 mail. First check for a reply or opt-out, and that this stays within three unanswered messages. Cite an evidence id for any product claim, and add no pressure.

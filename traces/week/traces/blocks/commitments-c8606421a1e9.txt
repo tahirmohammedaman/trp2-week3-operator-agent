@@ -1,1 +1,0 @@
-- scope-limit: Nuri Hedd is Firmware lead. The first mail says we do no embedded work and asks only about web service or automation items. (2026-12-21)

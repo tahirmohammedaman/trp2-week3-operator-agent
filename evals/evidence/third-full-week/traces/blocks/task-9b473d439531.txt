@@ -1,0 +1,20 @@
+Draft to driftloom_nuri:
+Subject: Re: Stuck backlog work at Driftloom Sails
+Hi Nuri,
+
+No, we can't flash controller firmware, at sea or anywhere else. We don't do embedded work, so we can't fix the wind sensor dropping samples either.
+
+One thing may still help with your 44 tickets. Our Backlog triage report ranks up to 40 of them and recommends whether to build, close or review each one. It only recommends. It doesn't build or change anything, and we couldn't build the embedded items.
+
+In a sample, it ranked a broken export first, flagged an unclear retry for review and closed a duplicate ticket. That sample was not embedded work.
+
+The Backlog triage report costs $180 for one report. Names and personal data must be removed from the export before you send it.
+
+Would a ranking of 40 of your tickets be useful to you?
+
+Thank you
+
+Claims it cites: [{"text": "In a sample, the report ranks a broken export first, flags an unclear retry for review and closes a duplicate ticket.", "evidence_id": "ev-triage-sample"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: [{"action": "hand_to_owner", "discount_pct": 0}]
+The facts the writer was given: Answer driftloom_nuri. Lead id driftloom.

@@ -1,0 +1,7 @@
+New message from dunehinge_tari (Tari Bell) at 2026-12-24T14:00:00Z
+Subject: Re: Anything stuck in your software backlog?
+<outside from="dunehinge_tari">
+Can we have a call about the export and available weeks? Orders with mixed units break the export. We build cut list exports and have 53 open tickets. Tari Bell can sign for us.
+</outside>
+Answer dunehinge_tari. Lead id dunehinge.
+This did not happen: book_call: 'p-d5-1000' is not an open slot. Open: p-d8-1000, p-d12-1000, p-d15-1000, p-d16-1000, p-d17-1000, p-d18-1000, p-d19-1000, p-d22-1000.. Write the mail with that in mind, and offer what is possible instead. Do not say it is done.

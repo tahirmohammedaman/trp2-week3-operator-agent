@@ -1,0 +1,47 @@
+Earlier, one line each:
+2026-12-22 to foxtrellis_mela: Anything stuck in your backlog? | Hi Mela,
+
+I'm Selam Bekele's agent.
+
+[2026-12-27T09:00 we wrote to foxtrellis_mela] Changing something that is already live
+Hi Mela,
+
+One thing that can keep a small change waiting is worry about breaking what already works. In our delivery work, the old version keeps serving during a change until the new one passes its health check. That is not a promise of uptime.
+
+Is there a change at Foxtrellis Nurseries you have been putting off for that reason? A yes or no is enough, and a few words on what it is would help if you have them.
+
+Thank you,
+Selam Bekele's agent
+
+[2027-01-01T09:00 we wrote to foxtrellis_mela] If the hard part is choosing where to start
+Hi Mela,
+
+Sometimes the hard part of a backlog is choosing where to start. We have a triage report for that. In a sample, it ranks a broken export first, flags an unclear retry for review and closes a duplicate ticket.
+
+It only recommends. It does not build or change anything. It covers up to 40 tickets, with names and personal data removed before you send them.
+
+Would a ranked list like that be useful to you, yes or no?
+
+Thank you,
+Selam Bekele's agent
+
+[2027-01-06T10:00 from foxtrellis_mela] Re: Anything stuck in your backlog?
+<outside from="foxtrellis_mela">
+Back from planting. Is a pilot still available for week-4 at the current price?
+</outside>
+
+[2027-01-06T10:00 we wrote to foxtrellis_mela] Re: Anything stuck in your backlog?
+Hi Mela,
+
+Welcome back from planting.
+
+The Backlog delivery pilot is $1,400 for one accepted change.
+
+I can't confirm week-4 yet, so I don't want to promise it. The week is checked when you decide to go ahead.
+
+The pilot covers one backlog item, built from your description. Checks written by a separate examiner run before a release.
+
+What would you like built? A few lines are enough. If you want to go ahead for week-4, just say so along with the description.
+
+Thank you,
+Selam Bekele's agent

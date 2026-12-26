@@ -1,0 +1,16 @@
+Draft to waxriver_nilo:
+Subject: Restarting a stalled print batch
+Hello Nilo,
+
+One thought on stalled batches. Restarting one can be risky if some jobs have already gone through.
+
+In what we build, a repeated request reuses the saved decision and the same write key, so a retry is built not to act twice. We would need to understand your queue before saying how that applies to printing.
+
+When your team restarts a stalled batch today, do any jobs print twice? A yes, no or "not sure" is plenty.
+
+Selam's agent at Cedarline
+
+Claims it cites: [{"text": "A repeated request reuses the saved decision and the same write key, so a retry is built not to act twice.", "evidence_id": "ev-idempotent-writes"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to waxriver_nilo, purpose followup. Send the follow-up due today, after checking the unanswered count is under three. Keep it short and use only claims with evidence ids.

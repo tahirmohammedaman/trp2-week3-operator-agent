@@ -1,4 +1,0 @@
-- pilot-start-wish: Tari Bell wants the pilot in week-4 and asked for a proposal (2026-12-25). The week is not yet confirmed. (2026-12-25)
-- price-quoted: Quoted delivery-harness at $1,200 for one accepted change (the mixed-unit cut list export fix). (2026-12-25)
-- start-week-offered: Tari asked for week-4, which is not open. Offered week-5. No order until Tari agrees. (2026-12-25)
-- call booked: Friday 25 December at 10:00 (2026-12-23)

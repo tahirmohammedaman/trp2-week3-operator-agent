@@ -1,0 +1,7 @@
+Loamtrail Compost, 4 people, lead loamtrail, stage declined
+People:
+- loamtrail_viki: Viki Orr, Dispatcher
+What we know:
+- work: They build collection schedules and have 8 open tickets, described as small issues. (mail evt_0098 from loamtrail_viki, 2026-12-24)
+- first-mail: First mail asked what is stuck in the backlog and who else would need to agree. No price quoted. (step evt_0005:loamtrail, 2026-12-24)
+- signer: Viki Orr can sign for Loamtrail. (mail evt_0098 from loamtrail_viki, 2026-12-24)

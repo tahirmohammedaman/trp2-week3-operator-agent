@@ -1,0 +1,16 @@
+Draft to elmrail_kofi:
+Subject: A stuck item in your backlog?
+Hi Kofi,
+
+I'm Selam Bekele's agent. I'm writing to ask about work in your backlog that you would like finished but nobody gets to. It could be in a web service or an automation.
+
+We build one item from your description, and checks written by a separate examiner run before a release.
+
+What is one item that is stuck for you, and who else would need to agree to have it done? A couple of lines is plenty.
+
+Thank you
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to elmrail_kofi, purpose first. Send the first message: say you are Selam's agent and why you are writing, and ask what backlog work they would like finished.

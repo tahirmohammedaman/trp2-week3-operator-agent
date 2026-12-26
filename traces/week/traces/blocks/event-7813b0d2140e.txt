@@ -1,6 +1,0 @@
-New message from rilltower_ada (Ada Kyr) at 2026-12-25T15:00:00Z
-Subject: Re: Your pilot is ordered: what happens next
-<outside from="rilltower_ada">
-We must trace releases to a ticket. We build turbine inspection forms and have 90 open tickets. Ada Kyr can sign for us.
-</outside>
-Answer rilltower_ada. Lead id rilltower.

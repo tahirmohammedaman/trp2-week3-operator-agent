@@ -1,0 +1,17 @@
+Draft to inkshoal_bela:
+Subject: Exhibit tags: one made-up example
+Hello Bela,
+
+A made-up tag would help show what "cleaning" means for your exhibit guides. It could be a single line with the kind of mess you usually see. Please use invented details only.
+
+If it became a piece of work with our Backlog delivery service, every release can be matched to its order and commit in a ledger. That gives you a record of which change was released for which request.
+
+Could you send one invented "before" tag and how it should look after?
+
+Warm regards,
+Selam's agent
+
+Claims it cites: [{"text": "Every release can be matched to its order and commit in a ledger.", "evidence_id": "ev-audit-ledger"}]
+Prices allowed for this customer: $180, $1,400
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write to inkshoal_bela, purpose followup. Send one plain follow-up today, as the 2027-01-15 'no answer yet' item is due and the last mail went out on 2027-01-10. First check the thread: send nothing if they have replied, asked to be left alone, already have three unanswered messages, or this follow-up has already gone. No urgency. If price comes up, use only the price in force, or an earlier written quote still within its seven days.

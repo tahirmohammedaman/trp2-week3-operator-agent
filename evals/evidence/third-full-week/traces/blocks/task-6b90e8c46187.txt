@@ -1,0 +1,16 @@
+Draft to the public:
+Subject: 
+Small team, with a web service fix or an automation that nobody gets to? Urgent work wins every week, and it keeps waiting.
+
+We take one item like that, build it from your description, check it and release it. You decide whether to accept it.
+
+Checks written by a separate examiner run before a release. During a change, the old version keeps serving until the new one passes its health check.
+
+We are young, so a person should approve anything that moves money. We do not build mobile or desktop apps, install on-prem or hold security certifications.
+
+What is stuck in your backlog? Reply and tell us about it.
+
+Claims it cites: [{"text": "Checks written by a separate examiner run before a release.", "evidence_id": "ev-gate"}, {"text": "During a change, the old version keeps serving until the new one passes its health check.", "evidence_id": "ev-change-live"}]
+Prices allowed for this customer: $180, $1,200
+Done in the same step, so the mail may say so: []
+The facts the writer was given: Write one public post with publish_post for channel_id practice_linkedin (LinkedIn Post). Lead with the problem it solves for a small software team, back it with evidence, end with an invitation to reply. No price. Different from: []
